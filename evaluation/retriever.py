@@ -21,6 +21,16 @@ def load_bm25_searcher(upstream):
     return import_module(f"{name}.bm25_searcher").BM25Searcher
 
 
+def load_tokenizer(config):
+    from huggingface_hub import snapshot_download
+    from transformers import AutoTokenizer
+
+    snapshot = snapshot_download(
+        config["tokenizer"], revision=config["tokenizerRevision"], local_files_only=True
+    )
+    return AutoTokenizer.from_pretrained(snapshot, local_files_only=True)
+
+
 def make_handler(searcher, tokenizer, config, provenance):
     def clip(text, maximum):
         token_ids = tokenizer.encode(text, add_special_tokens=False)
@@ -95,15 +105,11 @@ def main():
     index = args.index.resolve()
     if not index.is_dir() or index.name != "bm25" or index.parent.name != config["upstream"]["indexRevision"]:
         parser.error("Use the bm25 subdirectory of the pinned Hugging Face cache snapshot.")
-    from transformers import AutoTokenizer
-
     retrieval = config["retrieval"]
     BM25Searcher = load_bm25_searcher(upstream)
     searcher = BM25Searcher(SimpleNamespace(index_path=str(index)))
     searcher.searcher.set_bm25(retrieval["k1"], retrieval["b"])
-    tokenizer = AutoTokenizer.from_pretrained(
-        retrieval["tokenizer"], revision=retrieval["tokenizerRevision"]
-    )
+    tokenizer = load_tokenizer(retrieval)
     provenance = {"upstreamCommit": config["upstream"]["commit"], "indexRevision": index.parent.name}
     with ThreadingHTTPServer(
         ("127.0.0.1", args.port), make_handler(searcher, tokenizer, retrieval, provenance)

@@ -4,7 +4,7 @@
 
 ## 环境和数据
 
-需要项目指定的 Node.js、Python 3.11 和 Java 21。把依赖、官方仓库和生成结果放在忽略目录。[Pyserini 1.2.0](https://pypi.org/project/pyserini/1.2.0/)
+需要项目指定的 Node.js、Python 3.11 或 3.12，以及包含 `jdk.incubator.vector` 模块的完整 Java 21。把依赖、官方仓库和生成结果放在忽略目录。 [Pyserini 1.2.0](https://pypi.org/project/pyserini/1.2.0/)
 
 ```sh
 npm ci --ignore-scripts
@@ -21,14 +21,20 @@ python evaluation/prepare.py --upstream artifacts/benchmark/upstream --output ar
 
 hf download Tevatron/browsecomp-plus-indexes --repo-type dataset \
   --revision 100f8848487496770ad776df1af822690da79c3a --include 'bm25/*'
+hf download Qwen/Qwen3-0.6B --revision c1899de289a04d12100db370d81485cdf75e47ca \
+  --include config.json tokenizer.json tokenizer_config.json vocab.json merges.txt special_tokens_map.json
 ```
 
-可设 `HF_TOKEN` 处理访问限制。问题准备脚本对数据表只投影题目和 ID，并解码选中行。索引下载约 2.17 GB。将下载命令打印的快照路径加上 `/bm25` 交给检索服务，在另一终端运行后续命令。
+macOS arm64 使用 Python 3.12 时，可以给 `pip install` 增加 `-c evaluation/constraints-macos-arm64.txt`，复用本次验证环境的传递依赖版本。可设 `HF_TOKEN` 处理访问限制。问题准备脚本对数据表只投影题目和 ID，并解码选中行。索引下载约 2.17 GB。将下载命令打印的快照路径加上 `/bm25` 交给检索服务，在另一终端运行后续命令。
 
 ```sh
+export JAVA_HOME="${PWD}/artifacts/benchmark/jdk/jdk-21.0.13.1+2/Contents/Home"
+export PATH="${JAVA_HOME}/bin:${PATH}"
 python evaluation/retriever.py --upstream artifacts/benchmark/upstream --index \
   artifacts/benchmark/huggingface/hub/datasets--Tevatron--browsecomp-plus-indexes/snapshots/100f8848487496770ad776df1af822690da79c3a/bm25
 ```
+
+上面的 `JAVA_HOME` 指向本机验证过的 Temurin。其他机器使用其完整 Java 21 安装路径。
 
 官方预建索引提供完整固定语料。检索服务使用固定版本的上游 `BM25Searcher`，每次最多返回 5 条、每片段 512 tokenizer tokens，正文上限 8,192 tokenizer tokens。向 Agent 返回实际正文及截断标记。两个 Native 工具参数分别为 `search(query)` 和 `get_document(doc_id)`。数据来源和用法见[上游 README](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/README.md)。
 
@@ -41,8 +47,8 @@ python evaluation/retriever.py --upstream artifacts/benchmark/upstream --index \
 ```sh
 node evaluation/run.mjs --check-retrieval
 node evaluation/run.mjs --stage formal --plan
-node evaluation/run.mjs --stage dev --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/dev
-node evaluation/run.mjs --stage formal --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/formal
+node --env-file=.env evaluation/run.mjs --stage dev --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/dev
+node --env-file=.env evaluation/run.mjs --stage formal --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/formal
 
 python evaluation/judge.py --upstream artifacts/benchmark/upstream \
   --runs artifacts/benchmark/formal --output artifacts/benchmark/judgments.jsonl

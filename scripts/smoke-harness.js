@@ -62,7 +62,8 @@ function scriptedProvider(item) {
 const root = 'artifacts/offline';
 await mkdir(root, { recursive: true });
 const output = await mkdtemp(join(root, 'native-matrix-'));
-const config = await readJson(new URL('../evaluation/config.json', import.meta.url));
+const benchmarkConfig = await readJson(new URL('../evaluation/config.json', import.meta.url));
+const config = { ...benchmarkConfig, agent: { model: 'scripted-main' } };
 const observations = [];
 for (const [index, item] of cases.entries()) {
   if (!Object.hasOwn(expectedNotices, item.id)) continue;
