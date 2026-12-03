@@ -39,6 +39,7 @@ python evaluation/retriever.py --upstream artifacts/benchmark/upstream --index \
 安排付费批次时，优先选北京时间工作日 18:00 至次日 09:00 的低价窗口。工作日 12:00 至 14:00 也为低价，周末及中国法定节假日全天低价。当前 `deepseek-flash` 的低价输入缓存未命中、缓存命中和输出分别为每百万 Token 0.15、0.003 和 0.60 美元。先跑开发题，再按实际 usage 估计正式批次总开销。 [DeepSeek 官方费率](https://api-docs.deepseek.com/quick_start/pricing/)
 
 ```sh
+node evaluation/run.mjs --check-retrieval
 node evaluation/run.mjs --stage formal --plan
 node evaluation/run.mjs --stage dev --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/dev
 node evaluation/run.mjs --stage formal --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/formal
@@ -50,6 +51,8 @@ node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
   --qrels artifacts/benchmark/upstream/topics-qrels/qrel_evidence.txt \
   --judgments artifacts/benchmark/judgments.jsonl --output artifacts/benchmark/summary.json
 ```
+
+`--check-retrieval` 只检查本地服务的启动状态、固定版本和检索参数。运行批次前会自动执行同一项检查。
 
 每次运行保留工具参数、可见返回、提醒、实际 usage、最终答案与 DSH 会话事件。运行目录已有记录时，追加 `--resume`，冻结配置和题目散列须与原记录相同。恢复保留已完成的记录和中断的原始轨迹，把已启动而缺少最终结果的运行计为中断，然后继续未启动的任务。同一目录由一个运行进程使用。
 

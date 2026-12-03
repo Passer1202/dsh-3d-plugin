@@ -53,26 +53,39 @@ export function questionMap(records) {
   return values;
 }
 
-export function retrievalBridge(baseUrl) {
+export function retrievalBridge(baseUrl, fetchImpl = fetch) {
   const endpoint = new URL(baseUrl);
   if (endpoint.protocol !== 'http:' || endpoint.hostname !== '127.0.0.1') {
     throw new Error('Expected the local BM25 HTTP endpoint');
   }
-  async function post(route, payload, signal) {
-    const response = await fetch(new URL(route, endpoint), {
+  async function request(route, options) {
+    const response = await fetchImpl(new URL(route, endpoint), { ...options, redirect: 'error' });
+    if (!response.ok) throw new Error(`BM25 request failed with HTTP ${response.status}`);
+    return response.json();
+  }
+  function post(route, payload, signal) {
+    return request(route, {
       method: 'POST',
-      redirect: 'error',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload),
       signal,
     });
-    if (!response.ok) throw new Error(`BM25 request failed with HTTP ${response.status}`);
-    return response.json();
   }
   return {
+    health: () => request('/health', { signal: AbortSignal.timeout(5_000) }),
     search: (query, { signal } = {}) => post('/search', { query }, signal),
     getDocument: (docid, { signal } = {}) => post('/get_document', { docid }, signal),
   };
+}
+
+export async function verifyRetrieval(retrieval, config) {
+  const health = await retrieval.health();
+  const settingsMatch = Object.entries(config.retrieval).every(([key, value]) => health?.retrieval?.[key] === value);
+  if (health?.status !== 'ready' || health.upstreamCommit !== config.upstream.commit
+      || health.indexRevision !== config.upstream.indexRevision || !settingsMatch) {
+    throw new Error('BM25 readiness does not match the frozen benchmark configuration');
+  }
+  return health;
 }
 
 export function returnedDocIds(event) {
@@ -205,12 +218,18 @@ async function main() {
     stage: { type: 'string', default: 'dev' },
     'query-id': { type: 'string', multiple: true },
     plan: { type: 'boolean' },
+    'check-retrieval': { type: 'boolean' },
     resume: { type: 'boolean' },
   } });
   const [split, config] = await Promise.all([
     readJson(new URL('./split.json', import.meta.url)),
     readJson(new URL('./config.json', import.meta.url)),
   ]);
+  const retrieval = retrievalBridge(config.retrieval.baseUrl);
+  if (values['check-retrieval']) {
+    console.log(JSON.stringify(await verifyRetrieval(retrieval, config), null, 2));
+    return;
+  }
   const schedule = makeSchedule(split, values.stage, values['query-id']);
   if (values.plan) {
     console.log(JSON.stringify({ stage: values.stage, schedule }, null, 2));
@@ -225,6 +244,7 @@ async function main() {
   ]);
   const questions = questionMap(questionData.split(/\r?\n/u).filter(line => line.trim()).map(line => JSON.parse(line)));
   if (schedule.some(({ queryId }) => !questions.has(queryId))) throw new Error('Input omits a scheduled question');
+  await verifyRetrieval(retrieval, config);
   await mkdir(values.output, { recursive: true });
   const manifestPath = join(values.output, 'manifest.json');
   const manifest = {
@@ -238,7 +258,6 @@ async function main() {
     await writeFile(manifestPath, JSON.stringify({ ...manifest, startedAt: new Date().toISOString() }, null, 2) + '\n',
       { flag: 'wx', mode: 0o600 });
   }
-  const retrieval = retrievalBridge(config.retrieval.baseUrl);
   for (const trial of schedule) {
     if (values.resume) {
       const { resultPath, tracePath } = trialPaths(values.output, trial);

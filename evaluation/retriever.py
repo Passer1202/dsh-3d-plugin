@@ -21,7 +21,7 @@ def load_bm25_searcher(upstream):
     return import_module(f"{name}.bm25_searcher").BM25Searcher
 
 
-def make_handler(searcher, tokenizer, config):
+def make_handler(searcher, tokenizer, config, provenance):
     def clip(text, maximum):
         token_ids = tokenizer.encode(text, add_special_tokens=False)
         clipped = len(token_ids) > maximum
@@ -39,6 +39,12 @@ def make_handler(searcher, tokenizer, config):
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
+
+        def do_GET(self):
+            if self.path == "/health":
+                self.write_json({"status": "ready", **provenance, "retrieval": config})
+                return
+            self.write_json({"error": "Unknown route"}, 404)
 
         def do_POST(self):
             if self.path not in {"/search", "/get_document"}:
@@ -98,8 +104,9 @@ def main():
     tokenizer = AutoTokenizer.from_pretrained(
         retrieval["tokenizer"], revision=retrieval["tokenizerRevision"]
     )
+    provenance = {"upstreamCommit": config["upstream"]["commit"], "indexRevision": index.parent.name}
     with ThreadingHTTPServer(
-        ("127.0.0.1", args.port), make_handler(searcher, tokenizer, retrieval)
+        ("127.0.0.1", args.port), make_handler(searcher, tokenizer, retrieval, provenance)
     ) as server:
         print(f"Listening at http://127.0.0.1:{server.server_port}", flush=True)
         server.serve_forever()

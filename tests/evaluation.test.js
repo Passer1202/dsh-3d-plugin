@@ -8,7 +8,7 @@ import test from 'node:test';
 import { promisify } from 'node:util';
 import { evidenceCurve, parseEvidence } from '../evaluation/metrics.mjs';
 import { extractPrefix, evaluateFragment } from '../evaluation/replay.mjs';
-import { makeSchedule, questionMap, readJson, recordTrial } from '../evaluation/run.mjs';
+import { makeSchedule, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from '../evaluation/run.mjs';
 
 const exec = promisify(execFile);
 
@@ -38,6 +38,21 @@ test('recall counts only exposed document IDs and weights duplicate reads once',
     { type: 'tool', tool: 'search', result: [{ docid: 'doc2' }] },
   ];
   assert.deepEqual(evidenceCurve(events, labels), [0, 0.5, 0.5, 0.5, 1]);
+});
+
+test('paid trials require a ready local retriever with the pinned versions and settings', async () => {
+  const config = await readJson(new URL('../evaluation/config.json', import.meta.url));
+  const health = {
+    status: 'ready', upstreamCommit: config.upstream.commit, indexRevision: config.upstream.indexRevision,
+    retrieval: config.retrieval,
+  };
+  const retrieval = retrievalBridge(config.retrieval.baseUrl, async (url, options) => {
+    assert.equal(url.pathname, '/health');
+    assert.equal(options.redirect, 'error');
+    return Response.json(health);
+  });
+  assert.deepEqual(await verifyRetrieval(retrieval, config), health);
+  await assert.rejects(verifyRetrieval({ health: async () => ({ ...health, indexRevision: 'different' }) }, config), /frozen/u);
 });
 
 test('online runner records raw tool, usage, and session data; metrics preserve interrupted and missing runs', async t => {
