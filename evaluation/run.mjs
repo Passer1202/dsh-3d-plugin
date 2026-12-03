@@ -6,6 +6,7 @@ import { parseArgs } from 'node:util';
 
 export const CONDITIONS = ['A', 'B', 'C'];
 const TOOLS = ['search', 'get_document'];
+export const BM25_UNAVAILABLE = 'Local BM25 service unavailable';
 
 export async function readJson(path) {
   return JSON.parse(await readFile(path, 'utf8'));
@@ -59,9 +60,14 @@ export function retrievalBridge(baseUrl, fetchImpl = fetch) {
     throw new Error('Expected the local BM25 HTTP endpoint');
   }
   async function request(route, options) {
-    const response = await fetchImpl(new URL(route, endpoint), { ...options, redirect: 'error' });
+    const transportFailure = cause => {
+      options.signal?.throwIfAborted();
+      throw new Error(BM25_UNAVAILABLE, { cause });
+    };
+    const response = await fetchImpl(new URL(route, endpoint), { ...options, redirect: 'error' }).catch(transportFailure);
+    if (response.status >= 500) throw new Error(BM25_UNAVAILABLE);
     if (!response.ok) throw new Error(`BM25 request failed with HTTP ${response.status}`);
-    return response.json();
+    return response.json().catch(transportFailure);
   }
   function post(route, payload, signal) {
     return request(route, {
@@ -155,11 +161,16 @@ export async function recordTrial({ trial, question, config, provider, run, outp
   const docIds = new Set();
   const usage = [];
   const reminders = [];
+  const infrastructure = new AbortController();
+  const signal = AbortSignal.any([AbortSignal.timeout(config.timeoutMs), infrastructure.signal]);
   let recordWrites = Promise.resolve();
   function onEvent(event) {
     if (event.type === 'tool' && TOOLS.includes(event.tool)) {
       counts[event.tool]++;
       for (const id of returnedDocIds(event)) docIds.add(id);
+      if (event.error && event.failure?.message === BM25_UNAVAILABLE) {
+        infrastructure.abort(new Error(BM25_UNAVAILABLE));
+      }
     }
     if (['usage', 'missing_usage'].includes(event.type)) usage.push(event);
     if (event.type === 'reminder') reminders.push(event);
@@ -167,7 +178,6 @@ export async function recordTrial({ trial, question, config, provider, run, outp
     recordWrites = recordWrites.then(() => log.write(line));
   }
   let runResult;
-  const signal = AbortSignal.timeout(config.timeoutMs);
   try {
     onEvent({ type: 'start', trial, question });
     runResult = await run({
@@ -187,15 +197,16 @@ export async function recordTrial({ trial, question, config, provider, run, outp
     }
   }
 
-  const answer = typeof runResult.answer === 'string' ? runResult.answer : '';
+  const outage = infrastructure.signal.aborted;
+  const answer = !outage && typeof runResult.answer === 'string' ? runResult.answer : '';
   const elapsedMs = Date.now() - started;
   const result = {
     trial_id: trial.id,
     query_id: trial.queryId,
     condition: trial.condition,
     repeat: trial.repeat,
-    status: runResult.status,
-    error: runResult.error ?? null,
+    status: outage ? 'failed' : runResult.status,
+    error: outage ? BM25_UNAVAILABLE : runResult.error ?? null,
     elapsed_ms: elapsedMs,
     tool_call_counts: counts,
     retrieved_docids: [...docIds],
@@ -208,6 +219,7 @@ export async function recordTrial({ trial, question, config, provider, run, outp
     metadata: { model: config.agent.model, trace: `traces/${trial.id}.jsonl` },
   };
   await writeResult(resultPath, result);
+  if (outage) throw infrastructure.signal.reason;
   return result.status;
 }
 
@@ -276,6 +288,7 @@ async function main() {
         continue;
       }
     }
+    await verifyRetrieval(retrieval, config);
     const checkProgress = trial.condition === 'C'
       ? createOpenAIProgressChecker({ ...config.checker, apiKey: process.env.DEEPSEEK_API_KEY })
       : undefined;

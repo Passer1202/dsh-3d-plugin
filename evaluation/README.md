@@ -59,7 +59,7 @@ node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
   --judgments artifacts/benchmark/judgments.jsonl --output artifacts/benchmark/summary.json
 ```
 
-`--check-retrieval` 只检查本地服务的启动状态、固定版本和检索参数。运行批次前会自动执行同一项检查。
+`--check-retrieval` 只检查本地服务的启动状态、固定版本和检索参数。启动批次及运行每道题前都会执行同一项检查。发生本地 BM25 传输故障时，当前运行保存已有记录，批次随即停止。
 
 每次运行保留工具参数、可见返回、提醒、实际 usage、最终答案与 DSH 会话事件。运行目录已有记录时，追加 `--resume`，冻结配置和题目散列须与原记录相同。恢复保留已完成的记录和中断的原始轨迹，把已启动而缺少最终结果的运行计为中断，然后继续未启动的任务。同一目录由一个运行进程使用。
 
@@ -69,17 +69,28 @@ node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
 
 `pairedComparisons` 按同题同轮计算组间差值，先在每道题内平均两轮，再在题目间平均。每个指标只对两组均有完整配对数据的题目计算，输出题数和配对运行数。区间对题目进行 10,000 次固定种子的重采样，取双侧 95% 百分位区间。
 
+### 恢复本地检索故障
+
+源批次停止后，可根据已记录的 BM25 传输错误准备新的输出目录。恢复脚本按同题同轮重跑 A/B/C 整个区块，保留无关记录，原目录继续作为故障和费用的核算依据。恢复后，评分和统计读取新目录。模型正常报错与达到用量预算的运行仍按原方案计入结果。
+
+```sh
+node evaluation/recover_retrieval.mjs --source artifacts/benchmark/formal \
+  --destination artifacts/benchmark/formal-verified --plan-output artifacts/benchmark/formal-recovery-plan.json
+node --env-file=.env evaluation/run.mjs --stage formal --questions artifacts/benchmark/questions.jsonl \
+  --output artifacts/benchmark/formal-verified --resume
+```
+
 ### Codex 盲评
 
 采样结束后，将可判答复分配给 Codex 盲评。相同题目的答复放在同一份评阅材料中。评阅员只接触指定的 `shard-XX.jsonl`，依据官方参考答案比对规则逐条记录 `{id,correct}`。每个 `correct` 都为 JSON 布尔值，可附简短理由和信心等级。`private-map.json` 单独用于结果揭盲。抽查和分歧复核在揭盲前完成。 [官方评分规则](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/search_agent/prompts.py)
 
 ```sh
-python evaluation/blind_judge.py prepare --runs artifacts/benchmark/formal \
-  --answers artifacts/benchmark/scoring/answers.jsonl --output artifacts/benchmark/formal-blind --shards 3
-python evaluation/blind_judge.py reveal --packet artifacts/benchmark/formal-blind \
-  --verdicts 'artifacts/benchmark/formal-blind/verdict-*.jsonl' \
+python evaluation/blind_judge.py prepare --runs artifacts/benchmark/formal-verified \
+  --answers artifacts/benchmark/scoring/answers.jsonl --output artifacts/benchmark/formal-verified-blind --shards 3
+python evaluation/blind_judge.py reveal --packet artifacts/benchmark/formal-verified-blind \
+  --verdicts artifacts/benchmark/formal-verified-blind/adjudicated.jsonl \
   --output artifacts/benchmark/formal-codex-judgments.jsonl
-node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
+node evaluation/metrics.mjs --runs artifacts/benchmark/formal-verified \
   --qrels artifacts/benchmark/upstream/topics-qrels/qrel_evidence.txt \
   --judgments artifacts/benchmark/formal-codex-judgments.jsonl --output artifacts/benchmark/formal-summary.json
 ```

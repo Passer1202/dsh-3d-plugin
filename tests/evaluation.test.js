@@ -6,9 +6,10 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
+import { runHarnessTask } from '../src/runner.js';
 import { comparePairedRows, evidenceCurve, parseEvidence } from '../evaluation/metrics.mjs';
 import { extractPrefix, evaluateFragment } from '../evaluation/replay.mjs';
-import { makeSchedule, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from '../evaluation/run.mjs';
+import { BM25_UNAVAILABLE, makeSchedule, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from '../evaluation/run.mjs';
 
 const exec = promisify(execFile);
 
@@ -70,6 +71,34 @@ test('paid trials require a ready local retriever with the pinned versions and s
   });
   assert.deepEqual(await verifyRetrieval(retrieval, config), health);
   await assert.rejects(verifyRetrieval({ health: async () => ({ ...health, indexRevision: 'different' }) }, config), /frozen/u);
+});
+
+test('BM25 transport failure stops the real agent and saves the trial before interrupting the batch', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-outage-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const config = await readJson(new URL('../evaluation/config.json', import.meta.url));
+  const [trial] = makeSchedule({ dev: ['1'] }, 'dev');
+  const retrieval = retrievalBridge(config.retrieval.baseUrl, async () => { throw new TypeError('fetch failed'); });
+  let modelRequests = 0;
+  const provider = {
+    model: 'scripted', apiKey: 'test', baseUrl: 'https://agent.invalid', retrieval,
+    fetchImpl: async () => {
+      modelRequests++;
+      return Response.json({ choices: [{ finish_reason: 'tool_calls', message: { tool_calls: [{
+        id: 'call_1', type: 'function', function: { name: 'search', arguments: '{"query":"example"}' },
+      }] } }] });
+    },
+  };
+  await assert.rejects(
+    recordTrial({ trial, question: 'Which year?', config, provider, run: runHarnessTask, output: dir }),
+    { message: BM25_UNAVAILABLE },
+  );
+  const saved = await readJson(join(dir, 'repeat-1', 'A', '1.json'));
+  assert.equal(saved.status, 'failed');
+  assert.equal(saved.error, BM25_UNAVAILABLE);
+  assert.equal(saved.tool_call_counts.search, 1);
+  assert.deepEqual(saved.result, []);
+  assert.equal(modelRequests, 1);
 });
 
 test('online runner records raw tool, usage, and session data; metrics preserve interrupted and missing runs', async t => {
