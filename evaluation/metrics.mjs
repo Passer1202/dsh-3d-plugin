@@ -186,10 +186,12 @@ function perTrial({ trial, run, events, evidence, judge, config }) {
   const estimatedUsd = [agent?.estimatedUsd, checker?.estimatedUsd].every(Number.isFinite)
     ? agent.estimatedUsd + checker.estimatedUsd
     : null;
+  const answer = run.result.at(-1)?.output;
+  const hasAnswer = run.status === 'completed' && typeof answer === 'string' && answer.trim().length > 0;
   return {
     ...trial,
     status: run.status,
-    correct: run.status !== 'completed' || !run.result.length ? false : judge?.correct ?? null,
+    correct: hasAnswer ? judge?.correct ?? null : false,
     recall,
     search: run.tool_call_counts.search,
     read: run.tool_call_counts.get_document,
@@ -237,6 +239,7 @@ async function main() {
     costBasis: 'Peak-rate-normalized estimate using actual API usage. Provider invoices and judge usage are separate.',
     groups: summarizeRows(rows),
     pairedComparisons: comparePairedRows(rows),
+    judgeModels: [...new Set(judgments.map(row => row.judge_model).filter(Boolean))],
     judgeUsage: judgments.filter(row => row.usage).map(row => ({
       trialId: row.trial_id, model: row.judge_model, usage: row.usage,
     })),

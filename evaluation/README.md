@@ -40,7 +40,7 @@ python evaluation/retriever.py --upstream artifacts/benchmark/upstream --index \
 
 ## 运行与评分
 
-将 `DEEPSEEK_API_KEY` 和 `OPENAI_API_KEY` 设在环境中。若通过本地忽略的 `.env` 提供 DeepSeek 凭据，可用 `node --env-file=.env evaluation/run.mjs …`。DeepSeek 的公开模型名是服务端别名，正式开跑前核对它对应配置中的版本，并保留各 API 返回的模型标识与 usage。开发集用于验证预算和参数，正式实验各组共享冻结配置。[DeepSeek 模型和费率](https://api-docs.deepseek.com/quick_start/pricing/)
+采样使用环境变量 `DEEPSEEK_API_KEY`。若通过本地忽略的 `.env` 提供凭据，可用 `node --env-file=.env evaluation/run.mjs …`。原方案的 GPT‑4.1 API 判分另需 `OPENAI_API_KEY`，当前采用下节的 Codex 盲评。DeepSeek 的公开模型名是服务端别名，正式开跑前核对它对应配置中的版本，并保留各 API 返回的模型标识与 usage。开发集用于验证预算和参数，正式实验各组共享冻结配置。 [DeepSeek 模型和费率](https://api-docs.deepseek.com/quick_start/pricing/)
 
 安排付费批次时，优先选北京时间工作日 18:00 至次日 09:00 的低价窗口。工作日 12:00 至 14:00 也为低价，周末及中国法定节假日全天低价。当前 `deepseek-flash` 的低价输入缓存未命中、缓存命中和输出分别为每百万 Token 0.15、0.003 和 0.60 美元。先跑开发题，再按实际 usage 估计正式批次总开销。 [DeepSeek 官方费率](https://api-docs.deepseek.com/quick_start/pricing/)
 
@@ -68,6 +68,21 @@ node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
 统计按各组的正式调度计数。中断、超时和预算耗尽进入分母。证据召回按实际返回的唯一证据 ID，曲线用最后一次可见覆盖率延伸至组内最长调用序列。使用实际 API usage 按统一峰时费率估算成本，输入区分缓存命中和未命中。缺失 usage 的费用保留未知，评分费用和供应商账单独立记录。
 
 `pairedComparisons` 按同题同轮计算组间差值，先在每道题内平均两轮，再在题目间平均。每个指标只对两组均有完整配对数据的题目计算，输出题数和配对运行数。区间对题目进行 10,000 次固定种子的重采样，取双侧 95% 百分位区间。
+
+### Codex 盲评
+
+采样结束后，将可判答复分配给 Codex 盲评。相同题目的答复放在同一份评阅材料中。评阅员只接触指定的 `shard-XX.jsonl`，依据官方参考答案比对规则逐条记录 `{id,correct}`。每个 `correct` 都为 JSON 布尔值，可附简短理由和信心等级。`private-map.json` 单独用于结果揭盲。抽查和分歧复核在揭盲前完成。 [官方评分规则](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/search_agent/prompts.py)
+
+```sh
+python evaluation/blind_judge.py prepare --runs artifacts/benchmark/formal \
+  --answers artifacts/benchmark/scoring/answers.jsonl --output artifacts/benchmark/formal-blind --shards 3
+python evaluation/blind_judge.py reveal --packet artifacts/benchmark/formal-blind \
+  --verdicts 'artifacts/benchmark/formal-blind/verdict-*.jsonl' \
+  --output artifacts/benchmark/formal-codex-judgments.jsonl
+node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
+  --qrels artifacts/benchmark/upstream/topics-qrels/qrel_evidence.txt \
+  --judgments artifacts/benchmark/formal-codex-judgments.jsonl --output artifacts/benchmark/formal-summary.json
+```
 
 ## 人工前缀回放
 

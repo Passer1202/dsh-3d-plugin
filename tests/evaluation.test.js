@@ -111,13 +111,14 @@ test('online runner records raw tool, usage, and session data; metrics preserve 
   await writeFile(join(dir, 'manifest.json'), JSON.stringify({
     stage: 'dev', schedule, config, split: { source_git_blob: blob },
   }));
-  await writeFile(join(dir, 'judge.jsonl'), JSON.stringify({ trial_id: a.id, correct: true }) + '\n');
+  await writeFile(join(dir, 'judge.jsonl'), JSON.stringify({ trial_id: a.id, correct: true, judge_model: 'test-judge' }) + '\n');
   const output = join(dir, 'metrics.json');
   await exec(process.execPath, [
     'evaluation/metrics.mjs', '--runs', dir, '--qrels', join(dir, 'qrels.txt'),
     '--judgments', join(dir, 'judge.jsonl'), '--output', output,
   ]);
   const stats = await readJson(output);
+  assert.deepEqual(stats.judgeModels, ['test-judge']);
   assert.equal(stats.groups.A.accuracy, 1);
   assert.equal(stats.groups.A.averageEstimatedUsd, null);
   assert.equal(stats.groups.A.averageToolCalls, 1);
