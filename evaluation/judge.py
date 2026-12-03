@@ -6,7 +6,25 @@ import os
 from pathlib import Path
 import sys
 
-from prepare import HERE, checked_upstream, load_selected_queries
+from prepare import checked_upstream, load_selected_queries
+
+
+def read_answers(path, selected):
+    labels = {}
+    with path.open(encoding="utf-8") as answers:
+        for line in answers:
+            row = json.loads(line)
+            if (
+                not isinstance(row, dict)
+                or set(row) != {"query_id", "query", "answer"}
+                or any(not isinstance(value, str) or not value.strip() for value in row.values())
+                or row["query_id"] in labels
+            ):
+                raise ValueError("Invalid offline answer row")
+            labels[row["query_id"]] = row
+    if not selected <= labels.keys():
+        raise ValueError("Offline answer file is missing completed-run IDs")
+    return {query_id: labels[query_id] for query_id in selected}
 
 
 def main():
@@ -14,6 +32,7 @@ def main():
     parser.add_argument("--upstream", type=Path, required=True)
     parser.add_argument("--runs", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--answers", type=Path, help="Use prepared offline labels for the fixed dataset revision.")
     args = parser.parse_args()
     config = json.loads((args.runs / "manifest.json").read_text())["config"]
     upstream = checked_upstream(args.upstream, config)
@@ -38,7 +57,9 @@ def main():
         if run["status"] == "completed" and run["result"]
     }
     labels = {}
-    if selected:
+    if selected and args.answers:
+        labels = read_answers(args.answers, selected)
+    elif selected:
         labels = {
             row["query_id"]: row
             for row in load_selected_queries(upstream, config, selected, include_answer=True)

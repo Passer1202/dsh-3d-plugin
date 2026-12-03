@@ -51,7 +51,8 @@ node --env-file=.env evaluation/run.mjs --stage dev --questions artifacts/benchm
 node --env-file=.env evaluation/run.mjs --stage formal --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/formal
 
 python evaluation/judge.py --upstream artifacts/benchmark/upstream \
-  --runs artifacts/benchmark/formal --output artifacts/benchmark/judgments.jsonl
+  --runs artifacts/benchmark/formal --answers artifacts/benchmark/scoring/answers.jsonl \
+  --output artifacts/benchmark/judgments.jsonl
 
 node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
   --qrels artifacts/benchmark/upstream/topics-qrels/qrel_evidence.txt \
@@ -62,7 +63,7 @@ node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
 
 每次运行保留工具参数、可见返回、提醒、实际 usage、最终答案与 DSH 会话事件。运行目录已有记录时，追加 `--resume`，冻结配置和题目散列须与原记录相同。恢复保留已完成的记录和中断的原始轨迹，把已启动而缺少最终结果的运行计为中断，然后继续未启动的任务。同一目录由一个运行进程使用。
 
-评分进程单独读取标准答案，复用官方 API 判分提示和解析函数，评委 usage 独立输出。评分 API 失败和解析失败保留错误记录，统计时将已完成但判分缺失的答案保留为未知。评分器每次使用新输出文件，重复执行会重新调用评分 API。[官方 API 判分](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/scripts_evaluation/evaluate_with_openai.py)
+评分进程单独读取标准答案，复用官方 API 判分提示和解析函数，评委 usage 独立输出。省略 `--answers` 时，评分器从固定数据集版本读取标签。评分 API 失败和解析失败保留错误记录，统计时将已完成但判分缺失的答案保留为未知。评分器每次使用新输出文件，重复执行会重新调用评分 API。 [官方 API 判分](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/scripts_evaluation/evaluate_with_openai.py)
 
 统计按各组的正式调度计数。中断、超时和预算耗尽进入分母。证据召回按实际返回的唯一证据 ID，曲线用最后一次可见覆盖率延伸至组内最长调用序列。使用实际 API usage 按统一峰时费率估算成本，输入区分缓存命中和未命中。缺失 usage 的费用保留未知，评分费用和供应商账单独立记录。
 

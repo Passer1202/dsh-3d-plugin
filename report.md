@@ -77,6 +77,6 @@ B、C 使用最近 8 次调用。重复搜索候选要求至少 3 次相似结�
 
 完整的固定 BM25 索引共 15 个文件、2,170,624,147 字节，逐文件按固定发布版本验证 Git 对象散列或 LFS SHA-256。实际检索探针返回 5 条结果，正文读取返回同一文档 ID，未知 ID 返回 `null`。随后让官方 DSH 运行 A、B、C 各一次，每次通过真实索引执行三次搜索和一次正文读取。A、B 各出现一条提醒，C 在预设检查结论为有进展时没有提醒。该联调仅模拟模型，检索与读取使用真实语料，无付费模型调用。索引清单、检索探针与原生联调摘要分别位于 `artifacts/benchmark/provenance/bm25-manifest.json`、`artifacts/benchmark/provenance/retriever-probe.json` 和 `artifacts/benchmark/preflight.json`。 [固定版本 BM25 索引](https://huggingface.co/datasets/Tevatron/browsecomp-plus-indexes/tree/100f8848487496770ad776df1af822690da79c3a/bm25)
 
-BrowseComp-Plus 的真实模型运行数为 **0**，40 条人工复核片段也尚未收集和标注。答案正确率、证据召回率、检出率、误提醒率和任务运行费用尚无实测值。评测计划将模型批次安排在 DeepSeek 低价窗口。无论实付费率如何，组间成本指标都基于实际 API usage 统一折算，并与供应商账单分别记录。答案评分阶段另使用固定的官方 API 判分方案，需要独立的评分凭据。 [DeepSeek 官方费率](https://api-docs.deepseek.com/quick_start/pricing/) · [官方 API 判分方案](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/scripts_evaluation/evaluate_with_openai.py)
+BrowseComp-Plus 的真实模型运行数为 **0**，40 条人工复核片段也尚未收集和标注。答案正确率、证据召回率、检出率、误提醒率和任务运行费用尚无实测值。评测计划将模型批次安排在 DeepSeek 低价窗口。无论实付费率如何，组间成本指标都基于实际 API usage 统一折算，并与供应商账单分别记录。30 道题的标准答案已按题目 ID 核对，单独保存在 `artifacts/benchmark/scoring/`。答案评分阶段使用固定的官方 API 判分方案，需要独立的评分凭据。 [DeepSeek 官方费率](https://api-docs.deepseek.com/quick_start/pricing/) · [官方 API 判分方案](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/scripts_evaluation/evaluate_with_openai.py)
 
 当前证据支持继续做真实开发题试跑。它复现了 A 的两个具体漏检，并验证了 C 可以在收到有原文依据的检查结论后，针对同一候选发出提示或保留正常检索。回答质量与净成本的研究假设仍待检验。
