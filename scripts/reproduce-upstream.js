@@ -9,12 +9,22 @@ import { cases } from './fixture-cases.js';
 const revision = '841f76d3c51966375ebed9b25512ebce4ac02079';
 const expectedSha256 = '0407eaea2ebbbcf3c3af86b088fe31cba874261339f33968e3a91688666d8b32';
 
-// Run the unchanged guard source. Only its schema and message-constructor
-// dependencies are substituted so this reproduction works without DSH installed.
-export async function loadPinnedGuard(path) {
+async function verifySource(path) {
   const bytes = await readFile(path);
   const digest = createHash('sha256').update(bytes).digest('hex');
   assert.equal(digest, expectedSha256, 'Upstream source differs from the pinned commit');
+}
+
+export async function loadPublishedGuard() {
+  const source = import.meta.resolve('@deepseek-ai/dsh-repeat-tool-reminder/src/index.ts');
+  await verifySource(fileURLToPath(source));
+  return import('@deepseek-ai/dsh-repeat-tool-reminder');
+}
+
+// Only the schema and message constructor are substituted when loading the
+// unchanged TypeScript source on a machine that lacks the published package.
+export async function loadPinnedGuard(path) {
+  await verifySource(path);
   const upstreamUrl = pathToFileURL(path).href;
   const dependencies = new Map([
     ['@deepseek-ai/schemastery', 'const shape = {default: () => shape}; export default {object: () => shape, array: () => shape, string: () => shape, number: () => shape};'],
@@ -63,9 +73,9 @@ export function createUpstreamReplay(guard) {
 }
 
 async function main() {
-  const source = resolve(process.argv[2] ?? 'artifacts/upstream/repeat-tool-reminder-841f76d3.ts');
+  const source = process.argv[2] ? resolve(process.argv[2]) : null;
   const output = resolve(process.argv[3] ?? 'artifacts/offline/upstream-replay.json');
-  const guard = await loadPinnedGuard(source);
+  const guard = source ? await loadPinnedGuard(source) : await loadPublishedGuard();
   const replayed = [];
   for (const item of cases) {
     const replay = createUpstreamReplay(guard);
@@ -74,7 +84,13 @@ async function main() {
     assert.deepEqual(reminders.map(({ callId }) => callId), item.expectedUpstream, item.id);
     replayed.push({ ...item, reminders });
   }
-  const report = { kind: 'synthetic-upstream-hook-replay', revision, sourceSha256: expectedSha256, cases: replayed };
+  const report = {
+    kind: 'synthetic-upstream-hook-replay',
+    execution: source ? 'source-with-dependency-stubs' : 'published-guard-with-real-dependencies',
+    revision,
+    sourceSha256: expectedSha256,
+    cases: replayed,
+  };
   await mkdir(dirname(output), { recursive: true });
   await writeFile(output, `${JSON.stringify(report, null, 2)}\n`);
   for (const item of replayed) {
