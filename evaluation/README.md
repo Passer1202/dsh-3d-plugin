@@ -67,9 +67,13 @@ node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
 
 统计按各组的正式调度计数。中断、超时和预算耗尽进入分母。证据召回按实际返回的唯一证据 ID，曲线用最后一次可见覆盖率延伸至组内最长调用序列。使用实际 API usage 按统一峰时费率估算成本，输入区分缓存命中和未命中。缺失 usage 的费用保留未知，评分费用和供应商账单独立记录。
 
+`pairedComparisons` 按同题同轮计算组间差值，先在每道题内平均两轮，再在题目间平均。每个指标只对两组均有完整配对数据的题目计算，输出题数和配对运行数。区间对题目进行 10,000 次固定种子的重采样，取双侧 95% 百分位区间。
+
 ## 人工前缀回放
 
 从回放来源池抽取任务后，保留 A 组或官方公开轨迹按步切出的前缀。下面生成回放池的纯题目输入，再以 A 组采集 ID 为 `549` 的源轨迹。可重复传入 `--query-id` 采集其他池内任务。示例步数须是已生成轨迹的有效边界。
+
+前缀评估优先使用 Native DSH 的 A 组记录。官方公开 BM25 轨迹保留成功调用的参数和文本，但归档把模型输出展平，缺少可核验的并行批次边界及部分失败内容。官方轨迹可补充选例，进入精确前缀评估需要可核验的步边界。 [官方归档](https://huggingface.co/datasets/Tevatron/browsecomp-plus-runs/tree/3c2b136c6382d2f7d43587bbc0a77f68b024c339/bm25) · [官方轨迹写入逻辑](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/search_agent/openai_client.py#L231-L349)
 
 ```sh
 python evaluation/prepare.py --upstream artifacts/benchmark/upstream --replay-pool \

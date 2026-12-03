@@ -113,6 +113,64 @@ export function summarizeRows(rows) {
   }));
 }
 
+function bootstrapInterval(values) {
+  if (values.length < 2) return null;
+  const samples = [];
+  let state = 124003;
+  for (let sample = 0; sample < 10_000; sample++) {
+    let total = 0;
+    for (let draw = 0; draw < values.length; draw++) {
+      state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+      const index = Math.floor(state / 0x100000000 * values.length);
+      total += values[index];
+    }
+    samples.push(total / values.length);
+  }
+  samples.sort((left, right) => left - right);
+  const percentile = fraction => samples[Math.floor(fraction * (samples.length - 1))];
+  return [percentile(0.025), percentile(0.975)];
+}
+
+export function comparePairedRows(rows) {
+  const questions = new Map();
+  for (const row of rows) {
+    if (!questions.has(row.queryId)) questions.set(row.queryId, new Map());
+    const repeats = questions.get(row.queryId);
+    if (!repeats.has(row.repeat)) repeats.set(row.repeat, {});
+    repeats.get(row.repeat)[row.condition] = row;
+  }
+  const metrics = {
+    accuracy: row => typeof row?.correct === 'boolean' ? Number(row.correct) : null,
+    evidenceRecall: row => row?.recall,
+    toolCalls: row => row?.search + row?.read,
+    estimatedUsd: row => row?.estimatedUsd,
+  };
+  const contrasts = [['B', 'A'], ['C', 'B'], ['C', 'A']];
+  return Object.fromEntries(contrasts.map(([treatment, reference]) => {
+    const results = Object.entries(metrics).map(([metric, pick]) => {
+      const means = [];
+      let pairedRuns = 0;
+      for (const repeats of questions.values()) {
+        const differences = [...repeats.values()].map(conditions => {
+          const after = pick(conditions[treatment]);
+          const before = pick(conditions[reference]);
+          return Number.isFinite(after) && Number.isFinite(before) ? after - before : null;
+        });
+        if (differences.includes(null)) continue;
+        means.push(average(differences));
+        pairedRuns += differences.length;
+      }
+      return [metric, {
+        questions: means.length,
+        pairedRuns,
+        meanDifference: average(means),
+        interval95: bootstrapInterval(means),
+      }];
+    });
+    return [`${treatment}-${reference}`, Object.fromEntries(results)];
+  }));
+}
+
 function perTrial({ trial, run, events, evidence, judge, config }) {
   if (!run) return {
     ...trial, status: 'unrecorded', correct: null, estimatedUsd: null,
@@ -178,6 +236,7 @@ async function main() {
     stage: manifest.stage,
     costBasis: 'Peak-rate-normalized estimate using actual API usage. Provider invoices and judge usage are separate.',
     groups: summarizeRows(rows),
+    pairedComparisons: comparePairedRows(rows),
     judgeUsage: judgments.filter(row => row.usage).map(row => ({
       trialId: row.trial_id, model: row.judge_model, usage: row.usage,
     })),

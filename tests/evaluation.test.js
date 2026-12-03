@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
-import { evidenceCurve, parseEvidence } from '../evaluation/metrics.mjs';
+import { comparePairedRows, evidenceCurve, parseEvidence } from '../evaluation/metrics.mjs';
 import { extractPrefix, evaluateFragment } from '../evaluation/replay.mjs';
 import { makeSchedule, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from '../evaluation/run.mjs';
 
@@ -38,6 +38,23 @@ test('recall counts only exposed document IDs and weights duplicate reads once',
     { type: 'tool', tool: 'search', result: [{ docid: 'doc2' }] },
   ];
   assert.deepEqual(evidenceCurve(events, labels), [0, 0.5, 0.5, 0.5, 1]);
+});
+
+test('paired comparisons average repeats within question and require complete per-question metrics', () => {
+  const rows = [
+    { queryId: '1', repeat: 1, condition: 'A', search: 10, read: 0, correct: true },
+    { queryId: '1', repeat: 1, condition: 'B', search: 11, read: 0, correct: true },
+    { queryId: '1', repeat: 2, condition: 'A', search: 10, read: 1, correct: false },
+    { queryId: '1', repeat: 2, condition: 'B', search: 12, read: 2, correct: true },
+    { queryId: '2', repeat: 1, condition: 'A', search: 10, read: 0, correct: true },
+    { queryId: '2', repeat: 1, condition: 'B', search: 14, read: 1, correct: null },
+    { queryId: '2', repeat: 2, condition: 'A', search: 10, read: 0, correct: false },
+    { queryId: '2', repeat: 2, condition: 'B', search: 17, read: 0, correct: true },
+  ];
+  const paired = comparePairedRows(rows)['B-A'];
+  assert.deepEqual(paired.toolCalls, { questions: 2, pairedRuns: 4, meanDifference: 4, interval95: [2, 6] });
+  assert.deepEqual(paired.accuracy, { questions: 1, pairedRuns: 2, meanDifference: 0.5, interval95: null });
+  assert.deepEqual(paired.estimatedUsd, { questions: 0, pairedRuns: 0, meanDifference: null, interval95: null });
 });
 
 test('paid trials require a ready local retriever with the pinned versions and settings', async () => {
