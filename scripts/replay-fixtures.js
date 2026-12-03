@@ -2,26 +2,8 @@ import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { createDetector } from '../src/detector.js';
-import { cases } from './fixture-cases.js';
+import { cases, fixtureVerdict } from './fixture-cases.js';
 import { createUpstreamReplay, loadPublishedGuard } from './reproduce-upstream.js';
-
-function createScriptedChecker(status) {
-  return async ({ candidate, history, batch }) => {
-    const evidence = [...history, ...batch]
-      .filter(({ id }) => candidate.callIds.includes(id))
-      .flatMap(({ id, documents }) => documents.slice(0, 1).map((doc) => ({
-        callId: id,
-        documentId: doc.id,
-        quote: doc.text.slice(0, 80),
-      })));
-    return {
-      status,
-      evidence,
-      gap: 'The release year of the first feature is still unverified.',
-      suggestion: 'Search for the director’s filmography and verify the debut year.',
-    };
-  };
-}
 
 const guard = await loadPublishedGuard();
 const rows = [];
@@ -29,7 +11,7 @@ for (const item of cases) {
   const baseline = createUpstreamReplay(guard);
   const rules = createDetector({ mode: 'B', question: item.question });
   const progress = createDetector({
-    mode: 'C', question: item.question, checkProgress: createScriptedChecker(item.expectedProgress),
+    mode: 'C', question: item.question, checkProgress: async input => fixtureVerdict(item.expectedProgress, input),
   });
   const trace = [];
   for (const calls of item.batches) {

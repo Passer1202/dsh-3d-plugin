@@ -1,0 +1,282 @@
+import { createHash } from 'node:crypto';
+import { link, mkdir, open, readFile, unlink, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+
+export const CONDITIONS = ['A', 'B', 'C'];
+const TOOLS = ['search', 'get_document'];
+
+export async function readJson(path) {
+  return JSON.parse(await readFile(path, 'utf8'));
+}
+
+export async function readJsonLines(path) {
+  return (await readFile(path, 'utf8')).split(/\r?\n/u).filter(line => line.trim()).map(line => JSON.parse(line));
+}
+
+export function makeSchedule(split, stage, queryIds = []) {
+  if (stage === 'replay') {
+    const ids = new Set(queryIds);
+    if (!ids.size || ids.size !== queryIds.length || queryIds.some(id => !split.replay_pool.includes(id))) {
+      throw new Error('Select distinct --query-id values from the frozen replay pool');
+    }
+    return queryIds.map(queryId => ({ queryId, condition: 'A', repeat: 1, id: `${queryId}-A-1` }));
+  }
+  if (!['dev', 'formal'].includes(stage)) throw new Error('Expected dev or formal stage');
+  if (queryIds.length) throw new Error('--query-id is only supported for replay source runs');
+  const repeats = stage === 'formal' ? 2 : 1;
+  const schedule = [];
+  for (let repeat = 1; repeat <= repeats; repeat++) {
+    for (const [index, queryId] of split[stage].entries()) {
+      for (let offset = 0; offset < CONDITIONS.length; offset++) {
+        const direction = repeat === 1 ? offset : -offset;
+        const position = (index + direction + CONDITIONS.length) % CONDITIONS.length;
+        const condition = CONDITIONS[position];
+        schedule.push({ queryId, condition, repeat, id: `${queryId}-${condition}-${repeat}` });
+      }
+    }
+  }
+  return schedule;
+}
+
+export function questionMap(records) {
+  const values = new Map();
+  for (const record of records) {
+    const { query_id: id, query } = record;
+    if (
+      Object.keys(record).length !== 2 || typeof id !== 'string' || !/^\d+$/u.test(id)
+      || typeof query !== 'string' || !query.trim() || values.has(id)
+    ) throw new Error('Invalid question-only input row');
+    values.set(id, query);
+  }
+  return values;
+}
+
+export function retrievalBridge(baseUrl) {
+  const endpoint = new URL(baseUrl);
+  if (endpoint.protocol !== 'http:' || endpoint.hostname !== '127.0.0.1') {
+    throw new Error('Expected the local BM25 HTTP endpoint');
+  }
+  async function post(route, payload, signal) {
+    const response = await fetch(new URL(route, endpoint), {
+      method: 'POST',
+      redirect: 'error',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+      signal,
+    });
+    if (!response.ok) throw new Error(`BM25 request failed with HTTP ${response.status}`);
+    return response.json();
+  }
+  return {
+    search: (query, { signal } = {}) => post('/search', { query }, signal),
+    getDocument: (docid, { signal } = {}) => post('/get_document', { docid }, signal),
+  };
+}
+
+export function returnedDocIds(event) {
+  if (event?.type !== 'tool' || !TOOLS.includes(event.tool) || event.error) return [];
+  const documents = event.tool === 'search' ? event.result : [event.result];
+  if (!Array.isArray(documents)) return [];
+  return documents.filter(result => typeof result?.docid === 'string').map(result => result.docid);
+}
+
+function trialPaths(output, trial) {
+  const runDir = join(output, `repeat-${trial.repeat}`, trial.condition);
+  const traceDir = join(output, 'traces');
+  return {
+    runDir, traceDir,
+    resultPath: join(runDir, `${trial.queryId}.json`),
+    tracePath: join(traceDir, `${trial.id}.jsonl`),
+  };
+}
+
+async function writeResult(path, result) {
+  const temporary = `${path}.${process.pid}.tmp`;
+  await writeFile(temporary, JSON.stringify(result, null, 2) + '\n', { flag: 'wx', mode: 0o600 });
+  try {
+    await link(temporary, path);
+  } finally {
+    await unlink(temporary);
+  }
+}
+
+export async function readPartialTrace(path) {
+  const data = await readFile(path, 'utf8').catch(error => {
+    if (error.code !== 'ENOENT') throw error;
+    return null;
+  });
+  if (data === null) return null;
+  return data.split('\n').slice(0, -1).filter(line => line.trim()).map(line => JSON.parse(line));
+}
+
+export function interruptedTrial(trial, events, config) {
+  const toolEvents = events.filter(event => event.type === 'tool');
+  return {
+    trial_id: trial.id,
+    query_id: trial.queryId,
+    condition: trial.condition,
+    repeat: trial.repeat,
+    status: 'interrupted',
+    error: 'Process ended before recording a final result',
+    elapsed_ms: events.at(-1)?.timeMs ?? null,
+    result: [],
+    tool_call_counts: {
+      search: toolEvents.filter(event => event.tool === 'search').length,
+      get_document: toolEvents.filter(event => event.tool === 'get_document').length,
+    },
+    retrieved_docids: [...new Set(toolEvents.flatMap(returnedDocIds))],
+    usage: events.filter(event => ['usage', 'missing_usage'].includes(event.type)),
+    reminders: events.filter(event => event.type === 'reminder'),
+    metadata: { model: config.agent.model, trace: `traces/${trial.id}.jsonl` },
+  };
+}
+
+export async function recordTrial({ trial, question, config, provider, run, output }) {
+  const { runDir, traceDir, resultPath, tracePath } = trialPaths(output, trial);
+  await Promise.all([mkdir(runDir, { recursive: true }), mkdir(traceDir, { recursive: true })]);
+  const log = await open(tracePath, 'wx', 0o600);
+  const started = Date.now();
+  const counts = Object.fromEntries(TOOLS.map(tool => [tool, 0]));
+  const docIds = new Set();
+  const usage = [];
+  const reminders = [];
+  let recordWrites = Promise.resolve();
+  function onEvent(event) {
+    if (event.type === 'tool' && TOOLS.includes(event.tool)) {
+      counts[event.tool]++;
+      for (const id of returnedDocIds(event)) docIds.add(id);
+    }
+    if (['usage', 'missing_usage'].includes(event.type)) usage.push(event);
+    if (event.type === 'reminder') reminders.push(event);
+    const line = JSON.stringify({ timeMs: Date.now() - started, ...event }) + '\n';
+    recordWrites = recordWrites.then(() => log.write(line));
+  }
+  let runResult;
+  const signal = AbortSignal.timeout(config.timeoutMs);
+  try {
+    onEvent({ type: 'start', trial, question });
+    runResult = await run({
+      mode: trial.condition,
+      question,
+      ...provider,
+      signal,
+      onEvent,
+    });
+  } catch (error) {
+    runResult = { status: signal.aborted ? 'timeout' : 'failed', answer: '', error: String(error) };
+  } finally {
+    try {
+      await recordWrites;
+    } finally {
+      await log.close();
+    }
+  }
+
+  const answer = typeof runResult.answer === 'string' ? runResult.answer : '';
+  const elapsedMs = Date.now() - started;
+  const result = {
+    trial_id: trial.id,
+    query_id: trial.queryId,
+    condition: trial.condition,
+    repeat: trial.repeat,
+    status: runResult.status,
+    error: runResult.error ?? null,
+    elapsed_ms: elapsedMs,
+    tool_call_counts: counts,
+    retrieved_docids: [...docIds],
+    result: answer ? [{ type: 'output_text', output: answer }] : [],
+    usage,
+    reminders,
+    steps: runResult.steps ?? null,
+    end_reason: runResult.reason ?? null,
+    session_log: runResult.sessionLog ?? null,
+    metadata: { model: config.agent.model, trace: `traces/${trial.id}.jsonl` },
+  };
+  await writeResult(resultPath, result);
+  return result.status;
+}
+
+async function main() {
+  const { values } = parseArgs({ options: {
+    questions: { type: 'string' },
+    output: { type: 'string' },
+    stage: { type: 'string', default: 'dev' },
+    'query-id': { type: 'string', multiple: true },
+    plan: { type: 'boolean' },
+    resume: { type: 'boolean' },
+  } });
+  const [split, config] = await Promise.all([
+    readJson(new URL('./split.json', import.meta.url)),
+    readJson(new URL('./config.json', import.meta.url)),
+  ]);
+  const schedule = makeSchedule(split, values.stage, values['query-id']);
+  if (values.plan) {
+    console.log(JSON.stringify({ stage: values.stage, schedule }, null, 2));
+    return;
+  }
+  if (!values.questions || !values.output) throw new Error('Provide --questions and --output');
+  if (!process.env.DEEPSEEK_API_KEY) throw new Error('DEEPSEEK_API_KEY is required');
+  const [questionData, { runHarnessTask, SYSTEM_PROMPT }, { createOpenAIProgressChecker }] = await Promise.all([
+    readFile(values.questions, 'utf8'),
+    import('../src/runner.js'),
+    import('../src/checker.js'),
+  ]);
+  const questions = questionMap(questionData.split(/\r?\n/u).filter(line => line.trim()).map(line => JSON.parse(line)));
+  if (schedule.some(({ queryId }) => !questions.has(queryId))) throw new Error('Input omits a scheduled question');
+  await mkdir(values.output, { recursive: true });
+  const manifestPath = join(values.output, 'manifest.json');
+  const manifest = {
+    stage: values.stage, config, split, schedule, systemPrompt: SYSTEM_PROMPT,
+    questionSha256: createHash('sha256').update(questionData).digest('hex'),
+  };
+  if (values.resume) {
+    const { startedAt: _startedAt, ...original } = await readJson(manifestPath);
+    if (JSON.stringify(original) !== JSON.stringify(manifest)) throw new Error('Run inputs differ from the original manifest');
+  } else {
+    await writeFile(manifestPath, JSON.stringify({ ...manifest, startedAt: new Date().toISOString() }, null, 2) + '\n',
+      { flag: 'wx', mode: 0o600 });
+  }
+  const retrieval = retrievalBridge(config.retrieval.baseUrl);
+  for (const trial of schedule) {
+    if (values.resume) {
+      const { resultPath, tracePath } = trialPaths(values.output, trial);
+      const existing = await readJson(resultPath).catch(error => {
+        if (error.code !== 'ENOENT') throw error;
+        return null;
+      });
+      if (existing) {
+        if (existing.trial_id !== trial.id) throw new Error(`Wrong trial recorded at ${resultPath}`);
+        continue;
+      }
+      const trace = await readPartialTrace(tracePath);
+      if (trace !== null) {
+        await writeResult(resultPath, interruptedTrial(trial, trace, config));
+        console.log(`${trial.id} interrupted`);
+        continue;
+      }
+    }
+    const checkProgress = trial.condition === 'C'
+      ? createOpenAIProgressChecker({ ...config.checker, apiKey: process.env.DEEPSEEK_API_KEY })
+      : undefined;
+    const status = await recordTrial({
+      trial,
+      question: questions.get(trial.queryId),
+      config,
+      provider: {
+        ...config.agent,
+        apiKey: process.env.DEEPSEEK_API_KEY,
+        retrieval,
+        checkProgress,
+        detectorOptions: config.detector,
+        systemPrompt: SYSTEM_PROMPT,
+      },
+      run: runHarnessTask,
+      output: values.output,
+    });
+    console.log(`${trial.id} ${status}`);
+  }
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await main();

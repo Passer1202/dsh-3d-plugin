@@ -51,3 +51,19 @@ export const cases = [
     expectedUpstream: [], expectedProgress: 'progress',
   },
 ];
+
+export function fixtureVerdict(status, { candidate, history, batch }) {
+  const evidence = [...history, ...batch]
+    .filter(({ id }) => candidate.callIds.includes(id))
+    .flatMap(({ id, documents }) => documents.slice(0, 1).map((document) => ({
+      callId: id,
+      documentId: document.id,
+      quote: document.text.slice(0, 80),
+    })));
+  return {
+    status,
+    evidence,
+    gap: 'The release year of the first feature is still unverified.',
+    suggestion: 'Search for the director’s filmography and verify the debut year.',
+  };
+}

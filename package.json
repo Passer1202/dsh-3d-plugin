@@ -10,7 +10,8 @@
   "scripts": {
     "test": "node --test",
     "reproduce:upstream": "node scripts/reproduce-upstream.js",
-    "replay:fixtures": "node scripts/replay-fixtures.js"
+    "replay:fixtures": "node scripts/replay-fixtures.js",
+    "smoke:harness": "node scripts/smoke-harness.js"
   },
   "dependencies": {
     "@deepseek-ai/cordis": "4.2.0-alpha.2",

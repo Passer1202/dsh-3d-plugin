@@ -1,0 +1,80 @@
+# BrowseComp-Plus 评测
+
+用同一份固定语料和同一个 Native DSH Agent 运行三种提醒方式。A 使用原版，B 用结果规则提醒，C 在相同规则上增加语义核验。版本、BM25 参数、文本截断、模型、预算和费率见 [config.json](config.json)。[split.json](split.json) 只保存题目 ID。从固定提交的官方证据 qrels 提取 830 个唯一 ID，按带固定种子的 SHA-256 排序，先取 6 道开发题，再取 24 道正式题，随后 100 道作为独立片段来源池。正式实验每组每题两次，共 144 次。每题的组顺序轮换，每次创建独立 Agent 和会话。
+
+## 环境和数据
+
+需要项目指定的 Node.js、Python 3.11 和 Java 21。把依赖、官方仓库和生成结果放在忽略目录。[Pyserini 1.2.0](https://pypi.org/project/pyserini/1.2.0/)
+
+```sh
+npm ci --ignore-scripts
+python3.11 -m venv artifacts/benchmark/venv
+source artifacts/benchmark/venv/bin/activate
+python -m pip install -r evaluation/requirements.txt
+
+git clone https://github.com/texttron/BrowseComp-Plus.git artifacts/benchmark/upstream
+git -C artifacts/benchmark/upstream checkout --detach 046949032b0328319cc9a02663a759ec601d9402
+
+export HF_HOME="${PWD}/artifacts/benchmark/huggingface"
+python evaluation/prepare.py --upstream artifacts/benchmark/upstream --verify-split-only
+python evaluation/prepare.py --upstream artifacts/benchmark/upstream --output artifacts/benchmark/questions.jsonl
+
+hf download Tevatron/browsecomp-plus-indexes --repo-type dataset \
+  --revision 100f8848487496770ad776df1af822690da79c3a --include 'bm25/*'
+```
+
+可设 `HF_TOKEN` 处理访问限制。问题准备脚本对数据表只投影题目和 ID，并解码选中行。索引下载约 2.17 GB。将下载命令打印的快照路径加上 `/bm25` 交给检索服务，在另一终端运行后续命令。
+
+```sh
+python evaluation/retriever.py --upstream artifacts/benchmark/upstream --index \
+  artifacts/benchmark/huggingface/hub/datasets--Tevatron--browsecomp-plus-indexes/snapshots/100f8848487496770ad776df1af822690da79c3a/bm25
+```
+
+官方预建索引提供完整固定语料。检索服务使用固定版本的上游 `BM25Searcher`，每次最多返回 5 条、每片段 512 tokenizer tokens，正文上限 8,192 tokenizer tokens。向 Agent 返回实际正文及截断标记。两个 Native 工具参数分别为 `search(query)` 和 `get_document(doc_id)`。数据来源和用法见[上游 README](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/README.md)。
+
+## 运行与评分
+
+将 `DEEPSEEK_API_KEY` 和 `OPENAI_API_KEY` 设在环境中。若通过本地忽略的 `.env` 提供 DeepSeek 凭据，可用 `node --env-file=.env evaluation/run.mjs …`。DeepSeek 的公开模型名是服务端别名，正式开跑前核对它对应配置中的版本，并保留各 API 返回的模型标识与 usage。开发集用于验证预算和参数，正式实验各组共享冻结配置。[DeepSeek 模型和费率](https://api-docs.deepseek.com/quick_start/pricing/)
+
+安排付费批次时，优先选北京时间工作日 18:00 至次日 09:00 的低价窗口。工作日 12:00 至 14:00 也为低价，周末及中国法定节假日全天低价。当前 `deepseek-flash` 的低价输入缓存未命中、缓存命中和输出分别为每百万 Token 0.15、0.003 和 0.60 美元。先跑开发题，再按实际 usage 估计正式批次总开销。 [DeepSeek 官方费率](https://api-docs.deepseek.com/quick_start/pricing/)
+
+```sh
+node evaluation/run.mjs --stage formal --plan
+node evaluation/run.mjs --stage dev --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/dev
+node evaluation/run.mjs --stage formal --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/formal
+
+python evaluation/judge.py --upstream artifacts/benchmark/upstream \
+  --runs artifacts/benchmark/formal --output artifacts/benchmark/judgments.jsonl
+
+node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
+  --qrels artifacts/benchmark/upstream/topics-qrels/qrel_evidence.txt \
+  --judgments artifacts/benchmark/judgments.jsonl --output artifacts/benchmark/summary.json
+```
+
+每次运行保留工具参数、可见返回、提醒、实际 usage、最终答案与 DSH 会话事件。运行目录已有记录时，追加 `--resume`，冻结配置和题目散列须与原记录相同。恢复保留已完成的记录和中断的原始轨迹，把已启动而缺少最终结果的运行计为中断，然后继续未启动的任务。同一目录由一个运行进程使用。
+
+评分进程单独读取标准答案，复用官方 API 判分提示和解析函数，评委 usage 独立输出。评分 API 失败和解析失败保留错误记录，统计时将已完成但判分缺失的答案保留为未知。评分器每次使用新输出文件，重复执行会重新调用评分 API。[官方 API 判分](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/scripts_evaluation/evaluate_with_openai.py)
+
+统计按各组的正式调度计数。中断、超时和预算耗尽进入分母。证据召回按实际返回的唯一证据 ID，曲线用最后一次可见覆盖率延伸至组内最长调用序列。使用实际 API usage 按统一峰时费率估算成本，输入区分缓存命中和未命中。缺失 usage 的费用保留未知，评分费用和供应商账单独立记录。
+
+## 人工前缀回放
+
+从回放来源池抽取任务后，保留 A 组或官方公开轨迹按步切出的前缀。下面生成回放池的纯题目输入，再以 A 组采集 ID 为 `549` 的源轨迹。可重复传入 `--query-id` 采集其他池内任务。示例步数须是已生成轨迹的有效边界。
+
+```sh
+python evaluation/prepare.py --upstream artifacts/benchmark/upstream --replay-pool \
+  --output artifacts/benchmark/replay-questions.jsonl
+node --env-file=.env evaluation/run.mjs --stage replay --query-id 549 \
+  --questions artifacts/benchmark/replay-questions.jsonl --output artifacts/benchmark/replay-source
+node evaluation/replay.mjs --extract-run artifacts/benchmark/replay-source/repeat-1/A/549.json \
+  --trace artifacts/benchmark/replay-source/traces/549-A-1.jsonl \
+  --through-step 6 --output artifacts/benchmark/fragment.jsonl
+```
+
+每行记录 `id`、`queryId`、`question`、`batches`、`annotations` 和 `consensus`。每批保留模型发起调用的顺序，每个调用含 `tool`、`arguments`、`documents` 和 `error`。两位标注者分别填写 `{annotator, stalled, earliestCall, rationale}`，复核填写 `consensus` 的 `stalled`、`earliestCall`、`rationale`。正常片段的 `earliestCall` 为 `null`。标注时逐步只查看截至当前批次的信息，停滞片段至少再保留两次被跟踪调用评估延迟。
+
+```sh
+node --env-file=.env evaluation/replay.mjs --fragments artifacts/benchmark/annotated.jsonl --output artifacts/benchmark/replay.json
+```
+
+回放要求 20 个停滞和 20 个正常片段，从问题和首个调用开始为 A、B、C 重建状态。输出停滞时间窗命中、正常误提醒、提前提醒和逐条内容，可人工核对提醒的依据与调整建议是否有效。时间窗命中只统计发出位置，正式的有效提醒率需要复核提醒内容。

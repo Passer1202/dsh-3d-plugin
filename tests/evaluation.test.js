@@ -1,0 +1,122 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { execFile } from 'node:child_process';
+import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import test from 'node:test';
+import { promisify } from 'node:util';
+import { evidenceCurve, parseEvidence } from '../evaluation/metrics.mjs';
+import { extractPrefix, evaluateFragment } from '../evaluation/replay.mjs';
+import { makeSchedule, questionMap, readJson, recordTrial } from '../evaluation/run.mjs';
+
+const exec = promisify(execFile);
+
+test('formal schedule has 144 unique trials with equal per-question condition counts', async () => {
+  const split = await readJson(new URL('../evaluation/split.json', import.meta.url));
+  assert.equal(new Set([...split.dev, ...split.formal, ...split.replay_pool]).size, 130);
+  const schedule = makeSchedule(split, 'formal');
+  assert.equal(new Set(schedule.map(trial => trial.id)).size, 144);
+  for (const queryId of split.formal) {
+    for (const condition of ['A', 'B', 'C']) {
+      assert.equal(schedule.filter(trial => trial.queryId === queryId && trial.condition === condition).length, 2);
+      assert.equal(schedule.filter(trial => trial.condition === condition).length, 48);
+    }
+  }
+  assert.throws(() => questionMap([{ query_id: '1', query: 'Q', answer: 'hidden' }]), /question-only/u);
+  assert.deepEqual(makeSchedule(split, 'replay', split.replay_pool.slice(0, 2)).map(trial => trial.condition), ['A', 'A']);
+  assert.throws(() => makeSchedule(split, 'replay', [split.dev[0]]), /frozen replay pool/u);
+  assert.throws(() => makeSchedule(split, 'formal', [split.formal[0]]), /only supported/u);
+});
+
+test('recall counts only exposed document IDs and weights duplicate reads once', () => {
+  const labels = parseEvidence('1 Q0 doc1 1\n1 Q0 doc2 1\n1 Q0 doc2 1\n').get('1');
+  const events = [
+    { type: 'tool', tool: 'search', result: [{ docid: 'doc1' }] },
+    { type: 'tool', tool: 'get_document', result: { docid: 'doc1' } },
+    { type: 'tool', tool: 'get_document', result: { docid: 'doc2' }, error: true },
+    { type: 'tool', tool: 'search', result: [{ docid: 'doc2' }] },
+  ];
+  assert.deepEqual(evidenceCurve(events, labels), [0, 0.5, 0.5, 0.5, 1]);
+});
+
+test('online runner records raw tool, usage, and session data; metrics preserve interrupted and missing runs', async t => {
+  const dir = await mkdtemp(join(tmpdir(), 'dsh-eval-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const config = await readJson(new URL('../evaluation/config.json', import.meta.url));
+  const schedule = makeSchedule({ dev: ['1'] }, 'dev');
+  const a = schedule[0];
+  const b = schedule[1];
+  const tool = { type: 'tool', tool: 'search', arguments: { query: 'test' }, result: [{ docid: 'doc1' }] };
+  const usage = { type: 'usage', role: 'agent', inputTokens: 20, outputTokens: 3, cachedInputTokens: 4, raw: { original: true } };
+  const status = await recordTrial({
+    trial: a,
+    question: 'Which year?',
+    config,
+    provider: {},
+    output: dir,
+    run: async ({ onEvent }) => {
+      onEvent(tool);
+      onEvent(usage);
+      onEvent({ type: 'missing_usage', role: 'agent' });
+      return {
+        status: 'completed',
+        answer: '2000',
+        sessionLog: [{ seq: 1, type: 'step/start' }],
+      };
+    },
+  });
+  assert.equal(status, 'completed');
+  const run = await readJson(join(dir, 'repeat-1', 'A', '1.json'));
+  assert.deepEqual(run.retrieved_docids, ['doc1']);
+  assert.equal(run.usage.length, 2);
+  assert.equal(run.session_log[0].seq, 1);
+  const partial = JSON.stringify({ ...tool, timeMs: 8 }) + '\n{"type"';
+  await writeFile(join(dir, 'traces', `${b.id}.jsonl`), partial);
+  const qrels = Buffer.from('1 Q0 doc1 1\n');
+  const blob = createHash('sha1').update(`blob ${qrels.length}\0`).update(qrels).digest('hex');
+  await writeFile(join(dir, 'qrels.txt'), qrels);
+  await writeFile(join(dir, 'manifest.json'), JSON.stringify({
+    stage: 'dev', schedule, config, split: { source_git_blob: blob },
+  }));
+  await writeFile(join(dir, 'judge.jsonl'), JSON.stringify({ trial_id: a.id, correct: true }) + '\n');
+  const output = join(dir, 'metrics.json');
+  await exec(process.execPath, [
+    'evaluation/metrics.mjs', '--runs', dir, '--qrels', join(dir, 'qrels.txt'),
+    '--judgments', join(dir, 'judge.jsonl'), '--output', output,
+  ]);
+  const stats = await readJson(output);
+  assert.equal(stats.groups.A.accuracy, 1);
+  assert.equal(stats.groups.A.averageEstimatedUsd, null);
+  assert.equal(stats.groups.A.averageToolCalls, 1);
+  assert.equal(stats.groups.B.accuracy, 0);
+  assert.equal(stats.groups.B.evidenceRecall, 1);
+  assert.deepEqual(stats.groups.B.statuses, { interrupted: 1 });
+  assert.equal(stats.groups.C.accuracy, null);
+  assert.deepEqual(stats.groups.C.statuses, { unrecorded: 1 });
+  assert.equal(await readFile(join(dir, 'traces', `${b.id}.jsonl`), 'utf8'), partial);
+});
+
+test('replay extracts only the selected prefix in model tool-call order', async () => {
+  const calls = ['a', 'b', 'c'].map(callId => ({ type: 'tool/call', data: { callId } }));
+  const run = {
+    condition: 'A', trial_id: '1-A-1', query_id: '1',
+    session_log: [{ type: 'step/start' }, calls[0], calls[1], { type: 'step/start' }, calls[2]],
+  };
+  const observations = ['b', 'a', 'c'].map(callId => ({
+    type: 'tool', callId, tool: 'search', arguments: { query: callId }, documents: [],
+  }));
+  const fragment = extractPrefix(run, [{ type: 'start', question: 'Q?' }, ...observations], 1);
+  assert.deepEqual(fragment.batches[0].map(call => call.arguments.query), ['a', 'b']);
+  const fed = [];
+  const evaluated = await evaluateFragment(
+    { ...fragment, consensus: { stalled: false, earliestCall: null } },
+    async batch => { fed.push(...batch.map(call => call.arguments.query)); return [{ callId: 1, message: 'A notice' }]; },
+    async () => ({ status: 'uncertain' }),
+    { repeatThreshold: 2 },
+  );
+  assert.deepEqual(fed, ['a', 'b']);
+  assert.equal(evaluated.calls, 2);
+  assert.deepEqual(evaluated.reminders.A, [{ callId: 2, triggerCallId: 1, message: 'A notice' }]);
+  assert.equal(evaluated.outcomes.C.warnedOnNormal, false);
+});
