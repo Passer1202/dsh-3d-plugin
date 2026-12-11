@@ -1,0 +1,118 @@
+{
+  "scope": "12 newly sampled frozen v9 C runs; other 36 records retained",
+  "runManifestSha256": "a214473020d3e1eb7660bff98942bd6488827434962108735d4db71dc89a554d",
+  "metricsSha256": "dd85908444d4d5712a0cad99b57a36ed7faf9af0ab37bd14ed621deab75c3324",
+  "reviewedAnalysisSha256": "89d5a8d7479d73e82eec8badb816982f169d9216bae2c927c0dc6330c003bff6",
+  "estimatedUsd": 0.49223612,
+  "discardedAttempts": 0,
+  "trials": {
+    "432": {
+      "resultSha256": "19a6f9eb841c867f4fc65039d9e259560a602695ea5815dca44f31f45abaf9b5",
+      "traceSha256": "ccc02e2cbd02c11586fc007af57b7e19f9846e598f1d6bfd7bd31abf26fbaa53",
+      "status": "completed",
+      "steps": 76,
+      "mainModelUsd": 0.06582199999999998,
+      "checkerUsd": 0.005873199999999999,
+      "estimatedUsd": 0.07169519999999997
+    },
+    "68": {
+      "resultSha256": "60b826c0ccf9b89a5b4c24d8fee15142ae8415fa9a87fcf35c19685731bf0a5c",
+      "traceSha256": "cc6e025579ee8fdc1d979e8c75d73de696f870c45ab90fd3134b2f96b610246f",
+      "status": "completed",
+      "steps": 11,
+      "mainModelUsd": 0.0035156999999999996,
+      "checkerUsd": 0.00100405,
+      "estimatedUsd": 0.0045197499999999995
+    },
+    "905": {
+      "resultSha256": "bce07d3afd9379131c9ee2bb0ef99ccdf23d923e2801b852f861454cba074209",
+      "traceSha256": "248fb2968b05539f90ba742983ac61d95d74cc9daa1cd63443efc1dcf2c61afa",
+      "status": "completed",
+      "steps": 100,
+      "mainModelUsd": 0.07927374499999996,
+      "checkerUsd": 0.007593125,
+      "estimatedUsd": 0.08686686999999997
+    },
+    "912": {
+      "resultSha256": "55916bfa00e22146e73018c7d1a284d8f00062558abe5be08de0b8ee759e9baf",
+      "traceSha256": "fa4491bd1a13e67fea6343778b64b47a99545ae7bae319de0932460746f9486f",
+      "status": "completed",
+      "steps": 4,
+      "mainModelUsd": 0.00189785,
+      "checkerUsd": 0,
+      "estimatedUsd": 0.00189785
+    },
+    "838": {
+      "resultSha256": "e46e1ba99204aea354fce26ea73a61eecc7af5787b2b0d2ede7926fc987558f8",
+      "traceSha256": "0c996e44d900ef2cd97aa88181ee3aba5bd1e744b1bf3abe485e9d3c5770236f",
+      "status": "completed",
+      "steps": 8,
+      "mainModelUsd": 0.0030023050000000007,
+      "checkerUsd": 0.0006862999999999999,
+      "estimatedUsd": 0.0036886050000000006
+    },
+    "582": {
+      "resultSha256": "9140107423bef064040f2b0385272a2c0405b6e62c51cf52b9c2b8253c2d860f",
+      "traceSha256": "e906609b35cb4de6f4d75513256ed3bc7a295f20709f2fb8d06849a07a80dae5",
+      "status": "completed",
+      "steps": 14,
+      "mainModelUsd": 0.0074623499999999995,
+      "checkerUsd": 0.000494675,
+      "estimatedUsd": 0.007957025
+    },
+    "630": {
+      "resultSha256": "880934d8685f63991b8e825100037014c052cab9424322e2513edc2899b738dd",
+      "traceSha256": "109c2c7c01086433e63562301b90cc60ac57fa45ccf73c8ca08ee092ac9a5659",
+      "status": "completed",
+      "steps": 100,
+      "mainModelUsd": 0.06468817,
+      "checkerUsd": 0.007441499999999999,
+      "estimatedUsd": 0.07212967
+    },
+    "796": {
+      "resultSha256": "22217e89ffa29e89b27da346b6d73228d789f77b29631c27afc7d2d7270bc690",
+      "traceSha256": "a074fcc12b6b3101e1864b2385e40f83af7934954e87fb6b513dc4153f0d1ed5",
+      "status": "completed",
+      "steps": 69,
+      "mainModelUsd": 0.05284313500000001,
+      "checkerUsd": 0.005312275,
+      "estimatedUsd": 0.05815541000000001
+    },
+    "497": {
+      "resultSha256": "4ec50076f707899f159704629cb095c729cfe567c53af7e5f634f658d16027e4",
+      "traceSha256": "540ef9b515952f214202a6ffa3caaba04c636f5cea98206b8ac5d4ad87db367f",
+      "status": "completed",
+      "steps": 100,
+      "mainModelUsd": 0.09074841,
+      "checkerUsd": 0.006973200000000001,
+      "estimatedUsd": 0.09772161
+    },
+    "484": {
+      "resultSha256": "1e11bb8478383e88898534647e04b5a15b2b06201dd1f74c6ef715f9f624b2df",
+      "traceSha256": "8a2871734c72e82cd1732947bb81a82965c12d733528fa5ccec1ad2bc4a99e50",
+      "status": "completed",
+      "steps": 6,
+      "mainModelUsd": 0.0036035549999999996,
+      "checkerUsd": 0,
+      "estimatedUsd": 0.0036035549999999996
+    },
+    "92": {
+      "resultSha256": "b72640dfd2dce9967aa5b6a9e2fa4e90ac64afa6778bb88e318fc643782b8446",
+      "traceSha256": "f39951d72b98da6b348211a3ba0b95d15055c63ee8dce349c0aed2a0315fe95f",
+      "status": "completed",
+      "steps": 100,
+      "mainModelUsd": 0.06058007500000004,
+      "checkerUsd": 0.007012125,
+      "estimatedUsd": 0.06759220000000003
+    },
+    "192": {
+      "resultSha256": "79103ed8b2cca70f9830e60f821eb4ae451d9ac86fcea9ff3c07c06f0503265e",
+      "traceSha256": "4377d183e4297b86c66c1a2325dc66c013b362566078a75e7d604b93bd455e04",
+      "status": "completed",
+      "steps": 29,
+      "mainModelUsd": 0.015910950000000004,
+      "checkerUsd": 0.000497425,
+      "estimatedUsd": 0.016408375000000003
+    }
+  }
+}

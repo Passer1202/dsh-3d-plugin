@@ -1,0 +1,1050 @@
+{
+  "developmentOnly": true,
+  "costBasis": "Estimate using the rates frozen in the run manifest and actual API usage. Invoices and judge usage are separate.",
+  "bootstrap": {
+    "seed": 124003,
+    "draws": 20000,
+    "confidence": 0.95
+  },
+  "provenance": {
+    "protocolSha256": "09539cbeb985aa918a62be40401ab72f4e0d3a8057654259a50cc1d36dc87abe",
+    "questionsSha256": "fa4e970186c65fc2a20f4de7445f34f9d65f3f82df1ce46ac41577ef5e1cc78b",
+    "comparisonManifestSha256": "a214473020d3e1eb7660bff98942bd6488827434962108735d4db71dc89a554d",
+    "comparisonMetricsSha256": "dd85908444d4d5712a0cad99b57a36ed7faf9af0ab37bd14ed621deab75c3324",
+    "comparisonProvenanceSha256": "22a245bb0ab7af899784113f4dc0217f17eebb7fd0d5d2f4800241fddbce94d0",
+    "comparisonRuntimeSourceHashes": {
+      "package-lock.json": "b9dd2625f8541b1ce8f424a73b1b6359dde688e7e10aa16f8a70ed4624198b6f",
+      "evaluation/config.json": "da2697d444e8190b212e979e7b08d56e391d079adec1047cfef03ed9e0fe33ff",
+      "evaluation/split.json": "880a70b4971f1959b89530266e24bf82cf50fe2b0de51682bbbe2bf86553077d",
+      "evaluation/retriever.py": "8b452342b1351a2943552cc0b6102fc73554bb9f5045727e7ee5e3b7f942913b",
+      "evaluation/run.mjs": "871e6123fe2474bafb3b6156522bb863133b7d6fb59305ae114578770a30d359",
+      "evaluation/run-pairs.mjs": "da7de6911134af004f661a39293b138f4d5396cbf1058626d9c969009af13b41",
+      "src/chat-completions.js": "b1cf6c963784f44e6ba94b7fb0284232e0fa6cf927b2214e6f1b678cd199f20d",
+      "src/checker.js": "fb3e49ba31da958ed8744524f7a7e46ea228ecaabaa24caa5943dbe8e378661d",
+      "src/detector.js": "15e4040dd5a938c1f708e9d15048c9134f62a9680f2b3258b4840ccf69c7eeb4",
+      "src/harness.js": "3a5c86d96598141d59ab8eab419a14d1dfcf662dcddfc100af7b28392c890446",
+      "src/openai-request.js": "b93f9f9bec2e11ab115e6e604ad0c3bb69fc5778ca6fa22400ca3c3ea24d6b5d",
+      "src/retrieval-context.js": "4acf882b349dc2e316b2445a14d45da8f88724e27e8ce49ecdd9402a006a4066",
+      "src/route-recovery.js": "9330894678d099800f71250f438b1675791623f2ff42fb7b495ff539706f8f8e",
+      "src/runner.js": "a5f2a2dd30216f4c284a9272ed2adad6b4ea5e66e386c892b4ee5827780d8c81",
+      "src/search-tools.js": "9c5de35450b185b1beacf8fd69e6b3854513f31dc7e7ebf2ee9e6b289aed3d2f"
+    },
+    "originalV9MetricsSha256": "95c884b9e9c2c4a72d708fbddf97c12a560eec1d04b9a2d145c440a1ffa92244",
+    "publishedV10MetricsSha256": "c08c8aada5d9a539dabdf2bd24c139b41435efae474eddd73bbb6b4378b546d8",
+    "publishedV10AnalysisSha256": "179ee6e9f04c943d037f338b2e45c4eec0c525f49b07a2f31adb7907ce5a791b",
+    "publishedV10JudgmentsSha256": "94e8066a5a4c5fc4c6c14f4f3e0ecbfc2d8d355fb65bba306f7cae8700e8defc",
+    "publishedV10ReferenceShardSha256": "8b4cd75236972f040982d18372563336e5264dd4428539263c865833be4fa1bf",
+    "packetSha256": "09983cab65683daeba466ec577917b76b4126334fbce1037919a4100d937d331",
+    "privateMapSha256": "030a3d5c2dc878030c44155871a764867c4b25b161e5288b4ae3028f0116fdf0",
+    "reviewOneSha256": [
+      "1cfb4d4c2c0115d5c967faf6966d50d5c9baa8d7b6fe9d21d605af24dc11940c"
+    ],
+    "reviewTwoSha256": [
+      "b9d677ceb16fb529bf227a61d3bf7039e3a2b251b90bfc47c3d0d926e649788a"
+    ],
+    "adjudicationSha256": []
+  },
+  "review": {
+    "finalAnswers": 48,
+    "adjudicated": 0
+  },
+  "scoreChanges": {
+    "v9C": [],
+    "v10C": []
+  },
+  "comparisons": {
+    "v9CToV10C": {
+      "baseline": "v9C",
+      "candidate": "v10C",
+      "groups": {
+        "all": {
+          "accuracy": {
+            "pairedQuestions": 24,
+            "unresolvedQuestionIds": [],
+            "baselineCorrect": 14,
+            "candidateCorrect": 15,
+            "winQuestionIds": [
+              "92"
+            ],
+            "lossQuestionIds": [],
+            "absoluteGain": 0.041666666666666664,
+            "exactMcNemarTwoSidedP": 1.0,
+            "correctAnswerSteps": {
+              "v9C": {
+                "1127": 5,
+                "283": 14,
+                "684": 3,
+                "493": 14,
+                "171": 5,
+                "1208": 64,
+                "594": 3,
+                "809": 27,
+                "68": 11,
+                "912": 4,
+                "838": 8,
+                "582": 14,
+                "484": 6,
+                "192": 29
+              },
+              "v10C": {
+                "1127": 5,
+                "283": 6,
+                "684": 3,
+                "493": 62,
+                "171": 18,
+                "1208": 79,
+                "594": 3,
+                "809": 11,
+                "68": 6,
+                "912": 4,
+                "838": 6,
+                "582": 9,
+                "484": 7,
+                "92": 56,
+                "192": 58
+              }
+            }
+          },
+          "cost": {
+            "pairedQuestions": 24,
+            "missingCostQuestionIds": [],
+            "baselineMeanUsd": 0.030345452499999998,
+            "candidateMeanUsd": 0.032287563958333335,
+            "observedUsdLowerBoundByCondition": {
+              "v9C": 0.72829086,
+              "v10C": 0.7749015350000001
+            },
+            "relativeSaving": -0.06400008232974397,
+            "candidateMinusBaselineUsdInterval95": [
+              -0.0068886774999999964,
+              0.010612358333333335
+            ],
+            "candidateMinusBaselineMeanUsd": 0.0019421114583333364
+          }
+        },
+        "new": {
+          "accuracy": {
+            "pairedQuestions": 12,
+            "unresolvedQuestionIds": [],
+            "baselineCorrect": 6,
+            "candidateCorrect": 7,
+            "winQuestionIds": [
+              "92"
+            ],
+            "lossQuestionIds": [],
+            "absoluteGain": 0.08333333333333333,
+            "exactMcNemarTwoSidedP": 1.0,
+            "correctAnswerSteps": {
+              "v9C": {
+                "68": 11,
+                "912": 4,
+                "838": 8,
+                "582": 14,
+                "484": 6,
+                "192": 29
+              },
+              "v10C": {
+                "68": 6,
+                "912": 4,
+                "838": 6,
+                "582": 9,
+                "484": 7,
+                "92": 56,
+                "192": 58
+              }
+            }
+          },
+          "cost": {
+            "pairedQuestions": 12,
+            "missingCostQuestionIds": [],
+            "baselineMeanUsd": 0.041019676666666664,
+            "candidateMeanUsd": 0.03312481416666666,
+            "observedUsdLowerBoundByCondition": {
+              "v9C": 0.49223612000000005,
+              "v10C": 0.39749777
+            },
+            "relativeSaving": 0.19246525427674843,
+            "candidateMinusBaselineUsdInterval95": [
+              -0.020451216666666668,
+              0.00520573916666667
+            ],
+            "candidateMinusBaselineMeanUsd": -0.007894862500000002
+          }
+        },
+        "reused": {
+          "accuracy": {
+            "pairedQuestions": 12,
+            "unresolvedQuestionIds": [],
+            "baselineCorrect": 8,
+            "candidateCorrect": 8,
+            "winQuestionIds": [],
+            "lossQuestionIds": [],
+            "absoluteGain": 0.0,
+            "exactMcNemarTwoSidedP": 1.0,
+            "correctAnswerSteps": {
+              "v9C": {
+                "1127": 5,
+                "283": 14,
+                "684": 3,
+                "493": 14,
+                "171": 5,
+                "1208": 64,
+                "594": 3,
+                "809": 27
+              },
+              "v10C": {
+                "1127": 5,
+                "283": 6,
+                "684": 3,
+                "493": 62,
+                "171": 18,
+                "1208": 79,
+                "594": 3,
+                "809": 11
+              }
+            }
+          },
+          "cost": {
+            "pairedQuestions": 12,
+            "missingCostQuestionIds": [],
+            "baselineMeanUsd": 0.019671228333333336,
+            "candidateMeanUsd": 0.03145031375,
+            "observedUsdLowerBoundByCondition": {
+              "v9C": 0.23605474,
+              "v10C": 0.377403765
+            },
+            "relativeSaving": -0.5987976560013155,
+            "candidateMinusBaselineUsdInterval95": [
+              0.002816802500000003,
+              0.021263721249999996
+            ],
+            "candidateMinusBaselineMeanUsd": 0.011779085416666665
+          }
+        }
+      }
+    },
+    "officialAToV9C": {
+      "baseline": "officialA",
+      "candidate": "v9C",
+      "groups": {
+        "all": {
+          "accuracy": {
+            "pairedQuestions": 24,
+            "unresolvedQuestionIds": [],
+            "baselineCorrect": 12,
+            "candidateCorrect": 14,
+            "winQuestionIds": [
+              "493",
+              "1208",
+              "582"
+            ],
+            "lossQuestionIds": [
+              "92"
+            ],
+            "absoluteGain": 0.08333333333333333,
+            "exactMcNemarTwoSidedP": 0.625,
+            "correctAnswerSteps": {
+              "officialA": {
+                "1127": 5,
+                "283": 15,
+                "684": 3,
+                "171": 14,
+                "594": 3,
+                "809": 22,
+                "68": 6,
+                "912": 4,
+                "838": 19,
+                "484": 19,
+                "92": 38,
+                "192": 7
+              },
+              "v9C": {
+                "1127": 5,
+                "283": 14,
+                "684": 3,
+                "493": 14,
+                "171": 5,
+                "1208": 64,
+                "594": 3,
+                "809": 27,
+                "68": 11,
+                "912": 4,
+                "838": 8,
+                "582": 14,
+                "484": 6,
+                "192": 29
+              }
+            }
+          },
+          "cost": {
+            "pairedQuestions": 24,
+            "missingCostQuestionIds": [],
+            "baselineMeanUsd": 0.10701047729166667,
+            "candidateMeanUsd": 0.030345452499999998,
+            "observedUsdLowerBoundByCondition": {
+              "officialA": 2.5682514549999995,
+              "v9C": 0.72829086
+            },
+            "relativeSaving": 0.7164254074179042,
+            "candidateMinusBaselineUsdInterval95": [
+              -0.11552188874999998,
+              -0.04268653604166667
+            ],
+            "candidateMinusBaselineMeanUsd": -0.07666502479166667
+          }
+        },
+        "new": {
+          "accuracy": {
+            "pairedQuestions": 12,
+            "unresolvedQuestionIds": [],
+            "baselineCorrect": 6,
+            "candidateCorrect": 6,
+            "winQuestionIds": [
+              "582"
+            ],
+            "lossQuestionIds": [
+              "92"
+            ],
+            "absoluteGain": 0.0,
+            "exactMcNemarTwoSidedP": 1.0,
+            "correctAnswerSteps": {
+              "officialA": {
+                "68": 6,
+                "912": 4,
+                "838": 19,
+                "484": 19,
+                "92": 38,
+                "192": 7
+              },
+              "v9C": {
+                "68": 11,
+                "912": 4,
+                "838": 8,
+                "582": 14,
+                "484": 6,
+                "192": 29
+              }
+            }
+          },
+          "cost": {
+            "pairedQuestions": 12,
+            "missingCostQuestionIds": [],
+            "baselineMeanUsd": 0.09933798999999999,
+            "candidateMeanUsd": 0.041019676666666664,
+            "observedUsdLowerBoundByCondition": {
+              "officialA": 1.19205588,
+              "v9C": 0.49223612000000005
+            },
+            "relativeSaving": 0.5870695927442595,
+            "candidateMinusBaselineUsdInterval95": [
+              -0.09730796416666666,
+              -0.021912327916666658
+            ],
+            "candidateMinusBaselineMeanUsd": -0.05831831333333332
+          }
+        },
+        "reused": {
+          "accuracy": {
+            "pairedQuestions": 12,
+            "unresolvedQuestionIds": [],
+            "baselineCorrect": 6,
+            "candidateCorrect": 8,
+            "winQuestionIds": [
+              "493",
+              "1208"
+            ],
+            "lossQuestionIds": [],
+            "absoluteGain": 0.16666666666666666,
+            "exactMcNemarTwoSidedP": 0.5,
+            "correctAnswerSteps": {
+              "officialA": {
+                "1127": 5,
+                "283": 15,
+                "684": 3,
+                "171": 14,
+                "594": 3,
+                "809": 22
+              },
+              "v9C": {
+                "1127": 5,
+                "283": 14,
+                "684": 3,
+                "493": 14,
+                "171": 5,
+                "1208": 64,
+                "594": 3,
+                "809": 27
+              }
+            }
+          },
+          "cost": {
+            "pairedQuestions": 12,
+            "missingCostQuestionIds": [],
+            "baselineMeanUsd": 0.11468296458333332,
+            "candidateMeanUsd": 0.019671228333333336,
+            "observedUsdLowerBoundByCondition": {
+              "officialA": 1.376195575,
+              "v9C": 0.23605474
+            },
+            "relativeSaving": 0.82847296976667,
+            "candidateMinusBaselineUsdInterval95": [
+              -0.15890671791666666,
+              -0.03941337416666667
+            ],
+            "candidateMinusBaselineMeanUsd": -0.09501173624999999
+          }
+        }
+      }
+    }
+  },
+  "questions": {
+    "1127": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 5,
+          "estimatedUsd": 0.004920229999999999,
+          "estimatedUsdLowerBound": 0.004920229999999999
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 5,
+          "estimatedUsd": 0.00336792,
+          "estimatedUsdLowerBound": 0.00336792
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 5,
+          "estimatedUsd": 0.005459825,
+          "estimatedUsdLowerBound": 0.005459825
+        }
+      },
+      "v10CMinusV9CUsd": 0.002091905,
+      "v9CMinusOfficialAUsd": -0.0015523099999999995
+    },
+    "761": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.17013177999999998,
+          "estimatedUsdLowerBound": 0.17013177999999998
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 51,
+          "estimatedUsd": 0.025187735,
+          "estimatedUsdLowerBound": 0.025187735
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 81,
+          "estimatedUsd": 0.05137703999999999,
+          "estimatedUsdLowerBound": 0.05137703999999999
+        }
+      },
+      "v10CMinusV9CUsd": 0.026189304999999993,
+      "v9CMinusOfficialAUsd": -0.144944045
+    },
+    "177": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.17581962000000004,
+          "estimatedUsdLowerBound": 0.17581962000000004
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 50,
+          "estimatedUsd": 0.033914185,
+          "estimatedUsdLowerBound": 0.033914185
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 99,
+          "estimatedUsd": 0.07820352,
+          "estimatedUsdLowerBound": 0.07820352
+        }
+      },
+      "v10CMinusV9CUsd": 0.044289335,
+      "v9CMinusOfficialAUsd": -0.14190543500000002
+    },
+    "283": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 15,
+          "estimatedUsd": 0.020349084999999996,
+          "estimatedUsdLowerBound": 0.020349084999999996
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 14,
+          "estimatedUsd": 0.01727848,
+          "estimatedUsdLowerBound": 0.01727848
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 6,
+          "estimatedUsd": 0.006221145000000001,
+          "estimatedUsdLowerBound": 0.006221145000000001
+        }
+      },
+      "v10CMinusV9CUsd": -0.011057334999999998,
+      "v9CMinusOfficialAUsd": -0.003070604999999997
+    },
+    "689": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.182235805,
+          "estimatedUsdLowerBound": 0.182235805
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 73,
+          "estimatedUsd": 0.05193473000000001,
+          "estimatedUsdLowerBound": 0.05193473000000001
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 71,
+          "estimatedUsd": 0.0676796,
+          "estimatedUsdLowerBound": 0.0676796
+        }
+      },
+      "v10CMinusV9CUsd": 0.015744869999999994,
+      "v9CMinusOfficialAUsd": -0.130301075
+    },
+    "684": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 3,
+          "estimatedUsd": 0.003770155,
+          "estimatedUsdLowerBound": 0.003770155
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 3,
+          "estimatedUsd": 0.0023241800000000003,
+          "estimatedUsdLowerBound": 0.0023241800000000003
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 3,
+          "estimatedUsd": 0.0023621149999999997,
+          "estimatedUsdLowerBound": 0.0023621149999999997
+        }
+      },
+      "v10CMinusV9CUsd": 3.793499999999936e-05,
+      "v9CMinusOfficialAUsd": -0.0014459749999999995
+    },
+    "493": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.367438235,
+          "estimatedUsdLowerBound": 0.367438235
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 14,
+          "estimatedUsd": 0.0128338,
+          "estimatedUsdLowerBound": 0.0128338
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 62,
+          "estimatedUsd": 0.04734713,
+          "estimatedUsdLowerBound": 0.04734713
+        }
+      },
+      "v10CMinusV9CUsd": 0.03451333,
+      "v9CMinusOfficialAUsd": -0.354604435
+    },
+    "171": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 14,
+          "estimatedUsd": 0.012136395,
+          "estimatedUsdLowerBound": 0.012136395
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 5,
+          "estimatedUsd": 0.003953565,
+          "estimatedUsdLowerBound": 0.003953565
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 18,
+          "estimatedUsd": 0.010627255,
+          "estimatedUsdLowerBound": 0.010627255
+        }
+      },
+      "v10CMinusV9CUsd": 0.00667369,
+      "v9CMinusOfficialAUsd": -0.008182829999999999
+    },
+    "1208": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.21515353,
+          "estimatedUsdLowerBound": 0.21515353
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 64,
+          "estimatedUsd": 0.049937775,
+          "estimatedUsdLowerBound": 0.049937775
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 79,
+          "estimatedUsd": 0.06553950000000001,
+          "estimatedUsdLowerBound": 0.06553950000000001
+        }
+      },
+      "v10CMinusV9CUsd": 0.015601725000000018,
+      "v9CMinusOfficialAUsd": -0.16521575500000002
+    },
+    "594": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 3,
+          "estimatedUsd": 0.000591695,
+          "estimatedUsdLowerBound": 0.000591695
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 3,
+          "estimatedUsd": 0.00107943,
+          "estimatedUsdLowerBound": 0.00107943
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 3,
+          "estimatedUsd": 0.00060705,
+          "estimatedUsdLowerBound": 0.00060705
+        }
+      },
+      "v10CMinusV9CUsd": -0.0004723799999999999,
+      "v9CMinusOfficialAUsd": 0.0004877349999999999
+    },
+    "366": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.19921344999999996,
+          "estimatedUsdLowerBound": 0.19921344999999996
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 20,
+          "estimatedUsd": 0.01646811,
+          "estimatedUsdLowerBound": 0.01646811
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 44,
+          "estimatedUsd": 0.03415468999999999,
+          "estimatedUsdLowerBound": 0.03415468999999999
+        }
+      },
+      "v10CMinusV9CUsd": 0.017686579999999986,
+      "v9CMinusOfficialAUsd": -0.18274533999999995
+    },
+    "809": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 22,
+          "estimatedUsd": 0.024435594999999997,
+          "estimatedUsdLowerBound": 0.024435594999999997
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 27,
+          "estimatedUsd": 0.017774829999999995,
+          "estimatedUsdLowerBound": 0.017774829999999995
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 11,
+          "estimatedUsd": 0.007824895,
+          "estimatedUsdLowerBound": 0.007824895
+        }
+      },
+      "v10CMinusV9CUsd": -0.009949934999999995,
+      "v9CMinusOfficialAUsd": -0.0066607650000000025
+    },
+    "432": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.18883369999999997,
+          "estimatedUsdLowerBound": 0.18883369999999997
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 76,
+          "estimatedUsd": 0.07169519999999997,
+          "estimatedUsdLowerBound": 0.07169519999999997
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.100782055,
+          "estimatedUsdLowerBound": 0.100782055
+        }
+      },
+      "v10CMinusV9CUsd": 0.029086855000000023,
+      "v9CMinusOfficialAUsd": -0.11713849999999999
+    },
+    "68": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 6,
+          "estimatedUsd": 0.0037417600000000002,
+          "estimatedUsdLowerBound": 0.0037417600000000002
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 11,
+          "estimatedUsd": 0.0045197499999999995,
+          "estimatedUsdLowerBound": 0.0045197499999999995
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 6,
+          "estimatedUsd": 0.0028661900000000002,
+          "estimatedUsdLowerBound": 0.0028661900000000002
+        }
+      },
+      "v10CMinusV9CUsd": -0.0016535599999999992,
+      "v9CMinusOfficialAUsd": 0.0007779899999999992
+    },
+    "905": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.2211462,
+          "estimatedUsdLowerBound": 0.2211462
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.08686686999999997,
+          "estimatedUsdLowerBound": 0.08686686999999997
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.06949383999999999,
+          "estimatedUsdLowerBound": 0.06949383999999999
+        }
+      },
+      "v10CMinusV9CUsd": -0.017373029999999984,
+      "v9CMinusOfficialAUsd": -0.13427933000000003
+    },
+    "912": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 4,
+          "estimatedUsd": 0.0021853750000000003,
+          "estimatedUsdLowerBound": 0.0021853750000000003
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 4,
+          "estimatedUsd": 0.00189785,
+          "estimatedUsdLowerBound": 0.00189785
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 4,
+          "estimatedUsd": 0.002215395,
+          "estimatedUsdLowerBound": 0.002215395
+        }
+      },
+      "v10CMinusV9CUsd": 0.00031754500000000024,
+      "v9CMinusOfficialAUsd": -0.0002875250000000003
+    },
+    "838": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 19,
+          "estimatedUsd": 0.009758150000000002,
+          "estimatedUsdLowerBound": 0.009758150000000002
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 8,
+          "estimatedUsd": 0.0036886050000000006,
+          "estimatedUsdLowerBound": 0.0036886050000000006
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 6,
+          "estimatedUsd": 0.00230343,
+          "estimatedUsdLowerBound": 0.00230343
+        }
+      },
+      "v10CMinusV9CUsd": -0.0013851750000000006,
+      "v9CMinusOfficialAUsd": -0.006069545000000001
+    },
+    "582": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.19619308000000002,
+          "estimatedUsdLowerBound": 0.19619308000000002
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 14,
+          "estimatedUsd": 0.007957025,
+          "estimatedUsdLowerBound": 0.007957025
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 9,
+          "estimatedUsd": 0.0053488,
+          "estimatedUsdLowerBound": 0.0053488
+        }
+      },
+      "v10CMinusV9CUsd": -0.0026082249999999996,
+      "v9CMinusOfficialAUsd": -0.188236055
+    },
+    "630": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.20233563999999998,
+          "estimatedUsdLowerBound": 0.20233563999999998
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.07212967,
+          "estimatedUsdLowerBound": 0.07212967
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 53,
+          "estimatedUsd": 0.03949049,
+          "estimatedUsdLowerBound": 0.03949049
+        }
+      },
+      "v10CMinusV9CUsd": -0.032639180000000004,
+      "v9CMinusOfficialAUsd": -0.13020596999999998
+    },
+    "796": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 81,
+          "estimatedUsd": 0.133789175,
+          "estimatedUsdLowerBound": 0.133789175
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 69,
+          "estimatedUsd": 0.05815541000000001,
+          "estimatedUsdLowerBound": 0.05815541000000001
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 51,
+          "estimatedUsd": 0.04314649,
+          "estimatedUsdLowerBound": 0.04314649
+        }
+      },
+      "v10CMinusV9CUsd": -0.015008920000000009,
+      "v9CMinusOfficialAUsd": -0.07563376499999999
+    },
+    "497": {
+      "trials": {
+        "officialA": {
+          "status": "budget_exhausted",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.167541275,
+          "estimatedUsdLowerBound": 0.167541275
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.09772161,
+          "estimatedUsdLowerBound": 0.09772161
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 73,
+          "estimatedUsd": 0.05124119500000001,
+          "estimatedUsdLowerBound": 0.05124119500000001
+        }
+      },
+      "v10CMinusV9CUsd": -0.04648041499999999,
+      "v9CMinusOfficialAUsd": -0.06981966499999999
+    },
+    "484": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 19,
+          "estimatedUsd": 0.017006225,
+          "estimatedUsdLowerBound": 0.017006225
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 6,
+          "estimatedUsd": 0.0036035549999999996,
+          "estimatedUsdLowerBound": 0.0036035549999999996
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 7,
+          "estimatedUsd": 0.003982745,
+          "estimatedUsdLowerBound": 0.003982745
+        }
+      },
+      "v10CMinusV9CUsd": 0.0003791900000000006,
+      "v9CMinusOfficialAUsd": -0.01340267
+    },
+    "92": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 38,
+          "estimatedUsd": 0.04180369,
+          "estimatedUsdLowerBound": 0.04180369
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": false,
+          "steps": 100,
+          "estimatedUsd": 0.06759220000000003,
+          "estimatedUsdLowerBound": 0.06759220000000003
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 56,
+          "estimatedUsd": 0.030749404999999994,
+          "estimatedUsdLowerBound": 0.030749404999999994
+        }
+      },
+      "v10CMinusV9CUsd": -0.03684279500000004,
+      "v9CMinusOfficialAUsd": 0.025788510000000035
+    },
+    "192": {
+      "trials": {
+        "officialA": {
+          "status": "completed",
+          "correct": true,
+          "steps": 7,
+          "estimatedUsd": 0.007721609999999999,
+          "estimatedUsdLowerBound": 0.007721609999999999
+        },
+        "v9C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 29,
+          "estimatedUsd": 0.016408375000000003,
+          "estimatedUsdLowerBound": 0.016408375000000003
+        },
+        "v10C": {
+          "status": "completed",
+          "correct": true,
+          "steps": 58,
+          "estimatedUsd": 0.04587773499999999,
+          "estimatedUsdLowerBound": 0.04587773499999999
+        }
+      },
+      "v10CMinusV9CUsd": 0.029469359999999986,
+      "v9CMinusOfficialAUsd": 0.008686765000000003
+    }
+  }
+}
