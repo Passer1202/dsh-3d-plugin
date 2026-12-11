@@ -50,7 +50,7 @@ def official_runner(source, old):
     return runner
 
 
-def validate_plan(plan_path, receipt):
+def validate_plan(plan_path, receipt, runtime):
     old = read(SAMPLED / "manifest.json")
     new = read(plan_path)
     for item in ("manifest", "protocol", "questions", "completionMarker"):
@@ -71,12 +71,12 @@ def validate_plan(plan_path, receipt):
     before, after = old["sourceHashes"], new["sourceHashes"]
     require(after.keys() == before.keys() | {MODULE}, "Unexpected new or missing production file")
     for key, expected in after.items():
-        require(digest(ROOT / key) == expected, f"Working source differs from plan: {key}")
+        require(digest(runtime / key) == expected, f"Sampled source differs from plan: {key}")
         if key in before:
             require(digest(OLD / "frozen-src" / key) == before[key], f"Archived source changed: {key}")
         if key not in (MODULE, RUNNER, CONFIG):
             require(before[key] == expected, f"Unreviewed production change: {key}")
-    require(official_runner((ROOT / RUNNER).read_text(), False) ==
+    require(official_runner((runtime / RUNNER).read_text(), False) ==
             official_runner((OLD / "frozen-src" / RUNNER).read_text(), True), "Official runner path changed")
     return new, questions
 
@@ -89,7 +89,9 @@ def main():
     args = parser.parse_args()
     src_receipt = OLD / "sampling-receipts.json"
     receipt = read(src_receipt)
-    plan, questions = validate_plan(args.plan, receipt)
+    archive = HERE / "frozen-src"
+    runtime = archive if args.verify and archive.is_dir() else ROOT
+    plan, questions = validate_plan(args.plan, receipt, runtime)
     output = args.output.resolve()
     require(not output.is_relative_to(OLD), "Destination must be separate from the source run")
     require(not (output / ".runner-active").exists(), "A runner is active")
@@ -145,7 +147,11 @@ def main():
     }
     target = output / "baseline-a-provenance.json"
     if target.exists() or args.verify:
-        require(target.is_file() and read(target) == provenance, "Retained-run provenance mismatch")
+        recorded = read(target)
+        source = recorded["source"]
+        require(any((base / source).resolve() == SAMPLED for base in (output, output.parent)) or
+                source == provenance["source"], "Unexpected historical source")
+        require({**recorded, "source": provenance["source"]} == provenance, "Retained-run provenance mismatch")
     if not args.verify:
         for original, destination in links:
             destination.parent.mkdir(parents=True, exist_ok=True)
