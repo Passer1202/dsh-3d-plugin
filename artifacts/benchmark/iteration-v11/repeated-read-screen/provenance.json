@@ -1,0 +1,290 @@
+{
+  "v10ManifestSha256": "eceebc815303dcff7cb131bd44eecf8a8e99b8e51934509d1b02cbe81df0b5d4",
+  "selector": {
+    "path": "artifacts/benchmark/iteration-v10/long-document-pilot/pilot.py",
+    "sha256": "7c9126e57ccfdf95626742c475096dde0a5b799158592f0128c17e21837308bc",
+    "strategy": "v2"
+  },
+  "indexRevision": "100f8848487496770ad776df1af822690da79c3a",
+  "upstreamCommit": "046949032b0328319cc9a02663a759ec601d9402",
+  "tokenizer": "Qwen/Qwen3-0.6B",
+  "tokenizerRevision": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "inputSha256": "0a67488ece784245f356b9a55e82d414cfcdd7b43ae9fb5b37767d352a9b7c1f",
+  "screenedQuestions": 24,
+  "ineligibleQueryIds": [
+    "68",
+    "92",
+    "171",
+    "177",
+    "192",
+    "283",
+    "432",
+    "484",
+    "497",
+    "582",
+    "594",
+    "630",
+    "684",
+    "689",
+    "809",
+    "838",
+    "905",
+    "912",
+    "1127",
+    "1208"
+  ],
+  "items": [
+    {
+      "queryId": "366",
+      "rawDocumentId": "70204",
+      "trace": "artifacts/benchmark/iteration-v10/development/traces/366-C-1.jsonl",
+      "traceSha256": "662348e971c32246b8762feee2c77c07feba626e66e25b14e73779430489af39",
+      "firstRead": {
+        "line": 98,
+        "callId": "call_osCl8GNb9ngCwIxW9A0qiU59",
+        "timeMs": 68878
+      },
+      "secondRead": {
+        "line": 145,
+        "callId": "call_P07xPVGrrOADxtczGdc0c15B",
+        "timeMs": 108882
+      },
+      "secondReadDecisionLine": 139,
+      "selectionQuery": {
+        "line": 120,
+        "callId": "call_rdihM2CTtuDmJTuo6B0TzU51",
+        "timeMs": 86943,
+        "query": "\"turned to the piano\" \"age 12\" singer songwriter producer"
+      },
+      "sourceTokens": 19221,
+      "documentTokenLimit": 8192,
+      "standardResponseTokens": 8329,
+      "proposedResponseTokens": 8129,
+      "candidateResponseTokens": 8129,
+      "candidateSourceCharSpans": [
+        [
+          26587,
+          28556
+        ],
+        [
+          0,
+          3859
+        ],
+        [
+          40781,
+          42925
+        ],
+        [
+          55403,
+          57641
+        ],
+        [
+          58811,
+          61129
+        ],
+        [
+          32823,
+          34810
+        ],
+        [
+          20072,
+          22248
+        ],
+        [
+          45527,
+          47493
+        ],
+        [
+          9280,
+          11681
+        ],
+        [
+          12903,
+          15367
+        ],
+        [
+          77034,
+          78626
+        ],
+        [
+          23373,
+          25584
+        ],
+        [
+          73814,
+          75982
+        ],
+        [
+          65477,
+          67779
+        ],
+        [
+          79944,
+          80617
+        ]
+      ],
+      "fallback": null
+    },
+    {
+      "queryId": "493",
+      "rawDocumentId": "28437",
+      "trace": "artifacts/benchmark/iteration-v10/development/traces/493-C-1.jsonl",
+      "traceSha256": "8894ed7f8f248efa23d7ee80da697342a066c009635772bf6e3dd4444b1f131d",
+      "firstRead": {
+        "line": 27,
+        "callId": "call_johziHHGhFOQZH7UuuiGeC3z",
+        "timeMs": 10566
+      },
+      "secondRead": {
+        "line": 137,
+        "callId": "call_BR7PfDTUHA8SbGfkTeDgK23R",
+        "timeMs": 84142
+      },
+      "secondReadDecisionLine": 136,
+      "selectionQuery": {
+        "line": 134,
+        "callId": "call_gdDreaXJ3yQX5tM1ckq9HzdQ",
+        "timeMs": 82850,
+        "query": "footballer \"represented\" nation \"once\" Olympics footballer pro league title 2010 single song national team 6 goals World Cup 11 appearances 6 goals"
+      },
+      "sourceTokens": 8195,
+      "documentTokenLimit": 8192,
+      "standardResponseTokens": 8423,
+      "proposedResponseTokens": 8423,
+      "candidateResponseTokens": 8423,
+      "candidateSourceCharSpans": [
+        [
+          0,
+          26117
+        ]
+      ],
+      "fallback": "frozen_v2_near_threshold"
+    },
+    {
+      "queryId": "761",
+      "rawDocumentId": "12217",
+      "trace": "artifacts/benchmark/iteration-v10/development/traces/761-C-1.jsonl",
+      "traceSha256": "d8303146e15b9ec3ffcb3f7493624d96d25cfe4ec5896a7f97f77f86965557f9",
+      "firstRead": {
+        "line": 7,
+        "callId": "call_s7Y9m6QPzajUHKoSaOZFDBSV",
+        "timeMs": 3414
+      },
+      "secondRead": {
+        "line": 136,
+        "callId": "call_SEtyTY89CkgGJSKqyJPnifv9",
+        "timeMs": 118177
+      },
+      "secondReadDecisionLine": 135,
+      "selectionQuery": {
+        "line": 133,
+        "callId": "call_NlMYwo6Acru8JnFgOke5XX7z",
+        "timeMs": 116220,
+        "query": "1997 annual report gross margin \"$400\" \"$490\" third quarter net sales 7 billion computer"
+      },
+      "sourceTokens": 123192,
+      "documentTokenLimit": 8192,
+      "standardResponseTokens": 8322,
+      "proposedResponseTokens": 8295,
+      "candidateResponseTokens": 8295,
+      "candidateSourceCharSpans": [
+        [
+          217935,
+          219830
+        ],
+        [
+          0,
+          3566
+        ],
+        [
+          214395,
+          216701
+        ],
+        [
+          204406,
+          206738
+        ],
+        [
+          229054,
+          230917
+        ],
+        [
+          232283,
+          234763
+        ],
+        [
+          207874,
+          210097
+        ],
+        [
+          198610,
+          201161
+        ],
+        [
+          196121,
+          197036
+        ],
+        [
+          422850,
+          425412
+        ],
+        [
+          224021,
+          226000
+        ],
+        [
+          378076,
+          380906
+        ],
+        [
+          190313,
+          191553
+        ],
+        [
+          176550,
+          179285
+        ],
+        [
+          552050,
+          553773
+        ]
+      ],
+      "fallback": null
+    },
+    {
+      "queryId": "796",
+      "rawDocumentId": "92086",
+      "trace": "artifacts/benchmark/iteration-v10/development/traces/796-C-1.jsonl",
+      "traceSha256": "a015cacd8b8841fd476d35295b54ae380a9c2033a736515ed8c4e8701c521a4e",
+      "firstRead": {
+        "line": 15,
+        "callId": "call_xQ3b1ZKIrIeQQ5uvQqxAyn8X",
+        "timeMs": 5690
+      },
+      "secondRead": {
+        "line": 142,
+        "callId": "call_p4pYsw3TfMtga4NMerwAnjBq",
+        "timeMs": 92916
+      },
+      "secondReadDecisionLine": 141,
+      "selectionQuery": {
+        "line": 139,
+        "callId": "call_QxmOqE8nCCWQMr75ivp7p4Tk",
+        "timeMs": 91621,
+        "query": "footballer \"Coppa Italia: 2012–13\" \"World Cup: runner-up: 2002\" country national team"
+      },
+      "sourceTokens": 8596,
+      "documentTokenLimit": 8192,
+      "standardResponseTokens": 8435,
+      "proposedResponseTokens": 8435,
+      "candidateResponseTokens": 8435,
+      "candidateSourceCharSpans": [
+        [
+          0,
+          26253
+        ]
+      ],
+      "fallback": "frozen_v2_near_threshold"
+    }
+  ]
+}
