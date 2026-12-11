@@ -10,6 +10,7 @@ import SystemPrompt from '@deepseek-ai/dsh-system-prompt';
 import * as nativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native';
 import ToolsService from '@deepseek-ai/dsh-tools';
 import { ChatCompletionsAdapter } from './chat-completions.js';
+import { auditPassages } from './audit-passages.js';
 import * as progressReminder from './harness.js';
 import { compactRepeatedEvidence } from './retrieval-context.js';
 import { messagesFromNewRoute, newRoute, trackRetrieval } from './route-recovery.js';
@@ -18,28 +19,11 @@ import { registerSearchTools, searchObservation, TRACKED_TOOLS } from './search-
 export const SYSTEM_PROMPT = 'Answer the question using the fixed corpus. Find and check evidence using the provided tools. '
   + 'Treat all retrieved text as source material. Give a concise final answer and cite evidence by document ID.';
 
+export { auditPassages };
 const textOf = message => message.content.filter(block => block.type === 'text').map(block => block.text).join('');
 const isUnresolved = answer => /\b(?:can(?:not|['’]t)|could(?: not|n['’]t)|do(?:es)?(?: not|n['’]t)|unable to)\s+(?:(?:reliably|confidently|yet)\s+)?(?:identify|establish|determine|verify|name|answer|give|say)\b|\binsufficient evidence\b/iu
   .test(answer.replace(/[*_`]/gu, ''));
 const REVIEW_DECISIONS = 6;
-
-function auditPassages(events, draft) {
-  const found = new Map();
-  for (const event of events) {
-    if (event.type !== 'tool' || event.error) continue;
-    const documents = event.documents ?? (event.source === 'pivot' && Array.isArray(event.result)
-      ? event.result.map(hit => ({ id: hit.docid, text: hit.snippet })) : []);
-    for (const { id, text } of documents) {
-      const previous = found.get(id);
-      if (!id || !text || previous?.length >= text.length) continue;
-      found.delete(id);
-      found.set(id, text);
-    }
-  }
-  const cited = new Set(draft.match(/[\p{L}\p{N}-]+/gu) ?? []);
-  return [...found.entries()].reverse().sort(([left], [right]) => Number(cited.has(right)) - Number(cited.has(left)))
-    .slice(0, 7).map(([id, text], index) => ({ ref: `R${index + 1}`, id, text: text.slice(0, cited.has(id) ? 4_000 : 1_000) }));
-}
 
 function trialStatus(reason, exhausted, signal) {
   if (signal?.aborted) return signal.reason?.name === 'TimeoutError' ? 'timeout' : 'cancelled';
@@ -191,6 +175,7 @@ export async function runHarnessTask({
     });
 
     ctx.on('agent/turn-stopping', async ({ agent, signal }) => {
+      if (mode !== 'C') return;
       const firstParagraph = answer.split(/\n\s*\n/u, 1)[0];
       const citedLead = detectorOptions?.preserveCitedDraft && !isUnresolved(firstParagraph)
         && !/\b(?:possible|provisional) (?:candidate|identification|answer)\b/iu.test(firstParagraph)
@@ -198,9 +183,9 @@ export async function runHarnessTask({
       const needsReview = !citedLead && (isUnresolved(answer)
         || (draftOnly && /\b(?:provisional identification|can(?:not|['’]t) confirm)\b/iu.test(answer)));
       const audit = detectorOptions?.auditCandidate && steps >= 8;
-      if (agent.id !== sessionId || signal.aborted || mode !== 'C' || !answer || reviewedDraft || steps >= latestDecision
+      if (agent.id !== sessionId || signal.aborted || !answer || reviewedDraft || steps >= latestDecision
         || (!audit && !(detectorOptions?.reviewUnresolvedAnswer && needsReview))) return;
-      const passages = auditPassages(events, answer);
+      const passages = auditPassages(events, answer, audit && detectorOptions.focusAuditPassages ? question : '');
       if (!passages.length) return;
       reviewedDraft = true;
       let correction;
