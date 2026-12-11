@@ -1,0 +1,14 @@
+{
+  "packet": {
+    "private-map.json": "e7ee55fef235bd4f9da640d0a30f35bb8c6c6510827f09f833a01daa468092d2",
+    "shard-01.jsonl": "6f6849fcca647a98f99846a40597734463e4244e50ca811eadaeb72d66f20672"
+  },
+  "judgmentsSha256": "ddafe600c3f5ba347224a5d1f83f84cf9e245017994dd5afcff096a9ecd14e4e",
+  "one": {
+    "review-1.jsonl": "a516dc16b5b840ce7dcf936f46d6421cfe0296f332b927636c82166be3d260d2"
+  },
+  "two": {
+    "review-2.jsonl": "a516dc16b5b840ce7dcf936f46d6421cfe0296f332b927636c82166be3d260d2"
+  },
+  "adjudication": {}
+}

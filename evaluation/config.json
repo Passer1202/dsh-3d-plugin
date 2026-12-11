@@ -44,7 +44,7 @@
     "earlyDraft": true,
     "initialPlan": false,
     "auditCandidate": true,
-    "focusAuditPassages": true,
+    "focusAuditPassages": false,
     "compactEvidence": true,
     "recoverStalledRoute": true,
     "preserveCitedDraft": true

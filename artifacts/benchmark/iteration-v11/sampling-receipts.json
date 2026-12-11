@@ -1,0 +1,1022 @@
+{
+  "eventCoverageComplete": true,
+  "retainedOfficialUsd": 2.5682514549999995,
+  "freshValidCandidateUsd": 0.6952509200000001,
+  "discardedAttemptCount": 1,
+  "discardedObservedUsd": 0.05184729999999998,
+  "newSamplingObservedUsd": 0.74709822,
+  "currency": "USD",
+  "excludesJudgeUsage": true,
+  "providerInvoiceReconciled": false,
+  "transportRetryCount": null,
+  "costBasis": "Observed provider token usage at frozen prices. Missing usage, interrupted requests and unlogged transport retries can make estimates lower bounds.",
+  "trials": [
+    {
+      "id": "1127-A-1",
+      "status": "completed",
+      "steps": 5,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 5,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.004920229999999999,
+        "checker": 0,
+        "total": 0.004920229999999999
+      },
+      "traceSha256": "1664e97101478458822915aae5bf2e2e2c5178a42d0b6ac74257180d4cc03856",
+      "resultSha256": "971b7950930cbb462adb958489e897cbf911b44943517b403d9bcaca91975c03"
+    },
+    {
+      "id": "1127-C-1",
+      "status": "completed",
+      "steps": 5,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 5,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.00387245,
+        "checker": 0,
+        "total": 0.00387245
+      },
+      "traceSha256": "0d3fe58c137d13a7d7934fd92985035b6aae745336d6bd9b2350fb030a1de56b",
+      "resultSha256": "aacbbb6ce04254f5d8a7d87ae2a4a6db1872fbbcee536db10fdd5b627cdcbfcd",
+      "attemptDirectory": "attempts/1127-C-1/attempt-vhkPeJ"
+    },
+    {
+      "id": "761-C-1",
+      "status": "completed",
+      "steps": 15,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 15,
+        "checker": 2
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.00728473,
+        "checker": 0.0021601,
+        "total": 0.00944483
+      },
+      "traceSha256": "e1c67c6cc7c443fe9d7cd9c6a195317c7f57987471dbf741b9d214c45d980cf1",
+      "resultSha256": "d8375b09f3ae0e6c3c5a1b321ddd623e01a3b10a095b01d923fff66b3e71d06a",
+      "attemptDirectory": "attempts/761-C-1/attempt-fObPtW"
+    },
+    {
+      "id": "761-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.17013177999999998,
+        "checker": 0,
+        "total": 0.17013177999999998
+      },
+      "traceSha256": "04fda074af7306290ad6319ff3eb7b9302d611d0f5a07ef721aaa31050879616",
+      "resultSha256": "41eca9b7d2371b46439b7409c1603b7967d0c449e3a324e4167e0b6827b359f0"
+    },
+    {
+      "id": "177-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.17581962000000004,
+        "checker": 0,
+        "total": 0.17581962000000004
+      },
+      "traceSha256": "9fdff971c1295d533cff5044ed711d8a57bba96bc836996d40e88fb2e1a7c03b",
+      "resultSha256": "29db996e77c0429a92a971874cad00b65b0aaceca703e1757badf98e173496c5"
+    },
+    {
+      "id": "177-C-1",
+      "status": "completed",
+      "steps": 52,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 52,
+        "checker": 4
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.02950673,
+        "checker": 0.00591495,
+        "total": 0.03542168
+      },
+      "traceSha256": "3c495dff371dbeeeaccfe4bb73140fa38b7cf7ffce90345c180d5231cf84d894",
+      "resultSha256": "4ef4bc2e57fbdfdfdefaa5749fbd7392b85cae5cbcb6e3dfd9a91400e487b6e3",
+      "attemptDirectory": "attempts/177-C-1/attempt-1ZSeJN"
+    },
+    {
+      "id": "283-C-1",
+      "status": "completed",
+      "steps": 40,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 40,
+        "checker": 3
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.024086665000000004,
+        "checker": 0.0040160249999999995,
+        "total": 0.028102690000000003
+      },
+      "traceSha256": "c39f823a8617e7078773d491c1fa0734f0f4a9c26981a5d257bb06ce4c3e3afa",
+      "resultSha256": "6fdd27a62a402df52d8ec7ca1c45245fb8cdcb65cf0af5db676b77bd7f260720",
+      "attemptDirectory": "attempts/283-C-1/attempt-U7gsyD"
+    },
+    {
+      "id": "283-A-1",
+      "status": "completed",
+      "steps": 15,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 15,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.020349084999999996,
+        "checker": 0,
+        "total": 0.020349084999999996
+      },
+      "traceSha256": "dd2cc585f6d8748a6d4d9750a7af11869c9a90ab988e9c2c5a065591ca27f075",
+      "resultSha256": "4f5d44674a7222b2cb9a867e0dd7c6f4bca9c99b70c8c1d902162d02d334a9ff"
+    },
+    {
+      "id": "689-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.182235805,
+        "checker": 0,
+        "total": 0.182235805
+      },
+      "traceSha256": "44e993844ef926e24ce8193189beacaa7b7f986ea7aca44da22792979ea2e96f",
+      "resultSha256": "a2195e2834058d4568fd76a4c85760f62435860297c233974f380ad2f1953a55"
+    },
+    {
+      "id": "689-C-1",
+      "status": "completed",
+      "steps": 76,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 76,
+        "checker": 5
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.04342374999999998,
+        "checker": 0.0065717499999999995,
+        "total": 0.049995499999999984
+      },
+      "traceSha256": "94735f4fed2bf1bb3e3295e0307df59423650c98636eb6ad85dc164b772d5bee",
+      "resultSha256": "661be7c99ce4158fc93284298d927bc28a69d22abd2115ea08e33e37a07d4661",
+      "attemptDirectory": "attempts/689-C-1/attempt-Zh8qjK"
+    },
+    {
+      "id": "684-C-1",
+      "status": "completed",
+      "steps": 3,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 3,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.00193989,
+        "checker": 0,
+        "total": 0.00193989
+      },
+      "traceSha256": "1d572459a8fbe0de9276f62f0a9c6df87b4b9395e0b4728278b714daf370fccb",
+      "resultSha256": "9a2683cac046a0db4c46831bf8b10971e5127a0f11f5184489ab34872550cf43",
+      "attemptDirectory": "attempts/684-C-1/attempt-x7oiJe"
+    },
+    {
+      "id": "684-A-1",
+      "status": "completed",
+      "steps": 3,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 3,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.003770155,
+        "checker": 0,
+        "total": 0.003770155
+      },
+      "traceSha256": "ae2104e7c3199e12946724ebfba1db6e8a848bb36adcf387869ca8129ed8bccc",
+      "resultSha256": "2ef5ac3aa5d1159f37c18aac0a955b4af4e29bcff40cad537ad2b7745c0b1d79"
+    },
+    {
+      "id": "493-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.367438235,
+        "checker": 0,
+        "total": 0.367438235
+      },
+      "traceSha256": "53f10f65aa422bc379249e4dab08a374410791cbca25276fa3178ad32f8fd28a",
+      "resultSha256": "9ec23a77c8a962758f68eacfd995c472b5523784b9b904be4ad85a9bcec0145a"
+    },
+    {
+      "id": "493-C-1",
+      "status": "completed",
+      "steps": 29,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 29,
+        "checker": 3
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.020797470000000005,
+        "checker": 0.004740774999999999,
+        "total": 0.025538245000000005
+      },
+      "traceSha256": "251f596dee1989d479e2dcaca8242667c23cffe8890e1b9a42706ee3c530a8de",
+      "resultSha256": "b2689593e7f213b299d3b8f069a58ce3fd260a039e43988be3b9b89f4cb9773b",
+      "attemptDirectory": "attempts/493-C-1/attempt-AjOG1X"
+    },
+    {
+      "id": "171-C-1",
+      "status": "completed",
+      "steps": 6,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 6,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.0037185899999999995,
+        "checker": 0,
+        "total": 0.0037185899999999995
+      },
+      "traceSha256": "78d8fd976d2a921fdae6dd6d585f7e4da5a68881a5d133f0b2684975eda76e61",
+      "resultSha256": "807ac5dd910b217b1838ba7c764b05b2ff3c57c9c5c1f8d24e897797866eeebf",
+      "attemptDirectory": "attempts/171-C-1/attempt-EZjN8c"
+    },
+    {
+      "id": "171-A-1",
+      "status": "completed",
+      "steps": 14,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 14,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.012136395,
+        "checker": 0,
+        "total": 0.012136395
+      },
+      "traceSha256": "0096d8f683dad413ff9c4d136147c924582744b3dcc0f88b3562ed7c8ea80b7c",
+      "resultSha256": "d620821bd73356f285e1651cfaf7b133645476313be5caa3430d5e9ddf625af7"
+    },
+    {
+      "id": "1208-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.21515353,
+        "checker": 0,
+        "total": 0.21515353
+      },
+      "traceSha256": "1d51a6bbd2c220e5fca5986a7b80014baf5daeda3e56b9f35ce6e92340831992",
+      "resultSha256": "7fd8916831ada4013829d0b10e2e8ab0ea727ae8417eda1d874da38c49e33ad3"
+    },
+    {
+      "id": "1208-C-1",
+      "status": "completed",
+      "steps": 100,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 4
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.087386795,
+        "checker": 0.00549845,
+        "total": 0.092885245
+      },
+      "traceSha256": "919b05482d2878a16dac3b86ccf598fc30eafa208c2fe43b3a04670b884fc8e4",
+      "resultSha256": "bfb7c5c203419ce77c2439508407bdbc7d8827f909be196e60368765b7d96a81",
+      "attemptDirectory": "attempts/1208-C-1/attempt-uOcfeo"
+    },
+    {
+      "id": "594-C-1",
+      "status": "completed",
+      "steps": 3,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 3,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.000595875,
+        "checker": 0,
+        "total": 0.000595875
+      },
+      "traceSha256": "e9223bd4203625acd935e4d933f122d0a4fdc2092d9742a752620e50b51533fe",
+      "resultSha256": "a4070f2f829d39e34d545f83f5498f8c0e1a5af0764de8667afb0fe97acf754b",
+      "attemptDirectory": "attempts/594-C-1/attempt-I9TVYv"
+    },
+    {
+      "id": "594-A-1",
+      "status": "completed",
+      "steps": 3,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 3,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.000591695,
+        "checker": 0,
+        "total": 0.000591695
+      },
+      "traceSha256": "37fbcc6ca8bb3ed2636161b09f1236c8c4e98a1539cd8fc6659912adec48a494",
+      "resultSha256": "efa036f7b2b57e03c96f2a1220cd1929246c0191d3915f5d19b3ceef0ffb58c9"
+    },
+    {
+      "id": "366-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.19921344999999996,
+        "checker": 0,
+        "total": 0.19921344999999996
+      },
+      "traceSha256": "49437ee08901651379c5153eaf4bef6cda248da4bc65c7c6e514ecbb9b4cbaeb",
+      "resultSha256": "bff9800dfd84aecb090f3861143829c17ed0311d7e1ce45cefb69d41010aae2e"
+    },
+    {
+      "id": "366-C-1",
+      "status": "completed",
+      "steps": 45,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 45,
+        "checker": 4
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.027474659999999995,
+        "checker": 0.00583645,
+        "total": 0.03331110999999999
+      },
+      "traceSha256": "0f4644aa528cdc1b3d236329d488713181c148e3514fef8ba146d726b6fe39dd",
+      "resultSha256": "c6007e02b88c15dc27f47c7c1b24a1c9ba7e7c57f2e5031fff0a677e23bdbb37",
+      "attemptDirectory": "attempts/366-C-1/attempt-wGd5Yc"
+    },
+    {
+      "id": "809-C-1",
+      "status": "completed",
+      "steps": 37,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 37,
+        "checker": 2
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.022377744999999997,
+        "checker": 0.00218335,
+        "total": 0.024561094999999998
+      },
+      "traceSha256": "de88f067d6840164d8fc5a485bae4bf4e9b473f7daf68f271947afde949021d3",
+      "resultSha256": "cbfffeda5e56ad188af0dd52c4f4e9f7c9e90982f0939625acaa7e06efab8330",
+      "attemptDirectory": "attempts/809-C-1/attempt-qqGEWy"
+    },
+    {
+      "id": "809-A-1",
+      "status": "completed",
+      "steps": 22,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 22,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.024435594999999997,
+        "checker": 0,
+        "total": 0.024435594999999997
+      },
+      "traceSha256": "fc3cf2514474715f58aad7ff85647348beeb3f23a69ddaf04ab49969473988e7",
+      "resultSha256": "1ef22eba77c0cac9d36f768d098a6b55011cf88934afe4d00dec0d4eab10bada"
+    },
+    {
+      "id": "432-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.18883369999999997,
+        "checker": 0,
+        "total": 0.18883369999999997
+      },
+      "traceSha256": "b729c6cebca8fd2b090aea37c52eb186248370455a6783ef43b7866ec7e8f54c",
+      "resultSha256": "ad928be2b25b68b54bb54ac7f1c19e1d20ba12773449a9a55195b672ebb5a1bd"
+    },
+    {
+      "id": "432-C-1",
+      "status": "completed",
+      "steps": 75,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 75,
+        "checker": 2
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.06574636499999997,
+        "checker": 0.0024451,
+        "total": 0.06819146499999998
+      },
+      "traceSha256": "e48ebc2ffa2d1a8ac8635c1105a857d8b719d110ac505c08eea70b15d76d5af6",
+      "resultSha256": "dbf302bf47b9c1b3af1fdce8e5ee867c4fdc86ec99782d7df6002beb15461b9d",
+      "attemptDirectory": "attempts/432-C-1/attempt-xFJTDp"
+    },
+    {
+      "id": "68-C-1",
+      "status": "completed",
+      "steps": 7,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 7,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.0021870500000000003,
+        "checker": 0,
+        "total": 0.0021870500000000003
+      },
+      "traceSha256": "79698e8fb440b113cc2a8ca7dc1942d72c95b0ad1b99dec6cf5d06ddbf8ea68a",
+      "resultSha256": "5abea5a907368c13b1a50d41795c7303154be824f85d2ef2ec10fce2cdc5eb7a",
+      "attemptDirectory": "attempts/68-C-1/attempt-lroStc"
+    },
+    {
+      "id": "68-A-1",
+      "status": "completed",
+      "steps": 6,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 6,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.0037417600000000002,
+        "checker": 0,
+        "total": 0.0037417600000000002
+      },
+      "traceSha256": "f0c5ae2e47b5dae0309841dfab9daaa68efa39a77bb3944eb4f269ff85f759be",
+      "resultSha256": "3530daa3c1bb912fca5325ca6f6f9fcc7a7f4a47a9cdbc3442a350211ec8a801"
+    },
+    {
+      "id": "905-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.2211462,
+        "checker": 0,
+        "total": 0.2211462
+      },
+      "traceSha256": "887e7d311188dca8dd63f0aa4cf72ba87e81a645a15f0036603066b39b94a7fb",
+      "resultSha256": "f633110ac407db3d679060f987ca6592c1031890d2a0d2304bb6eff17a5c29d6"
+    },
+    {
+      "id": "905-C-1",
+      "status": "completed",
+      "steps": 32,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 32,
+        "checker": 3
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.026324985000000006,
+        "checker": 0.004716025,
+        "total": 0.031041010000000008
+      },
+      "traceSha256": "10eca6665bd71523adea6fcabd13e34674531cd27be3e3202a232c36a3041d17",
+      "resultSha256": "b45d0c97cd4bf8276e39074a39e63cf8481298447ed09212fd6c556d3e144a8c",
+      "attemptDirectory": "attempts/905-C-1/attempt-7ytBY1"
+    },
+    {
+      "id": "912-C-1",
+      "status": "completed",
+      "steps": 4,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 4,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.00223309,
+        "checker": 0,
+        "total": 0.00223309
+      },
+      "traceSha256": "42e6e8587607f26c50d1f3e5b70a96530afc9e15e250328a9eaebd16614a341b",
+      "resultSha256": "73eea459b16e3156e5ac9c38ac3a97735099824a7538aa96a00f112824486e51",
+      "attemptDirectory": "attempts/912-C-1/attempt-ZBgN47"
+    },
+    {
+      "id": "912-A-1",
+      "status": "completed",
+      "steps": 4,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 4,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.0021853750000000003,
+        "checker": 0,
+        "total": 0.0021853750000000003
+      },
+      "traceSha256": "c669f702b9e75a248461cb338c5b7f87e1636255bedc5d1c947f2877b990d846",
+      "resultSha256": "091ae5992a399fa013e423bc1023bce4dec1acf62e5be1f2f981cbc3f8072626"
+    },
+    {
+      "id": "838-A-1",
+      "status": "completed",
+      "steps": 19,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 19,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.009758150000000002,
+        "checker": 0,
+        "total": 0.009758150000000002
+      },
+      "traceSha256": "baa65053226e3f55ffa17ce2b05cd386a1f8d647a5bb488f4846d9120436a113",
+      "resultSha256": "65616981b1ff07b69936a7d68eafef1d7435a1bfefc5faacfa39505a83278740"
+    },
+    {
+      "id": "838-C-1",
+      "status": "completed",
+      "steps": 9,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 9,
+        "checker": 1
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.0026668099999999995,
+        "checker": 0.0004688,
+        "total": 0.0031356099999999996
+      },
+      "traceSha256": "459d082ac9b829c1f4b4dca68dc7af5229707d581d477dbf618b8eef558f1d0f",
+      "resultSha256": "7f2ca651f943f3c388f00f1cd46256e5bd9d073f567ec83ec48212ddcafaa958",
+      "attemptDirectory": "attempts/838-C-1/attempt-YQDsxz"
+    },
+    {
+      "id": "582-C-1",
+      "status": "completed",
+      "steps": 8,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 8,
+        "checker": 1
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.00523594,
+        "checker": 0.00046905,
+        "total": 0.00570499
+      },
+      "traceSha256": "8efba55e399fe580f38f8b7d39a5446134ba53a3ae755d017a755665af579f36",
+      "resultSha256": "74eec670e16a7a4819fa4e2adf08061f577dd33b73dbf07e3df273209febbae8",
+      "attemptDirectory": "attempts/582-C-1/attempt-I9lOl8"
+    },
+    {
+      "id": "582-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.19619308000000002,
+        "checker": 0,
+        "total": 0.19619308000000002
+      },
+      "traceSha256": "6785ce9d271587a0bb0b64a327fa6127f2c13da1c68c1ab9ad667f2e1cfbb6b7",
+      "resultSha256": "4caed07ae1af553c280e1e928a9d0c3e3c5567f89b3768dc0a3ec6eab69afcde"
+    },
+    {
+      "id": "630-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.20233563999999998,
+        "checker": 0,
+        "total": 0.20233563999999998
+      },
+      "traceSha256": "c0a0ffed1b8ce09079fb88673a26b9fb455a3a295f580748da11c4fd3ac83e5f",
+      "resultSha256": "2c1b9b55af810fd93392c4a17fd05d5faf5e6ce5aefa7eb7cc39161ce64f3d53"
+    },
+    {
+      "id": "630-C-1",
+      "status": "completed",
+      "steps": 69,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 69,
+        "checker": 5
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.041271625,
+        "checker": 0.0060281250000000005,
+        "total": 0.04729975
+      },
+      "traceSha256": "2987dad23d5d4bae3a6b452fafc1fde326c2b5a3ac436e9bbe41bf11dad2b0c8",
+      "resultSha256": "840289b50ab80b6a9bf7c0796ae47d2538dcc81bf54761a580ec32e6fecc2be7",
+      "attemptDirectory": "attempts/630-C-1/attempt-cmVYks"
+    },
+    {
+      "id": "796-C-1",
+      "status": "completed",
+      "steps": 100,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 4
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.08946580000000001,
+        "checker": 0.00584595,
+        "total": 0.09531175000000001
+      },
+      "traceSha256": "d883db9d8ee078cdb76e0c7449f2b71eb2a72fab6c407379644f1ef07a75cb46",
+      "resultSha256": "c573718a4f7ce7430942da18fcdc82f43418cd56b803112a986e08a5e4dc8a50",
+      "attemptDirectory": "attempts/796-C-1/attempt-bZhrbL"
+    },
+    {
+      "id": "796-A-1",
+      "status": "budget_exhausted",
+      "steps": 81,
+      "endReason": "max-tokens",
+      "usageEvents": {
+        "agent": 81,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.133789175,
+        "checker": 0,
+        "total": 0.133789175
+      },
+      "traceSha256": "1e4506b0e8ace2c68ea484ac8c7cf4725e2e319e8181dc6e980f20d75f5f8c4b",
+      "resultSha256": "f0a3e83a79ca557599908bb26dbacb6052bc4c3eae41935e49151ccfbd5f0d03"
+    },
+    {
+      "id": "497-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "endReason": "blocked",
+      "usageEvents": {
+        "agent": 100,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.167541275,
+        "checker": 0,
+        "total": 0.167541275
+      },
+      "traceSha256": "9d9c489f47520d5c280834166d9910a3e002ba87c73dcdfddb78356f70bdf596",
+      "resultSha256": "19355a2217e3a03d51cb52d71c68755ed67511c62dad89fcb7ae056ac5681999"
+    },
+    {
+      "id": "497-C-1",
+      "status": "completed",
+      "steps": 94,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 94,
+        "checker": 5
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.05757422000000001,
+        "checker": 0.006753,
+        "total": 0.06432722
+      },
+      "traceSha256": "1150c2071e9baa3bae445591794c25def8d122760b748bb9c71bdc9ab5b2420d",
+      "resultSha256": "0ad6b04ba7bae4e3fbf4f76019f771c0b64a07ab04553340d4195a2de3f9ebf0",
+      "attemptDirectory": "attempts/497-C-1/attempt-WSUdXj"
+    },
+    {
+      "id": "484-C-1",
+      "status": "completed",
+      "steps": 20,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 20,
+        "checker": 2
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.01266953,
+        "checker": 0.0023181,
+        "total": 0.01498763
+      },
+      "traceSha256": "827ad53ea1e9ea428a078adc62e25761594fc8a8c93d96f57cb35224c4cd92ad",
+      "resultSha256": "b1e937ee29a2a8b8394913ad7c981c02074b5e89146546151470863d20a11d15",
+      "attemptDirectory": "attempts/484-C-1/attempt-gKPCGq"
+    },
+    {
+      "id": "484-A-1",
+      "status": "completed",
+      "steps": 19,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 19,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.017006225,
+        "checker": 0,
+        "total": 0.017006225
+      },
+      "traceSha256": "f4496c11fb0dfc3f9241b0772032f85e6aa331c671cf63941790ee85d231094a",
+      "resultSha256": "79c26640889f064893cfec5ee58d91afa0a5fb1639b07e1f59c0df31e85e59d1"
+    },
+    {
+      "id": "92-A-1",
+      "status": "completed",
+      "steps": 38,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 38,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.04180369,
+        "checker": 0,
+        "total": 0.04180369
+      },
+      "traceSha256": "92d89b539e5f17ac126e724243b2bdbd66f8e1a24b8094c85b9b9ede01c2d5a8",
+      "resultSha256": "668c2ad1db25a4727ae3245ef11263053d5b78a237c1808e2ec4c8b2a23a94d7"
+    },
+    {
+      "id": "92-C-1",
+      "status": "completed",
+      "steps": 92,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 92,
+        "checker": 5
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.037902355000000006,
+        "checker": 0.006696499999999999,
+        "total": 0.04459885500000001
+      },
+      "traceSha256": "846624f0a772b1321556f090d476c92dfd1b115f70cf578e653f153fa9cebcf5",
+      "resultSha256": "81bb320188b503de3030abbf7c02984128969ed2906668994a88381c96b81c46",
+      "attemptDirectory": "attempts/92-C-1/attempt-Z9PQ81"
+    },
+    {
+      "id": "192-C-1",
+      "status": "completed",
+      "steps": 14,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 14,
+        "checker": 1
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.0063497499999999995,
+        "checker": 0.00049555,
+        "total": 0.0068452999999999995
+      },
+      "traceSha256": "dab92be9150ca32c05bc90748f6c7bf9780eefc8fb2c04c5b97aab6a4d03d7a2",
+      "resultSha256": "7d0f630e4c6dde299971a391ab2a7b293df2c38a7078efd96ee1cbe80b23d037",
+      "attemptDirectory": "attempts/192-C-1/attempt-T4nLNd"
+    },
+    {
+      "id": "192-A-1",
+      "status": "completed",
+      "steps": 7,
+      "endReason": "completed",
+      "usageEvents": {
+        "agent": 7,
+        "checker": 0
+      },
+      "missingUsageCount": 0,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": true,
+      "observedUsd": {
+        "agent": 0.007721609999999999,
+        "checker": 0,
+        "total": 0.007721609999999999
+      },
+      "traceSha256": "94b98c93705eece7a3d2318e9cf39318c69c07de7abe91b8c0b72cdf85f122d5",
+      "resultSha256": "3beaca9437d0883ff015c71ab526c2e0a9cc87baddfd6c481480827437b13ff0"
+    }
+  ],
+  "discardedAttempts": [
+    {
+      "attemptDirectory": "attempts/689-C-1/attempt-D0jAWV",
+      "id": "689-C-1",
+      "status": "failed",
+      "steps": 66,
+      "endReason": "error",
+      "usageEvents": {
+        "agent": 66,
+        "checker": 3
+      },
+      "missingUsageCount": 1,
+      "traceMissingOrPartial": false,
+      "eventCoverageComplete": false,
+      "observedUsd": {
+        "agent": 0.04662627499999998,
+        "checker": 0.005221025,
+        "total": 0.05184729999999998
+      },
+      "traceSha256": "7a54b5af7e0889ec2ef306f1fc5c30d8ca951275ab1a8472d1fa74c0a8492b31",
+      "resultSha256": "d72cd630b7f281d72f744a96e462f92aad2e684350eb078a2cabc7a2dc063d4b"
+    }
+  ]
+}

@@ -1,0 +1,775 @@
+{
+  "developmentOnly": true,
+  "costBasis": "Estimate using the rates frozen in the run manifest and actual API usage. Invoices and judge usage are separate.",
+  "runManifestSha256": "42cb72465993db651459bcd7ed126d5eacb5f8de516329af1edf630139658f9a",
+  "questionsSha256": "fa4e970186c65fc2a20f4de7445f34f9d65f3f82df1ce46ac41577ef5e1cc78b",
+  "protocolSha256": "09539cbeb985aa918a62be40401ab72f4e0d3a8057654259a50cc1d36dc87abe",
+  "v10AnalysisSha256": "179ee6e9f04c943d037f338b2e45c4eec0c525f49b07a2f31adb7907ce5a791b",
+  "v10MetricsSha256": "c08c8aada5d9a539dabdf2bd24c139b41435efae474eddd73bbb6b4378b546d8",
+  "v11MetricsSha256": "d5c78155e696c71ce9c26fe9674550aebb67f670afdd7c2b2848f7d315a7c38c",
+  "reviewProvenanceSha256": "2594443416404836ad278d370e1587fd92d6a8440c2827fb5e8aecb149f74713",
+  "samplingReceiptsSha256": "0868220a05a10ca79357875d391d0dcbbdd4f6a27f7634307a6716039adec2c7",
+  "officialRegradingDifferences": {},
+  "comparisons": {
+    "v11_vs_officialA": {
+      "accuracy": {
+        "pairedQuestions": 24,
+        "unresolvedQuestionIds": [],
+        "baselineCorrect": 12,
+        "candidateCorrect": 12,
+        "winQuestionIds": [
+          "493",
+          "582"
+        ],
+        "lossQuestionIds": [
+          "484",
+          "92"
+        ],
+        "absoluteGain": 0.0,
+        "exactMcNemarTwoSidedP": 1.0,
+        "correctAnswerSteps": {
+          "officialA": {
+            "1127": 5,
+            "283": 15,
+            "684": 3,
+            "171": 14,
+            "594": 3,
+            "809": 22,
+            "68": 6,
+            "912": 4,
+            "838": 19,
+            "484": 19,
+            "92": 38,
+            "192": 7
+          },
+          "v11C": {
+            "1127": 5,
+            "283": 40,
+            "684": 3,
+            "493": 29,
+            "171": 6,
+            "594": 3,
+            "809": 37,
+            "68": 7,
+            "912": 4,
+            "838": 9,
+            "582": 8,
+            "192": 14
+          }
+        }
+      },
+      "cost": {
+        "pairedQuestions": 24,
+        "missingCostQuestionIds": [],
+        "baselineMeanUsd": 0.10701047729166667,
+        "candidateMeanUsd": 0.028968788333333332,
+        "observedUsdLowerBoundByCondition": {
+          "officialA": 2.5682514549999995,
+          "v11C": 0.6952509200000001
+        },
+        "relativeSaving": 0.7292901679676066,
+        "candidateMinusBaselineUsdInterval95": [
+          -0.11653863166666667,
+          -0.04321068916666667
+        ],
+        "candidateMinusBaselineMeanUsd": -0.07804168895833334
+      }
+    },
+    "v11_vs_v10C": {
+      "accuracy": {
+        "pairedQuestions": 24,
+        "unresolvedQuestionIds": [],
+        "baselineCorrect": 15,
+        "candidateCorrect": 12,
+        "winQuestionIds": [],
+        "lossQuestionIds": [
+          "1208",
+          "484",
+          "92"
+        ],
+        "absoluteGain": -0.125,
+        "exactMcNemarTwoSidedP": 0.25,
+        "correctAnswerSteps": {
+          "v10C": {
+            "1127": 5,
+            "283": 6,
+            "684": 3,
+            "493": 62,
+            "171": 18,
+            "1208": 79,
+            "594": 3,
+            "809": 11,
+            "68": 6,
+            "912": 4,
+            "838": 6,
+            "582": 9,
+            "484": 7,
+            "92": 56,
+            "192": 58
+          },
+          "v11C": {
+            "1127": 5,
+            "283": 40,
+            "684": 3,
+            "493": 29,
+            "171": 6,
+            "594": 3,
+            "809": 37,
+            "68": 7,
+            "912": 4,
+            "838": 9,
+            "582": 8,
+            "192": 14
+          }
+        }
+      },
+      "cost": {
+        "pairedQuestions": 24,
+        "missingCostQuestionIds": [],
+        "baselineMeanUsd": 0.032287563958333335,
+        "candidateMeanUsd": 0.028968788333333332,
+        "observedUsdLowerBoundByCondition": {
+          "v10C": 0.7749015350000001,
+          "v11C": 0.6952509200000001
+        },
+        "relativeSaving": 0.10278804648386719,
+        "candidateMinusBaselineUsdInterval95": [
+          -0.012628721041666666,
+          0.005962497916666667
+        ],
+        "candidateMinusBaselineMeanUsd": -0.0033187756250000026
+      }
+    }
+  },
+  "developmentAdoption": {
+    "minimumAdditionalCorrect": 1,
+    "maximumMeanCostIncreaseUsd": 0,
+    "passed": false
+  },
+  "questions": {
+    "1127": {
+      "officialA": {
+        "correct": true,
+        "steps": 5,
+        "stepsToCorrectAnswer": 5,
+        "status": "completed",
+        "estimatedUsd": 0.004920229999999999,
+        "estimatedUsdLowerBound": 0.004920229999999999
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 5,
+        "stepsToCorrectAnswer": 5,
+        "status": "completed",
+        "estimatedUsd": 0.005459825,
+        "estimatedUsdLowerBound": 0.005459825
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 5,
+        "stepsToCorrectAnswer": 5,
+        "status": "completed",
+        "estimatedUsd": 0.00387245,
+        "estimatedUsdLowerBound": 0.00387245
+      }
+    },
+    "761": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.17013177999999998,
+        "estimatedUsdLowerBound": 0.17013177999999998
+      },
+      "v10C": {
+        "correct": false,
+        "steps": 81,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.05137703999999999,
+        "estimatedUsdLowerBound": 0.05137703999999999
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 15,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.00944483,
+        "estimatedUsdLowerBound": 0.00944483
+      }
+    },
+    "177": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.17581962000000004,
+        "estimatedUsdLowerBound": 0.17581962000000004
+      },
+      "v10C": {
+        "correct": false,
+        "steps": 99,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.07820352,
+        "estimatedUsdLowerBound": 0.07820352
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 52,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.03542168,
+        "estimatedUsdLowerBound": 0.03542168
+      }
+    },
+    "283": {
+      "officialA": {
+        "correct": true,
+        "steps": 15,
+        "stepsToCorrectAnswer": 15,
+        "status": "completed",
+        "estimatedUsd": 0.020349084999999996,
+        "estimatedUsdLowerBound": 0.020349084999999996
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 6,
+        "stepsToCorrectAnswer": 6,
+        "status": "completed",
+        "estimatedUsd": 0.006221145000000001,
+        "estimatedUsdLowerBound": 0.006221145000000001
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 40,
+        "stepsToCorrectAnswer": 40,
+        "status": "completed",
+        "estimatedUsd": 0.028102690000000003,
+        "estimatedUsdLowerBound": 0.028102690000000003
+      }
+    },
+    "689": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.182235805,
+        "estimatedUsdLowerBound": 0.182235805
+      },
+      "v10C": {
+        "correct": false,
+        "steps": 71,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.0676796,
+        "estimatedUsdLowerBound": 0.0676796
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 76,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.049995499999999984,
+        "estimatedUsdLowerBound": 0.049995499999999984
+      }
+    },
+    "684": {
+      "officialA": {
+        "correct": true,
+        "steps": 3,
+        "stepsToCorrectAnswer": 3,
+        "status": "completed",
+        "estimatedUsd": 0.003770155,
+        "estimatedUsdLowerBound": 0.003770155
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 3,
+        "stepsToCorrectAnswer": 3,
+        "status": "completed",
+        "estimatedUsd": 0.0023621149999999997,
+        "estimatedUsdLowerBound": 0.0023621149999999997
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 3,
+        "stepsToCorrectAnswer": 3,
+        "status": "completed",
+        "estimatedUsd": 0.00193989,
+        "estimatedUsdLowerBound": 0.00193989
+      }
+    },
+    "493": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.367438235,
+        "estimatedUsdLowerBound": 0.367438235
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 62,
+        "stepsToCorrectAnswer": 62,
+        "status": "completed",
+        "estimatedUsd": 0.04734713,
+        "estimatedUsdLowerBound": 0.04734713
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 29,
+        "stepsToCorrectAnswer": 29,
+        "status": "completed",
+        "estimatedUsd": 0.025538245000000005,
+        "estimatedUsdLowerBound": 0.025538245000000005
+      }
+    },
+    "171": {
+      "officialA": {
+        "correct": true,
+        "steps": 14,
+        "stepsToCorrectAnswer": 14,
+        "status": "completed",
+        "estimatedUsd": 0.012136395,
+        "estimatedUsdLowerBound": 0.012136395
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 18,
+        "stepsToCorrectAnswer": 18,
+        "status": "completed",
+        "estimatedUsd": 0.010627255,
+        "estimatedUsdLowerBound": 0.010627255
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 6,
+        "stepsToCorrectAnswer": 6,
+        "status": "completed",
+        "estimatedUsd": 0.0037185899999999995,
+        "estimatedUsdLowerBound": 0.0037185899999999995
+      }
+    },
+    "1208": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.21515353,
+        "estimatedUsdLowerBound": 0.21515353
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 79,
+        "stepsToCorrectAnswer": 79,
+        "status": "completed",
+        "estimatedUsd": 0.06553950000000001,
+        "estimatedUsdLowerBound": 0.06553950000000001
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.092885245,
+        "estimatedUsdLowerBound": 0.092885245
+      }
+    },
+    "594": {
+      "officialA": {
+        "correct": true,
+        "steps": 3,
+        "stepsToCorrectAnswer": 3,
+        "status": "completed",
+        "estimatedUsd": 0.000591695,
+        "estimatedUsdLowerBound": 0.000591695
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 3,
+        "stepsToCorrectAnswer": 3,
+        "status": "completed",
+        "estimatedUsd": 0.00060705,
+        "estimatedUsdLowerBound": 0.00060705
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 3,
+        "stepsToCorrectAnswer": 3,
+        "status": "completed",
+        "estimatedUsd": 0.000595875,
+        "estimatedUsdLowerBound": 0.000595875
+      }
+    },
+    "366": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.19921344999999996,
+        "estimatedUsdLowerBound": 0.19921344999999996
+      },
+      "v10C": {
+        "correct": false,
+        "steps": 44,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.03415468999999999,
+        "estimatedUsdLowerBound": 0.03415468999999999
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 45,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.03331110999999999,
+        "estimatedUsdLowerBound": 0.03331110999999999
+      }
+    },
+    "809": {
+      "officialA": {
+        "correct": true,
+        "steps": 22,
+        "stepsToCorrectAnswer": 22,
+        "status": "completed",
+        "estimatedUsd": 0.024435594999999997,
+        "estimatedUsdLowerBound": 0.024435594999999997
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 11,
+        "stepsToCorrectAnswer": 11,
+        "status": "completed",
+        "estimatedUsd": 0.007824895,
+        "estimatedUsdLowerBound": 0.007824895
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 37,
+        "stepsToCorrectAnswer": 37,
+        "status": "completed",
+        "estimatedUsd": 0.024561094999999998,
+        "estimatedUsdLowerBound": 0.024561094999999998
+      }
+    },
+    "432": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.18883369999999997,
+        "estimatedUsdLowerBound": 0.18883369999999997
+      },
+      "v10C": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.100782055,
+        "estimatedUsdLowerBound": 0.100782055
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 75,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.06819146499999998,
+        "estimatedUsdLowerBound": 0.06819146499999998
+      }
+    },
+    "68": {
+      "officialA": {
+        "correct": true,
+        "steps": 6,
+        "stepsToCorrectAnswer": 6,
+        "status": "completed",
+        "estimatedUsd": 0.0037417600000000002,
+        "estimatedUsdLowerBound": 0.0037417600000000002
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 6,
+        "stepsToCorrectAnswer": 6,
+        "status": "completed",
+        "estimatedUsd": 0.0028661900000000002,
+        "estimatedUsdLowerBound": 0.0028661900000000002
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 7,
+        "stepsToCorrectAnswer": 7,
+        "status": "completed",
+        "estimatedUsd": 0.0021870500000000003,
+        "estimatedUsdLowerBound": 0.0021870500000000003
+      }
+    },
+    "905": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.2211462,
+        "estimatedUsdLowerBound": 0.2211462
+      },
+      "v10C": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.06949383999999999,
+        "estimatedUsdLowerBound": 0.06949383999999999
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 32,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.031041010000000008,
+        "estimatedUsdLowerBound": 0.031041010000000008
+      }
+    },
+    "912": {
+      "officialA": {
+        "correct": true,
+        "steps": 4,
+        "stepsToCorrectAnswer": 4,
+        "status": "completed",
+        "estimatedUsd": 0.0021853750000000003,
+        "estimatedUsdLowerBound": 0.0021853750000000003
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 4,
+        "stepsToCorrectAnswer": 4,
+        "status": "completed",
+        "estimatedUsd": 0.002215395,
+        "estimatedUsdLowerBound": 0.002215395
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 4,
+        "stepsToCorrectAnswer": 4,
+        "status": "completed",
+        "estimatedUsd": 0.00223309,
+        "estimatedUsdLowerBound": 0.00223309
+      }
+    },
+    "838": {
+      "officialA": {
+        "correct": true,
+        "steps": 19,
+        "stepsToCorrectAnswer": 19,
+        "status": "completed",
+        "estimatedUsd": 0.009758150000000002,
+        "estimatedUsdLowerBound": 0.009758150000000002
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 6,
+        "stepsToCorrectAnswer": 6,
+        "status": "completed",
+        "estimatedUsd": 0.00230343,
+        "estimatedUsdLowerBound": 0.00230343
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 9,
+        "stepsToCorrectAnswer": 9,
+        "status": "completed",
+        "estimatedUsd": 0.0031356099999999996,
+        "estimatedUsdLowerBound": 0.0031356099999999996
+      }
+    },
+    "582": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.19619308000000002,
+        "estimatedUsdLowerBound": 0.19619308000000002
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 9,
+        "stepsToCorrectAnswer": 9,
+        "status": "completed",
+        "estimatedUsd": 0.0053488,
+        "estimatedUsdLowerBound": 0.0053488
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 8,
+        "stepsToCorrectAnswer": 8,
+        "status": "completed",
+        "estimatedUsd": 0.00570499,
+        "estimatedUsdLowerBound": 0.00570499
+      }
+    },
+    "630": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.20233563999999998,
+        "estimatedUsdLowerBound": 0.20233563999999998
+      },
+      "v10C": {
+        "correct": false,
+        "steps": 53,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.03949049,
+        "estimatedUsdLowerBound": 0.03949049
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 69,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.04729975,
+        "estimatedUsdLowerBound": 0.04729975
+      }
+    },
+    "796": {
+      "officialA": {
+        "correct": false,
+        "steps": 81,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.133789175,
+        "estimatedUsdLowerBound": 0.133789175
+      },
+      "v10C": {
+        "correct": false,
+        "steps": 51,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.04314649,
+        "estimatedUsdLowerBound": 0.04314649
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.09531175000000001,
+        "estimatedUsdLowerBound": 0.09531175000000001
+      }
+    },
+    "497": {
+      "officialA": {
+        "correct": false,
+        "steps": 100,
+        "stepsToCorrectAnswer": null,
+        "status": "budget_exhausted",
+        "estimatedUsd": 0.167541275,
+        "estimatedUsdLowerBound": 0.167541275
+      },
+      "v10C": {
+        "correct": false,
+        "steps": 73,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.05124119500000001,
+        "estimatedUsdLowerBound": 0.05124119500000001
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 94,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.06432722,
+        "estimatedUsdLowerBound": 0.06432722
+      }
+    },
+    "484": {
+      "officialA": {
+        "correct": true,
+        "steps": 19,
+        "stepsToCorrectAnswer": 19,
+        "status": "completed",
+        "estimatedUsd": 0.017006225,
+        "estimatedUsdLowerBound": 0.017006225
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 7,
+        "stepsToCorrectAnswer": 7,
+        "status": "completed",
+        "estimatedUsd": 0.003982745,
+        "estimatedUsdLowerBound": 0.003982745
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 20,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.01498763,
+        "estimatedUsdLowerBound": 0.01498763
+      }
+    },
+    "92": {
+      "officialA": {
+        "correct": true,
+        "steps": 38,
+        "stepsToCorrectAnswer": 38,
+        "status": "completed",
+        "estimatedUsd": 0.04180369,
+        "estimatedUsdLowerBound": 0.04180369
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 56,
+        "stepsToCorrectAnswer": 56,
+        "status": "completed",
+        "estimatedUsd": 0.030749404999999994,
+        "estimatedUsdLowerBound": 0.030749404999999994
+      },
+      "v11C": {
+        "correct": false,
+        "steps": 92,
+        "stepsToCorrectAnswer": null,
+        "status": "completed",
+        "estimatedUsd": 0.04459885500000001,
+        "estimatedUsdLowerBound": 0.04459885500000001
+      }
+    },
+    "192": {
+      "officialA": {
+        "correct": true,
+        "steps": 7,
+        "stepsToCorrectAnswer": 7,
+        "status": "completed",
+        "estimatedUsd": 0.007721609999999999,
+        "estimatedUsdLowerBound": 0.007721609999999999
+      },
+      "v10C": {
+        "correct": true,
+        "steps": 58,
+        "stepsToCorrectAnswer": 58,
+        "status": "completed",
+        "estimatedUsd": 0.04587773499999999,
+        "estimatedUsdLowerBound": 0.04587773499999999
+      },
+      "v11C": {
+        "correct": true,
+        "steps": 14,
+        "stepsToCorrectAnswer": 14,
+        "status": "completed",
+        "estimatedUsd": 0.0068452999999999995,
+        "estimatedUsdLowerBound": 0.0068452999999999995
+      }
+    }
+  }
+}
