@@ -1,0 +1,206 @@
+{
+  "sourceDirectory": "../../iteration-v9/development",
+  "sourceManifestSha256": "84d2f544a10407cd895b4cf1a35907804cb79ba0e9ba65f0ebe520e6538b7cd5",
+  "sourceQuestionsSha256": "59fa4d69a492982c527d4c864b3a226fad9b9b94dbc4cc38279cbb6a1e06edbe",
+  "targetQuestionsSha256": "fa4e970186c65fc2a20f4de7445f34f9d65f3f82df1ce46ac41577ef5e1cc78b",
+  "runtime": {
+    "executable": "/Applications/ChatGPT.app/Contents/Resources/node",
+    "version": "v24.22.3"
+  },
+  "retrieverProbe": {
+    "path": "../../provenance/retriever-probe.json",
+    "sha256": "d64f1b4235c17eb7ab5a9cfe89e0a4fae45f7327d095decb66aaf69eb9e935ad"
+  },
+  "sourceDifferences": {
+    "src/checker.js": {
+      "v9Sha256": "fb3e49ba31da958ed8744524f7a7e46ea228ecaabaa24caa5943dbe8e378661d",
+      "v10Sha256": "27c1bb0ae8ed1dcf82c6f7c74129b6dd582fe58852f39ba73be25d6d13599a08",
+      "scope": "Answer-audit prompt used only by C"
+    },
+    "src/runner.js": {
+      "v9Sha256": "a5f2a2dd30216f4c284a9272ed2adad6b4ea5e66e386c892b4ee5827780d8c81",
+      "v10Sha256": "2a5ef83b5332624697a5e3bad016660ede1e708f558b3b63fe8d9beaa04c2ce2",
+      "scope": "Unresolved-draft prompt in mode C callback"
+    },
+    "evaluation/run-pairs.mjs": {
+      "v9Sha256": "b8ad769de2a2857b4afa19d6ad0f7767dbc54e2c143f985fbf2d17c157b5f6b8",
+      "v10Sha256": "da7de6911134af004f661a39293b138f4d5396cbf1058626d9c969009af13b41",
+      "scope": "Development-only protocol cohort validation and selection"
+    }
+  },
+  "verified": [
+    "Pinned upstream, local retrieval settings, agent model and endpoint, system prompt, step and time budgets, pricing, and remaining frozen source hashes match.",
+    "Reused questions match verbatim and exclude v9 confirmation IDs. Inputs contain only question IDs and question text.",
+    "Trial metadata, model usage, tool counts, retrieved document IDs, and status agree with the traces. Published v9 artifacts match original attempt inodes. The imported hard links contain only the 12 A trials."
+  ],
+  "trials": [
+    {
+      "trialId": "809-A-1",
+      "status": "completed",
+      "steps": 22,
+      "v9AttemptDirectory": "attempts/809-A-1/attempt-my3OEi",
+      "result": {
+        "path": "repeat-1/A/809.json",
+        "sha256": "1ef22eba77c0cac9d36f768d098a6b55011cf88934afe4d00dec0d4eab10bada"
+      },
+      "trace": {
+        "path": "traces/809-A-1.jsonl",
+        "sha256": "fc3cf2514474715f58aad7ff85647348beeb3f23a69ddaf04ab49969473988e7"
+      }
+    },
+    {
+      "trialId": "493-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "v9AttemptDirectory": "attempts/493-A-1/attempt-BvOjg9",
+      "result": {
+        "path": "repeat-1/A/493.json",
+        "sha256": "9ec23a77c8a962758f68eacfd995c472b5523784b9b904be4ad85a9bcec0145a"
+      },
+      "trace": {
+        "path": "traces/493-A-1.jsonl",
+        "sha256": "53f10f65aa422bc379249e4dab08a374410791cbca25276fa3178ad32f8fd28a"
+      }
+    },
+    {
+      "trialId": "283-A-1",
+      "status": "completed",
+      "steps": 15,
+      "v9AttemptDirectory": "attempts/283-A-1/attempt-3nawVP",
+      "result": {
+        "path": "repeat-1/A/283.json",
+        "sha256": "4f5d44674a7222b2cb9a867e0dd7c6f4bca9c99b70c8c1d902162d02d334a9ff"
+      },
+      "trace": {
+        "path": "traces/283-A-1.jsonl",
+        "sha256": "dd2cc585f6d8748a6d4d9750a7af11869c9a90ab988e9c2c5a065591ca27f075"
+      }
+    },
+    {
+      "trialId": "594-A-1",
+      "status": "completed",
+      "steps": 3,
+      "v9AttemptDirectory": "attempts/594-A-1/attempt-3P5YZS",
+      "result": {
+        "path": "repeat-1/A/594.json",
+        "sha256": "efa036f7b2b57e03c96f2a1220cd1929246c0191d3915f5d19b3ceef0ffb58c9"
+      },
+      "trace": {
+        "path": "traces/594-A-1.jsonl",
+        "sha256": "37fbcc6ca8bb3ed2636161b09f1236c8c4e98a1539cd8fc6659912adec48a494"
+      }
+    },
+    {
+      "trialId": "1208-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "v9AttemptDirectory": "attempts/1208-A-1/attempt-C5mV98",
+      "result": {
+        "path": "repeat-1/A/1208.json",
+        "sha256": "7fd8916831ada4013829d0b10e2e8ab0ea727ae8417eda1d874da38c49e33ad3"
+      },
+      "trace": {
+        "path": "traces/1208-A-1.jsonl",
+        "sha256": "1d51a6bbd2c220e5fca5986a7b80014baf5daeda3e56b9f35ce6e92340831992"
+      }
+    },
+    {
+      "trialId": "684-A-1",
+      "status": "completed",
+      "steps": 3,
+      "v9AttemptDirectory": "attempts/684-A-1/attempt-cM2OLO",
+      "result": {
+        "path": "repeat-1/A/684.json",
+        "sha256": "2ef5ac3aa5d1159f37c18aac0a955b4af4e29bcff40cad537ad2b7745c0b1d79"
+      },
+      "trace": {
+        "path": "traces/684-A-1.jsonl",
+        "sha256": "ae2104e7c3199e12946724ebfba1db6e8a848bb36adcf387869ca8129ed8bccc"
+      }
+    },
+    {
+      "trialId": "689-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "v9AttemptDirectory": "attempts/689-A-1/attempt-ER3fEO",
+      "result": {
+        "path": "repeat-1/A/689.json",
+        "sha256": "a2195e2834058d4568fd76a4c85760f62435860297c233974f380ad2f1953a55"
+      },
+      "trace": {
+        "path": "traces/689-A-1.jsonl",
+        "sha256": "44e993844ef926e24ce8193189beacaa7b7f986ea7aca44da22792979ea2e96f"
+      }
+    },
+    {
+      "trialId": "761-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "v9AttemptDirectory": "attempts/761-A-1/attempt-b4o6aw",
+      "result": {
+        "path": "repeat-1/A/761.json",
+        "sha256": "41eca9b7d2371b46439b7409c1603b7967d0c449e3a324e4167e0b6827b359f0"
+      },
+      "trace": {
+        "path": "traces/761-A-1.jsonl",
+        "sha256": "04fda074af7306290ad6319ff3eb7b9302d611d0f5a07ef721aaa31050879616"
+      }
+    },
+    {
+      "trialId": "177-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "v9AttemptDirectory": "attempts/177-A-1/attempt-UFIiBv",
+      "result": {
+        "path": "repeat-1/A/177.json",
+        "sha256": "29db996e77c0429a92a971874cad00b65b0aaceca703e1757badf98e173496c5"
+      },
+      "trace": {
+        "path": "traces/177-A-1.jsonl",
+        "sha256": "9fdff971c1295d533cff5044ed711d8a57bba96bc836996d40e88fb2e1a7c03b"
+      }
+    },
+    {
+      "trialId": "1127-A-1",
+      "status": "completed",
+      "steps": 5,
+      "v9AttemptDirectory": "attempts/1127-A-1/attempt-5QG7Br",
+      "result": {
+        "path": "repeat-1/A/1127.json",
+        "sha256": "971b7950930cbb462adb958489e897cbf911b44943517b403d9bcaca91975c03"
+      },
+      "trace": {
+        "path": "traces/1127-A-1.jsonl",
+        "sha256": "1664e97101478458822915aae5bf2e2e2c5178a42d0b6ac74257180d4cc03856"
+      }
+    },
+    {
+      "trialId": "366-A-1",
+      "status": "budget_exhausted",
+      "steps": 100,
+      "v9AttemptDirectory": "attempts/366-A-1/attempt-EIMoBb",
+      "result": {
+        "path": "repeat-1/A/366.json",
+        "sha256": "bff9800dfd84aecb090f3861143829c17ed0311d7e1ce45cefb69d41010aae2e"
+      },
+      "trace": {
+        "path": "traces/366-A-1.jsonl",
+        "sha256": "49437ee08901651379c5153eaf4bef6cda248da4bc65c7c6e514ecbb9b4cbaeb"
+      }
+    },
+    {
+      "trialId": "171-A-1",
+      "status": "completed",
+      "steps": 14,
+      "v9AttemptDirectory": "attempts/171-A-1/attempt-R7510W",
+      "result": {
+        "path": "repeat-1/A/171.json",
+        "sha256": "d620821bd73356f285e1651cfaf7b133645476313be5caa3430d5e9ddf625af7"
+      },
+      "trace": {
+        "path": "traces/171-A-1.jsonl",
+        "sha256": "0096d8f683dad413ff9c4d136147c924582744b3dcc0f88b3562ed7c8ea80b7c"
+      }
+    }
+  ]
+}

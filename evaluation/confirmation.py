@@ -118,12 +118,16 @@ def freeze(root, output, development_count, confirmation_count, seed):
     })
 
 
-def load_protocol(path):
+def load_protocol(path, cohort=None):
     plan = blind_judge.read_json(path)
     if plan["version"] != 1 or plan["groups"] != list(CONDITIONS) or plan["criteria"] != CRITERIA:
         raise ValueError("Incompatible frozen protocol.")
-    blocks = [plan["cohorts"][name] for name in COHORTS]
-    ids = blocks[0] + blocks[1]
+    development_only = plan.get("developmentOnly") is True
+    if development_only and ("confirmation" in plan["cohorts"] or cohort == "confirmation"):
+        raise ValueError("A development-only protocol cannot include or run confirmation questions.")
+    cohorts = ("development",) if development_only else COHORTS
+    blocks = [plan["cohorts"][name] for name in cohorts]
+    ids = [qid for block in blocks for qid in block]
     if (any(len(block) < 2 for block in blocks) or
             any(not re.fullmatch(r"[0-9]+", qid) for qid in ids) or
             len(set(ids)) != len(ids) or set(ids).intersection(plan["excludedQuestionIds"])):
@@ -291,7 +295,7 @@ def main():
             freeze(args.benchmark, args.output, args.development_count, args.confirmation_count, args.seed)
             print(f"Froze {args.development_count} development and {args.confirmation_count} confirmation IDs.")
             return
-        plan = load_protocol(args.protocol)
+        plan = load_protocol(args.protocol, args.cohort)
         if args.action in ("questions", "answers"):
             prepare_input(args.benchmark, args.output, args.protocol, plan, args.cohort, getattr(args, "runs", None))
         elif args.action == "blind":

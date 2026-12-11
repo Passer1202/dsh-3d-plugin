@@ -39,14 +39,17 @@ async function fetchBatch(url, options) {
 }
 
 function selectedIds(protocol, cohort, split, config) {
-  if (!COHORTS.includes(cohort) || protocol.version !== 1 || JSON.stringify(protocol.groups) !== '["A","C"]'
+  const developmentOnly = protocol.developmentOnly === true;
+  const cohorts = developmentOnly ? ['development'] : COHORTS;
+  if (!cohorts.includes(cohort) || (developmentOnly && Object.hasOwn(protocol.cohorts ?? {}, 'confirmation'))
+      || protocol.version !== 1 || JSON.stringify(protocol.groups) !== '["A","C"]'
       || protocol.datasetRevision !== config.upstream.datasetRevision || protocol.model !== config.agent.model
       || protocol.indexRevision !== config.upstream.indexRevision || protocol.sourceGitBlob !== split.source_git_blob
       || protocol.maxSteps !== config.agent.maxSteps || protocol.timeoutMs !== config.timeoutMs
       || !Array.isArray(protocol.excludedQuestionIds)) {
     throw new Error('The cohort or protocol does not match the frozen A/C configuration');
   }
-  const all = COHORTS.flatMap(name => {
+  const all = cohorts.flatMap(name => {
     const ids = protocol.cohorts?.[name];
     if (!Array.isArray(ids) || !ids.length || ids.some(id => typeof id !== 'string' || !/^\d+$/u.test(id))) {
       throw new Error(`Invalid ${name} question IDs`);

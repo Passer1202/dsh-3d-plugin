@@ -242,7 +242,7 @@ export async function runHarnessTask({
       latestDecision = Math.min(latestDecision, steps + REVIEW_DECISIONS);
       answer = '';
       agent.steer(createUserMessage({
-        content: [{ type: 'text', text: `Review the unresolved draft. You have at most ${latestDecision - steps} more decisions.${correction ? ` ${correction}` : ''} Separate the exact requested answer from the supporting clues. If the documents verify a leading candidate and one secondary clue is inconsistent, state the best-supported candidate with that qualification. If the current candidate lacks evidence for the requested fact, put that candidate aside and search the original relationship using a different identity or source. Use targeted tools where they can settle that distinction, then give a concise answer with citations.` }],
+        content: [{ type: 'text', text: `Review the unresolved draft. You have at most ${latestDecision - steps} more decisions.${correction ? ` ${correction}` : ''} Separate the exact requested answer from the supporting clues. If the documents verify a leading candidate and one secondary clue is inconsistent, state the best-supported candidate with that qualification. If the evidence rules out the current identity, set it aside. If the identity is unresolved, search the original relationship using a different identity or source. If the evidence verifies the identity but leaves the requested fact unresolved, keep that identity and look for the exact fact in the relevant source or period. Use targeted tools where they can settle that distinction, then give a concise answer with citations.` }],
         source: { kind: 'retrieval-draft', form: 'notice', summary: 'Review unresolved draft' },
       }));
     });

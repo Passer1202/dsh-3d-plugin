@@ -1,6 +1,9 @@
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import unittest
 
-from confirmation import accuracy_power, assess, exact_mcnemar
+from confirmation import CRITERIA, accuracy_power, assess, exact_mcnemar, load_protocol
 
 
 class ConfirmationTest(unittest.TestCase):
@@ -56,3 +59,19 @@ class ConfirmationTest(unittest.TestCase):
         self.assertEqual(exact_mcnemar(1, 0), 1)
         self.assertEqual(exact_mcnemar(6, 0), 0.03125)
         self.assertAlmostEqual(accuracy_power(80, 0.30, 0.15), 0.6341671214)
+
+    def test_development_only_protocol_cannot_be_used_for_confirmation(self):
+        plan = {
+            "version": 1, "developmentOnly": True, "groups": ["A", "C"], "criteria": CRITERIA,
+            "cohorts": {"development": self.ids}, "excludedQuestionIds": [],
+        }
+        with TemporaryDirectory() as directory:
+            path = Path(directory) / "protocol.json"
+            path.write_text(json.dumps(plan))
+            self.assertEqual(load_protocol(path, "development"), plan)
+            with self.assertRaisesRegex(ValueError, "development-only"):
+                load_protocol(path, "confirmation")
+            plan["cohorts"]["confirmation"] = ["100", "101"]
+            path.write_text(json.dumps(plan))
+            with self.assertRaisesRegex(ValueError, "development-only"):
+                load_protocol(path, "development")
