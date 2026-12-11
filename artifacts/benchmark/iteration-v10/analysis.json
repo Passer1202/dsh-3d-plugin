@@ -1,0 +1,1423 @@
+{
+  "developmentOnly": true,
+  "costBasis": "Estimate using the rates frozen in the run manifest and actual API usage. Invoices and judge usage are separate.",
+  "protocolSha256": "09539cbeb985aa918a62be40401ab72f4e0d3a8057654259a50cc1d36dc87abe",
+  "questionsSha256": "fa4e970186c65fc2a20f4de7445f34f9d65f3f82df1ce46ac41577ef5e1cc78b",
+  "v10RunManifestSha256": "eceebc815303dcff7cb131bd44eecf8a8e99b8e51934509d1b02cbe81df0b5d4",
+  "v10MetricsSha256": "c08c8aada5d9a539dabdf2bd24c139b41435efae474eddd73bbb6b4378b546d8",
+  "v9RunManifestSha256": "84d2f544a10407cd895b4cf1a35907804cb79ba0e9ba65f0ebe520e6538b7cd5",
+  "v9MetricsSha256": "95c884b9e9c2c4a72d708fbddf97c12a560eec1d04b9a2d145c440a1ffa92244",
+  "comparisons": {
+    "v10All": {
+      "baseline": "v10A",
+      "candidate": "v10C",
+      "cohort": "development",
+      "scheduledPairs": 24,
+      "criteria": {
+        "twoSidedAccuracyAlpha": 0.05,
+        "minimumAccuracyGain": 0.1,
+        "costBootstrapConfidence": 0.95,
+        "minimumRelativeCostSaving": 0.1,
+        "bootstrapDraws": 20000,
+        "bootstrapSeed": 124003
+      },
+      "accuracy": {
+        "pairedQuestions": 24,
+        "unresolvedQuestionIds": [],
+        "baselineCorrect": 12,
+        "candidateCorrect": 15,
+        "winQuestionIds": [
+          "493",
+          "1208",
+          "582"
+        ],
+        "lossQuestionIds": [],
+        "absoluteGain": 0.125,
+        "exactMcNemarTwoSidedP": 0.25,
+        "correctAnswerSteps": {
+          "v10A": {
+            "1127": 5,
+            "283": 15,
+            "684": 3,
+            "171": 14,
+            "594": 3,
+            "809": 22,
+            "68": 6,
+            "912": 4,
+            "838": 19,
+            "484": 19,
+            "92": 38,
+            "192": 7
+          },
+          "v10C": {
+            "1127": 5,
+            "283": 6,
+            "684": 3,
+            "493": 62,
+            "171": 18,
+            "1208": 79,
+            "594": 3,
+            "809": 11,
+            "68": 6,
+            "912": 4,
+            "838": 6,
+            "582": 9,
+            "484": 7,
+            "92": 56,
+            "192": 58
+          }
+        }
+      },
+      "cost": {
+        "pairedQuestions": 24,
+        "missingCostQuestionIds": [],
+        "baselineMeanUsd": 0.10701047729166667,
+        "candidateMeanUsd": 0.032287563958333335,
+        "observedUsdLowerBoundByCondition": {
+          "v10A": 2.5682514549999995,
+          "v10C": 0.7749015350000001
+        },
+        "relativeSaving": 0.6982766101460264,
+        "candidateMinusBaselineUsdInterval95": [
+          -0.11074050520833334,
+          -0.04256111625
+        ],
+        "candidateMinusBaselineMeanUsd": -0.07472291333333334
+      },
+      "questions": {
+        "1127": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 5,
+              "estimatedUsd": 0.004920229999999999,
+              "estimatedUsdLowerBound": 0.004920229999999999
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 5,
+              "estimatedUsd": 0.005459825,
+              "estimatedUsdLowerBound": 0.005459825
+            }
+          },
+          "candidateMinusBaselineUsd": 0.0005395950000000004
+        },
+        "761": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.17013177999999998,
+              "estimatedUsdLowerBound": 0.17013177999999998
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.05137703999999999,
+              "estimatedUsdLowerBound": 0.05137703999999999
+            }
+          },
+          "candidateMinusBaselineUsd": -0.11875474
+        },
+        "177": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.17581962000000004,
+              "estimatedUsdLowerBound": 0.17581962000000004
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.07820352,
+              "estimatedUsdLowerBound": 0.07820352
+            }
+          },
+          "candidateMinusBaselineUsd": -0.09761610000000004
+        },
+        "283": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 15,
+              "estimatedUsd": 0.020349084999999996,
+              "estimatedUsdLowerBound": 0.020349084999999996
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 6,
+              "estimatedUsd": 0.006221145000000001,
+              "estimatedUsdLowerBound": 0.006221145000000001
+            }
+          },
+          "candidateMinusBaselineUsd": -0.014127939999999995
+        },
+        "689": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.182235805,
+              "estimatedUsdLowerBound": 0.182235805
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.0676796,
+              "estimatedUsdLowerBound": 0.0676796
+            }
+          },
+          "candidateMinusBaselineUsd": -0.114556205
+        },
+        "684": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.003770155,
+              "estimatedUsdLowerBound": 0.003770155
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.0023621149999999997,
+              "estimatedUsdLowerBound": 0.0023621149999999997
+            }
+          },
+          "candidateMinusBaselineUsd": -0.0014080400000000002
+        },
+        "493": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.367438235,
+              "estimatedUsdLowerBound": 0.367438235
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 62,
+              "estimatedUsd": 0.04734713,
+              "estimatedUsdLowerBound": 0.04734713
+            }
+          },
+          "candidateMinusBaselineUsd": -0.320091105
+        },
+        "171": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 14,
+              "estimatedUsd": 0.012136395,
+              "estimatedUsdLowerBound": 0.012136395
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 18,
+              "estimatedUsd": 0.010627255,
+              "estimatedUsdLowerBound": 0.010627255
+            }
+          },
+          "candidateMinusBaselineUsd": -0.001509139999999999
+        },
+        "1208": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.21515353,
+              "estimatedUsdLowerBound": 0.21515353
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 79,
+              "estimatedUsd": 0.06553950000000001,
+              "estimatedUsdLowerBound": 0.06553950000000001
+            }
+          },
+          "candidateMinusBaselineUsd": -0.14961403
+        },
+        "594": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.000591695,
+              "estimatedUsdLowerBound": 0.000591695
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.00060705,
+              "estimatedUsdLowerBound": 0.00060705
+            }
+          },
+          "candidateMinusBaselineUsd": 1.535499999999999e-05
+        },
+        "366": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.19921344999999996,
+              "estimatedUsdLowerBound": 0.19921344999999996
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.03415468999999999,
+              "estimatedUsdLowerBound": 0.03415468999999999
+            }
+          },
+          "candidateMinusBaselineUsd": -0.16505875999999997
+        },
+        "809": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 22,
+              "estimatedUsd": 0.024435594999999997,
+              "estimatedUsdLowerBound": 0.024435594999999997
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 11,
+              "estimatedUsd": 0.007824895,
+              "estimatedUsdLowerBound": 0.007824895
+            }
+          },
+          "candidateMinusBaselineUsd": -0.0166107
+        },
+        "432": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.18883369999999997,
+              "estimatedUsdLowerBound": 0.18883369999999997
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.100782055,
+              "estimatedUsdLowerBound": 0.100782055
+            }
+          },
+          "candidateMinusBaselineUsd": -0.08805164499999997
+        },
+        "68": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 6,
+              "estimatedUsd": 0.0037417600000000002,
+              "estimatedUsdLowerBound": 0.0037417600000000002
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 6,
+              "estimatedUsd": 0.0028661900000000002,
+              "estimatedUsdLowerBound": 0.0028661900000000002
+            }
+          },
+          "candidateMinusBaselineUsd": -0.00087557
+        },
+        "905": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.2211462,
+              "estimatedUsdLowerBound": 0.2211462
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.06949383999999999,
+              "estimatedUsdLowerBound": 0.06949383999999999
+            }
+          },
+          "candidateMinusBaselineUsd": -0.15165235999999999
+        },
+        "912": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 4,
+              "estimatedUsd": 0.0021853750000000003,
+              "estimatedUsdLowerBound": 0.0021853750000000003
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 4,
+              "estimatedUsd": 0.002215395,
+              "estimatedUsdLowerBound": 0.002215395
+            }
+          },
+          "candidateMinusBaselineUsd": 3.001999999999996e-05
+        },
+        "838": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 19,
+              "estimatedUsd": 0.009758150000000002,
+              "estimatedUsdLowerBound": 0.009758150000000002
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 6,
+              "estimatedUsd": 0.00230343,
+              "estimatedUsdLowerBound": 0.00230343
+            }
+          },
+          "candidateMinusBaselineUsd": -0.0074547200000000015
+        },
+        "582": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.19619308000000002,
+              "estimatedUsdLowerBound": 0.19619308000000002
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 9,
+              "estimatedUsd": 0.0053488,
+              "estimatedUsdLowerBound": 0.0053488
+            }
+          },
+          "candidateMinusBaselineUsd": -0.19084428000000003
+        },
+        "630": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.20233563999999998,
+              "estimatedUsdLowerBound": 0.20233563999999998
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.03949049,
+              "estimatedUsdLowerBound": 0.03949049
+            }
+          },
+          "candidateMinusBaselineUsd": -0.16284515
+        },
+        "796": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.133789175,
+              "estimatedUsdLowerBound": 0.133789175
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.04314649,
+              "estimatedUsdLowerBound": 0.04314649
+            }
+          },
+          "candidateMinusBaselineUsd": -0.090642685
+        },
+        "497": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.167541275,
+              "estimatedUsdLowerBound": 0.167541275
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.05124119500000001,
+              "estimatedUsdLowerBound": 0.05124119500000001
+            }
+          },
+          "candidateMinusBaselineUsd": -0.11630007999999997
+        },
+        "484": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 19,
+              "estimatedUsd": 0.017006225,
+              "estimatedUsdLowerBound": 0.017006225
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 7,
+              "estimatedUsd": 0.003982745,
+              "estimatedUsdLowerBound": 0.003982745
+            }
+          },
+          "candidateMinusBaselineUsd": -0.01302348
+        },
+        "92": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 38,
+              "estimatedUsd": 0.04180369,
+              "estimatedUsdLowerBound": 0.04180369
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 56,
+              "estimatedUsd": 0.030749404999999994,
+              "estimatedUsdLowerBound": 0.030749404999999994
+            }
+          },
+          "candidateMinusBaselineUsd": -0.011054285000000004
+        },
+        "192": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 7,
+              "estimatedUsd": 0.007721609999999999,
+              "estimatedUsdLowerBound": 0.007721609999999999
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 58,
+              "estimatedUsd": 0.04587773499999999,
+              "estimatedUsdLowerBound": 0.04587773499999999
+            }
+          },
+          "candidateMinusBaselineUsd": 0.03815612499999999
+        }
+      }
+    },
+    "v10Reused": {
+      "baseline": "v10A",
+      "candidate": "v10C",
+      "cohort": "development",
+      "scheduledPairs": 12,
+      "criteria": {
+        "twoSidedAccuracyAlpha": 0.05,
+        "minimumAccuracyGain": 0.1,
+        "costBootstrapConfidence": 0.95,
+        "minimumRelativeCostSaving": 0.1,
+        "bootstrapDraws": 20000,
+        "bootstrapSeed": 124003
+      },
+      "accuracy": {
+        "pairedQuestions": 12,
+        "unresolvedQuestionIds": [],
+        "baselineCorrect": 6,
+        "candidateCorrect": 8,
+        "winQuestionIds": [
+          "493",
+          "1208"
+        ],
+        "lossQuestionIds": [],
+        "absoluteGain": 0.16666666666666666,
+        "exactMcNemarTwoSidedP": 0.5,
+        "correctAnswerSteps": {
+          "v10A": {
+            "1127": 5,
+            "283": 15,
+            "684": 3,
+            "171": 14,
+            "594": 3,
+            "809": 22
+          },
+          "v10C": {
+            "1127": 5,
+            "283": 6,
+            "684": 3,
+            "493": 62,
+            "171": 18,
+            "1208": 79,
+            "594": 3,
+            "809": 11
+          }
+        }
+      },
+      "cost": {
+        "pairedQuestions": 12,
+        "missingCostQuestionIds": [],
+        "baselineMeanUsd": 0.11468296458333332,
+        "candidateMeanUsd": 0.03145031375,
+        "observedUsdLowerBoundByCondition": {
+          "v10A": 1.376195575,
+          "v10C": 0.377403765
+        },
+        "relativeSaving": 0.7257629861220851,
+        "candidateMinusBaselineUsdInterval95": [
+          -0.14055138916666668,
+          -0.03450775375
+        ],
+        "candidateMinusBaselineMeanUsd": -0.08323265083333332
+      },
+      "questions": {
+        "1127": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 5,
+              "estimatedUsd": 0.004920229999999999,
+              "estimatedUsdLowerBound": 0.004920229999999999
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 5,
+              "estimatedUsd": 0.005459825,
+              "estimatedUsdLowerBound": 0.005459825
+            }
+          },
+          "candidateMinusBaselineUsd": 0.0005395950000000004
+        },
+        "761": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.17013177999999998,
+              "estimatedUsdLowerBound": 0.17013177999999998
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.05137703999999999,
+              "estimatedUsdLowerBound": 0.05137703999999999
+            }
+          },
+          "candidateMinusBaselineUsd": -0.11875474
+        },
+        "177": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.17581962000000004,
+              "estimatedUsdLowerBound": 0.17581962000000004
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.07820352,
+              "estimatedUsdLowerBound": 0.07820352
+            }
+          },
+          "candidateMinusBaselineUsd": -0.09761610000000004
+        },
+        "283": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 15,
+              "estimatedUsd": 0.020349084999999996,
+              "estimatedUsdLowerBound": 0.020349084999999996
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 6,
+              "estimatedUsd": 0.006221145000000001,
+              "estimatedUsdLowerBound": 0.006221145000000001
+            }
+          },
+          "candidateMinusBaselineUsd": -0.014127939999999995
+        },
+        "689": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.182235805,
+              "estimatedUsdLowerBound": 0.182235805
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.0676796,
+              "estimatedUsdLowerBound": 0.0676796
+            }
+          },
+          "candidateMinusBaselineUsd": -0.114556205
+        },
+        "684": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.003770155,
+              "estimatedUsdLowerBound": 0.003770155
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.0023621149999999997,
+              "estimatedUsdLowerBound": 0.0023621149999999997
+            }
+          },
+          "candidateMinusBaselineUsd": -0.0014080400000000002
+        },
+        "493": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.367438235,
+              "estimatedUsdLowerBound": 0.367438235
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 62,
+              "estimatedUsd": 0.04734713,
+              "estimatedUsdLowerBound": 0.04734713
+            }
+          },
+          "candidateMinusBaselineUsd": -0.320091105
+        },
+        "171": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 14,
+              "estimatedUsd": 0.012136395,
+              "estimatedUsdLowerBound": 0.012136395
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 18,
+              "estimatedUsd": 0.010627255,
+              "estimatedUsdLowerBound": 0.010627255
+            }
+          },
+          "candidateMinusBaselineUsd": -0.001509139999999999
+        },
+        "1208": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.21515353,
+              "estimatedUsdLowerBound": 0.21515353
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 79,
+              "estimatedUsd": 0.06553950000000001,
+              "estimatedUsdLowerBound": 0.06553950000000001
+            }
+          },
+          "candidateMinusBaselineUsd": -0.14961403
+        },
+        "594": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.000591695,
+              "estimatedUsdLowerBound": 0.000591695
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.00060705,
+              "estimatedUsdLowerBound": 0.00060705
+            }
+          },
+          "candidateMinusBaselineUsd": 1.535499999999999e-05
+        },
+        "366": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.19921344999999996,
+              "estimatedUsdLowerBound": 0.19921344999999996
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.03415468999999999,
+              "estimatedUsdLowerBound": 0.03415468999999999
+            }
+          },
+          "candidateMinusBaselineUsd": -0.16505875999999997
+        },
+        "809": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 22,
+              "estimatedUsd": 0.024435594999999997,
+              "estimatedUsdLowerBound": 0.024435594999999997
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 11,
+              "estimatedUsd": 0.007824895,
+              "estimatedUsdLowerBound": 0.007824895
+            }
+          },
+          "candidateMinusBaselineUsd": -0.0166107
+        }
+      }
+    },
+    "v10New": {
+      "baseline": "v10A",
+      "candidate": "v10C",
+      "cohort": "development",
+      "scheduledPairs": 12,
+      "criteria": {
+        "twoSidedAccuracyAlpha": 0.05,
+        "minimumAccuracyGain": 0.1,
+        "costBootstrapConfidence": 0.95,
+        "minimumRelativeCostSaving": 0.1,
+        "bootstrapDraws": 20000,
+        "bootstrapSeed": 124003
+      },
+      "accuracy": {
+        "pairedQuestions": 12,
+        "unresolvedQuestionIds": [],
+        "baselineCorrect": 6,
+        "candidateCorrect": 7,
+        "winQuestionIds": [
+          "582"
+        ],
+        "lossQuestionIds": [],
+        "absoluteGain": 0.08333333333333333,
+        "exactMcNemarTwoSidedP": 1.0,
+        "correctAnswerSteps": {
+          "v10A": {
+            "68": 6,
+            "912": 4,
+            "838": 19,
+            "484": 19,
+            "92": 38,
+            "192": 7
+          },
+          "v10C": {
+            "68": 6,
+            "912": 4,
+            "838": 6,
+            "582": 9,
+            "484": 7,
+            "92": 56,
+            "192": 58
+          }
+        }
+      },
+      "cost": {
+        "pairedQuestions": 12,
+        "missingCostQuestionIds": [],
+        "baselineMeanUsd": 0.09933798999999999,
+        "candidateMeanUsd": 0.03312481416666666,
+        "observedUsdLowerBoundByCondition": {
+          "v10A": 1.19205588,
+          "v10C": 0.39749777
+        },
+        "relativeSaving": 0.6665443485753368,
+        "candidateMinusBaselineUsdInterval95": [
+          -0.10858681041666667,
+          -0.025942702083333335
+        ],
+        "candidateMinusBaselineMeanUsd": -0.06621317583333333
+      },
+      "questions": {
+        "432": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.18883369999999997,
+              "estimatedUsdLowerBound": 0.18883369999999997
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.100782055,
+              "estimatedUsdLowerBound": 0.100782055
+            }
+          },
+          "candidateMinusBaselineUsd": -0.08805164499999997
+        },
+        "68": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 6,
+              "estimatedUsd": 0.0037417600000000002,
+              "estimatedUsdLowerBound": 0.0037417600000000002
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 6,
+              "estimatedUsd": 0.0028661900000000002,
+              "estimatedUsdLowerBound": 0.0028661900000000002
+            }
+          },
+          "candidateMinusBaselineUsd": -0.00087557
+        },
+        "905": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.2211462,
+              "estimatedUsdLowerBound": 0.2211462
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.06949383999999999,
+              "estimatedUsdLowerBound": 0.06949383999999999
+            }
+          },
+          "candidateMinusBaselineUsd": -0.15165235999999999
+        },
+        "912": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 4,
+              "estimatedUsd": 0.0021853750000000003,
+              "estimatedUsdLowerBound": 0.0021853750000000003
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 4,
+              "estimatedUsd": 0.002215395,
+              "estimatedUsdLowerBound": 0.002215395
+            }
+          },
+          "candidateMinusBaselineUsd": 3.001999999999996e-05
+        },
+        "838": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 19,
+              "estimatedUsd": 0.009758150000000002,
+              "estimatedUsdLowerBound": 0.009758150000000002
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 6,
+              "estimatedUsd": 0.00230343,
+              "estimatedUsdLowerBound": 0.00230343
+            }
+          },
+          "candidateMinusBaselineUsd": -0.0074547200000000015
+        },
+        "582": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.19619308000000002,
+              "estimatedUsdLowerBound": 0.19619308000000002
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 9,
+              "estimatedUsd": 0.0053488,
+              "estimatedUsdLowerBound": 0.0053488
+            }
+          },
+          "candidateMinusBaselineUsd": -0.19084428000000003
+        },
+        "630": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.20233563999999998,
+              "estimatedUsdLowerBound": 0.20233563999999998
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.03949049,
+              "estimatedUsdLowerBound": 0.03949049
+            }
+          },
+          "candidateMinusBaselineUsd": -0.16284515
+        },
+        "796": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.133789175,
+              "estimatedUsdLowerBound": 0.133789175
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.04314649,
+              "estimatedUsdLowerBound": 0.04314649
+            }
+          },
+          "candidateMinusBaselineUsd": -0.090642685
+        },
+        "497": {
+          "trials": {
+            "v10A": {
+              "status": "budget_exhausted",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.167541275,
+              "estimatedUsdLowerBound": 0.167541275
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.05124119500000001,
+              "estimatedUsdLowerBound": 0.05124119500000001
+            }
+          },
+          "candidateMinusBaselineUsd": -0.11630007999999997
+        },
+        "484": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 19,
+              "estimatedUsd": 0.017006225,
+              "estimatedUsdLowerBound": 0.017006225
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 7,
+              "estimatedUsd": 0.003982745,
+              "estimatedUsdLowerBound": 0.003982745
+            }
+          },
+          "candidateMinusBaselineUsd": -0.01302348
+        },
+        "92": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 38,
+              "estimatedUsd": 0.04180369,
+              "estimatedUsdLowerBound": 0.04180369
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 56,
+              "estimatedUsd": 0.030749404999999994,
+              "estimatedUsdLowerBound": 0.030749404999999994
+            }
+          },
+          "candidateMinusBaselineUsd": -0.011054285000000004
+        },
+        "192": {
+          "trials": {
+            "v10A": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 7,
+              "estimatedUsd": 0.007721609999999999,
+              "estimatedUsdLowerBound": 0.007721609999999999
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 58,
+              "estimatedUsd": 0.04587773499999999,
+              "estimatedUsdLowerBound": 0.04587773499999999
+            }
+          },
+          "candidateMinusBaselineUsd": 0.03815612499999999
+        }
+      }
+    },
+    "v9ToV10ReusedCandidate": {
+      "baseline": "v9C",
+      "candidate": "v10C",
+      "cohort": "development",
+      "scheduledPairs": 12,
+      "criteria": {
+        "twoSidedAccuracyAlpha": 0.05,
+        "minimumAccuracyGain": 0.1,
+        "costBootstrapConfidence": 0.95,
+        "minimumRelativeCostSaving": 0.1,
+        "bootstrapDraws": 20000,
+        "bootstrapSeed": 124003
+      },
+      "accuracy": {
+        "pairedQuestions": 12,
+        "unresolvedQuestionIds": [],
+        "baselineCorrect": 8,
+        "candidateCorrect": 8,
+        "winQuestionIds": [],
+        "lossQuestionIds": [],
+        "absoluteGain": 0.0,
+        "exactMcNemarTwoSidedP": 1.0,
+        "correctAnswerSteps": {
+          "v9C": {
+            "1127": 5,
+            "283": 14,
+            "684": 3,
+            "493": 14,
+            "171": 5,
+            "1208": 64,
+            "594": 3,
+            "809": 27
+          },
+          "v10C": {
+            "1127": 5,
+            "283": 6,
+            "684": 3,
+            "493": 62,
+            "171": 18,
+            "1208": 79,
+            "594": 3,
+            "809": 11
+          }
+        }
+      },
+      "cost": {
+        "pairedQuestions": 12,
+        "missingCostQuestionIds": [],
+        "baselineMeanUsd": 0.019671228333333336,
+        "candidateMeanUsd": 0.03145031375,
+        "observedUsdLowerBoundByCondition": {
+          "v9C": 0.23605474,
+          "v10C": 0.377403765
+        },
+        "relativeSaving": -0.5987976560013155,
+        "candidateMinusBaselineUsdInterval95": [
+          0.002816802500000003,
+          0.021263721249999996
+        ],
+        "candidateMinusBaselineMeanUsd": 0.011779085416666665
+      },
+      "questions": {
+        "1127": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 5,
+              "estimatedUsd": 0.00336792,
+              "estimatedUsdLowerBound": 0.00336792
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 5,
+              "estimatedUsd": 0.005459825,
+              "estimatedUsdLowerBound": 0.005459825
+            }
+          },
+          "candidateMinusBaselineUsd": 0.002091905
+        },
+        "761": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.025187735,
+              "estimatedUsdLowerBound": 0.025187735
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.05137703999999999,
+              "estimatedUsdLowerBound": 0.05137703999999999
+            }
+          },
+          "candidateMinusBaselineUsd": 0.026189304999999993
+        },
+        "177": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.033914185,
+              "estimatedUsdLowerBound": 0.033914185
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.07820352,
+              "estimatedUsdLowerBound": 0.07820352
+            }
+          },
+          "candidateMinusBaselineUsd": 0.044289335
+        },
+        "283": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 14,
+              "estimatedUsd": 0.01727848,
+              "estimatedUsdLowerBound": 0.01727848
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 6,
+              "estimatedUsd": 0.006221145000000001,
+              "estimatedUsdLowerBound": 0.006221145000000001
+            }
+          },
+          "candidateMinusBaselineUsd": -0.011057334999999998
+        },
+        "689": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.05193473000000001,
+              "estimatedUsdLowerBound": 0.05193473000000001
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.0676796,
+              "estimatedUsdLowerBound": 0.0676796
+            }
+          },
+          "candidateMinusBaselineUsd": 0.015744869999999994
+        },
+        "684": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.0023241800000000003,
+              "estimatedUsdLowerBound": 0.0023241800000000003
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.0023621149999999997,
+              "estimatedUsdLowerBound": 0.0023621149999999997
+            }
+          },
+          "candidateMinusBaselineUsd": 3.793499999999936e-05
+        },
+        "493": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 14,
+              "estimatedUsd": 0.0128338,
+              "estimatedUsdLowerBound": 0.0128338
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 62,
+              "estimatedUsd": 0.04734713,
+              "estimatedUsdLowerBound": 0.04734713
+            }
+          },
+          "candidateMinusBaselineUsd": 0.03451333
+        },
+        "171": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 5,
+              "estimatedUsd": 0.003953565,
+              "estimatedUsdLowerBound": 0.003953565
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 18,
+              "estimatedUsd": 0.010627255,
+              "estimatedUsdLowerBound": 0.010627255
+            }
+          },
+          "candidateMinusBaselineUsd": 0.00667369
+        },
+        "1208": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 64,
+              "estimatedUsd": 0.049937775,
+              "estimatedUsdLowerBound": 0.049937775
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 79,
+              "estimatedUsd": 0.06553950000000001,
+              "estimatedUsdLowerBound": 0.06553950000000001
+            }
+          },
+          "candidateMinusBaselineUsd": 0.015601725000000018
+        },
+        "594": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.00107943,
+              "estimatedUsdLowerBound": 0.00107943
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 3,
+              "estimatedUsd": 0.00060705,
+              "estimatedUsdLowerBound": 0.00060705
+            }
+          },
+          "candidateMinusBaselineUsd": -0.0004723799999999999
+        },
+        "366": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.01646811,
+              "estimatedUsdLowerBound": 0.01646811
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": false,
+              "correctAnswerRound": null,
+              "estimatedUsd": 0.03415468999999999,
+              "estimatedUsdLowerBound": 0.03415468999999999
+            }
+          },
+          "candidateMinusBaselineUsd": 0.017686579999999986
+        },
+        "809": {
+          "trials": {
+            "v9C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 27,
+              "estimatedUsd": 0.017774829999999995,
+              "estimatedUsdLowerBound": 0.017774829999999995
+            },
+            "v10C": {
+              "status": "completed",
+              "correct": true,
+              "correctAnswerRound": 11,
+              "estimatedUsd": 0.007824895,
+              "estimatedUsdLowerBound": 0.007824895
+            }
+          },
+          "candidateMinusBaselineUsd": -0.009949934999999995
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,473 @@
+{
+  "schemaVersion": 1,
+  "iteration": "v10",
+  "cohort": "development",
+  "currency": "USD",
+  "plan": {
+    "protocol": {
+      "path": "protocol.json",
+      "sha256": "09539cbeb985aa918a62be40401ab72f4e0d3a8057654259a50cc1d36dc87abe"
+    },
+    "plan": {
+      "path": "development-plan.json",
+      "sha256": "75a0a37c08e14d3724eb7c9e036c941e1d47009d9c07f38fe28000c7eaf29b8f"
+    },
+    "manifest": {
+      "path": "development/manifest.json",
+      "sha256": "eceebc815303dcff7cb131bd44eecf8a8e99b8e51934509d1b02cbe81df0b5d4"
+    },
+    "questions": {
+      "path": "development-questions.jsonl",
+      "sha256": "fa4e970186c65fc2a20f4de7445f34f9d65f3f82df1ce46ac41577ef5e1cc78b"
+    },
+    "completionMarker": {
+      "path": "development/complete.json",
+      "sha256": "8f7f8a47e1d8f6b104ff009d725d41f4799889749422cbcf8144110892f82cb0"
+    },
+    "recordedTrials": 48,
+    "groups": [
+      "A",
+      "C"
+    ],
+    "batches": {
+      "reusedQuestions": [
+        "1127",
+        "761",
+        "177",
+        "283",
+        "689",
+        "684",
+        "493",
+        "171",
+        "1208",
+        "594",
+        "366",
+        "809"
+      ],
+      "newQuestions": [
+        "432",
+        "68",
+        "905",
+        "912",
+        "838",
+        "582",
+        "630",
+        "796",
+        "497",
+        "484",
+        "92",
+        "192"
+      ]
+    },
+    "nodeVersion": "v24.22.3",
+    "sourceHashes": {
+      "package-lock.json": "b9dd2625f8541b1ce8f424a73b1b6359dde688e7e10aa16f8a70ed4624198b6f",
+      "evaluation/config.json": "da2697d444e8190b212e979e7b08d56e391d079adec1047cfef03ed9e0fe33ff",
+      "evaluation/split.json": "880a70b4971f1959b89530266e24bf82cf50fe2b0de51682bbbe2bf86553077d",
+      "evaluation/retriever.py": "8b452342b1351a2943552cc0b6102fc73554bb9f5045727e7ee5e3b7f942913b",
+      "evaluation/run.mjs": "871e6123fe2474bafb3b6156522bb863133b7d6fb59305ae114578770a30d359",
+      "evaluation/run-pairs.mjs": "da7de6911134af004f661a39293b138f4d5396cbf1058626d9c969009af13b41",
+      "src/chat-completions.js": "b1cf6c963784f44e6ba94b7fb0284232e0fa6cf927b2214e6f1b678cd199f20d",
+      "src/checker.js": "27c1bb0ae8ed1dcf82c6f7c74129b6dd582fe58852f39ba73be25d6d13599a08",
+      "src/detector.js": "15e4040dd5a938c1f708e9d15048c9134f62a9680f2b3258b4840ccf69c7eeb4",
+      "src/harness.js": "3a5c86d96598141d59ab8eab419a14d1dfcf662dcddfc100af7b28392c890446",
+      "src/openai-request.js": "b93f9f9bec2e11ab115e6e604ad0c3bb69fc5778ca6fa22400ca3c3ea24d6b5d",
+      "src/retrieval-context.js": "4acf882b349dc2e316b2445a14d45da8f88724e27e8ce49ecdd9402a006a4066",
+      "src/route-recovery.js": "9330894678d099800f71250f438b1675791623f2ff42fb7b495ff539706f8f8e",
+      "src/runner.js": "2a5ef83b5332624697a5e3bad016660ede1e708f558b3b63fe8d9beaa04c2ce2",
+      "src/search-tools.js": "9c5de35450b185b1beacf8fd69e6b3854513f31dc7e7ebf2ee9e6b289aed3d2f"
+    }
+  },
+  "baselineReuse": {
+    "sourceDirectory": "../iteration-v9/development",
+    "provenance": {
+      "path": "development/baseline-a-provenance.json",
+      "sha256": "95b61c8bd04690327994b182d4c2ffc58d733981d98c2bcfc70069f375ddddd0"
+    },
+    "manifest": {
+      "path": "../iteration-v9/development/manifest.json",
+      "sha256": "84d2f544a10407cd895b4cf1a35907804cb79ba0e9ba65f0ebe520e6538b7cd5"
+    },
+    "questions": {
+      "path": "../iteration-v9/development-questions.jsonl",
+      "sha256": "59fa4d69a492982c527d4c864b3a226fad9b9b94dbc4cc38279cbb6a1e06edbe"
+    },
+    "retrieverProbe": {
+      "path": "../provenance/retriever-probe.json",
+      "sha256": "d64f1b4235c17eb7ab5a9cfe89e0a4fae45f7327d095decb66aaf69eb9e935ad"
+    },
+    "sourceDifferences": {
+      "evaluation/run-pairs.mjs": {
+        "v9Sha256": "b8ad769de2a2857b4afa19d6ad0f7767dbc54e2c143f985fbf2d17c157b5f6b8",
+        "v10Sha256": "da7de6911134af004f661a39293b138f4d5396cbf1058626d9c969009af13b41"
+      },
+      "src/checker.js": {
+        "v9Sha256": "fb3e49ba31da958ed8744524f7a7e46ea228ecaabaa24caa5943dbe8e378661d",
+        "v10Sha256": "27c1bb0ae8ed1dcf82c6f7c74129b6dd582fe58852f39ba73be25d6d13599a08"
+      },
+      "src/runner.js": {
+        "v9Sha256": "a5f2a2dd30216f4c284a9272ed2adad6b4ea5e66e386c892b4ee5827780d8c81",
+        "v10Sha256": "2a5ef83b5332624697a5e3bad016660ede1e708f558b3b63fe8d9beaa04c2ce2"
+      }
+    }
+  },
+  "billing": {
+    "basis": "Returned provider token usage evaluated at the frozen prices.",
+    "modelByRole": {
+      "agent": "gpt-6-luna",
+      "checker": "gpt-6-luna"
+    },
+    "pricingUsdPerMillion": {
+      "agent": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5,
+        "longContext": {
+          "inputTokensAbove": 272000,
+          "inputMultiplier": 2,
+          "outputMultiplier": 1.5
+        }
+      },
+      "checker": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5,
+        "longContext": {
+          "inputTokensAbove": 272000,
+          "inputMultiplier": 2,
+          "outputMultiplier": 1.5
+        }
+      }
+    },
+    "providerInvoiceReconciled": false,
+    "transportRetryCount": null,
+    "recordedDiscardedAttempts": 0,
+    "recordedDiscardedUsageEvents": 0,
+    "recordedDiscardedObservedUsd": 0,
+    "trialsWithMissingUsage": 0
+  },
+  "pairedCosts": {
+    "all": {
+      "pairs": 24,
+      "A": {
+        "trials": 24,
+        "statuses": {
+          "budget_exhausted": 12,
+          "completed": 12
+        },
+        "steps": 1336,
+        "usageEvents": {
+          "agent": 1336,
+          "checker": 0
+        },
+        "missingUsageEvents": {
+          "agent": 0,
+          "checker": 0
+        },
+        "longContextUsageEvents": {
+          "agent": 66,
+          "checker": 0
+        },
+        "observedUsd": {
+          "agent": 2.568251455,
+          "checker": 0.0,
+          "total": 2.568251455
+        },
+        "observedUsdPerTrial": 0.107010477292
+      },
+      "C": {
+        "trials": 24,
+        "statuses": {
+          "completed": 24
+        },
+        "steps": 1005,
+        "usageEvents": {
+          "agent": 1005,
+          "checker": 60
+        },
+        "missingUsageEvents": {
+          "agent": 0,
+          "checker": 0
+        },
+        "longContextUsageEvents": {
+          "agent": 0,
+          "checker": 0
+        },
+        "observedUsd": {
+          "agent": 0.69416741,
+          "checker": 0.080734125,
+          "total": 0.774901535
+        },
+        "observedUsdPerTrial": 0.032287563958
+      },
+      "candidateRelativeSaving": 0.698276610146
+    },
+    "reusedQuestions": {
+      "pairs": 12,
+      "A": {
+        "trials": 12,
+        "statuses": {
+          "budget_exhausted": 6,
+          "completed": 6
+        },
+        "steps": 662,
+        "usageEvents": {
+          "agent": 662,
+          "checker": 0
+        },
+        "missingUsageEvents": {
+          "agent": 0,
+          "checker": 0
+        },
+        "longContextUsageEvents": {
+          "agent": 46,
+          "checker": 0
+        },
+        "observedUsd": {
+          "agent": 1.376195575,
+          "checker": 0.0,
+          "total": 1.376195575
+        },
+        "observedUsdPerTrial": 0.114682964583
+      },
+      "C": {
+        "trials": 12,
+        "statuses": {
+          "completed": 12
+        },
+        "steps": 482,
+        "usageEvents": {
+          "agent": 482,
+          "checker": 29
+        },
+        "missingUsageEvents": {
+          "agent": 0,
+          "checker": 0
+        },
+        "longContextUsageEvents": {
+          "agent": 0,
+          "checker": 0
+        },
+        "observedUsd": {
+          "agent": 0.338614065,
+          "checker": 0.0387897,
+          "total": 0.377403765
+        },
+        "observedUsdPerTrial": 0.03145031375
+      },
+      "candidateRelativeSaving": 0.725762986122
+    },
+    "newQuestions": {
+      "pairs": 12,
+      "A": {
+        "trials": 12,
+        "statuses": {
+          "budget_exhausted": 6,
+          "completed": 6
+        },
+        "steps": 674,
+        "usageEvents": {
+          "agent": 674,
+          "checker": 0
+        },
+        "missingUsageEvents": {
+          "agent": 0,
+          "checker": 0
+        },
+        "longContextUsageEvents": {
+          "agent": 20,
+          "checker": 0
+        },
+        "observedUsd": {
+          "agent": 1.19205588,
+          "checker": 0.0,
+          "total": 1.19205588
+        },
+        "observedUsdPerTrial": 0.09933799
+      },
+      "C": {
+        "trials": 12,
+        "statuses": {
+          "completed": 12
+        },
+        "steps": 523,
+        "usageEvents": {
+          "agent": 523,
+          "checker": 31
+        },
+        "missingUsageEvents": {
+          "agent": 0,
+          "checker": 0
+        },
+        "longContextUsageEvents": {
+          "agent": 0,
+          "checker": 0
+        },
+        "observedUsd": {
+          "agent": 0.355553345,
+          "checker": 0.041944425,
+          "total": 0.39749777
+        },
+        "observedUsdPerTrial": 0.033124814167
+      },
+      "candidateRelativeSaving": 0.666544348575
+    }
+  },
+  "samplingSpend": {
+    "reusedV9A": {
+      "trials": 12,
+      "statuses": {
+        "budget_exhausted": 6,
+        "completed": 6
+      },
+      "steps": 662,
+      "usageEvents": {
+        "agent": 662,
+        "checker": 0
+      },
+      "missingUsageEvents": {
+        "agent": 0,
+        "checker": 0
+      },
+      "longContextUsageEvents": {
+        "agent": 46,
+        "checker": 0
+      },
+      "observedUsd": {
+        "agent": 1.376195575,
+        "checker": 0.0,
+        "total": 1.376195575
+      },
+      "observedUsdPerTrial": 0.114682964583
+    },
+    "newV10A": {
+      "trials": 12,
+      "statuses": {
+        "budget_exhausted": 6,
+        "completed": 6
+      },
+      "steps": 674,
+      "usageEvents": {
+        "agent": 674,
+        "checker": 0
+      },
+      "missingUsageEvents": {
+        "agent": 0,
+        "checker": 0
+      },
+      "longContextUsageEvents": {
+        "agent": 20,
+        "checker": 0
+      },
+      "observedUsd": {
+        "agent": 1.19205588,
+        "checker": 0.0,
+        "total": 1.19205588
+      },
+      "observedUsdPerTrial": 0.09933799
+    },
+    "newV10C": {
+      "trials": 24,
+      "statuses": {
+        "completed": 24
+      },
+      "steps": 1005,
+      "usageEvents": {
+        "agent": 1005,
+        "checker": 60
+      },
+      "missingUsageEvents": {
+        "agent": 0,
+        "checker": 0
+      },
+      "longContextUsageEvents": {
+        "agent": 0,
+        "checker": 0
+      },
+      "observedUsd": {
+        "agent": 0.69416741,
+        "checker": 0.080734125,
+        "total": 0.774901535
+      },
+      "observedUsdPerTrial": 0.032287563958
+    },
+    "newV10Total": {
+      "trials": 36,
+      "statuses": {
+        "budget_exhausted": 6,
+        "completed": 30
+      },
+      "steps": 1679,
+      "usageEvents": {
+        "agent": 1679,
+        "checker": 60
+      },
+      "missingUsageEvents": {
+        "agent": 0,
+        "checker": 0
+      },
+      "longContextUsageEvents": {
+        "agent": 20,
+        "checker": 0
+      },
+      "observedUsd": {
+        "agent": 1.88622329,
+        "checker": 0.080734125,
+        "total": 1.966957415
+      },
+      "observedUsdPerTrial": 0.054637705972
+    }
+  },
+  "trials": [
+    {"planSlot":1,"queryId":"1127","condition":"A","repeat":1,"id":"1127-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/1127-A-1/attempt-5QG7Br","status":"completed","steps":5,"endReason":"completed","observedUsd":{"agent":0.00492023,"checker":0.0,"total":0.00492023},"usageEvents":{"agent":5,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/1127.json","sha256":"971b7950930cbb462adb958489e897cbf911b44943517b403d9bcaca91975c03"},"trace":{"path":"development/traces/1127-A-1.jsonl","sha256":"1664e97101478458822915aae5bf2e2e2c5178a42d0b6ac74257180d4cc03856"}},
+    {"planSlot":2,"queryId":"1127","condition":"C","repeat":1,"id":"1127-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/1127-C-1/attempt-oU0PSc","status":"completed","steps":5,"endReason":"completed","observedUsd":{"agent":0.00455315,"checker":0.000906675,"total":0.005459825},"usageEvents":{"agent":5,"checker":1},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/1127.json","sha256":"c69b95f115dfa16775ae0fa32326b01f96af40d78c68dd9b29274a4859b92e8a"},"trace":{"path":"development/traces/1127-C-1.jsonl","sha256":"96e81f1adfa75a5fbd293cf9bab4c70ae44720c01f0fa52c721d1bb5c9f6b261"}},
+    {"planSlot":3,"queryId":"761","condition":"C","repeat":1,"id":"761-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/761-C-1/attempt-F9os5H","status":"completed","steps":81,"endReason":"completed","observedUsd":{"agent":0.04582854,"checker":0.0055485,"total":0.05137704},"usageEvents":{"agent":81,"checker":5},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/761.json","sha256":"72d9ad1954350e2fe033484e192885e13efc1e9f5e9eb230b9866aab26b4d7ec"},"trace":{"path":"development/traces/761-C-1.jsonl","sha256":"d8303146e15b9ec3ffcb3f7493624d96d25cfe4ec5896a7f97f77f86965557f9"}},
+    {"planSlot":4,"queryId":"761","condition":"A","repeat":1,"id":"761-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/761-A-1/attempt-b4o6aw","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.17013178,"checker":0.0,"total":0.17013178},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/761.json","sha256":"41eca9b7d2371b46439b7409c1603b7967d0c449e3a324e4167e0b6827b359f0"},"trace":{"path":"development/traces/761-A-1.jsonl","sha256":"04fda074af7306290ad6319ff3eb7b9302d611d0f5a07ef721aaa31050879616"}},
+    {"planSlot":5,"queryId":"177","condition":"A","repeat":1,"id":"177-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/177-A-1/attempt-UFIiBv","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.17581962,"checker":0.0,"total":0.17581962},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/177.json","sha256":"29db996e77c0429a92a971874cad00b65b0aaceca703e1757badf98e173496c5"},"trace":{"path":"development/traces/177-A-1.jsonl","sha256":"9fdff971c1295d533cff5044ed711d8a57bba96bc836996d40e88fb2e1a7c03b"}},
+    {"planSlot":6,"queryId":"177","condition":"C","repeat":1,"id":"177-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/177-C-1/attempt-gB2lG2","status":"completed","steps":99,"endReason":"completed","observedUsd":{"agent":0.07231682,"checker":0.0058867,"total":0.07820352},"usageEvents":{"agent":99,"checker":4},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/177.json","sha256":"f37a01eaa58e4ed72ee4b729753ac27db93f674497e9d8db98826ac27d7d73f5"},"trace":{"path":"development/traces/177-C-1.jsonl","sha256":"fc374852d1fdcea54c1e7e19d0ccd913a1d52e81a39a8781bbc681937d72250e"}},
+    {"planSlot":7,"queryId":"283","condition":"C","repeat":1,"id":"283-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/283-C-1/attempt-uQrMBB","status":"completed","steps":6,"endReason":"completed","observedUsd":{"agent":0.006221145,"checker":0.0,"total":0.006221145},"usageEvents":{"agent":6,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/283.json","sha256":"4d716f236977b8b8784b4dd2b1ecebf3042e2066f90bb64e7a9ecf2ab2db2073"},"trace":{"path":"development/traces/283-C-1.jsonl","sha256":"5d2300ccaefd6f45ea91814322ef2d344ed1c5f37bb205d50cc47af7e5a700f3"}},
+    {"planSlot":8,"queryId":"283","condition":"A","repeat":1,"id":"283-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/283-A-1/attempt-3nawVP","status":"completed","steps":15,"endReason":"completed","observedUsd":{"agent":0.020349085,"checker":0.0,"total":0.020349085},"usageEvents":{"agent":15,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/283.json","sha256":"4f5d44674a7222b2cb9a867e0dd7c6f4bca9c99b70c8c1d902162d02d334a9ff"},"trace":{"path":"development/traces/283-A-1.jsonl","sha256":"dd2cc585f6d8748a6d4d9750a7af11869c9a90ab988e9c2c5a065591ca27f075"}},
+    {"planSlot":9,"queryId":"689","condition":"A","repeat":1,"id":"689-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/689-A-1/attempt-ER3fEO","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.182235805,"checker":0.0,"total":0.182235805},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/689.json","sha256":"a2195e2834058d4568fd76a4c85760f62435860297c233974f380ad2f1953a55"},"trace":{"path":"development/traces/689-A-1.jsonl","sha256":"44e993844ef926e24ce8193189beacaa7b7f986ea7aca44da22792979ea2e96f"}},
+    {"planSlot":10,"queryId":"689","condition":"C","repeat":1,"id":"689-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/689-C-1/attempt-kKa9Im","status":"completed","steps":71,"endReason":"completed","observedUsd":{"agent":0.0611439,"checker":0.0065357,"total":0.0676796},"usageEvents":{"agent":71,"checker":4},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/689.json","sha256":"1392103ae8859d124e2669b5c3286799d1a884e224948aef7dc0d4b394031677"},"trace":{"path":"development/traces/689-C-1.jsonl","sha256":"493b797c95373833423e00f5788c0f22e50f7201148f0afdf885ae93ccab274e"}},
+    {"planSlot":11,"queryId":"684","condition":"C","repeat":1,"id":"684-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/684-C-1/attempt-u3L5u2","status":"completed","steps":3,"endReason":"completed","observedUsd":{"agent":0.002362115,"checker":0.0,"total":0.002362115},"usageEvents":{"agent":3,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/684.json","sha256":"654da944c80c9d64f624b83f0a1a31aaf461c21d40cb4c502a20025b49a21e13"},"trace":{"path":"development/traces/684-C-1.jsonl","sha256":"95a6e9add0628186c91618548a5af8e2aeab693239a0c71d7414d345b18a9ae5"}},
+    {"planSlot":12,"queryId":"684","condition":"A","repeat":1,"id":"684-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/684-A-1/attempt-cM2OLO","status":"completed","steps":3,"endReason":"completed","observedUsd":{"agent":0.003770155,"checker":0.0,"total":0.003770155},"usageEvents":{"agent":3,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/684.json","sha256":"2ef5ac3aa5d1159f37c18aac0a955b4af4e29bcff40cad537ad2b7745c0b1d79"},"trace":{"path":"development/traces/684-A-1.jsonl","sha256":"ae2104e7c3199e12946724ebfba1db6e8a848bb36adcf387869ca8129ed8bccc"}},
+    {"planSlot":13,"queryId":"493","condition":"A","repeat":1,"id":"493-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/493-A-1/attempt-BvOjg9","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.367438235,"checker":0.0,"total":0.367438235},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/493.json","sha256":"9ec23a77c8a962758f68eacfd995c472b5523784b9b904be4ad85a9bcec0145a"},"trace":{"path":"development/traces/493-A-1.jsonl","sha256":"53f10f65aa422bc379249e4dab08a374410791cbca25276fa3178ad32f8fd28a"}},
+    {"planSlot":14,"queryId":"493","condition":"C","repeat":1,"id":"493-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/493-C-1/attempt-rO8hyh","status":"completed","steps":62,"endReason":"completed","observedUsd":{"agent":0.040150505,"checker":0.007196625,"total":0.04734713},"usageEvents":{"agent":62,"checker":5},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/493.json","sha256":"6e0ef950ef4045dfe2fe806c544d1dc8c3251b2fee06c50e107e84cbed8d300f"},"trace":{"path":"development/traces/493-C-1.jsonl","sha256":"8894ed7f8f248efa23d7ee80da697342a066c009635772bf6e3dd4444b1f131d"}},
+    {"planSlot":15,"queryId":"171","condition":"C","repeat":1,"id":"171-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/171-C-1/attempt-izGtmz","status":"completed","steps":18,"endReason":"completed","observedUsd":{"agent":0.00836653,"checker":0.002260725,"total":0.010627255},"usageEvents":{"agent":18,"checker":2},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/171.json","sha256":"b11e178aed7c6a5dc3d45059c9f6c243c7cdc7d58b37a901bb7dfc2f7ade8ce6"},"trace":{"path":"development/traces/171-C-1.jsonl","sha256":"0041c1b55f38e2898ee8cbceb977433cf2bf01815299e3a578eb083d7166790d"}},
+    {"planSlot":16,"queryId":"171","condition":"A","repeat":1,"id":"171-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/171-A-1/attempt-R7510W","status":"completed","steps":14,"endReason":"completed","observedUsd":{"agent":0.012136395,"checker":0.0,"total":0.012136395},"usageEvents":{"agent":14,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/171.json","sha256":"d620821bd73356f285e1651cfaf7b133645476313be5caa3430d5e9ddf625af7"},"trace":{"path":"development/traces/171-A-1.jsonl","sha256":"0096d8f683dad413ff9c4d136147c924582744b3dcc0f88b3562ed7c8ea80b7c"}},
+    {"planSlot":17,"queryId":"1208","condition":"A","repeat":1,"id":"1208-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/1208-A-1/attempt-C5mV98","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.21515353,"checker":0.0,"total":0.21515353},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/1208.json","sha256":"7fd8916831ada4013829d0b10e2e8ab0ea727ae8417eda1d874da38c49e33ad3"},"trace":{"path":"development/traces/1208-A-1.jsonl","sha256":"1d51a6bbd2c220e5fca5986a7b80014baf5daeda3e56b9f35ce6e92340831992"}},
+    {"planSlot":18,"queryId":"1208","condition":"C","repeat":1,"id":"1208-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/1208-C-1/attempt-4fGvwR","status":"completed","steps":79,"endReason":"completed","observedUsd":{"agent":0.061650725,"checker":0.003888775,"total":0.0655395},"usageEvents":{"agent":79,"checker":3},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/1208.json","sha256":"8e8b7b07d1708025c88577cf55efa818781dc66469dc69b48152f9c1e54eb3c4"},"trace":{"path":"development/traces/1208-C-1.jsonl","sha256":"411946228ff213cfd49f143a2ee32edc6a04099697cdec48d7260cb6dd39bfd8"}},
+    {"planSlot":19,"queryId":"594","condition":"C","repeat":1,"id":"594-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/594-C-1/attempt-xFICSI","status":"completed","steps":3,"endReason":"completed","observedUsd":{"agent":0.00060705,"checker":0.0,"total":0.00060705},"usageEvents":{"agent":3,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/594.json","sha256":"752b2049277bd2174348d4721215399a6f9e3a8a448c85b7ef18c42ad1b5270c"},"trace":{"path":"development/traces/594-C-1.jsonl","sha256":"16f29b0272c18cd8f90747eb1c0e6fa1eaa5bb000ba5fc34f35226b5f7d3a913"}},
+    {"planSlot":20,"queryId":"594","condition":"A","repeat":1,"id":"594-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/594-A-1/attempt-3P5YZS","status":"completed","steps":3,"endReason":"completed","observedUsd":{"agent":0.000591695,"checker":0.0,"total":0.000591695},"usageEvents":{"agent":3,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/594.json","sha256":"efa036f7b2b57e03c96f2a1220cd1929246c0191d3915f5d19b3ceef0ffb58c9"},"trace":{"path":"development/traces/594-A-1.jsonl","sha256":"37fbcc6ca8bb3ed2636161b09f1236c8c4e98a1539cd8fc6659912adec48a494"}},
+    {"planSlot":21,"queryId":"366","condition":"A","repeat":1,"id":"366-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/366-A-1/attempt-EIMoBb","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.19921345,"checker":0.0,"total":0.19921345},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/366.json","sha256":"bff9800dfd84aecb090f3861143829c17ed0311d7e1ce45cefb69d41010aae2e"},"trace":{"path":"development/traces/366-A-1.jsonl","sha256":"49437ee08901651379c5153eaf4bef6cda248da4bc65c7c6e514ecbb9b4cbaeb"}},
+    {"planSlot":22,"queryId":"366","condition":"C","repeat":1,"id":"366-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/366-C-1/attempt-QEmnqS","status":"completed","steps":44,"endReason":"completed","observedUsd":{"agent":0.028210365,"checker":0.005944325,"total":0.03415469},"usageEvents":{"agent":44,"checker":4},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/366.json","sha256":"ada7dcff2421d65214e11dd95a7e845e51db36c775da26a2cb43c807c3e015c4"},"trace":{"path":"development/traces/366-C-1.jsonl","sha256":"662348e971c32246b8762feee2c77c07feba626e66e25b14e73779430489af39"}},
+    {"planSlot":23,"queryId":"809","condition":"C","repeat":1,"id":"809-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/809-C-1/attempt-bQooXF","status":"completed","steps":11,"endReason":"completed","observedUsd":{"agent":0.00720322,"checker":0.000621675,"total":0.007824895},"usageEvents":{"agent":11,"checker":1},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/809.json","sha256":"7b98ee92d0ce53679e49e13cd24b6ca56c600d1b7754bbad431960af627e50f6"},"trace":{"path":"development/traces/809-C-1.jsonl","sha256":"caf595eef5a058d73808baa8259ad32fe2afd53e825b92b01092ed4a45da6609"}},
+    {"planSlot":24,"queryId":"809","condition":"A","repeat":1,"id":"809-A-1","hardLinkReusedFromV9":true,"attemptDirectory":"../iteration-v9/development/attempts/809-A-1/attempt-my3OEi","status":"completed","steps":22,"endReason":"completed","observedUsd":{"agent":0.024435595,"checker":0.0,"total":0.024435595},"usageEvents":{"agent":22,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/809.json","sha256":"1ef22eba77c0cac9d36f768d098a6b55011cf88934afe4d00dec0d4eab10bada"},"trace":{"path":"development/traces/809-A-1.jsonl","sha256":"fc3cf2514474715f58aad7ff85647348beeb3f23a69ddaf04ab49969473988e7"}},
+    {"planSlot":25,"queryId":"432","condition":"A","repeat":1,"id":"432-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/432-A-1/attempt-WP28PO","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.1888337,"checker":0.0,"total":0.1888337},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/432.json","sha256":"ad928be2b25b68b54bb54ac7f1c19e1d20ba12773449a9a55195b672ebb5a1bd"},"trace":{"path":"development/traces/432-A-1.jsonl","sha256":"b729c6cebca8fd2b090aea37c52eb186248370455a6783ef43b7866ec7e8f54c"}},
+    {"planSlot":26,"queryId":"432","condition":"C","repeat":1,"id":"432-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/432-C-1/attempt-JGanVV","status":"completed","steps":100,"endReason":"completed","observedUsd":{"agent":0.09511673,"checker":0.005665325,"total":0.100782055},"usageEvents":{"agent":100,"checker":4},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/432.json","sha256":"9671b4e513a7dcb172f184b1ff5f0b29df999d1afa00b2772fb623df1638b826"},"trace":{"path":"development/traces/432-C-1.jsonl","sha256":"a343b11bfb59fe84d8475b84e4d8387e08aa6c90e82161aff9c74767f4121176"}},
+    {"planSlot":27,"queryId":"68","condition":"C","repeat":1,"id":"68-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/68-C-1/attempt-DHWOJU","status":"completed","steps":6,"endReason":"completed","observedUsd":{"agent":0.00286619,"checker":0.0,"total":0.00286619},"usageEvents":{"agent":6,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/68.json","sha256":"2bce9ebb980b4b6dcd3cf56fbf5335c17c746cf60cadd87fde05771b65090db8"},"trace":{"path":"development/traces/68-C-1.jsonl","sha256":"988a508619fa93389f928862b08b3f9d9160a2a2d2c3eca8a4ba6451f72e185a"}},
+    {"planSlot":28,"queryId":"68","condition":"A","repeat":1,"id":"68-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/68-A-1/attempt-9LOpzs","status":"completed","steps":6,"endReason":"completed","observedUsd":{"agent":0.00374176,"checker":0.0,"total":0.00374176},"usageEvents":{"agent":6,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/68.json","sha256":"3530daa3c1bb912fca5325ca6f6f9fcc7a7f4a47a9cdbc3442a350211ec8a801"},"trace":{"path":"development/traces/68-A-1.jsonl","sha256":"f0c5ae2e47b5dae0309841dfab9daaa68efa39a77bb3944eb4f269ff85f759be"}},
+    {"planSlot":29,"queryId":"905","condition":"A","repeat":1,"id":"905-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/905-A-1/attempt-d172e8","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.2211462,"checker":0.0,"total":0.2211462},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/905.json","sha256":"f633110ac407db3d679060f987ca6592c1031890d2a0d2304bb6eff17a5c29d6"},"trace":{"path":"development/traces/905-A-1.jsonl","sha256":"887e7d311188dca8dd63f0aa4cf72ba87e81a645a15f0036603066b39b94a7fb"}},
+    {"planSlot":30,"queryId":"905","condition":"C","repeat":1,"id":"905-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/905-C-1/attempt-2etc9f","status":"completed","steps":100,"endReason":"completed","observedUsd":{"agent":0.06262584,"checker":0.006868,"total":0.06949384},"usageEvents":{"agent":100,"checker":5},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/905.json","sha256":"181edd85f4fb81c26501f413989c6032e57618318ca33fcb8bd69303d7b8eb20"},"trace":{"path":"development/traces/905-C-1.jsonl","sha256":"c53063ce6072770da4de1333ca516b82a57bb30f5cab58b7205a263622276c6a"}},
+    {"planSlot":31,"queryId":"912","condition":"C","repeat":1,"id":"912-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/912-C-1/attempt-1XVK7Z","status":"completed","steps":4,"endReason":"completed","observedUsd":{"agent":0.002215395,"checker":0.0,"total":0.002215395},"usageEvents":{"agent":4,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/912.json","sha256":"9927298ac192c28ac62501bf1d6bec6660b75587a152bb981441a734e0ff2209"},"trace":{"path":"development/traces/912-C-1.jsonl","sha256":"866d0fd0fd707d9df44f19f90ac4e714b1dea8175fea9e7c3ef4497bbcf0c0aa"}},
+    {"planSlot":32,"queryId":"912","condition":"A","repeat":1,"id":"912-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/912-A-1/attempt-XNd3by","status":"completed","steps":4,"endReason":"completed","observedUsd":{"agent":0.002185375,"checker":0.0,"total":0.002185375},"usageEvents":{"agent":4,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/912.json","sha256":"091ae5992a399fa013e423bc1023bce4dec1acf62e5be1f2f981cbc3f8072626"},"trace":{"path":"development/traces/912-A-1.jsonl","sha256":"c669f702b9e75a248461cb338c5b7f87e1636255bedc5d1c947f2877b990d846"}},
+    {"planSlot":33,"queryId":"838","condition":"A","repeat":1,"id":"838-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/838-A-1/attempt-o98wEW","status":"completed","steps":19,"endReason":"completed","observedUsd":{"agent":0.00975815,"checker":0.0,"total":0.00975815},"usageEvents":{"agent":19,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/838.json","sha256":"65616981b1ff07b69936a7d68eafef1d7435a1bfefc5faacfa39505a83278740"},"trace":{"path":"development/traces/838-A-1.jsonl","sha256":"baa65053226e3f55ffa17ce2b05cd386a1f8d647a5bb488f4846d9120436a113"}},
+    {"planSlot":34,"queryId":"838","condition":"C","repeat":1,"id":"838-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/838-C-1/attempt-yKeVa1","status":"completed","steps":6,"endReason":"completed","observedUsd":{"agent":0.00230343,"checker":0.0,"total":0.00230343},"usageEvents":{"agent":6,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/838.json","sha256":"df167c2d23d27d7d17e819b2ab277cabe9bb240d75b04a93e9197c688538d32d"},"trace":{"path":"development/traces/838-C-1.jsonl","sha256":"63e7b16c2bbfb2ce62a02c4c11ed7d51f6dd6a3d9cbf13b0ebf416fda03c267b"}},
+    {"planSlot":35,"queryId":"582","condition":"C","repeat":1,"id":"582-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/582-C-1/attempt-JriwQ5","status":"completed","steps":9,"endReason":"completed","observedUsd":{"agent":0.00491725,"checker":0.00043155,"total":0.0053488},"usageEvents":{"agent":9,"checker":1},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/582.json","sha256":"b415b72b0f581a7fd3c6d727fb922e4d350a3087d7a10901c53e5144a93d7fff"},"trace":{"path":"development/traces/582-C-1.jsonl","sha256":"6ad31a2433d7dab159801f08eb4b4c16cad7d1650fbb794f80f4bcd12975a131"}},
+    {"planSlot":36,"queryId":"582","condition":"A","repeat":1,"id":"582-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/582-A-1/attempt-NWYthb","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.19619308,"checker":0.0,"total":0.19619308},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/582.json","sha256":"4caed07ae1af553c280e1e928a9d0c3e3c5567f89b3768dc0a3ec6eab69afcde"},"trace":{"path":"development/traces/582-A-1.jsonl","sha256":"6785ce9d271587a0bb0b64a327fa6127f2c13da1c68c1ab9ad667f2e1cfbb6b7"}},
+    {"planSlot":37,"queryId":"630","condition":"A","repeat":1,"id":"630-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/630-A-1/attempt-BBAOcA","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.20233564,"checker":0.0,"total":0.20233564},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/630.json","sha256":"2c1b9b55af810fd93392c4a17fd05d5faf5e6ce5aefa7eb7cc39161ce64f3d53"},"trace":{"path":"development/traces/630-A-1.jsonl","sha256":"c0a0ffed1b8ce09079fb88673a26b9fb455a3a295f580748da11c4fd3ac83e5f"}},
+    {"planSlot":38,"queryId":"630","condition":"C","repeat":1,"id":"630-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/630-C-1/attempt-yxGcqT","status":"completed","steps":53,"endReason":"completed","observedUsd":{"agent":0.03371829,"checker":0.0057722,"total":0.03949049},"usageEvents":{"agent":53,"checker":4},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/630.json","sha256":"5dcc07199e3ec77db009c625634d48ef3f4c3a22eff0cdb22ec564312eeffb5d"},"trace":{"path":"development/traces/630-C-1.jsonl","sha256":"1c4679dd0900a0ad6f31830056149c6d82f9759ce9533fbc37227b56f46583e9"}},
+    {"planSlot":39,"queryId":"796","condition":"C","repeat":1,"id":"796-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/796-C-1/attempt-fjaUkF","status":"completed","steps":51,"endReason":"completed","observedUsd":{"agent":0.038853715,"checker":0.004292775,"total":0.04314649},"usageEvents":{"agent":51,"checker":3},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/796.json","sha256":"d37d9f7f6509eca265eda56ccfb40a3638fd750ef25b405f438d544ce750bedf"},"trace":{"path":"development/traces/796-C-1.jsonl","sha256":"a015cacd8b8841fd476d35295b54ae380a9c2033a736515ed8c4e8701c521a4e"}},
+    {"planSlot":40,"queryId":"796","condition":"A","repeat":1,"id":"796-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/796-A-1/attempt-cTnWyh","status":"budget_exhausted","steps":81,"endReason":"max-tokens","observedUsd":{"agent":0.133789175,"checker":0.0,"total":0.133789175},"usageEvents":{"agent":81,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/796.json","sha256":"f0a3e83a79ca557599908bb26dbacb6052bc4c3eae41935e49151ccfbd5f0d03"},"trace":{"path":"development/traces/796-A-1.jsonl","sha256":"1e4506b0e8ace2c68ea484ac8c7cf4725e2e319e8181dc6e980f20d75f5f8c4b"}},
+    {"planSlot":41,"queryId":"497","condition":"A","repeat":1,"id":"497-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/497-A-1/attempt-xe1qUD","status":"budget_exhausted","steps":100,"endReason":"blocked","observedUsd":{"agent":0.167541275,"checker":0.0,"total":0.167541275},"usageEvents":{"agent":100,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/497.json","sha256":"19355a2217e3a03d51cb52d71c68755ed67511c62dad89fcb7ae056ac5681999"},"trace":{"path":"development/traces/497-A-1.jsonl","sha256":"9d9c489f47520d5c280834166d9910a3e002ba87c73dcdfddb78356f70bdf596"}},
+    {"planSlot":42,"queryId":"497","condition":"C","repeat":1,"id":"497-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/497-C-1/attempt-X4nLOb","status":"completed","steps":73,"endReason":"completed","observedUsd":{"agent":0.04429782,"checker":0.006943375,"total":0.051241195},"usageEvents":{"agent":73,"checker":5},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/497.json","sha256":"28dbb136c480ac52c953571b526a745b105fcc06dc31162e27296fd379ab432e"},"trace":{"path":"development/traces/497-C-1.jsonl","sha256":"e1a4e1d22f4697ab4cf78db7a8789c705915ef2df8ac5807b8f4ec6b8c8d8c50"}},
+    {"planSlot":43,"queryId":"484","condition":"C","repeat":1,"id":"484-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/484-C-1/attempt-G2rx1y","status":"completed","steps":7,"endReason":"completed","observedUsd":{"agent":0.003982745,"checker":0.0,"total":0.003982745},"usageEvents":{"agent":7,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/484.json","sha256":"13d215c7f8ba2d67602b3cee3aa3d10e384553ab1e336dfc1a2d4d062c359eff"},"trace":{"path":"development/traces/484-C-1.jsonl","sha256":"b6742c813ba4d211c4d42f5a1cda139833df8ea454805c76101a4db9f0366cfb"}},
+    {"planSlot":44,"queryId":"484","condition":"A","repeat":1,"id":"484-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/484-A-1/attempt-U1R181","status":"completed","steps":19,"endReason":"completed","observedUsd":{"agent":0.017006225,"checker":0.0,"total":0.017006225},"usageEvents":{"agent":19,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/484.json","sha256":"79c26640889f064893cfec5ee58d91afa0a5fb1639b07e1f59c0df31e85e59d1"},"trace":{"path":"development/traces/484-A-1.jsonl","sha256":"f4496c11fb0dfc3f9241b0772032f85e6aa331c671cf63941790ee85d231094a"}},
+    {"planSlot":45,"queryId":"92","condition":"A","repeat":1,"id":"92-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/92-A-1/attempt-7jtiJ8","status":"completed","steps":38,"endReason":"completed","observedUsd":{"agent":0.04180369,"checker":0.0,"total":0.04180369},"usageEvents":{"agent":38,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/92.json","sha256":"668c2ad1db25a4727ae3245ef11263053d5b78a237c1808e2ec4c8b2a23a94d7"},"trace":{"path":"development/traces/92-A-1.jsonl","sha256":"92d89b539e5f17ac126e724243b2bdbd66f8e1a24b8094c85b9b9ede01c2d5a8"}},
+    {"planSlot":46,"queryId":"92","condition":"C","repeat":1,"id":"92-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/92-C-1/attempt-etAArv","status":"completed","steps":56,"endReason":"completed","observedUsd":{"agent":0.024271155,"checker":0.00647825,"total":0.030749405},"usageEvents":{"agent":56,"checker":5},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/92.json","sha256":"45f3b594b0d2282f2f395a65dd488e75393ce85251b193c75c09e26f02acfaeb"},"trace":{"path":"development/traces/92-C-1.jsonl","sha256":"613cc8896d95aa2a2d496585b1e515614894de2a63b839dc1eb7a60df3649007"}},
+    {"planSlot":47,"queryId":"192","condition":"C","repeat":1,"id":"192-C-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/192-C-1/attempt-ZWJtdP","status":"completed","steps":58,"endReason":"completed","observedUsd":{"agent":0.040384785,"checker":0.00549295,"total":0.045877735},"usageEvents":{"agent":58,"checker":4},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/C/192.json","sha256":"22db358701c615ee659f5cc265ea1aa8cce0e3a9f84a06680f661e83ef572808"},"trace":{"path":"development/traces/192-C-1.jsonl","sha256":"48a042a82d5d4b1c09fcd23e087e066bb0f64478fa2c4d33115e27072505c27c"}},
+    {"planSlot":48,"queryId":"192","condition":"A","repeat":1,"id":"192-A-1","hardLinkReusedFromV9":false,"attemptDirectory":"development/attempts/192-A-1/attempt-veXOIE","status":"completed","steps":7,"endReason":"completed","observedUsd":{"agent":0.00772161,"checker":0.0,"total":0.00772161},"usageEvents":{"agent":7,"checker":0},"missingUsageEvents":{"agent":0,"checker":0},"result":{"path":"development/repeat-1/A/192.json","sha256":"3beaca9437d0883ff015c71ab526c2e0a9cc87baddfd6c481480827437b13ff0"},"trace":{"path":"development/traces/192-A-1.jsonl","sha256":"94b98c93705eece7a3d2318e9cf39318c69c07de7abe91b8c0b72cdf85f122d5"}}
+  ]
+}
