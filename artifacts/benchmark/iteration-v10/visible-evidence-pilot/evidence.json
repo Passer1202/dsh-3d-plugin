@@ -1,0 +1,21 @@
+[
+  {"question":"761","fact":"1997 年戴尔年报的销售额和每股收益","alternatives":[{"id":"72685","phrase":"Net sales $3,475 $5,296 $7,759 Net income $ 149 $ 272 $ 518 Primary earnings per common share $ 0.85 $ 1.34 $ 2.77"}]},
+  {"question":"761","fact":"确有戴尔 2022 年报，只有报告定位线索","alternatives":[{"id":"12217","phrase":"2022 Annual Report Dell Technologies Annual Report 2022 Form 10-K (NYSE:DELL)"}]},
+  {"question":"177","fact":"Rangers 在尼日利亚成立于 1970 年","alternatives":[{"id":"86072","phrase":"is a Nigerian professional association football team founded in 1970"}]},
+  {"question":"177","fact":"Rangers 位于 Enugu，冲突于首都线索","alternatives":[{"id":"86072","phrase":"Based in Enugu, the Rangers play their home games"}]},
+  {"question":"283","fact":"The Persistence 主角的官方答案拼写 Zimri Elder","alternatives":[{"id":"64640","phrase":"The Persistence challenges you, a clone of security officer Zimri Elder"},{"id":"55819","phrase":"The Persistence challenges you, a clone of security officer Zimri Elder"}]},
+  {"question":"283","fact":"另一来源把同一角色写作 Zimri Eder","alternatives":[{"id":"82489","phrase":"The player assumes control of a clone of security officer Zimri Eder"}]},
+  {"question":"283","fact":"游戏开发团队对黑洞情节的描述","alternatives":[{"id":"20381","phrase":"starship caught in the inexorable pull of a black hole"}]},
+  {"question":"689","fact":"Isabel Allende 生于 1942 年，冲突于题干出生年代","alternatives":[{"id":"92742","phrase":"birth_date: 2 August 1942"}]},
+  {"question":"689","fact":"Isabel Allende 从 1989 年起住在加州","alternatives":[{"id":"92742","phrase":"having lived in California since 1989"}]},
+  {"question":"493","fact":"Gyan 世界杯三届共 11 场 6 球，平均 0.55 球","alternatives":[{"id":"49469","phrase":"11 Games Played | - | | Goals | | | 6 Goals Scored | 0.55 Goal Average"}]},
+  {"question":"493","fact":"Gyan 代表加纳参加 2004 夏奥会","alternatives":[{"id":"28437","phrase":"Gyan also represented Ghana at the 2004 Summer Olympics"}]},
+  {"question":"493","fact":"Gyan 2014 年代表加纳 9 场 6 球，核验草稿的具体年度统计","alternatives":[{"id":"28437","phrase":"| Ghana | 2014 | 9 | 6 |"}]},
+  {"question":"1208","fact":"Chicago Typewriter 导演是 Kim Cheol-kyu","alternatives":[{"id":"22997","phrase":"director: Kim Cheol-kyu"}]},
+  {"question":"1208","fact":"Seol 制服跟踪者的情节","alternatives":[{"id":"38185","phrase":"Seol subdues a stalker at Se-ju's house"}]},
+  {"question":"1208","fact":"激烈较量与无法表白的同一剧情","alternatives":[{"id":"83221","phrase":"turns into a fierce competition; failing to confess his love"}]},
+  {"question":"366","fact":"Halsey 被设计学院录取但付不起学费，反证就读期间发行一说","alternatives":[{"id":"53108","phrase":"accepted at the well-regarded Rhode Island School of Design however, she couldn't afford to go"}]},
+  {"question":"366","fact":"Halsey 的《Closer》于 2016 年 7 月 29 日发布，冲突于 8 月线索","alternatives":[{"id":"53108","phrase":"On July 29, 2016, Halsey released a song with the American EDM duo The Chainsmokers titled \"Closer\""}]},
+  {"question":"809","fact":"文章直接指名地质学家和足迹遗址探查者 Sadiq Malkani","alternatives":[{"id":"58617","phrase":"Sadiq Malkani – the geologist and explorer of the mid Jurassic dinosaurs trackways"}]},
+  {"question":"809","fact":"发现的骨骼获 Wilson 与 Gingerich 确认为恐龙骨骼","alternatives":[{"id":"58617","phrase":"Jeffery Wilson and Phillip Gingerich – both from University of Michigan – visited Pakistan and confirmed that the bones indeed did belong to dinosaurs"}]}
+]
