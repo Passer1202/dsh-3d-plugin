@@ -7,9 +7,9 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { promisify } from 'node:util';
 import { runHarnessTask } from '../src/runner.js';
-import { comparePairedRows, evidenceCurve, parseEvidence } from '../evaluation/metrics.mjs';
+import { comparePairedRows, estimateRequestUsd, evidenceCurve, parseEvidence } from '../evaluation/metrics.mjs';
 import { extractPrefix, evaluateFragment } from '../evaluation/replay.mjs';
-import { BM25_UNAVAILABLE, makeSchedule, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from '../evaluation/run.mjs';
+import { BM25_UNAVAILABLE, evaluationConfig, makeSchedule, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from '../evaluation/run.mjs';
 
 const exec = promisify(execFile);
 
@@ -36,9 +36,10 @@ test('recall counts only exposed document IDs and weights duplicate reads once',
     { type: 'tool', tool: 'search', result: [{ docid: 'doc1' }] },
     { type: 'tool', tool: 'get_document', result: { docid: 'doc1' } },
     { type: 'tool', tool: 'get_document', result: { docid: 'doc2' }, error: true },
-    { type: 'tool', tool: 'search', result: [{ docid: 'doc2' }] },
+    { type: 'tool', source: 'pivot', tool: 'search', result: [], candidateDocIds: ['doc2'] },
+    { type: 'tool', source: 'pivot', tool: 'search', result: [{ docid: 'doc2' }] },
   ];
-  assert.deepEqual(evidenceCurve(events, labels), [0, 0.5, 0.5, 0.5, 1]);
+  assert.deepEqual(evidenceCurve(events, labels), [0, 0.5, 0.5, 0.5, 0.5, 1]);
 });
 
 test('paired comparisons average repeats within question and require complete per-question metrics', () => {
@@ -56,6 +57,20 @@ test('paired comparisons average repeats within question and require complete pe
   assert.deepEqual(paired.toolCalls, { questions: 2, pairedRuns: 4, meanDifference: 4, interval95: [2, 6] });
   assert.deepEqual(paired.accuracy, { questions: 1, pairedRuns: 2, meanDifference: 0.5, interval95: null });
   assert.deepEqual(paired.estimatedUsd, { questions: 0, pairedRuns: 0, meanDifference: null, interval95: null });
+});
+
+test('Luna estimates bill cache writes once and apply long-context pricing per request', () => {
+  const { pricingUsdPerMillion: { agent: luna } } = evaluationConfig({ agent: {}, checker: {} }, 'openai', 'dev');
+  const usage = {
+    inputTokens: 272_000, outputTokens: 1000, cachedInputTokens: 250_000,
+    raw: { prompt_tokens_details: { cache_write_tokens: 20_000 } },
+  };
+  assert.equal(estimateRequestUsd(usage, luna), 0.0057);
+  assert.equal(estimateRequestUsd({ ...usage, inputTokens: 272_001 }, luna), 0.0111502);
+  assert.equal(estimateRequestUsd({ ...usage, raw: undefined }, luna), 0.0052);
+  assert.equal(estimateRequestUsd({ ...usage, cachedInputTokens: 260_000 }, luna), null);
+  const legacy = { input: 0.1, cachedInput: 0.01, output: 0.5 };
+  assert.equal(estimateRequestUsd(usage, legacy), 0.0052);
 });
 
 test('paid trials require a ready local retriever with the pinned versions and settings', async () => {
@@ -149,9 +164,14 @@ test('online runner records raw tool, usage, and session data; metrics preserve 
   const stats = await readJson(output);
   assert.deepEqual(stats.judgeModels, ['test-judge']);
   assert.equal(stats.groups.A.accuracy, 1);
+  assert.equal(stats.groups.A.averageStepsWhenCorrect, 1);
+  assert.deepEqual(stats.groups.A.correctAnswerSteps, [{ trialId: a.id, queryId: '1', repeat: 1, steps: 1 }]);
+  assert.equal(stats.rows.find(row => row.id === a.id).stepsToCorrectAnswer, 1);
   assert.equal(stats.groups.A.averageEstimatedUsd, null);
+  assert.equal(stats.groups.A.totalEstimatedUsdLowerBound, 0.000008424);
   assert.equal(stats.groups.A.averageToolCalls, 1);
   assert.equal(stats.groups.B.accuracy, 0);
+  assert.equal(stats.rows.find(row => row.id === b.id).stepsToCorrectAnswer, null);
   assert.equal(stats.groups.B.evidenceRecall, 1);
   assert.deepEqual(stats.groups.B.statuses, { interrupted: 1 });
   assert.equal(stats.groups.C.accuracy, null);

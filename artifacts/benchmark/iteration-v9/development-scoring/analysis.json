@@ -1,0 +1,83 @@
+{
+  "cohort": "development",
+  "scheduledPairs": 12,
+  "confirmatorySuccess": false,
+  "criteria": {
+    "twoSidedAccuracyAlpha": 0.05,
+    "minimumAccuracyGain": 0.1,
+    "costBootstrapConfidence": 0.95,
+    "minimumRelativeCostSaving": 0.1,
+    "bootstrapDraws": 20000,
+    "bootstrapSeed": 124003
+  },
+  "accuracy": {
+    "pairedQuestions": 12,
+    "unresolvedQuestionIds": [],
+    "baselineCorrect": 6,
+    "candidateCorrect": 8,
+    "winQuestionIds": [
+      "493",
+      "1208"
+    ],
+    "lossQuestionIds": [],
+    "absoluteGain": 0.16666666666666666,
+    "exactMcNemarTwoSidedP": 0.5,
+    "criterionMet": false,
+    "correctAnswerSteps": {
+      "A": {
+        "1127": 5,
+        "283": 15,
+        "684": 3,
+        "171": 14,
+        "594": 3,
+        "809": 22
+      },
+      "C": {
+        "1127": 5,
+        "283": 14,
+        "684": 3,
+        "493": 14,
+        "171": 5,
+        "1208": 64,
+        "594": 3,
+        "809": 27
+      }
+    }
+  },
+  "cost": {
+    "pairedQuestions": 12,
+    "missingCostQuestionIds": [],
+    "baselineMeanUsd": 0.11468296458333332,
+    "candidateMeanUsd": 0.019671228333333336,
+    "observedUsdLowerBoundByCondition": {
+      "A": 1.376195575,
+      "C": 0.23605474
+    },
+    "relativeSaving": 0.82847296976667,
+    "candidateMinusBaselineUsdInterval95": [
+      -0.15890671791666666,
+      -0.03941337416666667
+    ],
+    "criterionMet": true
+  },
+  "confirmationProtocolSha256": "88bb65b20762d5e0036e0f453e8edd0ea038442fe44926065cc3de04dbbb1797",
+  "runManifestSha256": "84d2f544a10407cd895b4cf1a35907804cb79ba0e9ba65f0ebe520e6538b7cd5",
+  "summarySha256": "95c884b9e9c2c4a72d708fbddf97c12a560eec1d04b9a2d145c440a1ffa92244",
+  "sourceHashes": {
+    "package-lock.json": "b9dd2625f8541b1ce8f424a73b1b6359dde688e7e10aa16f8a70ed4624198b6f",
+    "evaluation/config.json": "da2697d444e8190b212e979e7b08d56e391d079adec1047cfef03ed9e0fe33ff",
+    "evaluation/split.json": "880a70b4971f1959b89530266e24bf82cf50fe2b0de51682bbbe2bf86553077d",
+    "evaluation/retriever.py": "8b452342b1351a2943552cc0b6102fc73554bb9f5045727e7ee5e3b7f942913b",
+    "evaluation/run.mjs": "871e6123fe2474bafb3b6156522bb863133b7d6fb59305ae114578770a30d359",
+    "evaluation/run-pairs.mjs": "b8ad769de2a2857b4afa19d6ad0f7767dbc54e2c143f985fbf2d17c157b5f6b8",
+    "src/chat-completions.js": "b1cf6c963784f44e6ba94b7fb0284232e0fa6cf927b2214e6f1b678cd199f20d",
+    "src/checker.js": "fb3e49ba31da958ed8744524f7a7e46ea228ecaabaa24caa5943dbe8e378661d",
+    "src/detector.js": "15e4040dd5a938c1f708e9d15048c9134f62a9680f2b3258b4840ccf69c7eeb4",
+    "src/harness.js": "3a5c86d96598141d59ab8eab419a14d1dfcf662dcddfc100af7b28392c890446",
+    "src/openai-request.js": "b93f9f9bec2e11ab115e6e604ad0c3bb69fc5778ca6fa22400ca3c3ea24d6b5d",
+    "src/retrieval-context.js": "4acf882b349dc2e316b2445a14d45da8f88724e27e8ce49ecdd9402a006a4066",
+    "src/route-recovery.js": "9330894678d099800f71250f438b1675791623f2ff42fb7b495ff539706f8f8e",
+    "src/runner.js": "a5f2a2dd30216f4c284a9272ed2adad6b4ea5e66e386c892b4ee5827780d8c81",
+    "src/search-tools.js": "9c5de35450b185b1beacf8fd69e6b3854513f31dc7e7ebf2ee9e6b289aed3d2f"
+  }
+}

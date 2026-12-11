@@ -1,5 +1,6 @@
 import { LlmAdapter, LlmError } from '@deepseek-ai/dsh-llm';
 import { chatUsage } from './checker.js';
+import { fetchOpenAI } from './openai-request.js';
 
 const textOf = (blocks, type = 'text') => blocks.filter(block => block.type === type)
   .map(block => block.text).join('');
@@ -22,7 +23,8 @@ function toChatMessage(message, thinking) {
 }
 
 export class ChatCompletionsAdapter extends LlmAdapter {
-  constructor({ baseUrl, apiKey, thinking, fetchImpl = fetch, onUsage = () => {} }) {
+  constructor({ baseUrl, apiKey, provider, thinking, fetchImpl = fetch, onUsage = () => {},
+    shouldFinish = () => false, projectMessages = messages => messages }) {
     super();
     if (typeof apiKey !== 'string' || !apiKey.trim()) throw new TypeError('An Agent API key is required');
     this.endpoint = new URL(baseUrl);
@@ -33,24 +35,31 @@ export class ChatCompletionsAdapter extends LlmAdapter {
       throw new TypeError('thinking must be enabled, disabled, or omitted');
     }
     this.apiKey = apiKey;
-    this.thinking = thinking;
-    this.fetchImpl = fetchImpl;
+    this.openai = provider === 'openai';
+    this.thinking = this.openai ? undefined : thinking;
+    this.fetchImpl = this.openai ? (url, request) => fetchOpenAI(fetchImpl, url, request) : fetchImpl;
     this.onUsage = onUsage;
+    this.shouldFinish = shouldFinish;
+    this.projectMessages = projectMessages;
   }
 
   async *stream(options) {
     const { model, messages, tools, temperature, maxTokens, stop, signal } = options;
+    const tokenLimitField = this.openai ? 'max_completion_tokens' : 'max_tokens';
+    const providerOptions = this.openai ? { reasoning_effort: 'none' }
+      : this.thinking === undefined ? {} : { thinking: { type: this.thinking } };
     const body = {
       model,
-      messages: messages.map(message => toChatMessage(message, this.thinking)),
+      messages: this.projectMessages(messages.map(message => toChatMessage(message, this.thinking))),
       stream: false,
       ...(tools?.length && { tools: tools.map(({ name, description, parameters }) => ({
         type: 'function', function: { name, description, parameters },
       })) }),
-      ...(temperature !== undefined && { temperature }),
-      ...(maxTokens !== undefined && { max_tokens: maxTokens }),
+      ...(tools?.length && this.shouldFinish() && { tool_choice: 'none' }),
+      ...(!this.openai && temperature !== undefined && { temperature }),
+      ...(maxTokens !== undefined && { [tokenLimitField]: maxTokens }),
       ...(stop?.length && { stop }),
-      ...(this.thinking !== undefined && { thinking: { type: this.thinking } }),
+      ...providerOptions,
     };
     let reported = false;
     const reportUsage = data => {

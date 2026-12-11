@@ -20,7 +20,7 @@
     "model": "deepseek-flash",
     "documentedVersion": "DeepSeek-V4.1-Flash-1017",
     "thinking": "disabled",
-    "maxSteps": 24,
+    "maxSteps": 100,
     "maxParallelToolCalls": 4,
     "maxTokens": 4096
   },
@@ -37,7 +37,16 @@
     "repeatThreshold": 3,
     "cooldownCalls": 3,
     "maxReminders": 3,
-    "maxChecks": 3
+    "maxChecks": 3,
+    "checkSpacingSteps": 12,
+    "finalizeAtLimit": true,
+    "reviewUnresolvedAnswer": true,
+    "earlyDraft": true,
+    "initialPlan": false,
+    "auditCandidate": true,
+    "compactEvidence": true,
+    "recoverStalledRoute": true,
+    "preserveCitedDraft": true
   },
   "judge": {
     "model": "gpt-4.1-2025-04-14",

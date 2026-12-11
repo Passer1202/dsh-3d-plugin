@@ -7,7 +7,7 @@ export const inject = ['agents', 'tools'];
 export const reminderSource = 'progress-repeat-reminder';
 
 /** The append-only session log supplies model call order for parallel results. */
-export function apply(ctx, { mode = 'B', checkProgress, onEvent = () => {}, detectorOptions } = {}) {
+export function apply(ctx, { mode = 'B', checkProgress, probeSearch, onEvent = () => {}, detectorOptions } = {}) {
   if (mode !== 'B' && mode !== 'C') throw new TypeError('Reminder mode must be B or C');
   if (mode === 'C' && typeof checkProgress !== 'function') {
     throw new TypeError('Condition C requires a progress checker');
@@ -24,7 +24,7 @@ export function apply(ctx, { mode = 'B', checkProgress, onEvent = () => {}, dete
     if (observation) state.detector.record(observation);
   });
 
-  ctx.on('agent/pre-step', async ({ agent, signal, turn }, next) => {
+  ctx.on('agent/pre-step', async ({ agent, signal, turn, step }, next) => {
     const decision = await next();
     if (decision.kind !== 'enter' || signal.aborted) return decision;
 
@@ -36,14 +36,14 @@ export function apply(ctx, { mode = 'B', checkProgress, onEvent = () => {}, dete
       if (!question.trim()) return decision;
       state = {
         turn,
-        detector: createDetector({ ...detectorOptions, mode, question, checkProgress }),
+        detector: createDetector({ ...detectorOptions, mode, question, checkProgress, probeSearch }),
       };
       states.set(agent, state);
     }
-    const batch = await state.detector.flush({ signal });
+    const batch = await state.detector.flush({ signal, step });
     if (!batch) return decision;
 
-    const { calls, candidate, check, reminder, suppressed } = batch;
+    const { calls, candidate, check, reminder, suppressed, probes } = batch;
     onEvent({ type: 'detection', turn, calls, candidate, check, reminder, suppressed });
     if (check) {
       onEvent({
@@ -51,10 +51,13 @@ export function apply(ctx, { mode = 'B', checkProgress, onEvent = () => {}, dete
         ...check.usage,
       });
     }
+    for (const probe of probes) {
+      onEvent({ ...probe, type: 'tool', source: 'pivot', result: signal.aborted ? [] : probe.result });
+    }
     if (!reminder || signal.aborted) return decision;
     const notice = createUserMessage({
       content: [{ type: 'text', text: reminder.message }],
-      source: { kind: reminderSource, form: 'notice', summary: 'Repeated retrieval' },
+      source: { kind: reminderSource, form: 'notice', summary: mode === 'C' ? 'Retrieval guidance' : 'Repeated retrieval' },
     });
     return { ...decision, messages: [...decision.messages, notice] };
   });

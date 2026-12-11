@@ -29,6 +29,36 @@ test('checker sends JSON-mode request and records observed usage, including cach
   });
 });
 
+test('OpenAI checker uses Luna JSON mode and the completion token limit', async () => {
+  const check = createOpenAIProgressChecker({ ...config, provider: 'openai', model: 'gpt-6-luna',
+    baseUrl: 'https://api.openai.com/v1', fetchImpl: async (url, { body }) => {
+      assert.equal(url.href, 'https://api.openai.com/v1/chat/completions');
+      const request = JSON.parse(body);
+      assert.equal(request.reasoning_effort, 'none');
+      assert.equal(request.max_completion_tokens, 800);
+      assert.ok(!('max_tokens' in request));
+      assert.ok(!('thinking' in request));
+      assert.deepEqual(request.response_format, { type: 'json_object' });
+      return Response.json({ choices: [{ finish_reason: 'stop', message: { content: '{"status":"uncertain"}' } }] });
+    },
+  });
+  assert.equal((await check(input)).status, 'uncertain');
+});
+
+test('OpenAI checker retries a temporary 429 and stops on exhausted quota', async () => {
+  for (const code of ['rate_limit_exceeded', 'insufficient_quota']) {
+    let requests = 0;
+    const check = createOpenAIProgressChecker({ ...config, provider: 'openai', fetchImpl: async () => {
+      requests++;
+      if (requests === 1) return Response.json({ error: { code } }, { status: 429, headers: { 'retry-after': '0' } });
+      return Response.json({ choices: [{ finish_reason: 'stop', message: { content: '{"status":"uncertain"}' } }] });
+    } });
+    const result = await check(input);
+    assert.equal(requests, code === 'rate_limit_exceeded' ? 2 : 1);
+    assert.equal(result.issue, code === 'rate_limit_exceeded' ? undefined : 'checker-http-429');
+  }
+});
+
 test('checker preserves provider usage for incomplete, invalid and failed responses', async () => {
   for (const [finish_reason, content, status, issue] of [
     ['length', '{"status":"stalled"}', 200, 'checker-incomplete'],

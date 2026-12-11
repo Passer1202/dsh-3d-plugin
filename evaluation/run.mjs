@@ -223,20 +223,42 @@ export async function recordTrial({ trial, question, config, provider, run, outp
   return result.status;
 }
 
+export function evaluationConfig(config, provider, stage) {
+  if (provider === 'deepseek') return config;
+  if (provider !== 'openai' || stage !== 'dev') throw new Error('Use --provider openai with --stage dev');
+  const model = { provider, model: 'gpt-6-luna', baseUrl: 'https://api.openai.com/v1', documentedVersion: 'GPT-6 Luna' };
+  const standard = {
+    input: 0.1,
+    cachedInput: 0.01,
+    cacheWrite: 0.125,
+    output: 0.5,
+    longContext: { inputTokensAbove: 272_000, inputMultiplier: 2, outputMultiplier: 1.5 },
+  };
+  return {
+    ...config,
+    agent: { ...config.agent, ...model, thinking: undefined },
+    checker: { ...config.checker, ...model, maxOutputTokens: 2_400, requestOptions: { reasoning_effort: 'low' } },
+    pricingUsdPerMillion: { agent: standard, checker: standard },
+    timeoutMs: 900_000,
+  };
+}
+
 async function main() {
   const { values } = parseArgs({ options: {
     questions: { type: 'string' },
     output: { type: 'string' },
     stage: { type: 'string', default: 'dev' },
+    provider: { type: 'string', default: 'deepseek' },
     'query-id': { type: 'string', multiple: true },
     plan: { type: 'boolean' },
     'check-retrieval': { type: 'boolean' },
     resume: { type: 'boolean' },
   } });
-  const [split, config] = await Promise.all([
+  const [split, baseConfig] = await Promise.all([
     readJson(new URL('./split.json', import.meta.url)),
     readJson(new URL('./config.json', import.meta.url)),
   ]);
+  const config = evaluationConfig(baseConfig, values.provider, values.stage);
   const retrieval = retrievalBridge(config.retrieval.baseUrl);
   if (values['check-retrieval']) {
     console.log(JSON.stringify(await verifyRetrieval(retrieval, config), null, 2));
@@ -244,11 +266,14 @@ async function main() {
   }
   const schedule = makeSchedule(split, values.stage, values['query-id']);
   if (values.plan) {
-    console.log(JSON.stringify({ stage: values.stage, schedule }, null, 2));
+    const model = values.provider === 'openai' ? { provider: config.agent.provider, model: config.agent.model } : {};
+    console.log(JSON.stringify({ stage: values.stage, ...model, schedule }, null, 2));
     return;
   }
   if (!values.questions || !values.output) throw new Error('Provide --questions and --output');
-  if (!process.env.DEEPSEEK_API_KEY) throw new Error('DEEPSEEK_API_KEY is required');
+  const keyName = values.provider === 'openai' ? 'OPENAI_API_KEY' : 'DEEPSEEK_API_KEY';
+  const apiKey = process.env[keyName]?.trim();
+  if (!apiKey) throw new Error(`${keyName} is required`);
   const [questionData, { runHarnessTask, SYSTEM_PROMPT }, { createOpenAIProgressChecker }] = await Promise.all([
     readFile(values.questions, 'utf8'),
     import('../src/runner.js'),
@@ -290,7 +315,7 @@ async function main() {
     }
     await verifyRetrieval(retrieval, config);
     const checkProgress = trial.condition === 'C'
-      ? createOpenAIProgressChecker({ ...config.checker, apiKey: process.env.DEEPSEEK_API_KEY })
+      ? createOpenAIProgressChecker({ ...config.checker, apiKey })
       : undefined;
     const status = await recordTrial({
       trial,
@@ -298,7 +323,7 @@ async function main() {
       config,
       provider: {
         ...config.agent,
-        apiKey: process.env.DEEPSEEK_API_KEY,
+        apiKey,
         retrieval,
         checkProgress,
         detectorOptions: config.detector,

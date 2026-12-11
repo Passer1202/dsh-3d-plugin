@@ -1,0 +1,242 @@
+import { createHash } from 'node:crypto';
+import { mkdir, mkdtemp, readFile, readdir, link, stat, unlink, writeFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { setTimeout } from 'node:timers/promises';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from './run.mjs';
+
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
+const COHORTS = ['development', 'confirmation'];
+const VALID_STATUS = new Set(['completed', 'budget_exhausted']);
+const RATE_LIMIT_CODES = new Set(['rate_limited', 'too_many_requests']);
+const sha256 = value => createHash('sha256').update(value).digest('hex');
+const absent = error => {
+  if (error.code !== 'ENOENT') throw error;
+  return null;
+};
+
+export function pairedSchedule(ids) {
+  return ids.map((queryId, index) => (index % 2 ? ['C', 'A'] : ['A', 'C']).map(condition => ({
+    queryId, condition, repeat: 1, id: `${queryId}-${condition}-1`,
+  })));
+}
+
+// The shared OpenAI adapter handles Retry-After and documented rate-limit codes.
+// Handle the additional provider responses observed in earlier runs here.
+async function fetchBatch(url, options) {
+  for (const delay of [6_000, 20_000, 45_000, null]) {
+    const deadline = AbortSignal.timeout(60_000);
+    const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
+    const response = await fetch(url, { ...options, signal });
+    if (delay === null || response.status !== 429 || response.headers.has('retry-after')) return response;
+    const payload = await response.clone().json().catch(() => null);
+    const code = payload?.error?.code;
+    if (code && !RATE_LIMIT_CODES.has(code)) return response;
+    await response.body?.cancel();
+    await setTimeout(delay, undefined, { signal: options.signal });
+  }
+}
+
+function selectedIds(protocol, cohort, split, config) {
+  if (!COHORTS.includes(cohort) || protocol.version !== 1 || JSON.stringify(protocol.groups) !== '["A","C"]'
+      || protocol.datasetRevision !== config.upstream.datasetRevision || protocol.model !== config.agent.model
+      || protocol.indexRevision !== config.upstream.indexRevision || protocol.sourceGitBlob !== split.source_git_blob
+      || protocol.maxSteps !== config.agent.maxSteps || protocol.timeoutMs !== config.timeoutMs
+      || !Array.isArray(protocol.excludedQuestionIds)) {
+    throw new Error('The cohort or protocol does not match the frozen A/C configuration');
+  }
+  const all = COHORTS.flatMap(name => {
+    const ids = protocol.cohorts?.[name];
+    if (!Array.isArray(ids) || !ids.length || ids.some(id => typeof id !== 'string' || !/^\d+$/u.test(id))) {
+      throw new Error(`Invalid ${name} question IDs`);
+    }
+    return ids;
+  });
+  const previous = new Set([...split.dev, ...split.formal, ...split.replay_pool, ...protocol.excludedQuestionIds]);
+  if (new Set(all).size !== all.length || all.some(id => previous.has(id))) {
+    throw new Error('The cohorts overlap each other or previously reserved questions');
+  }
+  return protocol.cohorts[cohort];
+}
+
+function paths(directory, trial) {
+  return {
+    result: join(directory, `repeat-${trial.repeat}`, trial.condition, `${trial.queryId}.json`),
+    trace: join(directory, 'traces', `${trial.id}.jsonl`),
+  };
+}
+
+async function inspect(directory, trial, maxSteps) {
+  const { result, trace } = paths(directory, trial);
+  const saved = await readJson(result).catch(absent);
+  if (!saved) return null;
+  if (saved.trial_id !== trial.id || saved.query_id !== trial.queryId
+      || saved.condition !== trial.condition || saved.repeat !== trial.repeat) {
+    throw new Error(`Trial identity mismatch: ${result}`);
+  }
+  if (VALID_STATUS.has(saved.status)) {
+    const hasAnswer = saved.result?.length === 1 && saved.result[0].type === 'output_text'
+      && typeof saved.result[0].output === 'string' && Boolean(saved.result[0].output.trim());
+    if (!Number.isSafeInteger(saved.steps) || saved.steps < 1 || saved.steps > maxSteps
+        || !Array.isArray(saved.usage) || !Array.isArray(saved.result)
+        || (saved.status === 'completed') !== hasAnswer || !(await stat(trace)).isFile()) {
+      throw new Error(`Invalid complete record: ${result}`);
+    }
+  }
+  return saved;
+}
+
+async function publish(source, destination) {
+  await mkdir(dirname(destination), { recursive: true });
+  try {
+    await link(source, destination);
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    const [from, to] = await Promise.all([stat(source), stat(destination)]);
+    if (from.ino !== to.ino || from.dev !== to.dev) throw error;
+  }
+}
+
+/** Keep every attempt and publish only valid records, trace first, so publication can resume safely. */
+export async function runPairedTrial({ trial, output, config, record }) {
+  const published = await inspect(output, trial, config.agent.maxSteps);
+  if (published) {
+    if (!VALID_STATUS.has(published.status)) throw new Error(`Unexpected published status: ${trial.id}`);
+    return { saved: published, reused: true };
+  }
+  const parent = join(output, 'attempts', trial.id);
+  await mkdir(parent, { recursive: true, mode: 0o700 });
+  const existing = await readdir(parent, { withFileTypes: true });
+  const complete = [];
+  for (const entry of existing) {
+    if (!entry.isDirectory()) continue;
+    const directory = join(parent, entry.name);
+    const saved = await inspect(directory, trial, config.agent.maxSteps);
+    if (VALID_STATUS.has(saved?.status)) complete.push({ directory, saved });
+  }
+  if (complete.length > 1) throw new Error(`Multiple complete attempts for ${trial.id}`);
+  const reused = complete.length === 1;
+  const directory = reused ? complete[0].directory : await mkdtemp(join(parent, 'attempt-'));
+  if (!reused) await record(directory);
+  const saved = reused ? complete[0].saved : await inspect(directory, trial, config.agent.maxSteps);
+  if (!saved || !VALID_STATUS.has(saved.status)) {
+    const detail = saved?.end_reason?.error?.status ?? saved?.end_reason?.error?.code ?? saved?.status ?? 'unrecorded';
+    throw new Error(`Trial ${trial.id} stopped (${detail}). Attempt retained at ${directory}. Use --resume after recovery.`);
+  }
+  const source = paths(directory, trial);
+  const destination = paths(output, trial);
+  await publish(source.trace, destination.trace);
+  await publish(source.result, destination.result);
+  return { saved, reused };
+}
+
+async function main() {
+  const { values } = parseArgs({ options: {
+    protocol: { type: 'string' }, cohort: { type: 'string' }, questions: { type: 'string' },
+    output: { type: 'string' }, plan: { type: 'boolean' }, resume: { type: 'boolean' },
+    'max-pairs': { type: 'string' },
+    concurrency: { type: 'string', default: '1' },
+  } });
+  if (!values.protocol || !values.questions || (!values.output && !values.plan)
+      || !/^[1-3]$/u.test(values.concurrency) || (values.plan && values.resume)) {
+    throw new Error('Provide --protocol, --cohort, --questions, and --output (or --plan), with --concurrency 1–3');
+  }
+  const [protocolText, questionText, split, baseConfig, runtime, checker] = await Promise.all([
+    readFile(values.protocol, 'utf8'), readFile(values.questions, 'utf8'),
+    readJson(join(ROOT, 'evaluation/split.json')), readJson(join(ROOT, 'evaluation/config.json')),
+    import('../src/runner.js'), import('../src/checker.js'),
+  ]);
+  const config = JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
+  const protocol = JSON.parse(protocolText);
+  const ids = selectedIds(protocol, values.cohort, split, config);
+  const questions = questionMap(questionText.split(/\r?\n/u).filter(line => line.trim()).map(line => JSON.parse(line)));
+  if (questions.size !== ids.length || ids.some(id => !questions.has(id))) {
+    throw new Error('Question-only input must match the selected cohort exactly');
+  }
+  const pairs = pairedSchedule(ids);
+  const limit = values['max-pairs'];
+  const count = limit === undefined ? pairs.length : Number(limit);
+  if (limit !== undefined && (values.cohort !== 'development' || !/^[1-9]\d*$/u.test(limit)
+      || !Number.isSafeInteger(count) || count > pairs.length)) {
+    throw new Error('--max-pairs must select a positive prefix of the development cohort');
+  }
+  const production = (await readdir(join(ROOT, 'src'))).filter(file => file.endsWith('.js')).sort();
+  const files = ['package-lock.json', 'evaluation/config.json', 'evaluation/split.json', 'evaluation/retriever.py',
+    'evaluation/run.mjs', 'evaluation/run-pairs.mjs', ...production.map(file => `src/${file}`)];
+  const sourceHashes = Object.fromEntries(await Promise.all(files.map(async path => [path, sha256(await readFile(join(ROOT, path)))])));
+  const manifest = {
+    stage: 'dev', confirmationCohort: values.cohort, confirmationProtocolSha256: sha256(protocolText),
+    nodeVersion: process.version, config, split: { ...split, dev: ids }, schedule: pairs.flat(),
+    systemPrompt: runtime.SYSTEM_PROMPT, questionSha256: sha256(questionText), sourceHashes,
+  };
+  if (values.plan) {
+    console.log(JSON.stringify(manifest, null, 2));
+    return;
+  }
+  const apiKey = process.env.OPENAI_API_KEY?.trim();
+  if (!apiKey) throw new Error('OPENAI_API_KEY is required');
+  const retrieval = retrievalBridge(config.retrieval.baseUrl);
+  const path = join(values.output, 'manifest.json');
+  const marker = join(values.output, 'complete.json');
+  await mkdir(values.output, { recursive: true, mode: 0o700 });
+  const active = join(values.output, '.runner-active');
+  try {
+    await writeFile(active, `${process.pid}\n`, { flag: 'wx', mode: 0o600 });
+  } catch (error) {
+    if (error.code !== 'EEXIST') throw error;
+    throw new Error(`An active runner lock exists at ${active}. Check its PID before removing a stale lock.`);
+  }
+  try {
+    if (values.resume) {
+      const { startedAt, ...original } = await readJson(path);
+      if (JSON.stringify(original) !== JSON.stringify(manifest)) {
+        throw new Error('Frozen source, runtime, configuration, or question input differs');
+      }
+    } else {
+      await verifyRetrieval(retrieval, config);
+      await writeFile(path, JSON.stringify({ ...manifest, startedAt: new Date().toISOString() }, null, 2) + '\n',
+        { flag: 'wx', mode: 0o600 });
+    }
+    const priorCompletion = await readJson(marker).catch(absent);
+    if (priorCompletion) {
+      if (priorCompletion.recorded !== manifest.schedule.length) throw new Error('Invalid completion marker');
+      console.log(`Already completed ${priorCompletion.recorded} trials.`);
+      return;
+    }
+    const checkProgress = checker.createOpenAIProgressChecker({ ...config.checker, apiKey, fetchImpl: fetchBatch });
+    let next = 0;
+    let failure;
+    async function worker() {
+      while (!failure && next < count) {
+        const pair = pairs[next++];
+        for (const trial of pair) {
+          if (failure) return;
+          const { saved, reused } = await runPairedTrial({
+            trial, output: values.output, config,
+            async record(output) {
+              await verifyRetrieval(retrieval, config);
+              return recordTrial({
+                trial, output, config, question: questions.get(trial.queryId), run: runtime.runHarnessTask,
+                provider: { ...config.agent, apiKey, retrieval, detectorOptions: config.detector, fetchImpl: fetchBatch,
+                  systemPrompt: runtime.SYSTEM_PROMPT, checkProgress: trial.condition === 'C' ? checkProgress : undefined },
+              });
+            },
+          });
+          console.log(`${trial.id}: ${saved.status}, ${saved.steps} decisions${reused ? ' (retained)' : ''}`);
+        }
+      }
+    }
+    await Promise.all(Array.from({ length: Number(values.concurrency) }, () => worker().catch(error => { failure ??= error; })));
+    if (failure) throw failure;
+    if (count === pairs.length) {
+      await writeFile(marker, JSON.stringify({ recorded: manifest.schedule.length }) + '\n', { flag: 'wx', mode: 0o600 });
+    } else {
+      console.log(`Finished first ${count} development pairs of ${pairs.length}. Resume with the full cohort to mark completion.`);
+    }
+  } finally {
+    await unlink(active);
+  }
+}
+
+if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) await main();

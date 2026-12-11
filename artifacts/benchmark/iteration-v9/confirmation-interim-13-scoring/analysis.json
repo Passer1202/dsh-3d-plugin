@@ -1,0 +1,272 @@
+{
+  "scope": "interim descriptive results for all 13 fully paired questions at pause, v9 only",
+  "plannedQuestions": 80,
+  "blindSubmittedAnswers": 17,
+  "independentReviewAgreements": 17,
+  "excludedInterruptedQuestionId": "744",
+  "scoring": "Count normal budget exhaustion as incorrect, compare final answers against the pinned official reference, accept semantic equivalence subject to exact-wording requirements.",
+  "group": {
+    "A": {
+      "correct": 3,
+      "questions": 13,
+      "accuracy": 0.23076923076923078,
+      "completed": 4,
+      "meanStepsOnCorrect": 34.333333333333336
+    },
+    "C": {
+      "correct": 4,
+      "questions": 13,
+      "accuracy": 0.3076923076923077,
+      "completed": 13,
+      "meanStepsOnCorrect": 22.75
+    }
+  },
+  "candidateMinusOfficialAccuracy": 0.07692307692307693,
+  "paired": {
+    "bothCorrect": 3,
+    "candidateOnlyCorrect": 1,
+    "officialOnlyCorrect": 0,
+    "bothIncorrect": 9,
+    "twoSidedExactMcNemarP": 1.0
+  },
+  "rows": [
+    {
+      "queryId": "561",
+      "A": {
+        "status": "budget_exhausted",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.18726090999999997
+      },
+      "C": {
+        "status": "completed",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.07209940000000001
+      }
+    },
+    {
+      "queryId": "27",
+      "A": {
+        "status": "completed",
+        "correct": true,
+        "steps": 38,
+        "estimatedUsd": 0.036125210000000005
+      },
+      "C": {
+        "status": "completed",
+        "correct": true,
+        "steps": 4,
+        "estimatedUsd": 0.0045504249999999994
+      }
+    },
+    {
+      "queryId": "1210",
+      "A": {
+        "status": "budget_exhausted",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.23239638999999995
+      },
+      "C": {
+        "status": "completed",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.08572438
+      }
+    },
+    {
+      "queryId": "735",
+      "A": {
+        "status": "completed",
+        "correct": true,
+        "steps": 5,
+        "estimatedUsd": 0.00244575
+      },
+      "C": {
+        "status": "completed",
+        "correct": true,
+        "steps": 7,
+        "estimatedUsd": 0.003171515
+      }
+    },
+    {
+      "queryId": "219",
+      "A": {
+        "status": "budget_exhausted",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.23478737500000002
+      },
+      "C": {
+        "status": "completed",
+        "correct": false,
+        "steps": 64,
+        "estimatedUsd": 0.039306280000000006
+      }
+    },
+    {
+      "queryId": "773",
+      "A": {
+        "status": "completed",
+        "correct": false,
+        "steps": 12,
+        "estimatedUsd": 0.00804183
+      },
+      "C": {
+        "status": "completed",
+        "correct": false,
+        "steps": 28,
+        "estimatedUsd": 0.015666280000000005
+      }
+    },
+    {
+      "queryId": "427",
+      "A": {
+        "status": "budget_exhausted",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.17925699500000009
+      },
+      "C": {
+        "status": "completed",
+        "correct": false,
+        "steps": 88,
+        "estimatedUsd": 0.097607205
+      }
+    },
+    {
+      "queryId": "335",
+      "A": {
+        "status": "budget_exhausted",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.19860493499999998
+      },
+      "C": {
+        "status": "completed",
+        "correct": true,
+        "steps": 39,
+        "estimatedUsd": 0.02223055
+      }
+    },
+    {
+      "queryId": "729",
+      "A": {
+        "status": "completed",
+        "correct": true,
+        "steps": 60,
+        "estimatedUsd": 0.08312985
+      },
+      "C": {
+        "status": "completed",
+        "correct": true,
+        "steps": 41,
+        "estimatedUsd": 0.02830442
+      }
+    },
+    {
+      "queryId": "449",
+      "A": {
+        "status": "budget_exhausted",
+        "correct": false,
+        "steps": 33,
+        "estimatedUsd": 0.04215708499999998
+      },
+      "C": {
+        "status": "completed",
+        "correct": false,
+        "steps": 69,
+        "estimatedUsd": 0.04431201999999999
+      }
+    },
+    {
+      "queryId": "284",
+      "A": {
+        "status": "budget_exhausted",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.188748885
+      },
+      "C": {
+        "status": "completed",
+        "correct": false,
+        "steps": 82,
+        "estimatedUsd": 0.06470274000000001
+      }
+    },
+    {
+      "queryId": "1118",
+      "A": {
+        "status": "budget_exhausted",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.19654551499999995
+      },
+      "C": {
+        "status": "completed",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.087071375
+      }
+    },
+    {
+      "queryId": "650",
+      "A": {
+        "status": "budget_exhausted",
+        "correct": false,
+        "steps": 100,
+        "estimatedUsd": 0.23583901000000002
+      },
+      "C": {
+        "status": "completed",
+        "correct": false,
+        "steps": 51,
+        "estimatedUsd": 0.024669205000000007
+      }
+    }
+  ],
+  "cost": {
+    "basis": "Estimate using the rates frozen in the run manifest and actual API usage. Invoices and judge usage are separate.",
+    "scope": "13 published paired runs per arm, including normal budget exhaustion and checker calls; unfinished trial 744 excluded. Replayed histories counted once.",
+    "groups": {
+      "A": {
+        "totalUsd": 1.82533974,
+        "meanUsd": 0.14041074923076924,
+        "agentUsd": 1.82533974,
+        "checkerUsd": 0.0
+      },
+      "C": {
+        "totalUsd": 0.5894157950000001,
+        "meanUsd": 0.04533967653846154,
+        "agentUsd": 0.52617437,
+        "checkerUsd": 0.063241425
+      }
+    },
+    "pairedQuestions": 13,
+    "candidateCheaperQuestions": 10,
+    "absoluteSavingPerQuestionUsd": 0.09507107269230769,
+    "relativeSaving": 0.6770925531923169,
+    "candidateMinusBaselineUsdInterval95": [
+      -0.13508137692307692,
+      -0.055488366153846155
+    ],
+    "bootstrap": "20,000 paired resamples of the 13 questions; seed 124003. Interim descriptive estimate.",
+    "metricsSha256": "0af6a777579dc3a0c34f9fd44c1f41f7c1cf0bb46251a8b49c7a50907e265cdc",
+    "otherObservedUsage": {
+      "discardedAttemptOnPairedQuestion": {
+        "trialId": "561-C-1",
+        "attempt": "attempt-zdCCGr",
+        "additionalAgentAndCheckerUsd": 0.01862556
+      },
+      "observedRelativeSavingIncludingDiscardedAttemptOnPairedQuestion": 0.6668886664353233,
+      "excludedUnpairedAttempt": {
+        "trialId": "744-C-1",
+        "attempt": "attempt-eTgVpV",
+        "observedUsd": 0.05709475
+      },
+      "observedEstimatesAcrossThisPausedBatchUsd": 2.490475845,
+      "unknownBilling": "Three interrupted A requests returned no usage. In-flight requests can have unknown billing. Shared files and replayed prefixes are counted only once."
+    }
+  }
+}

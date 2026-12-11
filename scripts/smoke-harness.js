@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { CONDITIONS, readJson, recordTrial } from '../evaluation/run.mjs';
 import { createOpenAIProgressChecker } from '../src/checker.js';
 import { runHarnessTask } from '../src/runner.js';
-import { cases, fixtureVerdict } from './fixture-cases.js';
+import { cases, fixturePivotQuery, fixtureVerdict } from './fixture-cases.js';
 
 const expectedNotices = {
   'exact-repeat': [3, 2, 2],
@@ -22,8 +22,9 @@ function scriptedProvider(item) {
     return remaining.splice(index, 1)[0].documents;
   };
   const retrieval = {
-    search: async query => readResult('search', 'query', query)
-      .map(doc => ({ docid: doc.id, snippet: doc.text })),
+    search: async query => query === fixturePivotQuery
+      ? [{ docid: 'release-5', snippet: 'Lea Park released her first feature, Glass Island, in 2014.' }]
+      : readResult('search', 'query', query).map(doc => ({ docid: doc.id, snippet: doc.text })),
     getDocument: async id => {
       const [doc] = readResult('get_document', 'doc_id', id);
       return { docid: doc.id, text: doc.text };

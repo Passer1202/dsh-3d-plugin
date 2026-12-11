@@ -1,6 +1,6 @@
 # BrowseComp-Plus 评测
 
-用同一份固定语料和同一个 Native DSH Agent 运行三种提醒方式。A 使用原版，B 用结果规则提醒，C 在相同规则上增加语义核验。版本、BM25 参数、文本截断、模型、预算和费率见 [config.json](config.json)。[split.json](split.json) 只保存题目 ID。从固定提交的官方证据 qrels 提取 830 个唯一 ID，按带固定种子的 SHA-256 排序，先取 6 道开发题，再取 24 道正式题，随后 100 道作为独立片段来源池。正式实验每组每题两次，共 144 次。每题的组顺序轮换，每次创建独立 Agent 和会话。
+用同一份固定语料和同一个 Native DSH Agent 运行三种提醒方式。A 使用原版，B 用结果规则提醒，C 先筛查再核验进展。首轮正式实验中 B 和 C 的筛查规则相同。当前 C 使用更宽松的重叠阈值，并检查连续回访旧资料的情况。版本、BM25 参数、文本截断、模型、预算和费率见 [config.json](config.json)。[split.json](split.json) 只保存题目 ID。从固定提交的官方证据 qrels 提取 830 个唯一 ID，按带固定种子的 SHA-256 排序，先取 6 道开发题，再取 24 道正式题，随后 100 道作为独立片段来源池。首轮正式实验每组每题两次，共 144 次。每题的组顺序轮换，每次创建独立 Agent 和会话。
 
 ## 环境和数据
 
@@ -42,6 +42,13 @@ python evaluation/retriever.py --upstream artifacts/benchmark/upstream --index \
 
 采样使用环境变量 `DEEPSEEK_API_KEY`。若通过本地忽略的 `.env` 提供凭据，可用 `node --env-file=.env evaluation/run.mjs …`。原方案的 GPT‑4.1 API 判分另需 `OPENAI_API_KEY`，当前采用下节的 Codex 盲评。DeepSeek 的公开模型名是服务端别名，正式开跑前核对它对应配置中的版本，并保留各 API 返回的模型标识与 usage。开发集用于验证预算和参数，正式实验各组共享冻结配置。 [DeepSeek 模型和费率](https://api-docs.deepseek.com/quick_start/pricing/)
 
+开发阶段可以在本地 `.env.openai` 填写 `OPENAI_API_KEY`，使用 `gpt-6-luna` 运行 DSH Agent 和 C 组核验器。该文件由 Git 忽略。OpenAI 开发日志应使用单独的输出目录，费率按 OpenAI 的标准价格估算。`--use-env-proxy` 读取已有代理配置，使用代理时请在 `NO_PROXY` 中保留 `127.0.0.1` 以便访问本地 BM25。[GPT-6 Luna 模型说明](https://developers.openai.com/api/docs/models/gpt-6-luna)
+
+```sh
+node --use-env-proxy --env-file=.env.openai evaluation/run.mjs --stage dev --provider openai \
+  --questions artifacts/benchmark/questions.jsonl --output artifacts/benchmark/dev-openai-luna
+```
+
 安排付费批次时，优先选北京时间工作日 18:00 至次日 09:00 的低价窗口。工作日 12:00 至 14:00 也为低价，周末及中国法定节假日全天低价。当前 `deepseek-flash` 的低价输入缓存未命中、缓存命中和输出分别为每百万 Token 0.15、0.003 和 0.60 美元。先跑开发题，再按实际 usage 估计正式批次总开销。 [DeepSeek 官方费率](https://api-docs.deepseek.com/quick_start/pricing/)
 
 ```sh
@@ -65,9 +72,25 @@ node evaluation/metrics.mjs --runs artifacts/benchmark/formal \
 
 评分进程单独读取标准答案，复用官方 API 判分提示和解析函数，评委 usage 独立输出。省略 `--answers` 时，评分器从固定数据集版本读取标签。评分 API 失败和解析失败保留错误记录，统计时将已完成但判分缺失的答案保留为未知。评分器每次使用新输出文件，重复执行会重新调用评分 API。 [官方 API 判分](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/scripts_evaluation/evaluate_with_openai.py)
 
+当前每题最多 100 轮主 Agent 决策，最后生成答案的一轮计入轮数，独立核验请求的费用仍计入总成本。Luna 开发批次各组统一使用 15 分钟单题超时，以容纳长轨迹和临时限流等待。每条运行记录保存 `steps`，判分后 `stepsToCorrectAnswer` 显示答对所用的轮数。每组的 `correctAnswerSteps` 列出每个答对的运行和轮数。旧记录缺少轮数时会尝试从会话事件恢复。配对轮次只比较两组都答对且均有轮数的题。
+
+C 最多核验 3 次，相邻核验至少间隔 12 个主 Agent 决策轮。核验器可选择程序提供的引文编号，并提出最多两个针对不同证据缺口的查询。程序依据逐条核对的线索和有限的关键词构造查询，用同一 BM25 试查，并向 Agent 展示与同一缺口有关的片段。候选可以是新资料，也可以是此前只读过摘要的资料。每次试查按 `source: pivot` 写入工具轨迹，计入搜索次数。`candidateDocIds` 保存返回过的候选，`result` 只包含发给 Agent 的片段。汇总的 `pivotSearches` 和 `averagePivotSearches` 可单独查看试查开销，证据召回按 Agent 可见文档计算。
+
+Luna 的主 Agent 继续使用支持 Chat Completions 工具调用的 `none` 推理强度，单独的 C 核验请求使用 `low`。C 运行到最后一轮时，插件提示提交有依据的答复，并在该次请求中关闭新工具调用，日志写入 `budget_notice`。[GPT‑6 Luna 模型说明](https://developers.openai.com/api/docs/models/gpt-6-luna)
+
+C 提交无法确定的草稿且此前已有检索结果时，允许一次复核，最多占用总预算内的 6 个剩余决策轮。此时插件把注意力拉回被问到的事实，要求重新查不同候选或来源，或在存在直接支持时给出带限定的结论。该干预单独记录为 `draft_review`。
+
+当前 C 在第 94 个决策轮整理草稿，记录为 `draft_checkpoint`。至少 8 轮后准备提交答案时，C 可以使用一次 `answer_audit` 核对引用的材料和候选结论。复核使用题目、草稿和可见的检索材料。收到有来源支持的修订建议时，可以试查一条替代查询，实际提供的材料计入召回，模型请求计入费用。开局计划可通过 `initialPlan` 配置开启并单独记录为 `planning`。
+
 统计按各组的正式调度计数。中断、超时和预算耗尽进入分母。证据召回按实际返回的唯一证据 ID，曲线用最后一次可见覆盖率延伸至组内最长调用序列。使用实际 API usage 按统一峰时费率估算成本，输入区分缓存命中和未命中。缺失 usage 的费用保留未知，评分费用和供应商账单独立记录。
 
 `pairedComparisons` 按同题同轮计算组间差值，先在每道题内平均两轮，再在题目间平均。每个指标只对两组均有完整配对数据的题目计算，输出题数和配对运行数。区间对题目进行 10,000 次固定种子的重采样，取双侧 95% 百分位区间。
+
+### 独立同题确认
+
+`confirmation.py` 的 `freeze` 根据固定种子生成互不重叠的开发题和确认题，`questions` 从固定数据版本提取题号和题干。用 `run-pairs.mjs --protocol`、`--cohort`、`--questions` 和 `--output` 开跑，`--plan` 可以先检查冻结清单。续跑使用 `--resume`，有效尝试会复用，失败尝试与轨迹仍保存。每道题交替安排原版与新版的先后。开发集支持 `--max-pairs` 小范围检查，确认集始终使用完整清单。
+
+采样完成后，`confirmation.py answers` 读取本地评分用的参考答案，`confirmation.py blind` 生成匿名评分材料。揭盲后先运行 `metrics.mjs`，再用 `confirmation.py assess` 核对配对调度、正确率与费用。只有确认集两项预设门槛全部通过才记为联合胜出。开发集单独汇总。Luna 新清单包含缓存写入和长上下文费率，旧清单可按其原有价格重算。[当前冻结协议](../artifacts/benchmark/iteration-v9/protocol.json)
 
 ### 恢复本地检索故障
 

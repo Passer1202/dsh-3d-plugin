@@ -16,11 +16,12 @@ function cite(call) {
 
 function stalled(input) {
   const calls = [...input.history, ...input.batch];
+  const source = cite(calls.find((call) => call.id === input.candidate.callIds.at(-1)));
   return {
     status: 'stalled',
-    evidence: [cite(calls.find((call) => call.id === input.candidate.callIds.at(-1)))],
+    evidence: [source],
     gap: 'The first film release year remains unknown.',
-    suggestion: 'Search the release history of Glass Island.',
+    nextAction: { tool: 'search', query: 'Glass Island release history', lead: { ...source, quote: 'Glass Island' } },
   };
 }
 
@@ -47,6 +48,45 @@ test('B detects paraphrased search, equal document reads and two-call cycles', a
   const repeated = read('scene', 'Text repeated.');
   const outputs = await runReplay(createDetector({ mode: 'B', question }), [[repeated], [repeated], [repeated]]);
   assert.equal(outputs.at(-1).candidate.reason, 'repeated-read');
+});
+
+test('four shared results out of five reach C for review while B keeps its threshold', async () => {
+  const fixed = ['one', 'two', 'three', 'four'];
+  const batches = ['alpha', 'beta', 'gamma'].map(query => [{
+    ...search(query), documents: [...fixed, query].map(id => ({ id, text: `Source ${id}` })),
+  }]);
+  const checkProgress = async ({ batch }) => {
+    const { id, documents } = batch[0];
+    const fresh = documents.at(-1);
+    return { status: 'progress', evidence: [{ callId: id, documentId: fresh.id, quote: fresh.text }] };
+  };
+  const rule = await runReplay(createDetector({ mode: 'B', question }), batches);
+  const semantic = await runReplay(createDetector({ mode: 'C', question, checkProgress }), batches);
+  assert.equal(rule.at(-1).candidate, null);
+  assert.deepEqual(semantic.at(-1).candidate.callIds, [1, 2, 3]);
+  assert.equal(semantic.at(-1).check.status, 'progress');
+  assert.equal(semantic.at(-1).reminder, null);
+});
+
+test('C reviews rotating sets of previously seen search results across steps', async () => {
+  const results = (query, ids) => ({ ...search(query), documents: ids.map(id => ({ id, text: `Source ${id}` })) });
+  const seed = [results('first', ['a', 'b', 'c', 'd', 'e']), results('second', ['f', 'g', 'h', 'i', 'j'])];
+  const searches = [
+    results('third', ['a', 'b', 'c', 'd', 'k']),
+    results('fourth', ['d', 'e', 'f', 'g', 'l']),
+    results('fifth', ['g', 'h', 'i', 'j', 'm']),
+  ];
+  const checkProgress = async () => ({ status: 'uncertain' });
+  const semantic = await runReplay(createDetector({ mode: 'C', question, checkProgress }), [seed, ...searches.map(call => [call])]);
+  const parallel = await runReplay(createDetector({ mode: 'C', question, checkProgress }), [seed, searches]);
+  const newDirection = results('new direction', ['n', 'o', 'p', 'q', 'r']);
+  const mixed = await runReplay(createDetector({ mode: 'C', question, checkProgress }), [seed, [searches[0]], [searches[1]], [searches[2], newDirection]]);
+
+  assert.deepEqual(semantic.at(-1).candidate, { reason: 'revisited-search', callIds: [3, 4, 5] });
+  assert.equal(semantic.at(-1).check.status, 'uncertain');
+  assert.equal(semantic.at(-1).reminder, null);
+  assert.equal(parallel.at(-1).candidate, null);
+  assert.equal(mixed.at(-1).candidate, null);
 });
 
 test('same-ID snippets can trigger a check and parallel full text can supply progress', async () => {
@@ -126,12 +166,71 @@ test('unverifiable verdicts retain usage, checker failure suppresses reminders',
   assert.ok(outputs.every(({ reminder }) => !reminder));
 });
 
+test('checks keep their budget for later model decisions even when each step searches several times', async () => {
+  const detector = createDetector({ mode: 'C', question, checkSpacingSteps: 12,
+    async checkProgress() { return { status: 'uncertain' }; } });
+  const checked = [];
+  for (let step = 1; step <= 30; step++) {
+    for (let call = 0; call < 4; call++) detector.record(search(`same results ${step} ${call}`));
+    const report = await detector.flush({ step });
+    if (report.check) checked.push(step);
+    if (step === 2) assert.equal(report.suppressed, 'check-spacing');
+    if (step === 26) assert.equal(report.suppressed, 'check-limit');
+  }
+  assert.deepEqual(checked, [1, 13, 25]);
+});
+
+test('a stalled reminder requires an unused query or a known unread document', async () => {
+  const batches = [[read('film', 'Full plot.')], [search(' first ')], [search('second')], [search('third')]];
+  for (const nextAction of [{ tool: 'search', query: 'FIRST' }, { tool: 'get_document', documentId: 'film' },
+    { tool: 'get_document', documentId: 'unknown' }]) {
+    const checkProgress = async input => ({ ...stalled(input), nextAction });
+    const reports = await runReplay(createDetector({ mode: 'C', question, checkProgress }), batches);
+    assert.equal(reports.at(-1).check.status, 'uncertain');
+    assert.equal(reports.at(-1).reminder, null);
+  }
+  const checkProgress = async input => ({ ...stalled(input), nextAction: { tool: 'get_document', documentId: 'film' } });
+  const reports = await runReplay(createDetector({ mode: 'C', question, checkProgress }), batches.slice(1));
+  assert.match(reports.at(-1).reminder.message, /Read document "film"/);
+});
+
+test('search reminders ground the pivot in the question or an earlier retrieval and reject reordered queries', async () => {
+  const batches = [[search('initial', 'catalog', 'The film archive was compiled by Mina Ishii.')],
+    [search('other direction', 'other', 'A different film.')],
+    [search('history island glass')], [search('first search')], [search('second search')]];
+  const olderLead = { quote: 'Mina Ishii', callId: 1, documentId: 'catalog' };
+  const check = async nextAction => {
+    const checkProgress = async input => {
+      assert.equal(input.history[0].id, 2);
+      assert.deepEqual(input.earlierEvidence[0]?.documents.map(document => document.id), ['catalog']);
+      return { ...stalled(input), nextAction };
+    };
+    return (await runReplay(createDetector({ mode: 'C', question, checkProgress, windowSize: 3 }), batches)).at(-1);
+  };
+  const grounded = await check({ tool: 'search', query: 'Mina Ishii film archive release', lead: olderLead });
+  assert.match(grounded.reminder.message, /Lead from document "catalog": "Mina Ishii"/);
+  const fallback = await check({ tool: 'search', query: 'first film theatrical listings', lead: { quote: 'first film' } });
+  assert.match(fallback.reminder.message, /Question clue: "first film"/);
+  const repaired = await check({ tool: 'search', query: 'first film theatrical listings',
+    lead: { callId: 5, documentId: 'film', quote: 'earliest motion picture' } });
+  assert.match(repaired.reminder.message, /Question clue: "first film"/);
+  for (const action of [
+    { tool: 'search', query: 'Mina Ishii film archive release', lead: { ...olderLead, documentId: 'incorrect' } },
+    { tool: 'search', query: 'film archive release', lead: olderLead },
+    { tool: 'search', query: 'Glass Island, history', lead: { callId: 5, documentId: 'film', quote: 'Glass Island' } },
+  ]) {
+    const result = await check(action);
+    assert.equal(result.check.status, 'uncertain');
+    assert.equal(result.reminder, null);
+  }
+});
+
 test('only grounded semantic ledger updates reach later checks', async () => {
   const fact = 'The first film was named Glass Island.';
   let checks = 0;
   const detector = createDetector({ mode: 'C', question, checkProgress: async (input) => {
     checks += 1;
-    if (checks === 1) return { status: 'progress', ledger: {
+    if (checks === 1) return { status: 'progress', evidence: [cite(input.batch[0])], ledger: {
       facts: [{ text: fact, evidence: [cite(input.batch[0])] }, { text: 'Invented fact.', evidence: [] }],
       questions: ['Release year?'],
       excluded: [{ text: 'Another candidate', evidence: [{ callId: 99, documentId: 'film', quote: fact }] }],
@@ -142,8 +241,23 @@ test('only grounded semantic ledger updates reach later checks', async () => {
     assert.equal(input.ledger.coverage.lastCheckedCallId, 3);
     return { status: 'uncertain' };
   } });
-  await runReplay(detector, Array.from({ length: 4 }, (_, id) => [search(String(id))]));
+  await runReplay(detector, [[search('first')], [search('second')], [search('third', 'film', fact)], [search('fourth')]]);
   assert.equal(checks, 2);
+});
+
+test('progress requires a current quote that adds text from its document', async () => {
+  for (const findEvidence of [
+    () => [],
+    ({ history }) => [cite(history[0])],
+    ({ batch }) => [cite(batch[0])],
+  ]) {
+    const checkProgress = async input => ({ status: 'progress', evidence: findEvidence(input), usage: { inputTokens: 9 } });
+    const detector = createDetector({ mode: 'C', question, checkProgress });
+    const reports = await runReplay(detector, [[search('first')], [search('second')], [search('third')]]);
+    const { check, reminder } = reports.at(-1);
+    assert.deepEqual(check, { status: 'uncertain', issue: 'invalid-verdict', usage: { inputTokens: 9 }, evidence: [] });
+    assert.equal(reminder, null);
+  }
 });
 
 test('truncation from retrieval and checker excerpt limits is visible to the checker', async () => {

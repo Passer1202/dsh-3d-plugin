@@ -1,0 +1,319 @@
+"""Freeze and assess a fresh BrowseComp-Plus A/C paired comparison."""
+
+import argparse
+import hashlib
+import json
+from math import comb, isclose, isfinite
+from pathlib import Path
+import random
+import re
+from statistics import fmean
+
+import blind_judge
+from prepare import HERE, checked_upstream, evidence_path, load_selected_queries, verify_split, write_jsonl
+
+ROOT = HERE.parent / "artifacts" / "benchmark"
+SEED = "dsh-paired-accuracy-and-usage-confirmation-v1"
+CONDITIONS = ("A", "C")
+COHORTS = ("development", "confirmation")
+USABLE = {"completed", "budget_exhausted"}
+LUNA_RATES = {
+    "input": 0.1, "cachedInput": 0.01, "cacheWrite": 0.125, "output": 0.5,
+    "longContext": {"inputTokensAbove": 272_000, "inputMultiplier": 2, "outputMultiplier": 1.5},
+}
+CRITERIA = {
+    "twoSidedAccuracyAlpha": 0.05,
+    "minimumAccuracyGain": 0.10,
+    "costBootstrapConfidence": 0.95,
+    "minimumRelativeCostSaving": 0.10,
+    "bootstrapDraws": 20_000,
+    "bootstrapSeed": 124003,
+}
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("x", encoding="utf-8") as out:
+        json.dump(data, out, indent=2)
+        out.write("\n")
+
+
+def previous_ids(root, split):
+    excluded = set(split["dev"] + split["formal"] + split["replay_pool"])
+    for pattern in ("dev*/**/manifest.json", "formal*/**/manifest.json", "iteration-*/**/manifest.json"):
+        for path in root.glob(pattern):
+            excluded.update(trial["queryId"] for trial in blind_judge.read_json(path).get("schedule", []))
+    for path in root.glob("iteration-*/protocol*.json"):
+        plan = blind_judge.read_json(path)
+        for key in ("ids", "excluded", "confirmationIds", "futureIds", "questionIds", "excludedQuestionIds"):
+            excluded.update(plan.get(key, []))
+        for ids in plan.get("cohorts", {}).values():
+            excluded.update(ids)
+    return excluded
+
+
+def rank_ids(ids, seed):
+    return sorted(ids, key=lambda qid: (hashlib.sha256(f"{seed}:{qid}".encode()).digest(), qid))
+
+
+def exact_mcnemar(wins, losses):
+    discordant = wins + losses
+    tail = sum(comb(discordant, count) for count in range(min(wins, losses) + 1))
+    return min(1.0, 2 * tail / 2**discordant)
+
+
+def accuracy_power(size, discordance, gain):
+    """Probability of attaining both the effect-size threshold and statistical significance."""
+    win_probability = (discordance + gain) / (2 * discordance)
+    probability = 0.0
+    for discordant in range(1, size + 1):
+        mass = comb(size, discordant) * discordance**discordant * (1-discordance)**(size-discordant)
+        for wins in range(discordant + 1):
+            losses = discordant - wins
+            if (wins-losses) / size >= CRITERIA["minimumAccuracyGain"] and (
+                exact_mcnemar(wins, losses) <= CRITERIA["twoSidedAccuracyAlpha"]
+            ):
+                probability += mass * comb(discordant, wins) * win_probability**wins * (1-win_probability)**losses
+    return probability
+
+
+def freeze(root, output, development_count, confirmation_count, seed):
+    config = blind_judge.read_json(HERE / "config.json")
+    split = blind_judge.read_json(HERE / "split.json")
+    upstream = checked_upstream(root / "upstream", config)
+    verify_split(upstream, split)
+    official = {line.split()[0] for line in evidence_path(upstream, split).read_text().splitlines() if line.strip()}
+    excluded = previous_ids(root, split) & official
+    ranked = rank_ids(official - excluded, seed)
+    if min(development_count, confirmation_count) < 2 or development_count + confirmation_count > len(ranked):
+        raise ValueError("Each cohort requires at least two questions and must fit the remaining pool.")
+    write_json(output, {
+        "version": 1,
+        "seed": seed,
+        "selection": "Ascending SHA-256 of UTF-8 seed:question ID, then question ID. Development takes the first block.",
+        "groups": list(CONDITIONS),
+        "model": "gpt-6-luna",
+        "maxSteps": 100,
+        "timeoutMs": 900_000,
+        "datasetRevision": config["upstream"]["datasetRevision"],
+        "indexRevision": config["upstream"]["indexRevision"],
+        "sourceGitBlob": split["source_git_blob"],
+        "excludedQuestionIds": sorted(excluded),
+        "cohorts": {
+            "development": ranked[:development_count],
+            "confirmation": ranked[development_count:development_count + confirmation_count],
+        },
+        "criteria": CRITERIA,
+        "accuracyPowerAssumptions": {
+            "questionDiscordanceProbability": 0.30,
+            "scenarios": [
+                {"trueAccuracyGain": gain, "probabilityOfMeetingAccuracyCriterion": accuracy_power(
+                    confirmation_count, discordance=0.30, gain=gain)}
+                for gain in (0.10, 0.15, 0.20)
+            ],
+        },
+        "decision": "Fixed confirmation sample. Both primary criteria must pass with all scheduled pairs. Development is descriptive.",
+        "infrastructure": "Timeouts and transport failures invalidate the paired position until recovered. Normal exhaustion counts as incorrect. Missing cost data block a confirmatory cost win.",
+        "grading": "Hide treatment and judge final answers against the fixed references. Accept a definite answer followed by an evidence caveat. Reject uncommitted mentions and enforce explicitly requested exact wording.",
+    })
+
+
+def load_protocol(path):
+    plan = blind_judge.read_json(path)
+    if plan["version"] != 1 or plan["groups"] != list(CONDITIONS) or plan["criteria"] != CRITERIA:
+        raise ValueError("Incompatible frozen protocol.")
+    blocks = [plan["cohorts"][name] for name in COHORTS]
+    ids = blocks[0] + blocks[1]
+    if (any(len(block) < 2 for block in blocks) or
+            any(not re.fullmatch(r"[0-9]+", qid) for qid in ids) or
+            len(set(ids)) != len(ids) or set(ids).intersection(plan["excludedQuestionIds"])):
+        raise ValueError("Invalid frozen cohorts.")
+    return plan
+
+
+def check_schedule(rows, plan, cohort):
+    expected = {
+        f"{qid}-{side}-1": (qid, side, 1)
+        for qid in plan["cohorts"][cohort] for side in CONDITIONS
+    }
+    actual = {row["id"]: (row["queryId"], row["condition"], row["repeat"]) for row in rows}
+    if len(rows) != len(expected) or actual != expected:
+        raise ValueError("Rows do not match the complete frozen paired schedule.")
+
+
+def verify_manifest(runs, protocol, plan, cohort):
+    manifest = blind_judge.read_json(runs / "manifest.json")
+    config = manifest["config"]
+    if (manifest["confirmationProtocolSha256"] != hashlib.sha256(protocol.read_bytes()).hexdigest() or
+            manifest["confirmationCohort"] != cohort or
+            config["agent"]["model"] != plan["model"] or config["agent"]["maxSteps"] != plan["maxSteps"] or
+            config["timeoutMs"] != plan["timeoutMs"] or
+            config["upstream"]["datasetRevision"] != plan["datasetRevision"] or
+            config["upstream"]["indexRevision"] != plan["indexRevision"] or
+            config["pricingUsdPerMillion"] != {"agent": LUNA_RATES, "checker": LUNA_RATES} or
+            manifest["split"]["source_git_blob"] != plan["sourceGitBlob"]):
+        raise ValueError("Run manifest does not match the frozen protocol.")
+    check_schedule(manifest["schedule"], plan, cohort)
+    return manifest
+
+
+def prepare_input(root, output, protocol, plan, cohort, runs):
+    config = blind_judge.read_json(HERE / "config.json")
+    upstream = checked_upstream(root / "upstream", config)
+    if config["upstream"]["datasetRevision"] != plan["datasetRevision"]:
+        raise ValueError("Current dataset revision does not match the frozen protocol.")
+    if runs:
+        manifest = verify_manifest(runs, protocol, plan, cohort)
+        if blind_judge.read_json(runs / "complete.json")["recorded"] != len(manifest["schedule"]):
+            raise ValueError("Finish the frozen paired run before opening the reference answers.")
+        for trial in manifest["schedule"]:
+            blind_judge.final_answer(runs, trial)
+    ids = plan["cohorts"][cohort]
+    fields = {"query_id", "query", "answer"} if runs else {"query_id", "query"}
+    questions = list(load_selected_queries(upstream, config, ids, include_answer=runs is not None))
+    if any(row.keys() != fields for row in questions):
+        raise ValueError("Pinned dataset returned unexpected input fields.")
+    write_jsonl(output, questions)
+    print(f"Prepared {len(questions)} {'scoring labels' if runs else 'question-only rows'}.")
+
+
+def cost_interval(pairs):
+    if len(pairs) < 2:
+        return None
+    randomizer = random.Random(CRITERIA["bootstrapSeed"])
+    differences = [candidate - baseline for baseline, candidate in pairs]
+    samples = sorted(fmean(randomizer.choices(differences, k=len(differences))) for _ in range(CRITERIA["bootstrapDraws"]))
+    alpha = (1 - CRITERIA["costBootstrapConfidence"]) / 2
+    return [samples[int(fraction * (len(samples)-1))] for fraction in (alpha, 1-alpha)]
+
+
+def assess(rows, plan, cohort):
+    check_schedule(rows, plan, cohort)
+    paired = {qid: {} for qid in plan["cohorts"][cohort]}
+    for row in rows:
+        paired[row["queryId"]][row["condition"]] = row
+    unresolved = []
+    missing_cost = []
+    accuracy_pairs = []
+    costs = []
+    known_spend = dict.fromkeys(CONDITIONS, 0.0)
+    wins, losses = [], []
+    correct_steps = {side: {} for side in CONDITIONS}
+    for qid, pair in paired.items():
+        baseline, candidate = (pair[side] for side in CONDITIONS)
+        for side, row in pair.items():
+            amount = row.get("estimatedUsdLowerBound", row["estimatedUsd"])
+            if type(amount) in (int, float) and isfinite(amount) and amount >= 0:
+                known_spend[side] += amount
+        statuses_valid = all(item["status"] in USABLE for item in (baseline, candidate))
+        if not statuses_valid or not all(type(item["correct"]) is bool for item in (baseline, candidate)):
+            unresolved.append(qid)
+        else:
+            accuracy_pairs.append((baseline["correct"], candidate["correct"]))
+            if candidate["correct"] and not baseline["correct"]:
+                wins.append(qid)
+            if baseline["correct"] and not candidate["correct"]:
+                losses.append(qid)
+            for item in (baseline, candidate):
+                if item["correct"]:
+                    if type(item["steps"]) is not int or not 1 <= item["steps"] <= plan["maxSteps"]:
+                        raise ValueError("A correct answer is missing a valid decision round.")
+                    correct_steps[item["condition"]][qid] = item["steps"]
+        estimates = (baseline["estimatedUsd"], candidate["estimatedUsd"])
+        if not statuses_valid or not all(type(cost) in (int, float) and isfinite(cost) and cost >= 0 for cost in estimates):
+            missing_cost.append(qid)
+        else:
+            costs.append(estimates)
+    gain = (len(wins) - len(losses)) / len(accuracy_pairs) if accuracy_pairs else None
+    pvalue = exact_mcnemar(len(wins), len(losses)) if accuracy_pairs else None
+    baseline_cost = fmean(baseline for baseline, _ in costs) if costs else None
+    candidate_cost = fmean(candidate for _, candidate in costs) if costs else None
+    saving = 1 - candidate_cost / baseline_cost if baseline_cost else None
+    interval = cost_interval(costs)
+    accuracy_met = not unresolved and gain >= CRITERIA["minimumAccuracyGain"] and pvalue <= CRITERIA["twoSidedAccuracyAlpha"]
+    min_saving = CRITERIA["minimumRelativeCostSaving"]
+    cost_met = (not missing_cost and interval is not None and interval[1] < 0 and
+                saving is not None and (saving >= min_saving or isclose(saving, min_saving, abs_tol=1e-12)))
+    return {
+        "cohort": cohort,
+        "scheduledPairs": len(paired),
+        "confirmatorySuccess": cohort == "confirmation" and accuracy_met and cost_met,
+        "criteria": CRITERIA,
+        "accuracy": {
+            "pairedQuestions": len(accuracy_pairs),
+            "unresolvedQuestionIds": unresolved,
+            "baselineCorrect": sum(baseline for baseline, _ in accuracy_pairs),
+            "candidateCorrect": sum(candidate for _, candidate in accuracy_pairs),
+            "winQuestionIds": wins,
+            "lossQuestionIds": losses,
+            "absoluteGain": gain,
+            "exactMcNemarTwoSidedP": pvalue,
+            "criterionMet": accuracy_met,
+            "correctAnswerSteps": correct_steps,
+        },
+        "cost": {
+            "pairedQuestions": len(costs),
+            "missingCostQuestionIds": missing_cost,
+            "baselineMeanUsd": baseline_cost,
+            "candidateMeanUsd": candidate_cost,
+            "observedUsdLowerBoundByCondition": known_spend,
+            "relativeSaving": saving,
+            "candidateMinusBaselineUsdInterval95": interval,
+            "criterionMet": cost_met,
+        },
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--benchmark", type=Path, default=ROOT)
+    subparsers = parser.add_subparsers(dest="action", required=True)
+    freeze_command = subparsers.add_parser("freeze")
+    freeze_command.add_argument("--development-count", type=int, default=12)
+    freeze_command.add_argument("--confirmation-count", type=int, default=80)
+    freeze_command.add_argument("--seed", default=SEED)
+    freeze_command.add_argument("--output", type=Path, required=True)
+    for action in ("questions", "answers", "blind", "assess"):
+        command = subparsers.add_parser(action)
+        command.add_argument("--protocol", type=Path, required=True)
+        command.add_argument("--cohort", choices=COHORTS, required=True)
+        command.add_argument("--output", type=Path, required=True)
+        if action != "questions":
+            command.add_argument("--runs", type=Path, required=True)
+        if action == "blind":
+            command.add_argument("--answers", type=Path, required=True)
+            command.add_argument("--shards", type=int, default=3)
+        if action == "assess":
+            command.add_argument("--summary", type=Path, required=True)
+    args = parser.parse_args()
+    try:
+        if args.action == "freeze":
+            freeze(args.benchmark, args.output, args.development_count, args.confirmation_count, args.seed)
+            print(f"Froze {args.development_count} development and {args.confirmation_count} confirmation IDs.")
+            return
+        plan = load_protocol(args.protocol)
+        if args.action in ("questions", "answers"):
+            prepare_input(args.benchmark, args.output, args.protocol, plan, args.cohort, getattr(args, "runs", None))
+        elif args.action == "blind":
+            verify_manifest(args.runs, args.protocol, plan, args.cohort)
+            eligible, planned = blind_judge.prepare(args.runs, args.answers, args.output, args.shards, conditions=CONDITIONS)
+            print(f"Prepared {eligible} of {planned} trials in {args.shards} blind shards.")
+        else:
+            manifest = verify_manifest(args.runs, args.protocol, plan, args.cohort)
+            metrics = blind_judge.read_json(args.summary)
+            if (metrics["runManifestSha256"] != hashlib.sha256((args.runs / "manifest.json").read_bytes()).hexdigest()
+                    or metrics["pricingUsdPerMillion"] != manifest["config"]["pricingUsdPerMillion"]):
+                raise ValueError("Metrics summary does not use the frozen run and pricing manifest.")
+            result = assess(metrics["rows"], plan, args.cohort)
+            result.update(confirmationProtocolSha256=manifest["confirmationProtocolSha256"],
+                          runManifestSha256=metrics["runManifestSha256"],
+                          summarySha256=hashlib.sha256(args.summary.read_bytes()).hexdigest(),
+                          sourceHashes=manifest.get("sourceHashes"))
+            write_json(args.output, result)
+            print(json.dumps(result, indent=2))
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

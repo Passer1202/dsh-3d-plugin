@@ -34,6 +34,25 @@ export function evidenceCurve(events, evidence) {
   return curve;
 }
 
+export function estimateRequestUsd(event, rates) {
+  const { inputTokens, outputTokens, cachedInputTokens } = event;
+  if (!rates || ![inputTokens, outputTokens, cachedInputTokens].every(nonnegative)) return null;
+
+  // Older manifests have no separate cache-write rate. OpenAI's optional
+  // cache_write_tokens field defaults to zero when omitted.
+  const reportedWrites = event.raw?.prompt_tokens_details?.cache_write_tokens;
+  const writeTokens = rates.cacheWrite === undefined || reportedWrites === undefined ? 0 : reportedWrites;
+  if (!nonnegative(writeTokens) || cachedInputTokens + writeTokens > inputTokens) return null;
+
+  const input = (inputTokens - cachedInputTokens - writeTokens) * rates.input
+    + cachedInputTokens * rates.cachedInput + writeTokens * (rates.cacheWrite ?? rates.input);
+  const output = outputTokens * rates.output;
+  const longContext = rates.longContext;
+  return (longContext && inputTokens > longContext.inputTokensAbove
+    ? input * longContext.inputMultiplier + output * longContext.outputMultiplier
+    : input + output) / 1_000_000;
+}
+
 function usageForRole(role, events, config, checks, status) {
   const usage = events.filter(event => event.role === role);
   if (role === 'checker' && !checks && !usage.length && !incompleteBilling.has(status)) {
@@ -42,6 +61,7 @@ function usageForRole(role, events, config, checks, status) {
   if (!usage.length || (role === 'checker' && usage.length < checks)
       || incompleteBilling.has(status)) return null;
   const totals = { inputTokens: 0, outputTokens: 0, cachedInputTokens: 0, estimatedUsd: 0 };
+  const rates = config.pricingUsdPerMillion[role];
   let cacheKnown = true;
   let costKnown = true;
   for (const event of usage) {
@@ -49,17 +69,12 @@ function usageForRole(role, events, config, checks, status) {
     if (!nonnegative(inputTokens) || !nonnegative(outputTokens)) return null;
     totals.inputTokens += inputTokens;
     totals.outputTokens += outputTokens;
-    const rates = config.pricingUsdPerMillion[role];
     if (!nonnegative(cachedInputTokens) || cachedInputTokens > inputTokens) {
       cacheKnown = false;
-      costKnown = false;
-      continue;
-    }
-    totals.cachedInputTokens += cachedInputTokens;
-    totals.estimatedUsd += (
-      (inputTokens - cachedInputTokens) * rates.input
-      + cachedInputTokens * rates.cachedInput + outputTokens * rates.output
-    ) / 1_000_000;
+    } else totals.cachedInputTokens += cachedInputTokens;
+    const cost = estimateRequestUsd(event, rates);
+    if (Number.isFinite(cost)) totals.estimatedUsd += cost;
+    else costKnown = false;
   }
   if (!cacheKnown) totals.cachedInputTokens = null;
   if (!costKnown) totals.estimatedUsd = null;
@@ -72,7 +87,10 @@ export function summarizeRows(rows) {
     const attempted = group.filter(row => row.status !== 'unrecorded');
     const costs = group.map(row => row.estimatedUsd).filter(cost => cost !== null);
     const judged = group.filter(row => row.correct !== null);
-    const correct = group.filter(row => row.correct === true).length;
+    const successful = group.filter(row => row.correct === true);
+    const correct = successful.length;
+    const correctAnswerSteps = successful.map(({ id, queryId, repeat, steps }) => ({ trialId: id, queryId, repeat, steps: steps ?? null }));
+    const knownCorrectSteps = correctAnswerSteps.map(row => row.steps).filter(Number.isSafeInteger);
     const averageCost = costs.length === group.length ? average(costs) : null;
     const maxCalls = Math.max(0, ...attempted.map(row => row.curve.length - 1));
     const coverageCurve = Array.from({ length: maxCalls + 1 }, (_, callIndex) => ({
@@ -91,6 +109,9 @@ export function summarizeRows(rows) {
         status => [status, group.filter(row => row.status === status).length],
       )),
       knownCorrect: correct,
+      correctAnswerSteps,
+      averageStepsWhenCorrect: average(knownCorrectSteps),
+      correctAnswersWithKnownSteps: knownCorrectSteps.length,
       missingVerdicts: group.length - judged.length,
       accuracy: judged.length === group.length ? average(group.map(row => Number(row.correct))) : null,
       accuracyLowerBound: group.length ? correct / group.length : null,
@@ -98,6 +119,7 @@ export function summarizeRows(rows) {
       averageSearchCalls: attempted.length === group.length ? average(group.map(row => row.search)) : null,
       averageReadCalls: attempted.length === group.length ? average(group.map(row => row.read)) : null,
       averageToolCalls: attempted.length === group.length ? average(group.map(row => row.search + row.read)) : null,
+      averagePivotSearches: attempted.length === group.length ? average(group.map(row => row.pivotSearches ?? 0)) : null,
       averageInputTokens: {
         agent: meanTokens('agent', 'inputTokens'),
         checker: meanTokens('checker', 'inputTokens'),
@@ -107,6 +129,7 @@ export function summarizeRows(rows) {
         checker: meanTokens('checker', 'outputTokens'),
       },
       averageEstimatedUsd: averageCost,
+      totalEstimatedUsdLowerBound: group.reduce((sum, row) => sum + (row.estimatedUsdLowerBound ?? row.estimatedUsd ?? 0), 0),
       runsWithKnownCost: costs.length,
       coverageCurve,
     }];
@@ -143,6 +166,7 @@ export function comparePairedRows(rows) {
     accuracy: row => typeof row?.correct === 'boolean' ? Number(row.correct) : null,
     evidenceRecall: row => row?.recall,
     toolCalls: row => row?.search + row?.read,
+    stepsToCorrectAnswer: row => row?.stepsToCorrectAnswer,
     estimatedUsd: row => row?.estimatedUsd,
   };
   const contrasts = [['B', 'A'], ['C', 'B'], ['C', 'A']];
@@ -173,31 +197,42 @@ export function comparePairedRows(rows) {
 
 function perTrial({ trial, run, events, evidence, judge, config }) {
   if (!run) return {
-    ...trial, status: 'unrecorded', correct: null, estimatedUsd: null,
+    ...trial, status: 'unrecorded', correct: null, steps: null, stepsToCorrectAnswer: null, estimatedUsd: null,
   };
   if (!evidence?.size) throw new Error(`Missing qrel for ${trial.queryId}`);
   const retrieved = new Set(run.retrieved_docids);
   const recall = [...evidence].filter(id => retrieved.has(id)).length / evidence.size;
   const curve = evidenceCurve(events, evidence);
   if (curve.at(-1) !== recall) throw new Error(`Trace/run recall mismatch for ${trial.id}`);
-  const checks = events.filter(event => event.type === 'detection' && event.check).length;
+  const checks = events.filter(event => ['planning', 'answer_audit'].includes(event.type) || (event.type === 'detection' && event.check)).length;
   const agent = usageForRole('agent', run.usage, config, checks, run.status);
   const checker = usageForRole('checker', run.usage, config, checks, run.status);
   const estimatedUsd = [agent?.estimatedUsd, checker?.estimatedUsd].every(Number.isFinite)
     ? agent.estimatedUsd + checker.estimatedUsd
     : null;
+  const estimatedUsdLowerBound = estimatedUsd ?? run.usage.reduce((sum, event) => {
+    const cost = estimateRequestUsd(event, config.pricingUsdPerMillion[event.role]);
+    return Number.isFinite(cost) ? sum + cost : sum;
+  }, 0);
   const answer = run.result.at(-1)?.output;
   const hasAnswer = run.status === 'completed' && typeof answer === 'string' && answer.trim().length > 0;
+  const correct = hasAnswer ? judge?.correct ?? null : false;
+  const loggedSteps = run.session_log?.filter(event => event.type === 'step/start').length;
+  const steps = Number.isSafeInteger(run.steps) && run.steps >= 0 ? run.steps : loggedSteps || null;
   return {
     ...trial,
     status: run.status,
-    correct: hasAnswer ? judge?.correct ?? null : false,
+    correct,
+    steps,
+    stepsToCorrectAnswer: correct === true ? steps : null,
     recall,
     search: run.tool_call_counts.search,
     read: run.tool_call_counts.get_document,
+    pivotSearches: events.filter(event => event.type === 'tool' && event.source === 'pivot').length,
     agent,
     checker,
     estimatedUsd,
+    estimatedUsdLowerBound,
     observedUsage: run.usage,
     curve,
   };
@@ -213,7 +248,8 @@ async function main() {
   if (!values.runs || !values.qrels || !values.output) {
     throw new Error('Provide --runs, --qrels and --output');
   }
-  const manifest = await readJson(join(values.runs, 'manifest.json'));
+  const manifestBytes = await readFile(join(values.runs, 'manifest.json'));
+  const manifest = JSON.parse(manifestBytes.toString('utf8'));
   const qrels = await readFile(values.qrels);
   const blobHash = createHash('sha1').update(`blob ${qrels.length}\0`).update(qrels).digest('hex');
   if (blobHash !== manifest.split.source_git_blob) throw new Error('Qrels differ from the pinned official evidence labels');
@@ -236,7 +272,9 @@ async function main() {
   }
   const summary = {
     stage: manifest.stage,
-    costBasis: 'Peak-rate-normalized estimate using actual API usage. Provider invoices and judge usage are separate.',
+    runManifestSha256: createHash('sha256').update(manifestBytes).digest('hex'),
+    costBasis: 'Estimate using the rates frozen in the run manifest and actual API usage. Invoices and judge usage are separate.',
+    pricingUsdPerMillion: manifest.config.pricingUsdPerMillion,
     groups: summarizeRows(rows),
     pairedComparisons: comparePairedRows(rows),
     judgeModels: [...new Set(judgments.map(row => row.judge_model).filter(Boolean))],

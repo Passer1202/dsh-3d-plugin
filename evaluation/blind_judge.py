@@ -48,7 +48,7 @@ def json_lines(rows):
     return "".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows)
 
 
-def planned_trials(manifest):
+def planned_trials(manifest, *, conditions=None):
     if not isinstance(manifest, dict):
         raise ValueError("Invalid run manifest")
     stage = manifest.get("stage")
@@ -66,9 +66,10 @@ def planned_trials(manifest):
         or len(set(questions)) != len(questions)
     ):
         raise ValueError("Invalid question IDs in run manifest")
+    conditions = CONDITIONS if conditions is None else conditions
     expected = {
         (qid, condition, repeat)
-        for qid in questions for condition in CONDITIONS for repeat in REPEATS[stage]
+        for qid in questions for condition in conditions for repeat in REPEATS[stage]
     }
     observed = set()
     for trial in schedule:
@@ -114,10 +115,10 @@ def final_answer(runs, trial):
     return answer if answer.strip() else None
 
 
-def prepare(runs, answers, output, shards=3):
+def prepare(runs, answers, output, shards=3, *, conditions=None):
     if type(shards) is not int or shards < 1:
         raise ValueError("Shard count must be a positive integer")
-    schedule = planned_trials(read_json(runs / "manifest.json"))
+    schedule = planned_trials(read_json(runs / "manifest.json"), conditions=conditions)
     eligible = []
     for trial in schedule:
         answer = final_answer(runs, trial)
