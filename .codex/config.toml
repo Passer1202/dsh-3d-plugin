@@ -1,0 +1,6 @@
+# Project defaults. The benchmark has its own model settings in evaluation/.
+model = "gpt-6.3-astra"
+
+[agents]
+default_subagent_model = "gpt-6.3-astra"
+default_subagent_reasoning_effort = "high"
