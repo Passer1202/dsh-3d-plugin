@@ -1,6 +1,7 @@
 /** Replay a complete, unchanged first pass before paying only for follow-up calls. */
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { isDeepStrictEqual } from 'node:util';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { isRecoveryProfile, needsRecovery, recoveryRoute, withRecovery } from '../src/recovery.js';
@@ -19,8 +20,20 @@ export async function readPass(root, qid, profile = 'recovery', maxSteps = 100) 
   }
   const completed = { steps: record.steps, status: record.status, reason: record.end_reason, answer: record.result[0].output,
     events: events.map(({ timeMs, ...event }) => event), sessionLog: record.session_log ?? [] };
+  let elapsedMs = record.elapsed_ms;
+  if (profile === 'split-plus') {
+    // Each retained split-focus trial records only its own replay time. Also
+    // debit the time spent on the earlier, separately recorded balanced pass.
+    const protocol = JSON.parse(await readFile(join(root, '../protocol.json')));
+    const initial = await readPass(join(root,'../../../iteration-v13/balanced/runs'), qid, 'split-focus', maxSteps);
+    if (protocol.profile !== 'split-focus' || initial.question !== start.question ||
+        !isDeepStrictEqual(protocol.firstPass[record.trial_id], initial.signature)) {
+      throw new Error('Invalid nested first pass');
+    }
+    elapsedMs += initial.elapsedMs;
+  }
   return { signature: {resultSha256:sha(result), traceSha256:sha(trace), retry:needsRecovery(profile, completed, maxSteps)},
-    question: start.question, elapsedMs: record.elapsed_ms, completed };
+    question: start.question, elapsedMs, completed };
 }
 
 export function reuseFirstPass(run, pass, timeoutMs) {
@@ -52,7 +65,8 @@ export function reusableAfterSplit(profile, completed, maxSteps) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const root = process.argv[2];
   const manifest = JSON.parse(await readFile(join(root, 'manifest.json')));
-  if (manifest.config.detector.flashProfile !== 'balanced') throw new Error('Expected balanced first pass');
+  const expected = process.argv[3] === 'split-plus' ? 'split-focus' : 'balanced';
+  if (manifest.config.detector.flashProfile !== expected) throw new Error('Unexpected first pass');
   const signatures = {};
   for (const item of manifest.schedule.filter(t => t.condition === 'C')) {
     const maxSteps = manifest.config.agent.maxSteps;

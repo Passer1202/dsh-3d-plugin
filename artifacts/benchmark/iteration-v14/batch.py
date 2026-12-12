@@ -9,7 +9,7 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 V13 = HERE.parent / "iteration-v13"
 ROOT = HERE.parents[2]
-BUDGETS = {"split": 0.39, "split-focus": 0.07}
+BUDGETS = {"split": 0.39, "split-focus": 0.07, "split-plus": 0.085}
 
 
 def previous(script):
@@ -50,8 +50,12 @@ def freeze(profile, node):
     if (folder / "runs/manifest.json").exists():
         raise ValueError("Already started")
     retained = reuse_split(profile, node) if profile == "split-focus" else None
-    previous("prepare-batch").prepare(profile, node, directory=HERE, stop=budget, resume_balanced=True,
-                                     retained_split=retained)
+    prior_runs = HERE / "split-focus/runs" if profile == "split-plus" else None
+    if prior_runs:
+        score = previous("score")
+        score.checked_run(score.candidate(prior_runs.parent))
+    previous("prepare-batch").prepare(profile, node, directory=HERE, stop=budget, resume_balanced=not prior_runs,
+                                     retained_split=retained, prior_runs=prior_runs)
     plan = subprocess.check_output([node, ROOT / "evaluation/run-pairs.mjs", "--provider", "deepseek",
         "--questions", HERE.parent / "iteration-v12/flash/questions.jsonl", "--cohort", "development",
         "--protocol", folder / "protocol.json", "--flash-stop-cny", str(budget), "--concurrency", "4", "--plan"])

@@ -1,0 +1,207 @@
+{
+  "177": {
+    "original": {
+      "queries": 46,
+      "earliest": [
+        11,
+        19
+      ],
+      "bestRank": 11
+    },
+    "3": {
+      "queries": 127,
+      "earliest": null,
+      "bestRank": null
+    },
+    "4": {
+      "queries": 125,
+      "earliest": null,
+      "bestRank": null
+    },
+    "5": {
+      "queries": 124,
+      "earliest": null,
+      "bestRank": null
+    },
+    "6": {
+      "queries": 120,
+      "earliest": null,
+      "bestRank": null
+    }
+  },
+  "689": {
+    "original": {
+      "queries": 22,
+      "earliest": null,
+      "bestRank": null
+    },
+    "3": {
+      "queries": 63,
+      "earliest": null,
+      "bestRank": null
+    },
+    "4": {
+      "queries": 63,
+      "earliest": null,
+      "bestRank": null
+    },
+    "5": {
+      "queries": 65,
+      "earliest": null,
+      "bestRank": null
+    },
+    "6": {
+      "queries": 61,
+      "earliest": null,
+      "bestRank": null
+    }
+  },
+  "493": {
+    "original": {
+      "queries": 18,
+      "earliest": [
+        2,
+        2
+      ],
+      "bestRank": 1
+    },
+    "3": {
+      "queries": 53,
+      "earliest": [
+        2,
+        1
+      ],
+      "bestRank": 1
+    },
+    "4": {
+      "queries": 54,
+      "earliest": [
+        2,
+        1
+      ],
+      "bestRank": 1
+    },
+    "5": {
+      "queries": 53,
+      "earliest": [
+        2,
+        1
+      ],
+      "bestRank": 1
+    },
+    "6": {
+      "queries": 46,
+      "earliest": [
+        3,
+        1
+      ],
+      "bestRank": 1
+    }
+  },
+  "171": {
+    "original": {
+      "queries": 1,
+      "earliest": [
+        1,
+        1
+      ],
+      "bestRank": 1
+    },
+    "3": {
+      "queries": 3,
+      "earliest": [
+        1,
+        1
+      ],
+      "bestRank": 1
+    },
+    "4": {
+      "queries": 3,
+      "earliest": [
+        1,
+        1
+      ],
+      "bestRank": 1
+    },
+    "5": {
+      "queries": 2,
+      "earliest": [
+        1,
+        1
+      ],
+      "bestRank": 1
+    }
+  },
+  "1208": {
+    "original": {
+      "queries": 6,
+      "earliest": [
+        3,
+        1
+      ],
+      "bestRank": 1
+    },
+    "3": {
+      "queries": 18,
+      "earliest": [
+        3,
+        3
+      ],
+      "bestRank": 1
+    },
+    "4": {
+      "queries": 18,
+      "earliest": [
+        3,
+        1
+      ],
+      "bestRank": 1
+    },
+    "5": {
+      "queries": 18,
+      "earliest": [
+        3,
+        1
+      ],
+      "bestRank": 1
+    },
+    "6": {
+      "queries": 17,
+      "earliest": [
+        3,
+        1
+      ],
+      "bestRank": 1
+    }
+  },
+  "366": {
+    "original": {
+      "queries": 60,
+      "earliest": [
+        8,
+        37
+      ],
+      "bestRank": 13
+    },
+    "3": {
+      "queries": 162,
+      "earliest": null,
+      "bestRank": null
+    },
+    "4": {
+      "queries": 153,
+      "earliest": null,
+      "bestRank": null
+    },
+    "5": {
+      "queries": 130,
+      "earliest": null,
+      "bestRank": null
+    },
+    "6": {
+      "queries": 108,
+      "earliest": null,
+      "bestRank": null
+    }
+  }
+}

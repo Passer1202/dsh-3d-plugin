@@ -179,7 +179,8 @@ async function main() {
     if (!isRecoveryProfile(protocol.profile) || Object.keys(protocol.firstPass).length !== ids.length) {
       throw new Error('Invalid first-pass manifest');
     }
-    const root = join(dirname(values.protocol), '../../iteration-v13/balanced/runs');
+    const root = join(dirname(values.protocol), protocol.profile === 'split-plus'
+      ? '../split-focus/runs' : '../../iteration-v13/balanced/runs');
     for (const id of ids) {
       const pass = await readPass(root, id, protocol.profile, config.agent.maxSteps);
       if (!isDeepStrictEqual(pass.signature, protocol.firstPass[id + '-C-1']) || pass.question !== questions.get(id)) {

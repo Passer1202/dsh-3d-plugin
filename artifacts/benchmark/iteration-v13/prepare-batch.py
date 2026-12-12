@@ -20,7 +20,7 @@ def load(name):
     return json.loads((ARCHIVE / name).read_text())
 
 
-def prepare(profile, node, *, directory=HERE, stop=None, resume_balanced=False, retained_split=None):
+def prepare(profile, node, *, directory=HERE, stop=None, resume_balanced=False, retained_split=None, prior_runs=None):
     if digest(ARCHIVE / "analysis.json") != "91866a192afe2ef614fa26ae0cb5045af1853ac10ac5bb60407ec88651024f3b":
         raise ValueError("Archived Flash summary changed")
     hashes = load("analysis.json")["hashes"]
@@ -56,10 +56,11 @@ def prepare(profile, node, *, directory=HERE, stop=None, resume_balanced=False, 
                 "budget": f"Stop new requests at {limit} CNY excluding in-flight requests. No reference access before completion.",
                 "decision": "Screen on all 12 pairs. Equal or more correct and at least 25% lower cost. No confirmatory claim.",
                 "developmentGate": {"minimumCorrectDelta": 0, "minimumRelativeSaving": 0.25}}
-    if profile == "recovery" or resume_balanced:
+    if profile == "recovery" or resume_balanced or prior_runs:
         protocol["firstPass"] = json.loads(subprocess.check_output([
-            node, HERE.parents[2] / "evaluation/reuse-first-pass.mjs", HERE / "balanced/runs", profile]))
-        protocol["budget"] += " Bill both passes in the method comparison. Only new HTTP requests count toward the stop."
+            node, HERE.parents[2] / "evaluation/reuse-first-pass.mjs", prior_runs or HERE / "balanced/runs", profile]))
+        stages = "all three" if prior_runs else "both"
+        protocol["budget"] += f" Bill {stages} passes in the method comparison. Only new HTTP requests count toward the stop."
     if retained_split is not None:
         protocol["retainedSplit"] = retained_split
     path = root / "protocol.json"

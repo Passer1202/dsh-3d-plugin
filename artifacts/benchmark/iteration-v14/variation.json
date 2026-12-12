@@ -1,0 +1,249 @@
+{
+  "177": {
+    "remove1": {
+      "queries": 277,
+      "matches": 0,
+      "first": null
+    },
+    "remove2": {
+      "queries": 245,
+      "matches": 0,
+      "first": null
+    },
+    "remove3": {
+      "queries": 208,
+      "matches": 0,
+      "first": null
+    },
+    "alternating": {
+      "queries": 64,
+      "matches": 0,
+      "first": null
+    },
+    "type": {
+      "queries": 129,
+      "matches": 0,
+      "first": null
+    },
+    "genre": {
+      "queries": 256,
+      "matches": 0,
+      "first": null
+    },
+    "sliding": {
+      "queries": 552,
+      "matches": 0,
+      "first": null
+    },
+    "cross": {
+      "queries": 1069,
+      "matches": 1,
+      "first": 12
+    }
+  },
+  "689": {
+    "remove1": {
+      "queries": 219,
+      "matches": 0,
+      "first": null
+    },
+    "remove2": {
+      "queries": 197,
+      "matches": 0,
+      "first": null
+    },
+    "remove3": {
+      "queries": 175,
+      "matches": 0,
+      "first": null
+    },
+    "alternating": {
+      "queries": 44,
+      "matches": 0,
+      "first": null
+    },
+    "type": {
+      "queries": 93,
+      "matches": 0,
+      "first": null
+    },
+    "genre": {
+      "queries": 176,
+      "matches": 0,
+      "first": null
+    },
+    "sliding": {
+      "queries": 401,
+      "matches": 5,
+      "first": 11
+    },
+    "cross": {
+      "queries": 703,
+      "matches": 0,
+      "first": null
+    }
+  },
+  "493": {
+    "remove1": {
+      "queries": 153,
+      "matches": 243,
+      "first": 2
+    },
+    "remove2": {
+      "queries": 136,
+      "matches": 218,
+      "first": 2
+    },
+    "remove3": {
+      "queries": 118,
+      "matches": 188,
+      "first": 2
+    },
+    "alternating": {
+      "queries": 36,
+      "matches": 53,
+      "first": 2
+    },
+    "type": {
+      "queries": 73,
+      "matches": 71,
+      "first": 2
+    },
+    "genre": {
+      "queries": 144,
+      "matches": 243,
+      "first": 2
+    },
+    "sliding": {
+      "queries": 326,
+      "matches": 224,
+      "first": 2
+    },
+    "cross": {
+      "queries": 421,
+      "matches": 528,
+      "first": 2
+    }
+  },
+  "171": {
+    "remove1": {
+      "queries": 6,
+      "matches": 19,
+      "first": 1
+    },
+    "remove2": {
+      "queries": 5,
+      "matches": 13,
+      "first": 1
+    },
+    "remove3": {
+      "queries": 4,
+      "matches": 9,
+      "first": 1
+    },
+    "alternating": {
+      "queries": 2,
+      "matches": 4,
+      "first": 1
+    },
+    "type": {
+      "queries": 4,
+      "matches": 8,
+      "first": 1
+    },
+    "genre": {
+      "queries": 8,
+      "matches": 32,
+      "first": 1
+    },
+    "sliding": {
+      "queries": 12,
+      "matches": 24,
+      "first": 1
+    }
+  },
+  "1208": {
+    "remove1": {
+      "queries": 54,
+      "matches": 65,
+      "first": 3
+    },
+    "remove2": {
+      "queries": 48,
+      "matches": 62,
+      "first": 3
+    },
+    "remove3": {
+      "queries": 42,
+      "matches": 52,
+      "first": 3
+    },
+    "alternating": {
+      "queries": 12,
+      "matches": 15,
+      "first": 3
+    },
+    "type": {
+      "queries": 20,
+      "matches": 14,
+      "first": 3
+    },
+    "genre": {
+      "queries": 48,
+      "matches": 49,
+      "first": 3
+    },
+    "sliding": {
+      "queries": 123,
+      "matches": 91,
+      "first": 3
+    },
+    "cross": {
+      "queries": 53,
+      "matches": 59,
+      "first": 3
+    }
+  },
+  "366": {
+    "remove1": {
+      "queries": 261,
+      "matches": 0,
+      "first": null
+    },
+    "remove2": {
+      "queries": 229,
+      "matches": 0,
+      "first": null
+    },
+    "remove3": {
+      "queries": 194,
+      "matches": 0,
+      "first": null
+    },
+    "alternating": {
+      "queries": 64,
+      "matches": 0,
+      "first": null
+    },
+    "type": {
+      "queries": 127,
+      "matches": 0,
+      "first": null
+    },
+    "genre": {
+      "queries": 256,
+      "matches": 0,
+      "first": null
+    },
+    "sliding": {
+      "queries": 469,
+      "matches": 0,
+      "first": null
+    },
+    "cross": {
+      "queries": 1064,
+      "matches": 2,
+      "first": 13
+    }
+  }
+}

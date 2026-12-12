@@ -79,10 +79,12 @@ def trace_events(path):
 
 def check_recovery(flash, trials, plan, questions):
     # Recheck the original trials and their HTTP ledger without opening old labels or votes.
-    balanced = candidate((flash.HERE.parent if plan["profile"] == "recovery" else HERE) / "balanced")
-    previous, _, original_billing, _ = checked_run(balanced)
+    followup = plan["profile"] == "split-plus"
+    source_dir = (flash.HERE.parent if plan["profile"] == "recovery" else HERE) / "balanced"
+    prefix = candidate(flash.HERE.parent / "split-focus" if followup else source_dir)
+    previous, _, original_billing, _ = checked_run(prefix)
     frozen = plan["firstPass"]
-    runs, prior = flash.RUNS, balanced.RUNS
+    runs, prior = flash.RUNS, prefix.RUNS
     retained = plan.get("retainedSplit", {})
     if retained:
         if plan["profile"] != "split-focus" or not set(retained) < set(frozen):
@@ -94,7 +96,7 @@ def check_recovery(flash, trials, plan, questions):
     attempts = runs / "attempts"
     if (previous["baseline"] != plan["baseline"] or set(frozen) != {t["id"] for t in trials}
             or {p.name for p in attempts.iterdir()} != set(frozen) - set(retained)):
-        raise ValueError("Recovery must cover exactly the frozen balanced trials.")
+        raise ValueError("Recovery must cover exactly the frozen prior trials.")
     published, extra, retried, reused = [], [], [], []
     for trial in trials:
         tid, qid = trial["id"], trial["queryId"]
@@ -113,15 +115,16 @@ def check_recovery(flash, trials, plan, questions):
         retry = frozen[tid]["retry"]
         if (type(retry) is not bool or frozen[tid] != {"retry": retry, "resultSha256": sha(prior / result),
                                                        "traceSha256": sha(prior / trace)}):
-            raise ValueError(f"Changed balanced first pass for {tid}.")
+            raise ValueError(f"Changed {previous['profile']} first pass for {tid}.")
         before, current = read(prior / result), read(runs / result)
         first, events = trace_events(prior / trace), trace_events(runs / trace)
         if (not events or events[0] != {"type": "start", "trial": trial, "question": questions[qid]["query"]}
                 or events[1:len(first)] != first[1:]
                 or any(r["metadata"]["trace"] != str(trace) for r in (before, current))):
-            raise ValueError(f"Recovery trace differs from the balanced first pass for {tid}.")
+            raise ValueError(f"Recovery trace differs from the first pass for {tid}.")
         suffix = events[len(first):]
-        markers = [i for i, event in enumerate(events) if event["type"] == "recovery_start"]
+        marker = "followup_start" if followup else "recovery_start"
+        markers = [i for i, event in enumerate(events) if event["type"] == marker]
         if (markers != ([len(first)] if retry else []) or any(e["type"] == "start" for e in suffix)
                 or retry and (type(suffix[0].get("previousSteps")) is not int
                               or suffix[0]["previousSteps"] != before["steps"])
@@ -130,7 +133,16 @@ def check_recovery(flash, trials, plan, questions):
             raise ValueError(f"Recovery decision or unchanged answer mismatch for {tid}.")
         added = [e for e in suffix if e["type"] in ("usage", "missing_usage")]
         steps = sum(e["role"] == "agent" for e in added)
-        if (bool(steps) != retry or current["usage"] != before["usage"] + added
+        empty = False
+        if followup and retry:
+            probes = [e for e in suffix if e.get("source") == "pivot" and e.get("tool") == "search"]
+            previews = [e for e in suffix if e.get("source") == "preview" and e.get("tool") == "get_document"]
+            empty = not any(e["result"] for e in probes)
+            if (not 1 <= len(probes) <= 16 or steps > 6 or len(previews) != int(not empty)
+                    or any(e.get("error") for e in probes + previews)
+                    or empty and (len(suffix) != 1 + len(probes) or current["result"] != before["result"])):
+                raise ValueError(f"Invalid bounded follow-up for {tid}.")
+        if (bool(steps) != (retry and not empty) or current["usage"] != before["usage"] + added
                 or before["steps"] != sum(e["role"] == "agent" for e in before["usage"])
                 or current["steps"] != before["steps"] + steps):
             raise ValueError(f"Recovery step count or usage mismatch for {tid}.")

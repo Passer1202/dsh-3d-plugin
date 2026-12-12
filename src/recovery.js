@@ -1,15 +1,17 @@
-import { repeatedTruncation, revisitDocument, secondarySearch } from './secondary-search.js';
+import { followupQueries, repeatedTruncation, revisitDocument, secondarySearch } from './secondary-search.js';
 
-export const isRecoveryProfile = profile => ['recovery', 'split', 'split-focus'].includes(profile);
+export const isRecoveryProfile = profile => ['recovery', 'split', 'split-focus', 'split-plus'].includes(profile);
 
 export function needsRecovery(profile, first, maxSteps) {
-  return first.status === 'completed' && maxSteps - first.steps >= 2 &&
-    (unresolvedDraft(first.answer) || (isRecoveryProfile(profile) && profile !== 'recovery' &&
-      first.events.some(e => e.type === 'reminder')));
+  if (first.status !== 'completed' || maxSteps - first.steps < 2) return false;
+  if (profile === 'split-plus') return declinedAnswer(first.answer) && followupQueries(first.events).length > 0;
+  return unresolvedDraft(first.answer) ||
+    (isRecoveryProfile(profile) && profile !== 'recovery' && first.events.some(e => e.type === 'reminder'));
 }
 
 export function recoveryRoute(profile, first, maxSteps) {
   if (!needsRecovery(profile, first, maxSteps)) return 'keep';
+  if (profile === 'split-plus') return 'followup';
   if (profile === 'split-focus' && repeatedTruncation(first.events)) return 'focus';
   return !profile || profile === 'recovery' ? 'recovery' : 'split';
 }
@@ -19,6 +21,14 @@ export function unresolvedDraft(answer) {
   const text = answer.replace(/[*_`]/gu, '').replace(/\s+/gu, ' ');
   return /\b(?:cannot|can['’]t|could not|couldn['’]t|unable to|failed to) (?:\w+ ){0,2}(?:find|identify|locate|verify|confirm|determine|establish|answer|provide|name|be determined)\b/iu.test(text)
     || /\b(?:no (?:matching|supporting|relevant) (?:document|evidence|source)|insufficient evidence|unconfirmed|would be (?:a guess|speculation)|(?:not|never) (?:appear to )?contain (?:a|the|any) (?:matching )?(?:source|document|answer)|none of (?:the|my) (?:tests|searches|sources|documents) (?:found|produced|returned|confirm))\b/iu.test(text);
+}
+
+// Only reopen a clear refusal. An otherwise specific answer may acknowledge
+// that some secondary details could not be checked.
+export function declinedAnswer(answer) {
+  const text = answer.replace(/[*_#`]/gu, '').trim();
+  const conclusion = text.split(/\n\s*\n/u).at(-1).replace(/\s+/gu, ' ');
+  return /\b(?:insufficient (?:evidence |information )?to (?:confirm|establish|identify|answer|determine)|unresolved (?:identification|question)|(?:cannot|unable to|can['’]t|declin(?:e|ing) to) (?:give|provide|name|assert|identify)|would be (?:a guess|speculation))\b/iu.test(conclusion);
 }
 
 const common = new Set(('the a an for from have that their this then more than they were been are which who what into ' +
@@ -71,16 +81,18 @@ export function recoveryPlan(question, events) {
   return { unread, unused, guidance };
 }
 
-// Each pass runs the native loop. The second pass sees the question and one notice,
-// not the abandoned transcript. Both passes use one signal and one decision budget.
-export async function withRecovery(options, run, firstPass = run) {
+// Each pass runs the native loop with the question and one notice. All passes
+// use one signal and one decision budget. Replay substitutes the entire prefix.
+export async function withRecovery(options, run, firstPass) {
   const { maxSteps = 20, question, signal, onEvent } = options;
   const profile = options.detectorOptions?.flashProfile;
-  const original = await firstPass({ ...options, detectorOptions: { flashProfile: 'balanced' } });
+  const plus = profile === 'split-plus';
+  const prefix = { ...options, detectorOptions: { flashProfile: plus ? 'split-focus' : 'balanced' } };
+  const original = firstPass ? await firstPass(prefix) : plus ? await withRecovery(prefix, run) : await run(prefix);
   const route = recoveryRoute(profile, original, maxSteps);
   if (signal?.aborted || route === 'keep') return original;
   const firstPlan = route === 'recovery' ? recoveryPlan(question, original.events) : {};
-  const marker = { type: 'recovery_start', previousSteps: original.steps,
+  const marker = { type: plus ? 'followup_start' : 'recovery_start', previousSteps: original.steps,
     unread: firstPlan.unread ?? [], unused: firstPlan.unused ?? [] };
   onEvent?.(marker);
   const input = { question, events: original.events, retrieval: options.retrieval, signal, onErrorRecord: onEvent };
@@ -89,11 +101,13 @@ export async function withRecovery(options, run, firstPass = run) {
   for (const event of records) onEvent?.(event);
   let plan = focused?.guidance ? focused : firstPlan;
   if (!plan.guidance) {
-    plan = await secondarySearch(input);
+    plan = await secondarySearch({...input, followup:plus});
     records.push(...plan.records);
     for (const event of plan.records) onEvent?.(event);
+    if (plus && !plan.guidance) return {...original, events:[...original.events, marker, ...records]};
   }
-  const extra = await run({ ...options, maxSteps: maxSteps - original.steps, recoveryNotice: plan.guidance,
+  const remaining = maxSteps - original.steps;
+  const extra = await run({ ...options, maxSteps: plus ? Math.min(6, remaining) : remaining, recoveryNotice: plan.guidance,
     detectorOptions: { flashProfile: 'lean' } });
   return { ...extra, steps: original.steps + extra.steps,
     events: [...original.events, marker, ...records, ...extra.events],
