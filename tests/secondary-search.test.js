@@ -77,3 +77,39 @@ test('replay respects the shared deadline even before another HTTP call', async 
   const replay = reuseFirstPass(async ()=>assert.fail('unexpected request'), {question,elapsedMs:7,completed:done},5000);
   assert.equal((await replay({...options,signal:controller.signal,onEvent:()=>{}})).status,'timeout');
 });
+
+const decision = { type:'usage', role:'agent' };
+const truncated = { type:'tool', tool:'get_document', arguments:{doc_id:'1'},
+  result:{docid:'1', truncated:true, text:'Original opening'} };
+
+test('repeat reads on distinct steps permit one focused excerpt, without a second search sweep', async () => {
+  const history = [decision, ...events, decision, truncated, decision, truncated, decision];
+  const first = { ...done, steps:4, events:history };
+  const seen = [];
+  const result = await withRecovery({...options, detectorOptions:{flashProfile:'split-focus'}, onEvent:e=>seen.push(e),
+    retrieval:{async getFocusedDocument(id, {question:asked,query}){
+      assert.equal(id, '1');
+      assert.equal(asked,question);
+      assert.equal(query,events[0].arguments.query);
+      return {docid:id,truncated:true,text:'Later passage'};
+    }}}, async input => {
+      assert.equal(input.maxSteps,5);
+      assert.match(input.recoveryNotice,/Later passage/u);
+      return {...done,steps:1,events:[]};
+    }, async ()=>first);
+  assert.equal(result.steps,5);
+  assert.equal(seen[1].tool,'get_document');
+  assert.equal(seen[1].source,'focused');
+  assert.equal(seen.length,2);
+});
+
+test('retention applies to exactly those trials in which the two routes agree', async () => {
+  const { reusableAfterSplit } = await import('../evaluation/reuse-first-pass.mjs');
+  const allowed = (extra, overrides={}) => reusableAfterSplit('split-focus',
+    {...done,events:[...events, ...extra],...overrides},9);
+  assert.ok(allowed([decision, truncated, truncated]));
+  assert.ok(allowed([decision, truncated, decision, {...truncated,error:true}]));
+  assert.ok(!allowed([decision,truncated,decision,truncated]));
+  assert.ok(allowed([decision,truncated,decision,truncated],{steps:8}));
+  assert.ok(allowed([decision,truncated,decision,truncated],{events:[]}));
+});

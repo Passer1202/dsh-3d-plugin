@@ -83,16 +83,29 @@ def check_recovery(flash, trials, plan, questions):
     previous, _, original_billing, _ = checked_run(balanced)
     frozen = plan["firstPass"]
     runs, prior = flash.RUNS, balanced.RUNS
+    retained = plan.get("retainedSplit", {})
+    if retained:
+        if plan["profile"] != "split-focus" or not set(retained) < set(frozen):
+            raise ValueError("Unrecognized source for retained records")
+        split = candidate(flash.HERE.parent / "split")
+        old, _, _, _ = checked_run(split)
+        if old["profile"] != "split" or old["firstPass"] != frozen or old["baseline"] != plan["baseline"]:
+            raise ValueError("Unexpected first pass in the split archive")
     attempts = runs / "attempts"
     if (previous["baseline"] != plan["baseline"] or set(frozen) != {t["id"] for t in trials}
-            or {p.name for p in attempts.iterdir()} != set(frozen)):
+            or {p.name for p in attempts.iterdir()} != set(frozen) - set(retained)):
         raise ValueError("Recovery must cover exactly the frozen balanced trials.")
-    published, extra, retried = [], [], []
+    published, extra, retried, reused = [], [], [], []
     for trial in trials:
         tid, qid = trial["id"], trial["queryId"]
         result, trace = Path(f"repeat-1/C/{qid}.json"), Path(f"traces/{tid}.jsonl")
-        folders = list((attempts / tid).iterdir())
-        if (len(folders) != 1 or not folders[0].name.startswith("attempt-")
+        if tid in retained:
+            if (any((runs / p).is_symlink() or not (runs / p).samefile(split.RUNS / p) for p in (result, trace))
+                    or retained[tid] != {"resultSha256":sha(runs / result), "traceSha256":sha(runs / trace)}):
+                raise ValueError("Wrong retained split trial")
+        else:
+            folders = list((attempts / tid).iterdir())
+        if tid not in retained and (len(folders) != 1 or not folders[0].name.startswith("attempt-")
                 or any((runs / p).is_symlink() or (folders[0] / p).is_symlink()
                        or not (runs / p).samefile(folders[0] / p) or (runs / p).samefile(prior / p)
                        for p in (result, trace))):
@@ -123,9 +136,10 @@ def check_recovery(flash, trials, plan, questions):
             raise ValueError(f"Recovery step count or usage mismatch for {tid}.")
         if retry:
             retried.append(tid)
-        extra.extend(added)
+        (reused if tid in retained else extra).extend(added)
         published.extend(current["usage"])
     return {"trialRetries": 0, "recoveryTrialIds": retried,
+            **({"retainedTrials":list(retained), "reusedFollowups":flash.spend(reused)} if retained else {}),
             "reusedFirstPass": original_billing["published"], "incrementalUsage": flash.spend(extra),
             "published": flash.spend(published), "discardedAttempts": flash.spend([]),
             "allAttempts": flash.spend(published), "http": flash.check_requests(extra)}

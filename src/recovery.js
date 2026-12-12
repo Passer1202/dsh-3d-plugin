@@ -1,10 +1,17 @@
-import { secondarySearch } from './secondary-search.js';
+import { repeatedTruncation, revisitDocument, secondarySearch } from './secondary-search.js';
 
-export const isRecoveryProfile = profile => profile === 'recovery' || profile === 'split';
+export const isRecoveryProfile = profile => ['recovery', 'split', 'split-focus'].includes(profile);
 
 export function needsRecovery(profile, first, maxSteps) {
   return first.status === 'completed' && maxSteps - first.steps >= 2 &&
-    (unresolvedDraft(first.answer) || (profile === 'split' && first.events.some(e => e.type === 'reminder')));
+    (unresolvedDraft(first.answer) || (isRecoveryProfile(profile) && profile !== 'recovery' &&
+      first.events.some(e => e.type === 'reminder')));
+}
+
+export function recoveryRoute(profile, first, maxSteps) {
+  if (!needsRecovery(profile, first, maxSteps)) return 'keep';
+  if (profile === 'split-focus' && repeatedTruncation(first.events)) return 'focus';
+  return !profile || profile === 'recovery' ? 'recovery' : 'split';
 }
 
 // No reference labels, answer keys or task IDs are involved in the retry decision.
@@ -70,16 +77,22 @@ export async function withRecovery(options, run, firstPass = run) {
   const { maxSteps = 20, question, signal, onEvent } = options;
   const profile = options.detectorOptions?.flashProfile;
   const original = await firstPass({ ...options, detectorOptions: { flashProfile: 'balanced' } });
-  if (signal?.aborted || !needsRecovery(profile, original, maxSteps)) return original;
-  const firstPlan = profile === 'split' ? {} : recoveryPlan(question, original.events);
+  const route = recoveryRoute(profile, original, maxSteps);
+  if (signal?.aborted || route === 'keep') return original;
+  const firstPlan = route === 'recovery' ? recoveryPlan(question, original.events) : {};
   const marker = { type: 'recovery_start', previousSteps: original.steps,
     unread: firstPlan.unread ?? [], unused: firstPlan.unused ?? [] };
   onEvent?.(marker);
-  const plan = profile === 'split'
-    ? await secondarySearch({ question, events: original.events, retrieval: options.retrieval, signal, onErrorRecord: onEvent })
-    : firstPlan;
-  const records = plan.records ?? [];
+  const input = { question, events: original.events, retrieval: options.retrieval, signal, onErrorRecord: onEvent };
+  const focused = route === 'focus' ? await revisitDocument(input) : null;
+  const records = focused?.records ?? [];
   for (const event of records) onEvent?.(event);
+  let plan = focused?.guidance ? focused : firstPlan;
+  if (!plan.guidance) {
+    plan = await secondarySearch(input);
+    records.push(...plan.records);
+    for (const event of plan.records) onEvent?.(event);
+  }
   const extra = await run({ ...options, maxSteps: maxSteps - original.steps, recoveryNotice: plan.guidance,
     detectorOptions: { flashProfile: 'lean' } });
   return { ...extra, steps: original.steps + extra.steps,

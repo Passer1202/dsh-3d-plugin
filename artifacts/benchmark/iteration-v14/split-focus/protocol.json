@@ -1,0 +1,482 @@
+{
+  "version": 1,
+  "groups": [
+    "A",
+    "C"
+  ],
+  "maxSteps": 100,
+  "timeoutMs": 900000,
+  "datasetRevision": "144cff8e35b5eaef7e526346aa60774a9deb941f",
+  "indexRevision": "100f8848487496770ad776df1af822690da79c3a",
+  "sourceGitBlob": "d99a06aeb30dcf0dd9c41003c2bca8d775e4519c",
+  "criteria": {
+    "twoSidedAccuracyAlpha": 0.05,
+    "minimumAccuracyGain": 0.1,
+    "costBootstrapConfidence": 0.95,
+    "minimumRelativeCostSaving": 0.1,
+    "bootstrapDraws": 20000,
+    "bootstrapSeed": 124003
+  },
+  "infrastructure": "Timeouts and transport failures invalidate the paired position until recovered. Normal exhaustion counts as incorrect. Missing cost data block a confirmatory cost win.",
+  "grading": "Hide treatment and judge final answers against the fixed references. Accept a definite answer followed by an evidence caveat. Reject uncommitted mentions and enforce explicitly requested exact wording.",
+  "developmentOnly": true,
+  "excludedQuestionIds": [
+    "1002",
+    "1005",
+    "1008",
+    "1010",
+    "1012",
+    "1015",
+    "1018",
+    "1029",
+    "103",
+    "1043",
+    "1048",
+    "1052",
+    "1063",
+    "1071",
+    "1072",
+    "1081",
+    "1085",
+    "109",
+    "1090",
+    "110",
+    "1107",
+    "1108",
+    "111",
+    "1117",
+    "1118",
+    "1121",
+    "113",
+    "1131",
+    "1141",
+    "1142",
+    "1147",
+    "1149",
+    "1164",
+    "1172",
+    "1188",
+    "1195",
+    "1200",
+    "1203",
+    "1206",
+    "121",
+    "1210",
+    "1212",
+    "1217",
+    "1226",
+    "1230",
+    "1232",
+    "1239",
+    "124",
+    "1246",
+    "125",
+    "1254",
+    "1258",
+    "127",
+    "128",
+    "130",
+    "134",
+    "140",
+    "160",
+    "165",
+    "169",
+    "183",
+    "186",
+    "190",
+    "191",
+    "203",
+    "205",
+    "209",
+    "210",
+    "216",
+    "219",
+    "22",
+    "226",
+    "228",
+    "241",
+    "242",
+    "25",
+    "257",
+    "262",
+    "27",
+    "276",
+    "282",
+    "284",
+    "288",
+    "297",
+    "299",
+    "301",
+    "308",
+    "309",
+    "310",
+    "314",
+    "33",
+    "331",
+    "335",
+    "337",
+    "349",
+    "350",
+    "357",
+    "362",
+    "37",
+    "370",
+    "372",
+    "377",
+    "383",
+    "387",
+    "390",
+    "392",
+    "393",
+    "402",
+    "403",
+    "405",
+    "406",
+    "41",
+    "410",
+    "413",
+    "418",
+    "421",
+    "427",
+    "428",
+    "429",
+    "434",
+    "436",
+    "446",
+    "449",
+    "450",
+    "471",
+    "473",
+    "481",
+    "485",
+    "496",
+    "500",
+    "505",
+    "514",
+    "516",
+    "52",
+    "534",
+    "537",
+    "54",
+    "542",
+    "549",
+    "55",
+    "550",
+    "553",
+    "561",
+    "570",
+    "577",
+    "59",
+    "596",
+    "598",
+    "61",
+    "614",
+    "619",
+    "624",
+    "627",
+    "63",
+    "631",
+    "633",
+    "644",
+    "645",
+    "650",
+    "662",
+    "665",
+    "666",
+    "674",
+    "678",
+    "692",
+    "695",
+    "7",
+    "702",
+    "703",
+    "706",
+    "71",
+    "710",
+    "715",
+    "716",
+    "717",
+    "718",
+    "723",
+    "726",
+    "729",
+    "730",
+    "732",
+    "735",
+    "739",
+    "741",
+    "744",
+    "746",
+    "749",
+    "754",
+    "758",
+    "768",
+    "771",
+    "773",
+    "774",
+    "778",
+    "781",
+    "783",
+    "786",
+    "787",
+    "79",
+    "791",
+    "793",
+    "797",
+    "802",
+    "804",
+    "805",
+    "814",
+    "815",
+    "819",
+    "820",
+    "821",
+    "833",
+    "834",
+    "835",
+    "836",
+    "843",
+    "856",
+    "865",
+    "873",
+    "882",
+    "884",
+    "887",
+    "894",
+    "909",
+    "926",
+    "93",
+    "936",
+    "942",
+    "95",
+    "950",
+    "959",
+    "962",
+    "963",
+    "969",
+    "976",
+    "98",
+    "980"
+  ],
+  "model": "deepseek-flash",
+  "flashSettings": {
+    "agent": {
+      "provider": "deepseek",
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "documentedVersion": "DeepSeek-V4.1-Flash-1017",
+      "thinking": "disabled",
+      "maxSteps": 100,
+      "maxParallelToolCalls": 4,
+      "maxTokens": 4096
+    },
+    "checker": {
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "documentedVersion": "DeepSeek-V4.1-Flash-1017",
+      "timeoutMs": 30000,
+      "maxOutputTokens": 800,
+      "requestOptions": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "temperature": 0
+      }
+    },
+    "pricingUsdPerMillion": {
+      "agent": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      },
+      "checker": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      }
+    }
+  },
+  "cohorts": {
+    "development": [
+      "1127",
+      "761",
+      "177",
+      "283",
+      "689",
+      "684",
+      "493",
+      "171",
+      "1208",
+      "594",
+      "366",
+      "809"
+    ]
+  },
+  "selection": "First 12 development questions from the frozen v10 order.",
+  "questionSha256": "bc326543f80be31cfa0c62f9c540f9075222a9bdebacbca829cf4e6a1f5a0986",
+  "decision": "Screen on all 12 pairs. Equal or more correct and at least 25% lower cost. No confirmatory claim.",
+  "budget": "Stop new requests at 0.07 CNY excluding in-flight requests. No reference access before completion. Bill both passes in the method comparison. Only new HTTP requests count toward the stop.",
+  "profile": "split-focus",
+  "baseline": {
+    "1127-A-1": {
+      "resultSha256": "fa8a428623ac9d25d9c13924c9e96856fc6905ceaab2ea0f1a21a308cb1aadd4",
+      "traceSha256": "7470eb4cd5ef03ce9009bea420b9130542fb689bce947ebb562049b256276334"
+    },
+    "761-A-1": {
+      "resultSha256": "81bde23e70e6165bc1e49cd0dde5accd9845b94a8d865fa6734cef4d786201cb",
+      "traceSha256": "e481b9bfac92fe305c8d1af44c947e501bf314f342da5fddb73f48e5684e7d61"
+    },
+    "177-A-1": {
+      "resultSha256": "ea3aa97afb0880ef887e5b47595fb3ba041a0bcc3cedfc30efc63cabe1716f62",
+      "traceSha256": "65a7617869ec8f69e57467c1f7a894aabfd6be6b181649ca2ed89e7a4686af71"
+    },
+    "283-A-1": {
+      "resultSha256": "a3a7bf5c35e9ad801bc6805d9c59eeaf85e2657ebbde95cf2dfe376af6797a09",
+      "traceSha256": "0ea0621a4d78c4ef374adda146b8ea9908bcc179210d01d4e8de5e9ff6d304bc"
+    },
+    "689-A-1": {
+      "resultSha256": "1d033629475ab2ed306b5ffdb131cfcd8ca6a0ebec6177f809f9338b1c220e89",
+      "traceSha256": "7cc85334504e157ed9180a9d61a212564124c7e85297448667addab8408ac2f6"
+    },
+    "684-A-1": {
+      "resultSha256": "4f4e900ea98345e619b1124fbd3c9f89e95d7c0dc699f0222d356a47b87de77d",
+      "traceSha256": "b7067889978ef12511020f7e01865587e75c5f9dec2f9b3ef4b2616d92e2fbaa"
+    },
+    "493-A-1": {
+      "resultSha256": "3eac30af47aaf274bef1779720857b197210459862b6c4ead9efac17b7af78da",
+      "traceSha256": "01f19a63eb7173c853983ae9762d18cbd274bc02cf47c8498332090df2b40087"
+    },
+    "171-A-1": {
+      "resultSha256": "28d0c202dab2167ee3808bda32741c659ac983ca0e9a9d8a34191ac89a4012c7",
+      "traceSha256": "22d2bcc28d329a8183b39b94b5c9e58278726b7da28a7e4885383ea383b4316f"
+    },
+    "1208-A-1": {
+      "resultSha256": "4ab1f12b9311cdf3dc410a3c86a90c8ba47d1c71b055e3175b633012e1d5b1e8",
+      "traceSha256": "1682c88f7a32487749834cb4ba25f316efd05635f15528aa551a7fecdc3f45d1"
+    },
+    "594-A-1": {
+      "resultSha256": "aa11374ee3a77229762384b3d265e402c35048c91bd277caf6a811af9720914c",
+      "traceSha256": "475c8f22d9fb179dd53a066e3e5ebfd9df705e2404cf178d08a79d5e72e78a28"
+    },
+    "366-A-1": {
+      "resultSha256": "b6b7de1fe0a87bc6f21e10e5167ff20b32ed974d3cd5f1a5d72f4696407a50cf",
+      "traceSha256": "5c1712377e874acae2d3866154c91123dbf7bace2b3cc7be3817064f386b7b94"
+    },
+    "809-A-1": {
+      "resultSha256": "5ca197443a918f4ca41f4e8337b81e19202f858847b06f8818ac412724c7f77c",
+      "traceSha256": "668da525f10bb360ca3b219c94567a27c4e62672144a40481e0309382fbf1ecb"
+    }
+  },
+  "developmentGate": {
+    "minimumCorrectDelta": 0,
+    "minimumRelativeSaving": 0.25
+  },
+  "firstPass": {
+    "1127-C-1": {
+      "resultSha256": "dff4120ae11eaa710c754ecde8bb8fc775b52c8327634de5c54fb1aa87dea304",
+      "traceSha256": "b422556c0b9207fa24a59fa897458d7da3e7984a8119187d6633d9bd5e0cb328",
+      "retry": false
+    },
+    "761-C-1": {
+      "resultSha256": "179a12d5bd1f88185390a7714a8dcbe4a321ec99f0197e10720a6d5a69c8a12a",
+      "traceSha256": "bada1add1924292f5c39cef06bebde2b6a75f0eaad559f1bc41c4cfb74d932f5",
+      "retry": true
+    },
+    "177-C-1": {
+      "resultSha256": "c70e1cb428d623a0d28264c0344b7bfdfc7075f9697ae681d8f2d87d1a98f419",
+      "traceSha256": "8a3e198ae27fe909d4828e0ad6572bbf80968516158758bc67fc1941b3da0f0d",
+      "retry": true
+    },
+    "283-C-1": {
+      "resultSha256": "d417ab718cd5f7ab6215d5e16ab1aea7e334c3b6c221d2f4543b7051a3b95b38",
+      "traceSha256": "f55ebda9ad9a827f3a2a0c45f856dbcac35b97f198d2b976541d025e01b0ec45",
+      "retry": false
+    },
+    "689-C-1": {
+      "resultSha256": "610c9eb63e12514b666683a9f595839c78443ecd086b449725ee531bf50a6335",
+      "traceSha256": "7239fce46dba37dcb6c58f867e4a1461d639fb8f9ad1b9cd6345c4b2c8507441",
+      "retry": true
+    },
+    "684-C-1": {
+      "resultSha256": "525ae30656ee14ee91f694c233838c8220a7d8cf731356ec31f19f24dcc9cb76",
+      "traceSha256": "cbc6d69a40e2a2c41880d273b6125d186f5c379199eb0de32751acc0b16d78bd",
+      "retry": false
+    },
+    "493-C-1": {
+      "resultSha256": "27507d242015a8aca570a8c1eb8834f0d655f8b0827928cdbef45c8b9fd9868e",
+      "traceSha256": "9ed8c7c89c691e220fbc94ca4c610f6c9f4337579c91e073235755f8b3373c5f",
+      "retry": true
+    },
+    "171-C-1": {
+      "resultSha256": "26b52681779b56531a7ec20fcb97676cf675a7d1743de1a95d1adc00dc8ebd78",
+      "traceSha256": "f01c5d6a3c6f9aaa4cc9353f986dac9d849bddc1c94f3e075b64d5cb6d2045d2",
+      "retry": true
+    },
+    "1208-C-1": {
+      "resultSha256": "4601385e79aae5a548f7a9eddb7ac1368b9b27507c492ae406376f61e2f2e24c",
+      "traceSha256": "ebd96e4b540f174ddeb257fdafa8f8370c8eac4678f7068b09b21cbfe323dd48",
+      "retry": true
+    },
+    "594-C-1": {
+      "resultSha256": "8a379fa5bc119e0fea6305d7d2d6685a55b73c8959d506c726fd28266ff7aeca",
+      "traceSha256": "60b54393821ac278358c2d20b3f483f4f36984957e679c648360e677d6d4c760",
+      "retry": false
+    },
+    "366-C-1": {
+      "resultSha256": "baf0422aae31d3497928f12bc4a4889164df85f204f9420a2917259e8194fd1e",
+      "traceSha256": "897e77d511bd5f75826963fbd9126c51237ab42ff8ba62c7e72990178c54fb16",
+      "retry": true
+    },
+    "809-C-1": {
+      "resultSha256": "e791b2cecf87c4e5a9db944104eadfa83e1dd07962a143d3bb64bc2cb4c2096e",
+      "traceSha256": "00425793386d5f65a9c72d738a39d27f591bdf7e443ca9b083524f728768153b",
+      "retry": false
+    }
+  },
+  "retainedSplit": {
+    "1127-C-1": {
+      "resultSha256": "2382bdde9e28af6db1f9e5665ec3669cee354bf7de1581cb170a3b187d04d3e3",
+      "traceSha256": "a93ef13d3531fdcf3da7ffdcd084d88af33d0cb1ad52db58878c5128c28df4d9"
+    },
+    "177-C-1": {
+      "resultSha256": "e663f9fe83478473ca6906a32abf56895a7ad35decf9ede1038847527b62ee6b",
+      "traceSha256": "360df124f8965ba0abf4791611a3b412c39642065ba40085e976d95bde1848f1"
+    },
+    "283-C-1": {
+      "resultSha256": "464ba9fd18190a5e96692bfa59b640190af95187208b02734b11427ed096bc3f",
+      "traceSha256": "db77fd04a05d7046fc5aec3a137b6332ceeda5fc51853d8bf5a47d152441b66a"
+    },
+    "689-C-1": {
+      "resultSha256": "6f4d893c165ba99ead22b6f423c01c25e982052b18f4ecf0c1f0ed56846aeb7d",
+      "traceSha256": "a815a058cb74c0310f492bda5932f05bf9df5ffd85058c487a4abde7e85fb695"
+    },
+    "684-C-1": {
+      "resultSha256": "bcaf14c726cd9a750daf2a55199e128853f2028404b70cf745b0bba80bf3ebaf",
+      "traceSha256": "c1b38886c6682abf716bd071c9cab9aecac70c827e3a5892b051aa00bf10174b"
+    },
+    "493-C-1": {
+      "resultSha256": "2d391b3346394b661d42d73ed7aee547f0e370b4524266393b2dba89b78f7348",
+      "traceSha256": "4275e22e9a4cf31c17d63a6e10469b610f2dced667e5b3bf31e5bc55402c9c4b"
+    },
+    "171-C-1": {
+      "resultSha256": "6294b416eb312dea9282018731a02cbd4fbc28ad6de2d6af9b188b8b90ed887e",
+      "traceSha256": "82e0c1938303bbc8acd3b12702c6b86040b050bd95a536a4a2787d27a8f1c6a9"
+    },
+    "1208-C-1": {
+      "resultSha256": "772a58097a3efcefbb21c4a0ec4cb79348bdce2b356306098e91dfdc17a80ed4",
+      "traceSha256": "16f90740d1a2bfeabe7909246bff6200c452a45772d68b31a2dd787105c7086b"
+    },
+    "594-C-1": {
+      "resultSha256": "0fc2c23b3f1490af0f3d14c5d1e1bfd01dc551086696d198d3a10274c162893e",
+      "traceSha256": "07bde13655ddc540729f364fb00d4e885993e171b34290f7df4570f96c15a094"
+    },
+    "366-C-1": {
+      "resultSha256": "3eab7f5cb5fae62e2be69cc143cf987632a1f35d505eb8eeb82d743ab9d38831",
+      "traceSha256": "f0718dd5922e34fbde76d460f518a53eb49c06b5dfd175ecb968296b0147de26"
+    },
+    "809-C-1": {
+      "resultSha256": "3e1dfdba91be57e5e50fced9ac22127e7763636800d582f1b506a9a4127682f3",
+      "traceSha256": "f9ce28cb37fad6e857fca7cc75257793c2ddb7c009c0f0dff9adc59a548c544f"
+    }
+  }
+}

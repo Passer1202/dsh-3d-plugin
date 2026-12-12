@@ -20,7 +20,7 @@ def load(name):
     return json.loads((ARCHIVE / name).read_text())
 
 
-def prepare(profile, node, *, directory=HERE, stop=None, resume_balanced=False):
+def prepare(profile, node, *, directory=HERE, stop=None, resume_balanced=False, retained_split=None):
     if digest(ARCHIVE / "analysis.json") != "91866a192afe2ef614fa26ae0cb5045af1853ac10ac5bb60407ec88651024f3b":
         raise ValueError("Archived Flash summary changed")
     hashes = load("analysis.json")["hashes"]
@@ -60,6 +60,8 @@ def prepare(profile, node, *, directory=HERE, stop=None, resume_balanced=False):
         protocol["firstPass"] = json.loads(subprocess.check_output([
             node, HERE.parents[2] / "evaluation/reuse-first-pass.mjs", HERE / "balanced/runs", profile]))
         protocol["budget"] += " Bill both passes in the method comparison. Only new HTTP requests count toward the stop."
+    if retained_split is not None:
+        protocol["retainedSplit"] = retained_split
     path = root / "protocol.json"
     text = json.dumps(protocol, indent=2) + "\n"
     if not path.exists():

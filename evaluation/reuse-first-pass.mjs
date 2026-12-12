@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { isRecoveryProfile, needsRecovery, withRecovery } from '../src/recovery.js';
+import { isRecoveryProfile, needsRecovery, recoveryRoute, withRecovery } from '../src/recovery.js';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
 
@@ -42,13 +42,23 @@ export function reuseFirstPass(run, pass, timeoutMs) {
   };
 }
 
+// Determine the reuse set before looking at any follow-up outputs. A shared route
+// must have exactly the same inputs and policy as the original split experiment.
+export function reusableAfterSplit(profile, completed, maxSteps) {
+  if (profile !== 'split-focus') throw new Error('No validated reuse rule for this profile');
+  return recoveryRoute(profile, completed, maxSteps) === recoveryRoute('split', completed, maxSteps);
+}
+
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const root = process.argv[2];
   const manifest = JSON.parse(await readFile(join(root, 'manifest.json')));
   if (manifest.config.detector.flashProfile !== 'balanced') throw new Error('Expected balanced first pass');
   const signatures = {};
   for (const item of manifest.schedule.filter(t => t.condition === 'C')) {
-    signatures[item.id] = (await readPass(root, item.queryId, process.argv[3], manifest.config.agent.maxSteps)).signature;
+    const maxSteps = manifest.config.agent.maxSteps;
+    const pass = await readPass(root, item.queryId, process.argv[3], maxSteps);
+    signatures[item.id] = process.argv[4] === '--unchanged'
+      ? reusableAfterSplit(process.argv[3], pass.completed, maxSteps) : pass.signature;
   }
   console.log(JSON.stringify(signatures));
 }

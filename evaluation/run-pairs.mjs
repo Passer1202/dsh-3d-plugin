@@ -9,7 +9,7 @@ import { createFlashTransport, flashConfig } from './flash-transport.mjs';
 import { createOpenAIPacer } from './openai-pacer.mjs';
 import { localFlashProfile } from '../src/lean-retrieval.js';
 import { isRecoveryProfile } from '../src/recovery.js';
-import { readPass, reuseFirstPass } from './reuse-first-pass.mjs';
+import { readPass, reusableAfterSplit, reuseFirstPass } from './reuse-first-pass.mjs';
 import { isDeepStrictEqual } from 'node:util';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -174,6 +174,7 @@ async function main() {
   }
   const pairs = pairedSchedule(ids);
   const passes = new Map();
+  if (protocol.retainedSplit && !protocol.firstPass) throw new Error('Missing archived first-pass signatures');
   if (protocol.firstPass) {
     if (!isRecoveryProfile(protocol.profile) || Object.keys(protocol.firstPass).length !== ids.length) {
       throw new Error('Invalid first-pass manifest');
@@ -185,6 +186,17 @@ async function main() {
         throw new Error('First-pass results or retry decisions changed');
       }
       passes.set(id, pass);
+    }
+    if (protocol.retainedSplit) {
+      const reuse = pairs.flat().filter(t => t.condition === 'C' &&
+        reusableAfterSplit(protocol.profile, passes.get(t.queryId).completed, config.agent.maxSteps));
+      if (reuse.length !== Object.keys(protocol.retainedSplit).length) throw new Error('Unexpected retained split size');
+      for (const trial of reuse) {
+        const expected = protocol.retainedSplit[trial.id];
+        const { result, trace } = paths(values.output ?? join(dirname(values.protocol), 'runs'), trial);
+        if (!expected || sha256(await readFile(result)) !== expected.resultSha256 ||
+            sha256(await readFile(trace)) !== expected.traceSha256) throw new Error('Changed or missing split record');
+      }
     }
   }
   const limit = values['max-pairs'];
