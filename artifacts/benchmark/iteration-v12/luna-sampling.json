@@ -1,0 +1,78 @@
+{
+  "current": {
+    "started": true,
+    "active": false,
+    "planned": 72,
+    "retained": 48,
+    "freshPublished": 24,
+    "freshStarted": 24,
+    "freshStartedUnpublished": 0,
+    "freshNotStarted": 0,
+    "trialRetries": 2,
+    "observedFreshCost": {
+      "agent": {
+        "observedUsd": 1.41401875,
+        "known": 1069,
+        "missing": 2,
+        "reportedTokens": 103701503
+      },
+      "checker": {
+        "observedUsd": 0.030006,
+        "known": 25,
+        "missing": 0,
+        "reportedTokens": 209103
+      },
+      "observedUsd": 1.44402475
+    },
+    "http": {
+      "attempts": 1094,
+      "sessions": 2,
+      "statuses": {
+        "200": 1094
+      },
+      "http429": 0,
+      "http503": 0,
+      "transportErrors": 0,
+      "abortedInFlight": 0,
+      "logicalUsageEvents": 1096,
+      "httpAttemptsMinusUsageEvents": -2,
+      "applicationHttpRetries": 0,
+      "applicationHttpRetryUpperBound": 0,
+      "unloggedAttemptSlots": 0,
+      "requestWindowWallMs": 3079755,
+      "activeRequestWindowMs": 3071400,
+      "activeRequestsPerMinute": 21.371,
+      "activeEstimatedTokensPerMinute": 3122136.902,
+      "activeReportedTokensPerMinute": 2029900.488,
+      "estimatedTokens": 159822188,
+      "reportedTokens": 103910606,
+      "peakRequestsPer60s": 115,
+      "peakEstimatedTokensPer60s": 5641106,
+      "maxInFlight": 4,
+      "startIntervalMs": {
+        "min": 200,
+        "median": 1847.5,
+        "p95": 7816,
+        "max": 17827,
+        "mean": 2807.92
+      },
+      "queueWaitMs": {
+        "min": 0,
+        "median": 3689.5,
+        "p95": 11685,
+        "max": 23551,
+        "mean": 4343.92
+      },
+      "networkMs": {
+        "min": 1081,
+        "median": 1912,
+        "p95": 3826,
+        "max": 8525,
+        "mean": 2169.158
+      }
+    }
+  },
+  "focused": {
+    "started": false
+  }
+}
