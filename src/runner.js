@@ -13,6 +13,7 @@ import { ChatCompletionsAdapter } from './chat-completions.js';
 import { auditPassages } from './audit-passages.js';
 import { NOT_DISPATCHED } from './checker.js';
 import * as progressReminder from './harness.js';
+import { leanMessages } from './lean-retrieval.js';
 import { compactRepeatedEvidence } from './retrieval-context.js';
 import { messagesFromNewRoute, newRoute, trackRetrieval } from './route-recovery.js';
 import { registerSearchTools, searchObservation, TRACKED_TOOLS, trackRepeatedReads } from './search-tools.js';
@@ -82,6 +83,7 @@ export async function runHarnessTask({
       baseUrl, apiKey, provider, thinking, fetchImpl,
       shouldFinish: () => finalDecision || draftOnly,
       projectMessages(messages) {
+        if (mode === 'C' && detectorOptions?.flashProfile === 'lean') return leanMessages(messages, question);
         const visible = routeNotice ? messagesFromNewRoute(messages, routeNotice, question) : messages;
         return mode === 'C' && detectorOptions?.compactEvidence ? compactRepeatedEvidence(visible) : visible;
       },

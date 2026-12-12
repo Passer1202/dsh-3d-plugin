@@ -155,6 +155,10 @@ async function main() {
   const protocol = JSON.parse(protocolText);
   if (!flash && protocol.flashSettings) throw new Error('Flash requires --provider deepseek');
   const config = flash ? flashConfig(baseConfig, protocol) : JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
+  if (protocol.profile !== undefined) {
+    if (!flash || protocol.profile !== 'lean' || values['focus-repeated-document']) throw new Error('Invalid Flash profile');
+    config.detector = { flashProfile: protocol.profile, finalizeAtLimit: true };
+  }
   if (values['focus-repeated-document']) config.detector.focusRepeatedDocument = true;
   const ids = selectedIds(protocol, values.cohort, split, config);
   const questions = questionMap(questionText.split(/\r?\n/u).filter(line => line.trim()).map(line => JSON.parse(line)));
