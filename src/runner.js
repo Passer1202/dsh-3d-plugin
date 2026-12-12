@@ -14,6 +14,7 @@ import { auditPassages } from './audit-passages.js';
 import { NOT_DISPATCHED } from './checker.js';
 import * as progressReminder from './harness.js';
 import { leanMessages, localFlashProfile } from './lean-retrieval.js';
+import { withRecovery } from './recovery.js';
 import { compactRepeatedEvidence } from './retrieval-context.js';
 import { messagesFromNewRoute, newRoute, trackRetrieval } from './route-recovery.js';
 import { registerSearchTools, searchObservation, TRACKED_TOOLS, trackRepeatedReads } from './search-tools.js';
@@ -35,10 +36,17 @@ function trialStatus(reason, exhausted, signal) {
 }
 
 /** Run one task on the official DSH Native registry and agent loop. */
-export async function runHarnessTask({
+export async function runHarnessTask(options) {
+  if (options.mode === 'C' && options.detectorOptions?.flashProfile === 'recovery') {
+    return withRecovery(options, runSingleTask);
+  }
+  return runSingleTask(options);
+}
+
+async function runSingleTask({
   mode, question, retrieval, checkProgress, detectorOptions, provider = 'experiment', model,
   baseUrl, apiKey, thinking, fetchImpl, adapter, maxSteps = 20, maxTokens = 2048,
-  maxParallelToolCalls = 4, systemPrompt = SYSTEM_PROMPT, signal, onEvent = () => {},
+  maxParallelToolCalls = 4, systemPrompt = SYSTEM_PROMPT, signal, onEvent = () => {}, recoveryNotice,
 }) {
   if (!['A', 'B', 'C'].includes(mode)) throw new TypeError('Condition must be A, B, or C');
   if (typeof question !== 'string' || !question.trim()) throw new TypeError('A question is required');
@@ -119,6 +127,11 @@ export async function runHarnessTask({
       const decision = await next();
       draftOnly = false;
       if (mode !== 'C' || answer || decision.kind !== 'enter' || signal.aborted) return decision;
+      if (step === 1 && recoveryNotice) {
+        const notice = createUserMessage({ content: [{ type: 'text', text: recoveryNotice }],
+          source: { kind: 'retrieval-recovery', form: 'notice', summary: 'Reopen an unresolved question' } });
+        return { ...decision, messages: [...decision.messages, notice] };
+      }
       if (routes && !adapter && !routeAttempted && step >= 24 && step < maxSteps - 15 && routes.stalledSince(1)) {
         const passages = auditPassages(events, '');
         const attempts = routes.attempts.slice(-12);
@@ -291,7 +304,8 @@ export async function runHarnessTask({
         const source = data.source.kind;
         const noticeType = { 'repeat-tool-reminder': 'reminder', [progressReminder.reminderSource]: 'reminder',
           'retrieval-budget': 'budget_notice', 'retrieval-draft': 'draft_review',
-          'retrieval-checkpoint': 'draft_checkpoint', 'retrieval-route': 'route_reset' }[source];
+          'retrieval-checkpoint': 'draft_checkpoint', 'retrieval-route': 'route_reset',
+          'retrieval-recovery': 'recovery_notice' }[source];
         if (noticeType) emit({ type: noticeType, source, message: textOf(data), seq: event.seq });
       }
     });

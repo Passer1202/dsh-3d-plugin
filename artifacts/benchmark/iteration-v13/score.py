@@ -70,7 +70,68 @@ def verify_baseline(runs, trials, baseline, questions):
             raise ValueError(f"Archived A record or trace differs for {tid}.")
 
 
-def checked_inputs(flash):
+def trace_events(path):
+    events = lines(path)
+    for event in events:
+        event.pop("timeMs", None)
+    return events
+
+
+def check_recovery(flash, trials, plan, questions):
+    # Recheck the original trials and their HTTP ledger without opening old labels or votes.
+    balanced = candidate(flash.HERE.parent / "balanced")
+    previous, _, original_billing, _ = checked_run(balanced)
+    frozen = plan["firstPass"]
+    runs, prior = flash.RUNS, balanced.RUNS
+    attempts = runs / "attempts"
+    if (previous["baseline"] != plan["baseline"] or set(frozen) != {t["id"] for t in trials}
+            or {p.name for p in attempts.iterdir()} != set(frozen)):
+        raise ValueError("Recovery must cover exactly the frozen balanced trials.")
+    published, extra, retried = [], [], []
+    for trial in trials:
+        tid, qid = trial["id"], trial["queryId"]
+        result, trace = Path(f"repeat-1/C/{qid}.json"), Path(f"traces/{tid}.jsonl")
+        folders = list((attempts / tid).iterdir())
+        if (len(folders) != 1 or not folders[0].name.startswith("attempt-")
+                or any((runs / p).is_symlink() or (folders[0] / p).is_symlink()
+                       or not (runs / p).samefile(folders[0] / p) or (runs / p).samefile(prior / p)
+                       for p in (result, trace))):
+            raise ValueError(f"Expected one independent published recovery attempt for {tid}.")
+        retry = frozen[tid]["retry"]
+        if (type(retry) is not bool or frozen[tid] != {"retry": retry, "resultSha256": sha(prior / result),
+                                                       "traceSha256": sha(prior / trace)}):
+            raise ValueError(f"Changed balanced first pass for {tid}.")
+        before, current = read(prior / result), read(runs / result)
+        first, events = trace_events(prior / trace), trace_events(runs / trace)
+        if (not events or events[0] != {"type": "start", "trial": trial, "question": questions[qid]["query"]}
+                or events[1:len(first)] != first[1:]
+                or any(r["metadata"]["trace"] != str(trace) for r in (before, current))):
+            raise ValueError(f"Recovery trace differs from the balanced first pass for {tid}.")
+        suffix = events[len(first):]
+        markers = [i for i, event in enumerate(events) if event["type"] == "recovery_start"]
+        if (markers != ([len(first)] if retry else []) or any(e["type"] == "start" for e in suffix)
+                or retry and (type(suffix[0].get("previousSteps")) is not int
+                              or suffix[0]["previousSteps"] != before["steps"])
+                or not retry and (suffix or any(current[k] != before[k] for k in (
+                    "status", "result", "steps", "tool_call_counts", "retrieved_docids")))):
+            raise ValueError(f"Recovery decision or unchanged answer mismatch for {tid}.")
+        added = [e for e in suffix if e["type"] in ("usage", "missing_usage")]
+        steps = sum(e["role"] == "agent" for e in added)
+        if (bool(steps) != retry or current["usage"] != before["usage"] + added
+                or before["steps"] != sum(e["role"] == "agent" for e in before["usage"])
+                or current["steps"] != before["steps"] + steps):
+            raise ValueError(f"Recovery step count or usage mismatch for {tid}.")
+        if retry:
+            retried.append(tid)
+        extra.extend(added)
+        published.extend(current["usage"])
+    return {"trialRetries": 0, "recoveryTrialIds": retried,
+            "reusedFirstPass": original_billing["published"], "incrementalUsage": flash.spend(extra),
+            "published": flash.spend(published), "discardedAttempts": flash.spend([]),
+            "allAttempts": flash.spend(published), "http": flash.check_requests(extra)}
+
+
+def checked_run(flash):
     root, runs = flash.HERE, flash.RUNS
     protocol = root / "protocol.json"
     plan = paired.load_protocol(protocol, "development")
@@ -101,15 +162,21 @@ def checked_inputs(flash):
         raise ValueError("Unexpected published results or traces.")
     verify_baseline(runs, [t for t in schedule if t["condition"] == "A"], plan["baseline"], questions)
     fresh = [t for t in schedule if t["condition"] == "C"]
-    # Only new trials have an attempts directory or charge this candidate's HTTP ledger.
-    billing = flash.check_attempts({"schedule": fresh}, questions)
+    billing = (check_recovery(flash, fresh, plan, questions) if plan["profile"] == "recovery"
+               else flash.check_attempts({"schedule": fresh}, questions))
     billing.update(check_budget(lines(runs / "requests.jsonl"), manifest["flashStopCny"]))
+    incremental = billing.get("incrementalUsage", billing["allAttempts"])
     if (billing["allAttempts"]["missingUsage"] or billing["incrementalWeekendCny"] != billing["http"]["totalCny"]
-            or billing["incrementalWeekendCny"] != billing["allAttempts"]["observedWeekendCny"]):
+            or billing["incrementalWeekendCny"] != incremental["observedWeekendCny"]):
         raise ValueError("Incomplete Flash usage or unreconciled incremental charges.")
     if (runs / ".runner-active").exists():
         raise ValueError("Wait for the candidate runner to exit.")
+    return plan, manifest, billing, historical
 
+
+def checked_inputs(flash):
+    plan, manifest, billing, historical = checked_run(flash)
+    hashes, schedule, runs = historical["hashes"], manifest["schedule"], flash.RUNS
     # Access labels and prior judgments only after verifying all pairs, retries and billing.
     if sha(ARCHIVE / "judgments.jsonl") != hashes["judgments.jsonl"]:
         raise ValueError("The archived Flash judgments have changed.")

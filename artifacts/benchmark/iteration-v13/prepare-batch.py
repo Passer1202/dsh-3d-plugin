@@ -3,12 +3,13 @@ import argparse
 from hashlib import sha256
 import json
 import os
+import subprocess
 from pathlib import Path
 
 
 HERE = Path(__file__).resolve().parent
 ARCHIVE = HERE.parent / "iteration-v12/flash"
-LIMITS = {"lean": 0.85, "balanced": 0.85}
+LIMITS = {"lean": 0.85, "balanced": 0.85, "recovery": 0.62}
 
 
 def digest(path):
@@ -19,7 +20,7 @@ def load(name):
     return json.loads((ARCHIVE / name).read_text())
 
 
-def prepare(profile):
+def prepare(profile, node):
     if digest(ARCHIVE / "analysis.json") != "91866a192afe2ef614fa26ae0cb5045af1853ac10ac5bb60407ec88651024f3b":
         raise ValueError("Archived Flash summary changed")
     hashes = load("analysis.json")["hashes"]
@@ -54,6 +55,10 @@ def prepare(profile):
                 "budget": f"Stop new requests at {LIMITS[profile]} CNY excluding in-flight requests. No reference access before completion.",
                 "decision": "Screen on all 12 pairs. Equal or more correct and at least 25% lower cost. No confirmatory claim.",
                 "developmentGate": {"minimumCorrectDelta": 0, "minimumRelativeSaving": 0.25}}
+    if profile == "recovery":
+        protocol["firstPass"] = json.loads(subprocess.check_output([
+            node, HERE.parents[2] / "evaluation/reuse-first-pass.mjs", HERE / "balanced/runs"]))
+        protocol["budget"] += " Bill both passes in the method comparison. Only new HTTP requests count toward the stop."
     path = root / "protocol.json"
     text = json.dumps(protocol, indent=2) + "\n"
     if not path.exists():
@@ -67,4 +72,6 @@ def prepare(profile):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile", choices=LIMITS)
-    prepare(parser.parse_args().profile)
+    parser.add_argument("--node", default="node")
+    args = parser.parse_args()
+    prepare(args.profile, args.node)

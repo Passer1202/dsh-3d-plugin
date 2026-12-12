@@ -49,6 +49,7 @@ class ScoringTest(unittest.TestCase):
                 result = Path(f"repeat-1/{side}/{q}.json")
                 trace = Path(f"traces/{tid}.jsonl")
                 write(f.RUNS / result, {"trial_id": tid, "query_id": q, "condition": side, "repeat": 1,
+                      "metadata": {"trace": str(trace)},
                       "status": "budget_exhausted" if exhausted else "completed", "usage": [event], "steps": 1,
                       "tool_call_counts": {"search": 0, "get_document": 0}, "retrieved_docids": [],
                       "result": [] if exhausted else [{"type": "output_text", "output": f"output {q}"}]})
@@ -172,6 +173,85 @@ class ScoringTest(unittest.TestCase):
         rows[1]["startedAtMs"] = 11
         with self.assertRaisesRegex(ValueError, "threshold"):
             score.check_budget(rows, 1)
+
+    def recovery(self):
+        root = self.flash.HERE.parent
+        self.flash.HERE.rename(root / "balanced")
+        prior = root / "balanced/runs"
+        f = score.candidate(root / "recovery")
+        manifest = score.read(prior / "manifest.json")
+        plan = score.read(prior.parent / "protocol.json")
+        frozen = {}
+        for t in manifest["schedule"]:
+            tid = t["id"]
+            trace = Path(f"traces/{tid}.jsonl")
+            record = Path(f'repeat-1/{t["condition"]}/{t["queryId"]}.json')
+            for p in (record, trace):
+                (f.RUNS / p).parent.mkdir(parents=True, exist_ok=True)
+            if t["condition"] == "A":
+                for p in (record, trace):
+                    os.link(prior / p, f.RUNS / p)
+                continue
+            frozen[tid] = {"resultSha256": score.sha(prior / record), "traceSha256": score.sha(prior / trace),
+                           "retry": tid == "0-C-1"}
+            events, row = score.lines(prior / trace), score.read(prior / record)
+            events[1]["timeMs"] = 200
+            if frozen[tid]["retry"]:
+                usage = {**row["usage"][0], "inputTokens": 3}
+                events.extend([{"type": "recovery_start", "previousSteps": 1}, usage])
+                row.update(status="completed", steps=2, result=[{"type": "output_text", "output": "recovered"}])
+                row["usage"].append(usage)
+            write(f.RUNS / record, row)
+            write(f.RUNS / trace, events)
+            for p in (record, trace):
+                dest = f.RUNS / "attempts" / tid / "attempt-local" / p
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                os.link(f.RUNS / p, dest)
+        for profile in ("balanced", "recovery"):
+            home = root / profile
+            write(home / "protocol.json", {**plan, "profile": profile,
+                  **({"firstPass": frozen} if profile == "recovery" else {})})
+            manifest["config"]["detector"]["flashProfile"] = profile
+            manifest["confirmationProtocolSha256"] = score.sha(home / "protocol.json")
+            write(home / "plan.json", {k: v for k, v in manifest.items() if k != "startedAt"})
+            write(home / "runs/manifest.json", manifest)
+        write(f.RUNS / "complete.json", {"recorded": 24})
+        write(f.RUNS / "requests.jsonl", [{**score.lines(prior / "requests.jsonl")[0], "estimatedCny": 3e-6}])
+        return f
+
+    def test_recovery_ledger_and_full_review(self):
+        f = self.recovery()
+        plan, manifest, billing, refs, answers, old, history = score.checked_inputs(f)
+        self.assertEqual(billing["recoveryTrialIds"], ["0-C-1"])
+        self.assertEqual(billing["reusedFirstPass"]["observedWeekendCny"], .00012)
+        self.assertEqual(billing["published"]["observedWeekendCny"], .000123)
+        self.assertEqual(billing["incrementalWeekendCny"], .000003)
+        with redirect_stdout(io.StringIO()):
+            score.review(f, answers, refs, old, False)
+        for name in ("review-1", "review-2"):
+            self.assertEqual(len(score.lines(f.REVIEWS / name / "input.jsonl")), 12)
+
+    def test_recovery_tampering(self):
+        f = self.recovery()
+        trace = f.RUNS / "traces/0-C-1.jsonl"
+        good = score.lines(trace)
+        for index, change in ((1, {"extra": True}), (2, {"previousSteps": 2}),
+                              (2, {"type": "start"}), (3, {"inputTokens": 10})):
+            write(trace, [({**e, **change} if i == index else e) for i, e in enumerate(good)])
+            with self.assertRaisesRegex(ValueError, "Recovery"):
+                score.checked_inputs(f)
+        write(trace, good)
+        record = f.RUNS / "repeat-1/C/1.json"
+        unchanged = score.read(record)
+        write(record, {**unchanged, "result": [{"type": "output_text", "output": "changed"}]})
+        with self.assertRaisesRegex(ValueError, "unchanged answer"):
+            score.checked_inputs(f)
+        write(record, unchanged)
+        archived = f.HERE.parent / "balanced/runs/traces/0-C-1.jsonl"
+        write(archived, [{**e, "timeMs": 500} for e in score.lines(archived)])
+        with self.assertRaisesRegex(ValueError, "Changed balanced"):
+            score.checked_inputs(f)
+        self.labels.assert_not_called()
 
 
 if __name__ == "__main__":

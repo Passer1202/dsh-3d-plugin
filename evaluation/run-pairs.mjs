@@ -8,6 +8,8 @@ import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, 
 import { createFlashTransport, flashConfig } from './flash-transport.mjs';
 import { createOpenAIPacer } from './openai-pacer.mjs';
 import { localFlashProfile } from '../src/lean-retrieval.js';
+import { readPass, reuseFirstPass } from './reuse-first-pass.mjs';
+import { isDeepStrictEqual } from 'node:util';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const COHORTS = ['development', 'confirmation'];
@@ -157,7 +159,8 @@ async function main() {
   if (!flash && protocol.flashSettings) throw new Error('Flash requires --provider deepseek');
   const config = flash ? flashConfig(baseConfig, protocol) : JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
   if (protocol.profile !== undefined) {
-    if (!flash || !localFlashProfile(protocol.profile) || values['focus-repeated-document']) throw new Error('Invalid Flash profile');
+    if (!flash || (!localFlashProfile(protocol.profile) && protocol.profile !== 'recovery')
+      || values['focus-repeated-document']) throw new Error('Invalid Flash profile');
     if (threshold === undefined) throw new Error('Flash candidates require --flash-stop-cny');
     config.detector = { flashProfile: protocol.profile, finalizeAtLimit: true };
   }
@@ -169,6 +172,20 @@ async function main() {
     throw new Error('Question-only input must match the selected cohort exactly');
   }
   const pairs = pairedSchedule(ids);
+  const passes = new Map();
+  if (protocol.firstPass) {
+    if (protocol.profile !== 'recovery' || Object.keys(protocol.firstPass).length !== ids.length) {
+      throw new Error('Invalid first-pass manifest');
+    }
+    const root = join(dirname(values.protocol), '../balanced/runs');
+    for (const id of ids) {
+      const pass = await readPass(root, id);
+      if (!isDeepStrictEqual(pass.signature, protocol.firstPass[id + '-C-1']) || pass.question !== questions.get(id)) {
+        throw new Error('First-pass results or retry decisions changed');
+      }
+      passes.set(id, pass);
+    }
+  }
   const limit = values['max-pairs'];
   const count = limit === undefined ? pairs.length : Number(limit);
   if (limit !== undefined && (values.cohort !== 'development' || !/^[1-9]\d*$/u.test(limit)
@@ -178,7 +195,7 @@ async function main() {
   const production = (await readdir(join(ROOT, 'src'))).filter(file => file.endsWith('.js')).sort();
   const files = ['package-lock.json', 'evaluation/config.json', 'evaluation/split.json', 'evaluation/retriever.py',
     'evaluation/run.mjs', 'evaluation/run-pairs.mjs', 'evaluation/openai-pacer.mjs', 'evaluation/flash-transport.mjs',
-    ...production.map(file => `src/${file}`)];
+    'evaluation/reuse-first-pass.mjs', ...production.map(file => `src/${file}`)];
   const sourceHashes = Object.fromEntries(await Promise.all(files.map(async path => [path, sha256(await readFile(join(ROOT, path)))])));
   const manifest = {
     stage: 'dev', confirmationCohort: values.cohort, confirmationProtocolSha256: sha256(protocolText),
@@ -252,7 +269,10 @@ async function main() {
             async record(output) {
               await verifyRetrieval(retrieval, config);
               return recordTrial({
-                trial, output, config, question: questions.get(trial.queryId), run: runtime.runHarnessTask,
+                trial, output, config, question: questions.get(trial.queryId),
+                run: trial.condition === 'C' && passes.size
+                  ? reuseFirstPass(runtime.runHarnessTask, passes.get(trial.queryId), config.timeoutMs)
+                  : runtime.runHarnessTask,
                 provider: { ...config.agent, apiKey, retrieval, detectorOptions: config.detector, fetchImpl,
                   systemPrompt: runtime.SYSTEM_PROMPT, checkProgress: trial.condition === 'C' ? checkProgress : undefined },
               });
