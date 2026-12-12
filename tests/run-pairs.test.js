@@ -4,12 +4,36 @@ import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import { pairedSchedule, runPairedTrial, verifyFlashArchive, verifyPublishedBatch } from '../evaluation/run-pairs.mjs';
 
 const config = { agent: { maxSteps: 100 } };
 const [[trial]] = pairedSchedule(['77']);
 const resultName = 'repeat-1/A/77.json';
 const traceName = 'traces/77-A-1.jsonl';
+
+test('a new split-fast development pair plans from scratch without keys or archives', async t => {
+  const temp = await mkdtemp(join(tmpdir(),'flash-fresh-'));
+  t.after(()=>rm(temp,{recursive:true,force:true}));
+  const file = name => new URL('../evaluation/'+name,import.meta.url);
+  const {agent,checker,pricingUsdPerMillion,upstream} = JSON.parse(await readFile(file('config.json')));
+  const split = JSON.parse(await readFile(file('split.json')));
+  const ids = ['100001','100002'];
+  const protocol = {version:1,groups:['A','C'],model:agent.model,maxSteps:100,timeoutMs:900000,
+    profile:'split-fast',flashSettings:{agent,checker,pricingUsdPerMillion},excludedQuestionIds:[],
+    sourceGitBlob:split.source_git_blob,indexRevision:upstream.indexRevision,datasetRevision:upstream.datasetRevision,
+    developmentOnly:true,cohorts:{development:ids}};
+  await writeFile(join(temp,'protocol.json'),JSON.stringify(protocol));
+  await writeFile(join(temp,'questions.jsonl'),ids.map(id=>JSON.stringify({query_id:id,query:'Example '+id})).join('\n'));
+  const plan = JSON.parse(execFileSync(process.execPath,[fileURLToPath(file('run-pairs.mjs')),
+    '--plan','--provider','deepseek','--protocol','protocol.json','--cohort','development',
+    '--questions','questions.jsonl','--flash-stop-cny','0.1'],{cwd:temp,env:{}}));
+  assert.deepEqual(plan.config.detector,{flashProfile:'split-fast',finalizeAtLimit:true});
+  assert.equal(plan.flashStopCny,0.1);
+  assert.deepEqual(plan.schedule,pairedSchedule(ids).flat());
+  assert.deepEqual((await readdir(temp)).sort(),['protocol.json','questions.jsonl']);
+});
 
 test('before any paid Flash launch, check frozen code, budget, and both baseline files', async t => {
   const output = await mkdtemp(join(tmpdir(), 'flash-check-'));

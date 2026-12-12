@@ -98,6 +98,8 @@ Luna 的 `--concurrency 1` 至 `4` 控制同批并行题数，默认 1。主模�
 
 ### 在 DeepSeek Flash 上做配对测试
 
+对新题测试提前核验版时，在 `confirmation.py freeze` 后加 `--provider deepseek --flash-profile split-fast`，生成计划和采样时分别在 `run-pairs.mjs` 后指定 `--provider deepseek` 和相同的 `--flash-stop-cny` 金额。此配置的复查由本地规则触发，主模型负责核验和作答。各阶段合计最多 100 轮。新题从头运行。复用官方记录的历史批次在启动时还会核对同目录的 `plan.json` 和每条官方记录的摘要，避免误启动重跑。[开发批次与接入方式](../artifacts/benchmark/iteration-v14/README.md)
+
 创建新协议时在 `confirmation.py freeze` 中显式指定 `--provider deepseek`。采样时 `run-pairs.mjs` 也需传同一选项，使用 `DEEPSEEK_API_KEY`。两组受测模型和 C 组核验器都用 Flash，关闭思考模式。协议固定模型、费率、100 轮、900 秒和题目，两组的检索均使用本地 BM25。不要从 Luna 复制基线答卷。工作日高峰与空闲时段费用不同，同题比较按统一美元峰值价，实际预算另以人民币估算。[官方计价](https://api-docs.deepseek.com/zh-cn/quick_start/pricing/)
 
 Flash 运行器支持 1–16 道题并行，一个任务内按轮请求。建议先用 4，检查检索延迟、HTTP 429/503、超时和缓存命中率，稳定后再测 8 和 16。该上限为项目设置。[服务端按账号限制并发](https://api-docs.deepseek.com/zh-cn/quick_start/rate_limit/)。可传 `--flash-stop-cny 7.5`，已知费用达到阈值后停止发起新请求。在途请求仍可能产生费用，跨时段和法定节假日费率以账单为准。续跑沿用原始阈值并累计历史请求。余额不足或请求费用无法确认时先核对记录。

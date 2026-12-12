@@ -126,6 +126,13 @@ class FreezeTest(unittest.TestCase):
         self.assertEqual(flash, {**luna, "model": "deepseek-flash", "flashSettings": expected})
         self.assertEqual((flash["maxSteps"], flash["timeoutMs"]), (100, 900_000))
 
+    def test_freeze_flash_profile_without_changing_the_cohorts_or_reusing_answers(self):
+        original = self.freeze("--provider", "deepseek")
+        selected = self.freeze("--provider", "deepseek", "--flash-profile", "split-fast")
+        self.assertEqual(selected, {**original, "profile":"split-fast"})
+        with self.assertRaises(SystemExit), patch("sys.stderr", new_callable=io.StringIO):
+            self.freeze("--flash-profile", "split-fast")
+
     def test_invalid_flash_settings_rejected_at_freeze_and_load(self):
         plan = self.freeze("--provider", "deepseek")
         for section, change in (
@@ -169,6 +176,8 @@ class FreezeTest(unittest.TestCase):
             return confirmation.verify_manifest(self.root, self.protocol, plan, "development")
 
         self.assertEqual(verify(), manifest)
+        with patch.dict(manifest["config"], {"detector":{"flashProfile":"split-fast"}}), self.assertRaises(ValueError):
+            verify()
         for section, change in (("agent", {"maxTokens": 4096}), ("checker", {"maxOutputTokens": 800}),
                                 ("pricingUsdPerMillion", {"agent": confirmation.LUNA_RATES})):
             with self.subTest(section=section), patch.dict(manifest["config"][section], change), self.assertRaises(ValueError):

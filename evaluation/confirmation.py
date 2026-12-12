@@ -16,6 +16,7 @@ ROOT = HERE.parent / "artifacts" / "benchmark"
 SEED = "dsh-paired-accuracy-and-usage-confirmation-v1"
 CONDITIONS = ("A", "C")
 COHORTS = ("development", "confirmation")
+FLASH_PROFILES = ("lean", "balanced", "recovery", "split", "split-focus", "split-plus", "split-fast")
 USABLE = {"completed", "budget_exhausted"}
 MODELS = {"openai": "gpt-6-luna", "deepseek": "deepseek-flash"}
 MAX_STEPS = 100
@@ -116,11 +117,15 @@ def validate_model(plan):
         raise ValueError("Incompatible frozen model or provider.")
 
 
-def freeze(root, output, development_count, confirmation_count, seed, provider="openai"):
+def freeze(root, output, development_count, confirmation_count, seed, provider="openai", flash_profile=None):
     config = blind_judge.read_json(HERE / "config.json")
     if provider not in MODELS:
         raise ValueError("Unsupported paired evaluation provider.")
     settings = {"flashSettings": flash_settings(config)} if provider == "deepseek" else {}
+    if flash_profile is not None:
+        if provider != "deepseek" or flash_profile not in FLASH_PROFILES:
+            raise ValueError("A Flash profile requires --provider deepseek and a recognized profile.")
+        settings["profile"] = flash_profile
     split = blind_judge.read_json(HERE / "split.json")
     upstream = checked_upstream(root / "upstream", config)
     verify_split(upstream, split)
@@ -194,7 +199,8 @@ def verify_manifest(runs, protocol, plan, cohort):
     manifest = blind_judge.read_json(runs / "manifest.json")
     config = manifest["config"]
     if plan["model"] == MODELS["deepseek"]:
-        matches = flash_settings(config) == plan["flashSettings"]
+        matches = (flash_settings(config) == plan["flashSettings"]
+                   and config.get("detector", {}).get("flashProfile") == plan.get("profile"))
     else:
         identity = {"provider": "openai", "model": MODELS["openai"], "baseUrl": "https://api.openai.com/v1"}
         matches = (all(isinstance(config.get(role), dict) and identity.items() <= config[role].items()
@@ -363,6 +369,7 @@ def main():
     subparsers = parser.add_subparsers(dest="action", required=True)
     freeze_command = subparsers.add_parser("freeze")
     freeze_command.add_argument("--provider", choices=MODELS, default="openai")
+    freeze_command.add_argument("--flash-profile", choices=FLASH_PROFILES)
     freeze_command.add_argument("--development-count", type=int, default=12)
     freeze_command.add_argument("--confirmation-count", type=int, default=80)
     freeze_command.add_argument("--seed", default=SEED)
@@ -382,7 +389,8 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "freeze":
-            freeze(args.benchmark, args.output, args.development_count, args.confirmation_count, args.seed, args.provider)
+            freeze(args.benchmark, args.output, args.development_count, args.confirmation_count, args.seed,
+                   args.provider, args.flash_profile)
             print(f"Froze {args.development_count} development and {args.confirmation_count} confirmation IDs.")
             return
         plan = load_protocol(args.protocol, args.cohort)
