@@ -161,17 +161,55 @@ def verify_manifest(runs, protocol, plan, cohort):
     return manifest
 
 
+def verify_completed_run(runs, protocol, plan, cohort):
+    """Check the published pairs before opening labels or consuming judging results."""
+    manifest = verify_manifest(runs, protocol, plan, cohort)
+    schedule = blind_judge.planned_trials(manifest, conditions=CONDITIONS)
+    active = runs / ".runner-active"
+    marker = runs / "complete.json"
+    if active.exists():
+        raise ValueError("Wait for the paired runner to exit.")
+    if not marker.is_file():
+        raise ValueError("Missing completion marker for the frozen paired run.")
+    completed = blind_judge.read_json(marker)
+    if (not isinstance(completed, dict) or type(completed.get("recorded")) is not int
+            or completed["recorded"] != len(schedule)):
+        raise ValueError("Completion marker does not match the frozen paired schedule.")
+
+    observed = {}
+    for trial in schedule:
+        trial_id = trial["id"]
+        path = runs / f"repeat-{trial['repeat']}" / trial["condition"] / f"{trial['queryId']}.json"
+        if not path.is_file() or not (runs / "traces" / f"{trial_id}.jsonl").is_file():
+            raise ValueError(f"Missing published trial record or trace for {trial_id}.")
+        record = blind_judge.read_json(path)
+        if (not isinstance(record, dict) or record.get("trial_id") != trial_id
+                or record.get("query_id") != trial["queryId"] or record.get("condition") != trial["condition"]
+                or type(record.get("repeat")) is not int or record["repeat"] != trial["repeat"]
+                or record.get("status") not in USABLE or not isinstance(record.get("usage"), list)
+                or type(record.get("steps")) is not int or not 1 <= record["steps"] <= plan["maxSteps"]):
+            raise ValueError(f"Invalid published trial record for {trial_id}.")
+        result = record.get("result")
+        if record["status"] == "completed":
+            if (not isinstance(result, list) or len(result) != 1 or not isinstance(result[0], dict)
+                    or result[0].get("type") != "output_text" or not isinstance(result[0].get("output"), str)
+                    or not result[0]["output"].strip()):
+                raise ValueError(f"Invalid completed answer for {trial_id}.")
+        elif result != []:
+            raise ValueError(f"Unexpected answer for exhausted trial {trial_id}.")
+        observed[trial_id] = (record["status"], record["steps"])
+    if active.exists():
+        raise ValueError("Wait for the paired runner to exit.")
+    return manifest, observed
+
+
 def prepare_input(root, output, protocol, plan, cohort, runs):
+    if runs is not None:
+        verify_completed_run(runs, protocol, plan, cohort)
     config = blind_judge.read_json(HERE / "config.json")
     upstream = checked_upstream(root / "upstream", config)
     if config["upstream"]["datasetRevision"] != plan["datasetRevision"]:
         raise ValueError("Current dataset revision does not match the frozen protocol.")
-    if runs:
-        manifest = verify_manifest(runs, protocol, plan, cohort)
-        if blind_judge.read_json(runs / "complete.json")["recorded"] != len(manifest["schedule"]):
-            raise ValueError("Finish the frozen paired run before opening the reference answers.")
-        for trial in manifest["schedule"]:
-            blind_judge.final_answer(runs, trial)
     ids = plan["cohorts"][cohort]
     fields = {"query_id", "query", "answer"} if runs else {"query_id", "query"}
     questions = list(load_selected_queries(upstream, config, ids, include_answer=runs is not None))
@@ -299,15 +337,19 @@ def main():
         if args.action in ("questions", "answers"):
             prepare_input(args.benchmark, args.output, args.protocol, plan, args.cohort, getattr(args, "runs", None))
         elif args.action == "blind":
-            verify_manifest(args.runs, args.protocol, plan, args.cohort)
+            verify_completed_run(args.runs, args.protocol, plan, args.cohort)
             eligible, planned = blind_judge.prepare(args.runs, args.answers, args.output, args.shards, conditions=CONDITIONS)
             print(f"Prepared {eligible} of {planned} trials in {args.shards} blind shards.")
         else:
-            manifest = verify_manifest(args.runs, args.protocol, plan, args.cohort)
+            manifest, observed = verify_completed_run(args.runs, args.protocol, plan, args.cohort)
             metrics = blind_judge.read_json(args.summary)
             if (metrics["runManifestSha256"] != hashlib.sha256((args.runs / "manifest.json").read_bytes()).hexdigest()
                     or metrics["pricingUsdPerMillion"] != manifest["config"]["pricingUsdPerMillion"]):
                 raise ValueError("Metrics summary does not use the frozen run and pricing manifest.")
+            for row in metrics["rows"]:
+                if (type(row["steps"]) is not int or observed.get(row["id"]) != (row["status"], row["steps"])
+                        or (row["status"] == "budget_exhausted" and row["correct"] is not False)):
+                    raise ValueError("Metrics summary does not match the published trial records.")
             result = assess(metrics["rows"], plan, args.cohort)
             result.update(confirmationProtocolSha256=manifest["confirmationProtocolSha256"],
                           runManifestSha256=metrics["runManifestSha256"],

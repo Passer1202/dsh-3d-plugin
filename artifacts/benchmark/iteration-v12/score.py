@@ -12,6 +12,7 @@ HERE = Path(__file__).resolve().parent
 EVAL = HERE.parents[2] / "evaluation"
 COMMON = runpy.run_path(str(HERE.parent / "iteration-v10/score-development.py"))
 LABELS = runpy.run_path(str(HERE / "grade-labels.py"))
+from independent_reviews import prepare_reviews
 blind, paired = COMMON["blind"], COMMON["paired"]
 read, lines, sha = blind.read_json, COMMON["read_lines"], COMMON["sha256"]
 PACKET = HERE / "blind"
@@ -139,7 +140,11 @@ def summarize(node, plan, answers, votes):
               and after["meanUsd"] - before["meanUsd"] <= gate["maximumIncreaseInMeanCostUsdPerQuestion"])
     fields = ("correct", "steps", "stepsToCorrectAnswer", "status", "estimatedUsd", "search", "read")
     records = {qid: {policy: {key: sides[policy][qid][key] for key in fields} for policy in POLICIES} for qid in ids}
+    review_files = sorted((HERE / "reviews").glob("*/*.jsonl"))
     result = {"developmentOnly": True, "adopt": passed, "blindAnswers": len(answers),
+              "reviewProtocol": {"requestedModel": "gpt-6.2-sol", "requestedEffort": "ultra",
+                                 "independentReviews": 2, "adjudication": "disagreements only",
+                                 "sha256": {str(p.relative_to(HERE)): sha(p) for p in review_files}},
               "adjudications": sum(r["adjudicated"] for r in votes.values()),
               "hashes": {path: sha(HERE / path) for path in (
                   "protocol.json", "development-questions.jsonl", "references.jsonl", "blind/shard-01.jsonl",
@@ -157,8 +162,12 @@ def main():
     plan = paired.load_protocol(HERE / "protocol.json", "development")
     answers, references = checked_answers(plan)
     blind_packet(answers, references)
+    rounds = prepare_reviews(HERE / "reviews", PACKET / "shard-01.jsonl", collect_votes=args.action == "assess")
     if args.action == "prepare":
         return
+    for name, decisions in rounds.items():
+        save(HERE / f"{name}.jsonl", blind.json_lines(
+            {"id": key, "correct": decisions[key]} for key in sorted(decisions)))
     reviews = [[HERE / f"review-{i}.jsonl"] for i in (1, 2)]
     tie = HERE / "adjudicated.jsonl"
     with TemporaryDirectory() as tmp:

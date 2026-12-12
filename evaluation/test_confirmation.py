@@ -1,8 +1,12 @@
+import hashlib
+import io
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
+import confirmation
 from confirmation import CRITERIA, accuracy_power, assess, exact_mcnemar, load_protocol
 
 
@@ -75,3 +79,114 @@ class ConfirmationTest(unittest.TestCase):
             path.write_text(json.dumps(plan))
             with self.assertRaisesRegex(ValueError, "development-only"):
                 load_protocol(path, "development")
+
+
+class CompletionTest(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        self.protocol = self.root / "protocol.json"
+        self.marker = self.root / "complete.json"
+        self.plan = {
+            "version": 1, "groups": ["A", "C"], "criteria": CRITERIA, "excludedQuestionIds": [],
+            "cohorts": {"development": ["1", "2"], "confirmation": ["3", "4"]},
+            "model": "synthetic", "maxSteps": 10, "timeoutMs": 100,
+            "datasetRevision": "data", "indexRevision": "index", "sourceGitBlob": "blob",
+        }
+        confirmation.write_json(self.protocol, self.plan)
+        schedule = [{"id": f"{qid}-{side}-1", "queryId": qid, "condition": side, "repeat": 1}
+                    for qid in ("1", "2") for side in ("A", "C")]
+        pricing = dict.fromkeys(("agent", "checker"), confirmation.LUNA_RATES)
+        config = {
+            "agent": {"model": "synthetic", "maxSteps": 10}, "timeoutMs": 100,
+            "upstream": {"datasetRevision": "data", "indexRevision": "index"}, "pricingUsdPerMillion": pricing,
+        }
+        confirmation.write_json(self.root / "config.json", config)
+        manifest = self.root / "manifest.json"
+        confirmation.write_json(manifest, {
+            "stage": "dev", "split": {"dev": ["1", "2"], "source_git_blob": "blob"}, "schedule": schedule,
+            "confirmationProtocolSha256": hashlib.sha256(self.protocol.read_bytes()).hexdigest(),
+            "confirmationCohort": "development", "config": config,
+        })
+        self.metrics = {"runManifestSha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
+                        "pricingUsdPerMillion": pricing, "rows": []}
+        for trial in schedule:
+            qid, side = trial["queryId"], trial["condition"]
+            exhausted = trial == schedule[0]
+            status = "budget_exhausted" if exhausted else "completed"
+            self.record = {
+                "trial_id": trial["id"], "query_id": qid, "condition": side, "repeat": 1,
+                "steps": 10, "usage": [], "status": status,
+                "result": [] if exhausted else [{"type": "output_text", "output": "test"}],
+            }
+            self.path = self.root / "repeat-1" / side / f"{qid}.json"
+            confirmation.write_json(self.path, self.record)
+            self.trace = self.root / "traces" / f"{trial['id']}.jsonl"
+            confirmation.write_json(self.trace, {})
+            self.metrics["rows"].append({**trial, "status": status, "steps": 10,
+                                         "correct": not exhausted, "estimatedUsd": None})
+        confirmation.write_json(self.marker, {"recorded": len(schedule)})
+
+    def invoke(self, action, *extra):
+        output = self.root / action
+        argv = ["confirmation", "--benchmark", str(self.root), action, "--protocol", str(self.protocol), "--cohort", "development",
+                "--runs", str(self.root), "--output", str(output), *map(str, extra)]
+        with patch("sys.argv", argv), patch("sys.stdout", new_callable=io.StringIO):
+            confirmation.main()
+        return output
+
+    def test_all_commands_stop_before_reading_labels_or_summary(self):
+        def assert_blocked(reason):
+            unused = self.root / "unused"
+            for action, extra in (("answers", []), ("blind", ["--answers", unused]),
+                                  ("assess", ["--summary", unused])):
+                with self.subTest(reason=reason, action=action), patch("sys.stderr", new_callable=io.StringIO) as err:
+                    with self.assertRaises(SystemExit):
+                        self.invoke(action, *extra)
+                    self.assertIn(reason, err.getvalue())
+                    self.assertFalse((self.root / action).exists())
+
+        lock = self.root / ".runner-active"
+        lock.touch()
+        assert_blocked("runner")
+        lock.unlink()
+        self.marker.unlink()
+        assert_blocked("Missing completion marker")
+        self.marker.write_text('{"recorded": 3}')
+        assert_blocked("marker does not match")
+        self.marker.write_text('{"recorded": 4}')
+        self.path.write_text(json.dumps({**self.record, "status": "timeout"}))
+        assert_blocked("Invalid published trial record")
+
+    def test_invalid_published_trials_are_rejected(self):
+        for change in ({"repeat": True}, {"query_id": "1"}, {"steps": 11}, {"usage": None},
+                       {"result": []}, {"result": [{"type": "output_text", "output": " "}]},
+                       {"status": "budget_exhausted"}):
+            self.path.write_text(json.dumps({**self.record, **change}))
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                confirmation.verify_completed_run(self.root, self.protocol, self.plan, "development")
+        self.path.write_text(json.dumps(self.record))
+        self.trace.unlink()
+        with self.assertRaisesRegex(ValueError, "trace"):
+            confirmation.verify_completed_run(self.root, self.protocol, self.plan, "development")
+
+    def test_exhaustion_skips_judging_and_missing_cost_does_not_block_accuracy(self):
+        labels = [{"query_id": qid, "query": "test", "answer": "test"} for qid in ("1", "2")]
+        with patch.object(confirmation, "HERE", self.root), patch.object(confirmation, "checked_upstream"), \
+                patch.object(confirmation, "load_selected_queries", return_value=labels):
+            answers = self.invoke("answers")
+        packet = self.invoke("blind", "--answers", answers)
+        self.assertEqual(len(json.loads((packet / "private-map.json").read_text())["trials"]), 3)
+        summary = self.root / "summary.json"
+        for change in ({"steps": 9}, {"status": "completed"}, {"correct": True}):
+            changed = [{**self.metrics["rows"][0], **change}, *self.metrics["rows"][1:]]
+            summary.write_text(json.dumps({**self.metrics, "rows": changed}))
+            with self.subTest(change=change), patch("sys.stderr", new_callable=io.StringIO) as err:
+                with self.assertRaises(SystemExit):
+                    self.invoke("assess", "--summary", summary)
+                self.assertIn("published trial records", err.getvalue())
+        summary.write_text(json.dumps(self.metrics))
+        report = json.loads(self.invoke("assess", "--summary", summary).read_text())
+        self.assertEqual(report["accuracy"]["pairedQuestions"], 2)
+        self.assertEqual(report["cost"]["pairedQuestions"], 0)
