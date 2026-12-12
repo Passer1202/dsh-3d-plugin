@@ -1,0 +1,67 @@
+{
+  "official": {
+    "wrong": 3,
+    "noHit": 2,
+    "noOpen": 0,
+    "someOpened": 0,
+    "allHitsOpened": 1,
+    "reminders": 0,
+    "withUnreadEvidence": 0,
+    "recoveries": 0,
+    "recommended": 0,
+    "relevantRecommendations": 0,
+    "newEvidenceAfterRecovery": 0
+  },
+  "v12": {
+    "wrong": 8,
+    "noHit": 4,
+    "noOpen": 1,
+    "someOpened": 2,
+    "allHitsOpened": 1,
+    "reminders": 6,
+    "withUnreadEvidence": 1,
+    "recoveries": 0,
+    "recommended": 0,
+    "relevantRecommendations": 0,
+    "newEvidenceAfterRecovery": 0
+  },
+  "lean": {
+    "wrong": 6,
+    "noHit": 4,
+    "noOpen": 1,
+    "someOpened": 0,
+    "allHitsOpened": 1,
+    "reminders": 2,
+    "withUnreadEvidence": 1,
+    "recoveries": 0,
+    "recommended": 0,
+    "relevantRecommendations": 0,
+    "newEvidenceAfterRecovery": 0
+  },
+  "balanced": {
+    "wrong": 7,
+    "noHit": 6,
+    "noOpen": 0,
+    "someOpened": 0,
+    "allHitsOpened": 1,
+    "reminders": 6,
+    "withUnreadEvidence": 0,
+    "recoveries": 0,
+    "recommended": 0,
+    "relevantRecommendations": 0,
+    "newEvidenceAfterRecovery": 0
+  },
+  "recovery": {
+    "wrong": 6,
+    "noHit": 5,
+    "noOpen": 0,
+    "someOpened": 0,
+    "allHitsOpened": 1,
+    "reminders": 7,
+    "withUnreadEvidence": 0,
+    "recoveries": 6,
+    "recommended": 2,
+    "relevantRecommendations": 0,
+    "newEvidenceAfterRecovery": 1
+  }
+}
