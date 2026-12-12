@@ -43,6 +43,10 @@ export async function runHarnessTask({
   if (!['A', 'B', 'C'].includes(mode)) throw new TypeError('Condition must be A, B, or C');
   if (typeof question !== 'string' || !question.trim()) throw new TypeError('A question is required');
   if (typeof model !== 'string' || !model.trim()) throw new TypeError('An Agent model is required');
+  // Selecting the local profile must also disable inherited paid reviews.
+  if (mode === 'C' && detectorOptions?.flashProfile === 'lean') {
+    detectorOptions = { flashProfile: 'lean', finalizeAtLimit: true };
+  }
   for (const [name, value] of Object.entries({ maxSteps, maxTokens, maxParallelToolCalls })) {
     if (!Number.isSafeInteger(value) || value < 1) throw new TypeError(`${name} must be a positive integer`);
   }

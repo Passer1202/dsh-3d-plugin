@@ -157,6 +157,7 @@ async function main() {
   const config = flash ? flashConfig(baseConfig, protocol) : JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
   if (protocol.profile !== undefined) {
     if (!flash || protocol.profile !== 'lean' || values['focus-repeated-document']) throw new Error('Invalid Flash profile');
+    if (threshold === undefined) throw new Error('Flash candidates require --flash-stop-cny');
     config.detector = { flashProfile: protocol.profile, finalizeAtLimit: true };
   }
   if (values['focus-repeated-document']) config.detector.focusRepeatedDocument = true;

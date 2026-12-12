@@ -1,0 +1,70 @@
+"""Freeze a new candidate. Reuse all 12 complete official trials without loading judgments."""
+import argparse
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+
+
+HERE = Path(__file__).resolve().parent
+ARCHIVE = HERE.parent / "iteration-v12/flash"
+LIMITS = {"lean": 0.85}
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+def load(name):
+    return json.loads((ARCHIVE / name).read_text())
+
+
+def prepare(profile):
+    if digest(ARCHIVE / "analysis.json") != "91866a192afe2ef614fa26ae0cb5045af1853ac10ac5bb60407ec88651024f3b":
+        raise ValueError("Archived Flash summary changed")
+    hashes = load("analysis.json")["hashes"]
+    for name in ["protocol.json", "plan.json", "questions.jsonl", "runs/manifest.json", "runs/complete.json", "metrics.json"]:
+        if digest(ARCHIVE / name) != hashes[name]:
+            raise ValueError("Archived input changed: " + name)
+    original = load("protocol.json")
+    diag = load("diagnostics.json")
+    ids = original["cohorts"]["development"]
+    if len(ids) != 12 or load("runs/complete.json") != {"recorded": 24}:
+        raise ValueError("Incomplete baseline")
+    root = HERE / profile
+    if (root / "runs/manifest.json").exists():
+        raise ValueError("Already started")
+    baseline = {}
+    for qid in ids:
+        tid = qid + "-A-1"
+        record, trace = f"runs/repeat-1/A/{qid}.json", f"runs/traces/{tid}.jsonl"
+        result = load(record)
+        if (result["trial_id"] != tid or result["status"] != "completed"
+                or digest(ARCHIVE / trace) != diag["questions"][qid]["official"]["traceSha256"]):
+            raise ValueError("Changed archived record " + tid)
+        baseline[tid] = {"resultSha256": digest(ARCHIVE / record), "traceSha256": digest(ARCHIVE / trace)}
+        for name in [record, trace]:
+            source, target = ARCHIVE / name, root / name
+            target.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+            if not target.exists():
+                os.link(source, target)
+            if target.is_symlink() or not target.samefile(source):
+                raise ValueError("Unrecognized destination " + tid)
+    protocol = {**original, "profile": profile, "baseline": baseline,
+                "budget": f"Stop new requests at {LIMITS[profile]} CNY excluding in-flight requests. No reference access before completion.",
+                "decision": "Screen on all 12 pairs. Equal or more correct and at least 25% lower cost. No confirmatory claim.",
+                "developmentGate": {"minimumCorrectDelta": 0, "minimumRelativeSaving": 0.25}}
+    path = root / "protocol.json"
+    text = json.dumps(protocol, indent=2) + "\n"
+    if not path.exists():
+        with path.open("x") as out:
+            out.write(text)
+    if path.read_text() != text:
+        raise ValueError("Protocol mismatch")
+    print(profile, len(baseline), "official records reused, stop at", LIMITS[profile], "CNY")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("profile", choices=LIMITS)
+    prepare(parser.parse_args().profile)

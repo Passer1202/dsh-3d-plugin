@@ -1,0 +1,252 @@
+"""Verify one completed Flash candidate, privately review C, and pair it with archived A."""
+
+import argparse
+import importlib.util
+import json
+from math import isclose
+from pathlib import Path
+import random
+import re
+from statistics import fmean
+import subprocess
+from tempfile import TemporaryDirectory
+
+
+HERE = Path(__file__).resolve().parent
+V12 = HERE.parent / "iteration-v12"
+ARCHIVE = V12 / "flash"
+ARCHIVE_SHA = "91866a192afe2ef614fa26ae0cb5045af1853ac10ac5bb60407ec88651024f3b"
+
+
+def load(path):
+    # Each v12 helper uses module-local directories. Keep candidate and archive isolated.
+    spec = importlib.util.spec_from_file_location("v12_score", path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+source = load(ARCHIVE / "score.py")
+blind, paired = source.blind, source.paired
+read, lines, sha, save = source.read, source.lines, source.sha, source.save
+from independent_reviews import prepare_reviews
+
+
+def candidate(root):
+    flash = load(V12 / "flash/score.py")
+    flash.HERE, flash.RUNS = root, root / "runs"
+    flash.PACKET, flash.REVIEWS = root / "blind", root / "reviews"
+    return flash
+
+
+def check_budget(requests, limit):
+    if not source.COMMON["valid_cost"](limit) or not limit:
+        raise ValueError("Missing or invalid Flash spending threshold.")
+    # The transport records completions. An in-flight request can finish above the limit.
+    total, reached = 0.0, None
+    for request in requests:
+        if type(request["at"]) is not int:
+            raise ValueError("Missing Flash request completion timestamp.")
+        total += request["estimatedCny"]
+        if total >= limit and reached is None:
+            reached = request["at"]
+    if reached is not None and any(r["startedAtMs"] > reached for r in requests):
+        raise ValueError("Flash requests started after reaching the frozen spending threshold.")
+    return {"flashStopCny": limit, "thresholdReached": reached is not None,
+            "incrementalWeekendCny": round(total, 12)}
+
+
+def verify_baseline(runs, trials, baseline, questions):
+    if set(baseline) != {t["id"] for t in trials}:
+        raise ValueError("Expected a frozen A record and trace for every pair.")
+    for trial in trials:
+        tid, qid = trial["id"], trial["queryId"]
+        result = Path(f"repeat-1/A/{qid}.json")
+        trace = Path(f"traces/{tid}.jsonl")
+        if (any((runs / p).is_symlink() or not (runs / p).samefile(ARCHIVE / "runs" / p)
+                for p in (result, trace))
+                or baseline[tid] != {"resultSha256": sha(runs / result), "traceSha256": sha(runs / trace)}
+                or source.trace_usage(runs / trace, trial, questions[qid]["query"]) != read(runs / result)["usage"]):
+            raise ValueError(f"Archived A record or trace differs for {tid}.")
+
+
+def checked_inputs(flash):
+    root, runs = flash.HERE, flash.RUNS
+    protocol = root / "protocol.json"
+    plan = paired.load_protocol(protocol, "development")
+    manifest, _ = paired.verify_completed_run(runs, protocol, plan, "development")
+    if sha(ARCHIVE / "analysis.json") != ARCHIVE_SHA:
+        raise ValueError("The published Flash comparison has changed.")
+    historical = read(ARCHIVE / "analysis.json")
+    hashes = historical["hashes"]
+    if any(sha(ARCHIVE / path) != hashes[path] for path in ("plan.json", "protocol.json", "questions.jsonl")):
+        raise ValueError("The archived Flash inputs have changed.")
+    original, previous = read(ARCHIVE / "protocol.json"), read(ARCHIVE / "plan.json")
+    questions = source.LABELS["INPUT"]["question_map"](lines(ARCHIVE / "questions.jsonl"))
+    ids = plan["cohorts"]["development"]
+    detector = manifest["config"]["detector"]
+    gate = plan["developmentGate"]
+    if (plan["profile"] != root.name or detector["flashProfile"] != root.name
+            or plan["developmentOnly"] is not True or len(ids) != 12 or list(questions) != ids
+            or type(gate["minimumCorrectDelta"]) is not int
+            or not source.COMMON["valid_cost"](gate["minimumRelativeSaving"])
+            or any(plan[k] != v for k, v in original.items() if k not in ("budget", "decision"))
+            or any(manifest[k] != previous[k] for k in ("stage", "schedule", "split", "systemPrompt", "questionSha256"))
+            or manifest["config"] != {**previous["config"], "detector": detector}
+            or read(root / "plan.json") != {k: v for k, v in manifest.items() if k != "startedAt"}):
+        raise ValueError("Candidate differs from the frozen Flash comparison.")
+    schedule = manifest["schedule"]
+    if (set(runs.glob("repeat-*/*/*.json")) != {source.V10["result_path"](runs, t) for t in schedule}
+            or set(runs.glob("traces/*.jsonl")) != {source.V10["trace_path"](runs, t) for t in schedule}):
+        raise ValueError("Unexpected published results or traces.")
+    verify_baseline(runs, [t for t in schedule if t["condition"] == "A"], plan["baseline"], questions)
+    fresh = [t for t in schedule if t["condition"] == "C"]
+    # Only new trials have an attempts directory or charge this candidate's HTTP ledger.
+    billing = flash.check_attempts({"schedule": fresh}, questions)
+    billing.update(check_budget(lines(runs / "requests.jsonl"), manifest["flashStopCny"]))
+    if (billing["allAttempts"]["missingUsage"] or billing["incrementalWeekendCny"] != billing["http"]["totalCny"]
+            or billing["incrementalWeekendCny"] != billing["allAttempts"]["observedWeekendCny"]):
+        raise ValueError("Incomplete Flash usage or unreconciled incremental charges.")
+    if (runs / ".runner-active").exists():
+        raise ValueError("Wait for the candidate runner to exit.")
+
+    # Access labels and prior judgments only after verifying all pairs, retries and billing.
+    if sha(ARCHIVE / "judgments.jsonl") != hashes["judgments.jsonl"]:
+        raise ValueError("The archived Flash judgments have changed.")
+    _, _, _, references, archived_answers = source.checked_inputs()
+    answers = {t["id"]: answer for t in schedule if (answer := blind.final_answer(runs, t))}
+    official = {tid: answer for tid, answer in answers.items() if tid in plan["baseline"]}
+    old_votes = {r["trial_id"]: r for r in lines(ARCHIVE / "judgments.jsonl") if r["trial_id"] in plan["baseline"]}
+    if (official != {tid: a for tid, a in archived_answers.items() if tid in plan["baseline"]}
+            or old_votes.keys() != official.keys()
+            or any(r["correct"] is not historical["questions"][tid.split("-")[0]]["official"]["correct"]
+                   for tid, r in old_votes.items())):
+        raise ValueError("Historical A votes do not match the published comparison.")
+    return plan, manifest, billing, references, answers, old_votes, historical
+
+
+def review(flash, answers, references, old_votes, collect):
+    fresh = {tid: answer for tid, answer in answers.items() if tid.endswith("-C-1")}
+    if old_votes.keys() != answers.keys() - fresh.keys():
+        raise ValueError("All official answers require archived judgments.")
+    if not fresh:
+        if flash.PACKET.exists() or flash.REVIEWS.exists():
+            raise ValueError("Unexpected review files for an exhausted candidate.")
+        return old_votes
+    packet = flash.PACKET
+    shard = packet / "shard-01.jsonl"
+    if (collect or flash.REVIEWS.exists()) and not packet.is_dir():
+        raise ValueError("Missing original anonymous packet.")
+    v12 = load(V12 / "score.py")
+    v12.HERE, v12.PACKET = flash.HERE, packet
+    v12.blind_packet(fresh, references)
+    if list(packet.glob("shard-*.jsonl")) != [shard]:
+        raise ValueError("Expected one anonymous shard for all completed candidate answers.")
+    if collect and any(not (flash.REVIEWS / name / "input.jsonl").is_file()
+                       for name in ("review-1", "review-2")):
+        raise ValueError("Both original independent review inputs are required.")
+    rounds = prepare_reviews(flash.REVIEWS, shard, collect_votes=collect)
+    if not collect:
+        return
+    with TemporaryDirectory() as tmp:
+        paths = {}
+        for name, votes in rounds.items():
+            path = Path(tmp) / (name + ".jsonl")
+            blind.write_private(path, blind.json_lines({"id": key, "correct": vote} for key, vote in votes.items()))
+            paths[name] = [path]
+        output = Path(tmp) / "votes.jsonl"
+        source.COMMON["reveal"](packet, fresh, {q: r["query"] for q, r in references.items()},
+                                [paths["review-1"], paths["review-2"]], paths.get("adjudicated"), output)
+        return {**old_votes, **{r["trial_id"]: r for r in lines(output)}}
+
+
+def saving_interval(pairs, criteria):
+    """Percentile interval of 1 - sum(C)/sum(A), resampling whole question pairs."""
+    rng = random.Random(criteria["bootstrapSeed"])
+    samples = []
+    for _ in range(criteria["bootstrapDraws"]):
+        baseline, candidate = zip(*rng.choices(pairs, k=len(pairs)))
+        if not sum(baseline):
+            return None
+        samples.append(1 - sum(candidate) / sum(baseline))
+    samples.sort()
+    tail = (1 - criteria["costBootstrapConfidence"]) / 2
+    return [samples[int(p * (len(samples) - 1))] for p in (tail, 1 - tail)]
+
+
+def summarize(flash, plan, rows, billing, votes, old_votes, historical):
+    ids = plan["cohorts"]["development"]
+    sides = {name: {q: rows[f"{q}-{condition}-1"] for q in ids}
+             for condition, name in (("A", "official"), ("C", "candidate"))}
+    fields = ("correct", "steps", "stepsToCorrectAnswer", "status", "estimatedUsd", "estimatedWeekendCny",
+              "search", "read")
+    questions = {q: {name: {k: table[q][k] for k in fields} for name, table in sides.items()} for q in ids}
+    if any(questions[q]["official"] != historical["questions"][q]["official"] for q in ids):
+        raise ValueError("Recomputed official metrics differ from the published comparison.")
+    results = {}
+    for name, table in sides.items():
+        group = list(table.values())
+        events = [e for r in group for e in r["observedUsage"]]
+        if any(r["estimatedWeekendCny"] is None for r in group):
+            raise ValueError("Missing cost for a completed pair.")
+        results[name] = {**source.V12["totals"](group), "accuracy": fmean(r["correct"] for r in group),
+                         "meanWeekendCny": fmean(r["estimatedWeekendCny"] for r in group),
+                         "usage": source.spend(events),
+                         "byRole": {role: source.spend([e for e in events if e["role"] == role])
+                                    for role in ("agent", "checker")}}
+    if results["candidate"]["usage"] != billing["published"]:
+        raise ValueError("Candidate metrics and billed trial usage disagree.")
+    compared = source.COMMON["compare"](ids, sides["official"], sides["candidate"], "official", "candidate", plan)
+    cost = compared["cost"]
+    cost["relativeSavingInterval95"] = saving_interval(
+        [(sides["official"][q]["estimatedUsd"], sides["candidate"][q]["estimatedUsd"]) for q in ids], plan["criteria"])
+    gate = plan["developmentGate"]
+    saving, threshold = cost["relativeSaving"], gate["minimumRelativeSaving"]
+    passed = (results["candidate"]["correct"] - results["official"]["correct"] >= gate["minimumCorrectDelta"]
+              and saving is not None and (saving >= threshold or isclose(saving, threshold, rel_tol=0, abs_tol=1e-12)))
+    files = ["plan.json", "protocol.json", "runs/manifest.json", "runs/complete.json", "runs/requests.jsonl",
+             "judgments.jsonl", "metrics.json"]
+    if len(votes) > len(old_votes):
+        files.append("blind/shard-01.jsonl")
+        files.extend(f"reviews/{name}/{kind}.jsonl" for name in ("review-1", "review-2", "adjudicated")
+                     if (flash.REVIEWS / name).exists() for kind in ("input", "votes"))
+    result = {"developmentOnly": True, "profile": plan["profile"], "model": plan["model"],
+              "developmentGate": gate, "developmentGatePassed": passed,
+              "reusedOfficial": {"source": "iteration-v12/flash", "analysisSha256": ARCHIVE_SHA,
+                                 "judgmentsSha256": historical["hashes"]["judgments.jsonl"],
+                                 "judgments": len(old_votes), "incrementalWeekendCny": 0},
+              "blindAnswers": len(votes) - len(old_votes), "reviewProtocol": historical["reviewProtocol"],
+              "adjudications": sum(r["adjudicated"] for tid, r in votes.items() if tid not in old_votes),
+              "hashes": {p: sha(flash.HERE / p) for p in files}, "questionSha256": plan["questionSha256"],
+              "peakUsdPerMillion": paired.FLASH_RATES, "weekendCnyPerMillion": source.WEEKEND,
+              "billing": billing, "results": results, "questions": questions,
+              "candidateVsOfficial": {"accuracy": compared["accuracy"], "cost": cost}}
+    save(flash.HERE / "analysis.json", json.dumps(result, indent=2, allow_nan=False) + "\n")
+    print(json.dumps({k: result[k] for k in ("developmentGatePassed", "results", "billing", "candidateVsOfficial")},
+                     indent=2))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("profile")
+    parser.add_argument("action", choices=("prepare", "assess"))
+    parser.add_argument("--node", default="node")
+    args = parser.parse_args()
+    if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", args.profile):
+        parser.error("Invalid candidate profile.")
+    try:
+        flash = candidate(HERE / args.profile)
+        plan, manifest, billing, references, answers, old_votes, historical = checked_inputs(flash)
+        votes = review(flash, answers, references, old_votes, args.action == "assess")
+        if args.action == "assess":
+            if votes.keys() != answers.keys():
+                raise ValueError("Missing or extra judgments.")
+            save(flash.HERE / "judgments.jsonl", blind.json_lines(votes[key] for key in sorted(votes)))
+            rows = flash.metrics(args.node, plan, manifest, answers, votes)
+            summarize(flash, plan, rows, billing, votes, old_votes, historical)
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as error:
+        parser.exit(1, f"{parser.prog}: {error}\n")
+
+
+if __name__ == "__main__":
+    main()

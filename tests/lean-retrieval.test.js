@@ -60,7 +60,7 @@ test('a single burst of duplicates cannot trigger the local pivot and reading re
 test('only C projects excerpts in the real native agent loop without a checker', async () => {
   for (const mode of ['A', 'C']) {
     const requests = [];
-    const result = await runHarnessTask({ mode, question, detectorOptions: { flashProfile: 'lean' },
+    const result = await runHarnessTask({ mode, question, detectorOptions: { flashProfile: 'lean', initialPlan: true },
       model: 'mock', baseUrl: 'https://example.invalid', apiKey: 'mock',
       retrieval: { async search() { return [hit]; }, async getDocument() { return doc; } },
       async fetchImpl(_, options) {
