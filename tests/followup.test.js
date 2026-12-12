@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { declinedAnswer, needsRecovery, withRecovery } from '../src/recovery.js';
+import { declinedAnswer, needsRecovery, previewBoundary, withRecovery } from '../src/recovery.js';
 import { followupQueries, secondarySearch } from '../src/secondary-search.js';
 import { reuseFirstPass } from '../evaluation/reuse-first-pass.mjs';
 import { runHarnessTask } from '../src/runner.js';
@@ -107,4 +107,58 @@ test('native DSH runs all three phases and carries only the last notice to the f
   assert.equal(result.events.filter(e=>e.type==='followup_start').length,1);
   assert.doesNotMatch(JSON.stringify(requests.at(-1)),/cannot provide|Recheck the original/u);
   assert.match(JSON.stringify(requests.at(-1)),/Combining distinct clues/u);
+});
+
+test('count complete second-pass search batches and respect parallel reads and shared budget', () => {
+  const detect = {type:'detection'};
+  const read = {type:'tool',tool:'get_document',result:{docid:'0',text:'Opened'}};
+  const prefix = [decision,...pair,marker,...pair.map(e=>({...e,source:'pivot'}))];
+  for (let i=0;i<5;i++) prefix.push(decision,...pair,detect);
+  prefix.push(decision,pair[0]);
+  assert.equal(previewBoundary(prefix,9),null);
+  assert.equal(previewBoundary([...prefix,{...pair[1],error:true}],9),null);
+  prefix.push(pair[1]);
+  assert.equal(previewBoundary(prefix,8),null);
+  assert.equal(previewBoundary(prefix,9),prefix.length);
+  assert.equal(previewBoundary([...prefix,read,read],9),null);
+  assert.equal(previewBoundary([...prefix,read,detect,decision,...pair],9),prefix.length+1);
+  assert.equal(previewBoundary([...prefix,detect,decision,read,read],9),prefix.length);
+});
+
+test('native early redirection and frozen prefix replay agree on the exact boundary and charges', async () => {
+  const requests = [], liveEvents = [];
+  const input = {...options, detectorOptions:{flashProfile:'split-fast'}, model:'mock', apiKey:'fake',
+    baseUrl:'https://example.invalid', maxSteps:12,
+    retrieval:{ ...retrieval, async search(query) {
+      return pair.some(e=>e.arguments.query===query) ? [{docid:'0',snippet:'Old'}] : retrieval.search();
+    } },
+    async fetchImpl(_, request) {
+      const body = JSON.parse(request.body);
+      requests.push(body);
+      const last = JSON.stringify(body).includes('Combining distinct clues');
+      const message = last || requests.length===1 ? {content:last?'Verified [1]':done.answer} :
+        {tool_calls:pair.map((e,i)=>({id:'c'+requests.length+i, type:'function',
+          function:{name:'search',arguments:JSON.stringify(e.arguments)}}))};
+      return Response.json({choices:[{message,finish_reason:message.content?'stop':'tool_calls'}],
+        usage:{prompt_tokens:27,completion_tokens:9,total_tokens:36}});
+    }};
+  const result = await runHarnessTask({...input,onEvent:e=>liveEvents.push(e)});
+  assert.deepEqual(result.events,liveEvents);
+  assert.equal(result.status,'completed');
+  assert.equal(result.answer,'Verified [1]');
+  assert.equal(result.steps,8);
+  assert.equal(requests.length,8);
+  const cut = previewBoundary(result.events,12);
+  assert.equal(cut,result.events.findIndex(e=>e.type==='followup_start'));
+  const retained = result.events.slice(0,cut);
+  assert.equal(retained.at(-1).type,'tool');
+  assert.equal(previewBoundary([...retained,{type:'detection'},decision,...pair],12),cut);
+  const replay = reuseFirstPass(runHarnessTask,{question,elapsedMs:123,completed:{...done,
+    steps:7,events:retained,status:'redirected'}},5000);
+  const replayed = await replay({...input,onEvent:()=>{}});
+  assert.equal(replayed.steps,result.steps);
+  assert.equal(replayed.answer,result.answer);
+  assert.equal(requests.length,9);
+  assert.deepEqual(requests[7].messages,requests[8].messages);
+  assert.equal(replayed.events.filter(e=>e.type==='usage').length,8);
 });

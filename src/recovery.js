@@ -1,8 +1,28 @@
 import { followupQueries, repeatedTruncation, revisitDocument, secondarySearch } from './secondary-search.js';
 
-export const isRecoveryProfile = profile => ['recovery', 'split', 'split-focus', 'split-plus'].includes(profile);
+export const usesSplitPrefix = profile => profile === 'split-plus' || profile === 'split-fast';
+export const isRecoveryProfile = profile => ['recovery', 'split', 'split-focus'].includes(profile) || usesSplitPrefix(profile);
+
+// Snapshot at the end of a *whole* tool batch, before another model decision.
+// Live and replay use the same boundary. A source opened in parallel counts.
+export function previewBoundary(events, maxSteps) {
+  let searches = 0, reads = 0, steps = 0, second = false;
+  for (let i = 0; i < events.length; i++) {
+    const e = events[i];
+    if (e.type === 'recovery_start') second = true;
+    if (['usage', 'missing_usage'].includes(e.type) && e.role === 'agent') steps++;
+    if (!second || e.type !== 'tool' || e.source) continue;
+    if (!e.error && e.tool === 'search' && Array.isArray(e.result)) searches++;
+    if (!e.error && e.tool === 'get_document' && e.result?.text) reads++;
+    if (reads >= 2 || maxSteps - steps < 2) return null;
+    if (searches < 12 || events[i+1]?.type === 'tool') continue;
+    if (followupQueries(events.slice(0,i+1)).length) return i+1;
+  }
+  return null;
+}
 
 export function needsRecovery(profile, first, maxSteps) {
+  if (profile === 'split-fast') return first.status === 'redirected' && maxSteps - first.steps >= 2;
   if (first.status !== 'completed' || maxSteps - first.steps < 2) return false;
   if (profile === 'split-plus') return declinedAnswer(first.answer) && followupQueries(first.events).length > 0;
   return unresolvedDraft(first.answer) ||
@@ -11,7 +31,7 @@ export function needsRecovery(profile, first, maxSteps) {
 
 export function recoveryRoute(profile, first, maxSteps) {
   if (!needsRecovery(profile, first, maxSteps)) return 'keep';
-  if (profile === 'split-plus') return 'followup';
+  if (usesSplitPrefix(profile)) return 'followup';
   if (profile === 'split-focus' && repeatedTruncation(first.events)) return 'focus';
   return !profile || profile === 'recovery' ? 'recovery' : 'split';
 }
@@ -86,8 +106,10 @@ export function recoveryPlan(question, events) {
 export async function withRecovery(options, run, firstPass) {
   const { maxSteps = 20, question, signal, onEvent } = options;
   const profile = options.detectorOptions?.flashProfile;
-  const plus = profile === 'split-plus';
-  const prefix = { ...options, detectorOptions: { flashProfile: plus ? 'split-focus' : 'balanced' } };
+  const plus = usesSplitPrefix(profile);
+  const fast = profile === 'split-fast';
+  const prefix = { ...options, detectorOptions: { flashProfile: plus ? 'split-focus' : 'balanced' },
+    ...(fast && { previewEarly:true }) };
   const original = firstPass ? await firstPass(prefix) : plus ? await withRecovery(prefix, run) : await run(prefix);
   const route = recoveryRoute(profile, original, maxSteps);
   if (signal?.aborted || route === 'keep') return original;
@@ -104,12 +126,18 @@ export async function withRecovery(options, run, firstPass) {
     plan = await secondarySearch({...input, followup:plus});
     records.push(...plan.records);
     for (const event of plan.records) onEvent?.(event);
-    if (plus && !plan.guidance) return {...original, events:[...original.events, marker, ...records]};
+    if (plus && !plan.guidance) return {...original, status:'completed', events:[...original.events, marker, ...records]};
   }
   const remaining = maxSteps - original.steps;
-  const extra = await run({ ...options, maxSteps: plus ? Math.min(6, remaining) : remaining, recoveryNotice: plan.guidance,
+  const spent = [...original.events, marker, ...records];
+  const redirectAfter = options.previewEarly && profile === 'split-focus' && !focused?.guidance
+    ? events => previewBoundary([...spent,...events],maxSteps) !== null : undefined;
+  const extra = await run({ ...options, maxSteps: plus ? Math.min(fast ? 2 : 6, remaining) : remaining,
+    recoveryNotice: plan.guidance, redirectAfter,
     detectorOptions: { flashProfile: 'lean' } });
   return { ...extra, steps: original.steps + extra.steps,
-    events: [...original.events, marker, ...records, ...extra.events],
+    // Preserve the first draft as a fallback only if the new search is empty.
+    ...(extra.status === 'redirected' && {answer:original.answer, reason:original.reason}),
+    events: [...spent, ...extra.events],
     sessionLog: [...original.sessionLog, ...extra.sessionLog] };
 }

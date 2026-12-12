@@ -9,7 +9,7 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 V13 = HERE.parent / "iteration-v13"
 ROOT = HERE.parents[2]
-BUDGETS = {"split": 0.39, "split-focus": 0.07, "split-plus": 0.085}
+BUDGETS = {"split": 0.39, "split-focus": 0.07, "split-plus": 0.085, "split-fast": 0.06}
 
 
 def previous(script):
@@ -50,7 +50,7 @@ def freeze(profile, node):
     if (folder / "runs/manifest.json").exists():
         raise ValueError("Already started")
     retained = reuse_split(profile, node) if profile == "split-focus" else None
-    prior_runs = HERE / "split-focus/runs" if profile == "split-plus" else None
+    prior_runs = HERE / "split-focus/runs" if profile in ("split-plus","split-fast") else None
     if prior_runs:
         score = previous("score")
         score.checked_run(score.candidate(prior_runs.parent))

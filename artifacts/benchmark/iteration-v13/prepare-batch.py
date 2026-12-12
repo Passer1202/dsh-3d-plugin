@@ -63,6 +63,10 @@ def prepare(profile, node, *, directory=HERE, stop=None, resume_balanced=False, 
         protocol["budget"] += f" Bill {stages} passes in the method comparison. Only new HTTP requests count toward the stop."
     if retained_split is not None:
         protocol["retainedSplit"] = retained_split
+    if profile == "split-fast":
+        protocol["profileSelection"] = {"minimumCorrect":11, "maximumTotalCnyExclusive":0.57654794,
+                                 "referenceProfile":"split-plus"}
+        protocol["decision"] += " Prefer to split-plus only with at least 11 correct at lower full cost."
     path = root / "protocol.json"
     text = json.dumps(protocol, indent=2) + "\n"
     if not path.exists():

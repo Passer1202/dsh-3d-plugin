@@ -46,7 +46,7 @@ export async function runHarnessTask(options) {
 async function runSingleTask({
   mode, question, retrieval, checkProgress, detectorOptions, provider = 'experiment', model,
   baseUrl, apiKey, thinking, fetchImpl, adapter, maxSteps = 20, maxTokens = 2048,
-  maxParallelToolCalls = 4, systemPrompt = SYSTEM_PROMPT, signal, onEvent = () => {}, recoveryNotice,
+  maxParallelToolCalls = 4, systemPrompt = SYSTEM_PROMPT, signal, onEvent = () => {}, recoveryNotice, redirectAfter,
 }) {
   if (!['A', 'B', 'C'].includes(mode)) throw new TypeError('Condition must be A, B, or C');
   if (typeof question !== 'string' || !question.trim()) throw new TypeError('A question is required');
@@ -70,6 +70,7 @@ async function runSingleTask({
   let handle;
   let cancel;
   let exhausted = false;
+  let redirected = false;
   let finalDecision = false;
   let draftOnly = false;
   let latestDecision = maxSteps;
@@ -119,6 +120,10 @@ async function runSingleTask({
 
     ctx.on('agent/pre-step', async ({ agent, step, signal }, next) => {
       if (agent.id !== sessionId) return next();
+      if (!answer && step > 1 && !signal.aborted && redirectAfter?.(events)) {
+        redirected = true;
+        return { kind: 'reject' };
+      }
       if (step > latestDecision) {
         if (answer) return next();
         exhausted = true;
@@ -320,7 +325,7 @@ async function runSingleTask({
         await agent.whenIdle();
       }
     }
-    const status = trialStatus(reason, exhausted, signal);
+    const status = redirected && !signal?.aborted ? 'redirected' : trialStatus(reason, exhausted, signal);
     return { status, answer: status === 'completed' ? answer : '', reason, steps, events, sessionLog };
   } catch (error) {
     if (!signal?.aborted) throw error;

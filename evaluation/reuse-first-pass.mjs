@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { isDeepStrictEqual } from 'node:util';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { isRecoveryProfile, needsRecovery, recoveryRoute, withRecovery } from '../src/recovery.js';
+import { isRecoveryProfile, needsRecovery, previewBoundary, recoveryRoute, usesSplitPrefix, withRecovery } from '../src/recovery.js';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
 
@@ -21,7 +21,8 @@ export async function readPass(root, qid, profile = 'recovery', maxSteps = 100) 
   const completed = { steps: record.steps, status: record.status, reason: record.end_reason, answer: record.result[0].output,
     events: events.map(({ timeMs, ...event }) => event), sessionLog: record.session_log ?? [] };
   let elapsedMs = record.elapsed_ms;
-  if (profile === 'split-plus') {
+  const signature = {resultSha256:sha(result), traceSha256:sha(trace)};
+  if (usesSplitPrefix(profile)) {
     // Each retained split-focus trial records only its own replay time. Also
     // debit the time spent on the earlier, separately recorded balanced pass.
     const protocol = JSON.parse(await readFile(join(root, '../protocol.json')));
@@ -30,9 +31,29 @@ export async function readPass(root, qid, profile = 'recovery', maxSteps = 100) 
         !isDeepStrictEqual(protocol.firstPass[record.trial_id], initial.signature)) {
       throw new Error('Invalid nested first pass');
     }
+    if (profile === 'split-fast') {
+      const boundary = previewBoundary(completed.events, maxSteps);
+      signature.retainedEvents = boundary ?? events.length;
+      if (boundary !== null) {
+        if (events[boundary]?.type !== 'detection' || !Number.isSafeInteger(events[boundary-1].timeMs)
+            || events[boundary-1].timeMs < 0 || events[boundary-1].timeMs > elapsedMs) {
+          throw new Error('Invalid recovery boundary');
+        }
+        completed.events = completed.events.slice(0,boundary);
+        completed.steps = completed.events.filter(e=>e.role==='agent' && e.type==='usage').length;
+        let count = 0;
+        const end = completed.sessionLog.findIndex(e=>e.type==='step/end' && ++count===completed.steps);
+        if (end < 0) throw new Error('Missing retained session');
+        completed.sessionLog = completed.sessionLog.slice(0,end+1);
+        completed.status = 'redirected';
+        completed.answer = initial.completed.answer;
+        completed.reason = initial.completed.reason;
+        elapsedMs = events[boundary-1].timeMs;
+      }
+    }
     elapsedMs += initial.elapsedMs;
   }
-  return { signature: {resultSha256:sha(result), traceSha256:sha(trace), retry:needsRecovery(profile, completed, maxSteps)},
+  return { signature: {...signature, retry:needsRecovery(profile, completed, maxSteps)},
     question: start.question, elapsedMs, completed };
 }
 
@@ -65,7 +86,7 @@ export function reusableAfterSplit(profile, completed, maxSteps) {
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
   const root = process.argv[2];
   const manifest = JSON.parse(await readFile(join(root, 'manifest.json')));
-  const expected = process.argv[3] === 'split-plus' ? 'split-focus' : 'balanced';
+  const expected = usesSplitPrefix(process.argv[3]) ? 'split-focus' : 'balanced';
   if (manifest.config.detector.flashProfile !== expected) throw new Error('Unexpected first pass');
   const signatures = {};
   for (const item of manifest.schedule.filter(t => t.condition === 'C')) {

@@ -8,7 +8,7 @@ import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, 
 import { createFlashTransport, flashConfig } from './flash-transport.mjs';
 import { createOpenAIPacer } from './openai-pacer.mjs';
 import { localFlashProfile } from '../src/lean-retrieval.js';
-import { isRecoveryProfile } from '../src/recovery.js';
+import { isRecoveryProfile, usesSplitPrefix } from '../src/recovery.js';
 import { readPass, reusableAfterSplit, reuseFirstPass } from './reuse-first-pass.mjs';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -196,7 +196,7 @@ async function main() {
     if (!isRecoveryProfile(protocol.profile) || Object.keys(protocol.firstPass).length !== ids.length) {
       throw new Error('Invalid first-pass manifest');
     }
-    const root = join(dirname(values.protocol), protocol.profile === 'split-plus'
+    const root = join(dirname(values.protocol), usesSplitPrefix(protocol.profile)
       ? '../split-focus/runs' : '../../iteration-v13/balanced/runs');
     for (const id of ids) {
       const pass = await readPass(root, id, protocol.profile, config.agent.maxSteps);

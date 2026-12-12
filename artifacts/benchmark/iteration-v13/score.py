@@ -77,9 +77,36 @@ def trace_events(path):
     return events
 
 
+def retained_prefix(events, before, frozen, max_steps):
+    """Verify a cut at a complete, search-heavy batch, with room to answer."""
+    stop = frozen.get("retainedEvents")
+    if (type(stop) is not int or stop <= 0 or stop >= len(events)
+            or frozen["retry"] != (stop < len(events)-1)):
+        raise ValueError("Invalid retained event count")
+    if not frozen["retry"]:
+        return events, before
+    keep = events[:stop+1]
+    steps = [e for e in keep if e["type"] in ("usage","missing_usage")]
+    start = next(i for i,e in enumerate(keep) if e["type"] == "recovery_start")
+    searches, reads = 0, 0
+    for e in keep[start+1:]:
+        if e["type"] != "tool" or e.get("source") or e.get("error"):
+            continue
+        if e["tool"] == "search" and isinstance(e["result"],list):
+            searches += 1
+        if e["tool"] == "get_document" and (e.get("result") or {}).get("text"):
+            reads += 1
+    if (keep[-1]["type"] != "tool" or events[stop+1]["type"] != "detection" or searches < 12 or reads >= 2
+            or len(steps) > max_steps-2 or any(e["role"] != "agent" for e in steps)
+            or steps != before["usage"][:len(steps)]):
+        raise ValueError("Invalid early routing boundary")
+    return keep, {**before, "usage":steps, "steps":len(steps)}
+
+
 def check_recovery(flash, trials, plan, questions):
     # Recheck the original trials and their HTTP ledger without opening old labels or votes.
-    followup = plan["profile"] == "split-plus"
+    fast = plan["profile"] == "split-fast"
+    followup = fast or plan["profile"] == "split-plus"
     source_dir = (flash.HERE.parent if plan["profile"] == "recovery" else HERE) / "balanced"
     prefix = candidate(flash.HERE.parent / "split-focus" if followup else source_dir)
     previous, _, original_billing, _ = checked_run(prefix)
@@ -97,7 +124,7 @@ def check_recovery(flash, trials, plan, questions):
     if (previous["baseline"] != plan["baseline"] or set(frozen) != {t["id"] for t in trials}
             or {p.name for p in attempts.iterdir()} != set(frozen) - set(retained)):
         raise ValueError("Recovery must cover exactly the frozen prior trials.")
-    published, extra, retried, reused = [], [], [], []
+    published, extra, retried, reused, included = [], [], [], [], []
     for trial in trials:
         tid, qid = trial["id"], trial["queryId"]
         result, trace = Path(f"repeat-1/C/{qid}.json"), Path(f"traces/{tid}.jsonl")
@@ -113,11 +140,18 @@ def check_recovery(flash, trials, plan, questions):
                        for p in (result, trace))):
             raise ValueError(f"Expected one independent published recovery attempt for {tid}.")
         retry = frozen[tid]["retry"]
-        if (type(retry) is not bool or frozen[tid] != {"retry": retry, "resultSha256": sha(prior / result),
-                                                       "traceSha256": sha(prior / trace)}):
+        expected = {"retry":retry, "resultSha256":sha(prior / result), "traceSha256":sha(prior / trace)}
+        if fast:
+            expected["retainedEvents"] = frozen[tid].get("retainedEvents")
+        if type(retry) is not bool or frozen[tid] != expected:
             raise ValueError(f"Changed {previous['profile']} first pass for {tid}.")
         before, current = read(prior / result), read(runs / result)
         first, events = trace_events(prior / trace), trace_events(runs / trace)
+        if fast:
+            first, before = retained_prefix(first,before,frozen[tid],plan["maxSteps"])
+            if retry:
+                before["result"] = read(HERE / "balanced/runs" / result)["result"]
+        included.extend(before["usage"])
         if (not events or events[0] != {"type": "start", "trial": trial, "question": questions[qid]["query"]}
                 or events[1:len(first)] != first[1:]
                 or any(r["metadata"]["trace"] != str(trace) for r in (before, current))):
@@ -138,7 +172,7 @@ def check_recovery(flash, trials, plan, questions):
             probes = [e for e in suffix if e.get("source") == "pivot" and e.get("tool") == "search"]
             previews = [e for e in suffix if e.get("source") == "preview" and e.get("tool") == "get_document"]
             empty = not any(e["result"] for e in probes)
-            if (not 1 <= len(probes) <= 16 or steps > 6 or len(previews) != int(not empty)
+            if (not 1 <= len(probes) <= 16 or steps > (2 if fast else 6) or len(previews) != int(not empty)
                     or any(e.get("error") for e in probes + previews)
                     or empty and (len(suffix) != 1 + len(probes) or current["result"] != before["result"])):
                 raise ValueError(f"Invalid bounded follow-up for {tid}.")
@@ -150,9 +184,11 @@ def check_recovery(flash, trials, plan, questions):
             retried.append(tid)
         (reused if tid in retained else extra).extend(added)
         published.extend(current["usage"])
+    if not fast and flash.spend(included) != original_billing["published"]:
+        raise ValueError("Retained first-pass usage differs")
     return {"trialRetries": 0, "recoveryTrialIds": retried,
             **({"retainedTrials":list(retained), "reusedFollowups":flash.spend(reused)} if retained else {}),
-            "reusedFirstPass": original_billing["published"], "incrementalUsage": flash.spend(extra),
+            "reusedFirstPass": flash.spend(included), "incrementalUsage": flash.spend(extra),
             "published": flash.spend(published), "discardedAttempts": flash.spend([]),
             "allAttempts": flash.spend(published), "http": flash.check_requests(extra)}
 
@@ -314,6 +350,10 @@ def summarize(flash, plan, rows, billing, votes, old_votes, historical):
               "peakUsdPerMillion": paired.FLASH_RATES, "weekendCnyPerMillion": source.WEEKEND,
               "billing": billing, "results": results, "questions": questions,
               "candidateVsOfficial": {"accuracy": compared["accuracy"], "cost": cost}}
+    if "profileSelection" in plan:
+        rule = plan["profileSelection"]
+        result["selectedOverReference"] = (passed and results["candidate"]["correct"] >= rule["minimumCorrect"]
+            and results["candidate"]["usage"]["observedWeekendCny"] < rule["maximumTotalCnyExclusive"])
     save(flash.HERE / "analysis.json", json.dumps(result, indent=2, allow_nan=False) + "\n")
     print(json.dumps({k: result[k] for k in ("developmentGatePassed", "results", "billing", "candidateVsOfficial")},
                      indent=2))

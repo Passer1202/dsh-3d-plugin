@@ -231,6 +231,26 @@ class ScoringTest(unittest.TestCase):
         for name in ("review-1", "review-2"):
             self.assertEqual(len(score.lines(f.REVIEWS / name / "input.jsonl")), 12)
 
+    def test_early_routing_debits_only_the_complete_retained_batches(self):
+        u = {"type":"usage","role":"agent","inputTokens":450}
+        search = {"type":"tool","tool":"search","result":[]}
+        batch = [u,search,search,{"type":"detection"}]
+        events = [{"type":"start"},u,{"type":"recovery_start"}] + 6*batch + [u]
+        before = {"usage":[u]*8,"steps":8}
+        rule = {"retry":True,"retainedEvents":len(events)-3}
+        keep, prior = score.retained_prefix(events,before,rule,9)
+        self.assertEqual(keep,events[:-2])
+        self.assertEqual(prior["usage"],[u]*7)
+        self.assertEqual(prior["steps"],7)
+        for change, budget in ((-1,9),(-4,9),(0,8),(1,9),(2,9)):
+            wrong = {**rule,"retainedEvents":rule["retainedEvents"]+change}
+            with self.assertRaises(ValueError):
+                score.retained_prefix(events,before,wrong,budget)
+        read = {"type":"tool","tool":"get_document","result":{"text":"read"}}
+        with self.assertRaises(ValueError):
+            score.retained_prefix(events[:3]+[read,read]+events[3:],before,
+                                  {**rule,"retainedEvents":rule["retainedEvents"]+2},9)
+
     def test_recovery_tampering(self):
         f = self.recovery()
         trace = f.RUNS / "traces/0-C-1.jsonl"

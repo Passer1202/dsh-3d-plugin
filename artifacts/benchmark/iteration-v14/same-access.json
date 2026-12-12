@@ -1,0 +1,97 @@
+{
+  "postHoc": true,
+  "additionalCalls": 0,
+  "questions": {
+    "171": {
+      "pick": "split",
+      "traceSha256": "82e0c1938303bbc8acd3b12702c6b86040b050bd95a536a4a2787d27a8f1c6a9",
+      "correct": true,
+      "steps": 12,
+      "cny": 0.02998312
+    },
+    "177": {
+      "pick": "split-plus",
+      "traceSha256": "1fb1a001f561d19a5363ada9fcf2ea38bd28f4efb96af5cc23009f8dce2955f0",
+      "correct": true,
+      "steps": 40,
+      "cny": 0.11789124
+    },
+    "283": {
+      "pick": "split",
+      "traceSha256": "db77fd04a05d7046fc5aec3a137b6332ceeda5fc51853d8bf5a47d152441b66a",
+      "correct": true,
+      "steps": 5,
+      "cny": 0.02533172
+    },
+    "366": {
+      "pick": "split",
+      "traceSha256": "f0718dd5922e34fbde76d460f518a53eb49c06b5dfd175ecb968296b0147de26",
+      "correct": false,
+      "steps": 45,
+      "cny": 0.12617528
+    },
+    "493": {
+      "pick": "split",
+      "traceSha256": "4275e22e9a4cf31c17d63a6e10469b610f2dced667e5b3bf31e5bc55402c9c4b",
+      "correct": true,
+      "steps": 26,
+      "cny": 0.07943202
+    },
+    "594": {
+      "pick": "split",
+      "traceSha256": "07bde13655ddc540729f364fb00d4e885993e171b34290f7df4570f96c15a094",
+      "correct": true,
+      "steps": 3,
+      "cny": 0.00437956
+    },
+    "684": {
+      "pick": "split",
+      "traceSha256": "c1b38886c6682abf716bd071c9cab9aecac70c827e3a5892b051aa00bf10174b",
+      "correct": true,
+      "steps": 5,
+      "cny": 0.01338076
+    },
+    "689": {
+      "pick": "split-plus",
+      "traceSha256": "b6d3911b9d36b1aad2d0a87033d6c986f58fb33296e63ef03cc99dae124b7319",
+      "correct": true,
+      "steps": 26,
+      "cny": 0.08831712
+    },
+    "761": {
+      "pick": "split",
+      "traceSha256": "82c5d577917c64142c20d53728dd3a1014a3dcb445d91e9bb0a59dbeac8fc218",
+      "correct": false,
+      "steps": 17,
+      "cny": 0.06005572
+    },
+    "809": {
+      "pick": "split",
+      "traceSha256": "f9ce28cb37fad6e857fca7cc75257793c2ddb7c009c0f0dff9adc59a548c544f",
+      "correct": true,
+      "steps": 8,
+      "cny": 0.01869128
+    },
+    "1127": {
+      "pick": "split",
+      "traceSha256": "a93ef13d3531fdcf3da7ffdcd084d88af33d0cb1ad52db58878c5128c28df4d9",
+      "correct": true,
+      "steps": 5,
+      "cny": 0.01019664
+    },
+    "1208": {
+      "pick": "split",
+      "traceSha256": "16f90740d1a2bfeabe7909246bff6200c452a45772d68b31a2dd787105c7086b",
+      "correct": true,
+      "steps": 12,
+      "cny": 0.0305216
+    }
+  },
+  "correct": 10,
+  "more": 1,
+  "fewer": 0,
+  "steps": 204,
+  "tools": 574,
+  "costCny": 0.60435606,
+  "relativeSaving": 0.28819226274220244
+}
