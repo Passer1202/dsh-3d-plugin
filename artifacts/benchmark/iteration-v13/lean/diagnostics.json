@@ -1,0 +1,254 @@
+{
+  "analysisSha256": "2b1c05d87c7b64399db8e089e6957fa7d1366ba9b6f14a78fdb31515044abc9c",
+  "summary": {
+    "requestSpanMs": 96093,
+    "maxConcurrent": 4,
+    "cheaperPairs": 10,
+    "official": {
+      "meanSteps": 10.583333333333334,
+      "meanStepsCorrect": 9.0,
+      "meanEvidenceRecall": 0.5416666666666666,
+      "zeroEvidence": 2,
+      "reminders": 0,
+      "repeatReads": 0,
+      "afterRepeatReadCny": 0,
+      "beyondOfficialStepsCny": 0,
+      "firstCallUncachedCny": 0.85267976,
+      "allCallsUncachedCny": 5.43701
+    },
+    "candidate": {
+      "meanSteps": 14.75,
+      "meanStepsCorrect": 10.833333333333334,
+      "meanEvidenceRecall": 0.4444444444444444,
+      "zeroEvidence": 4,
+      "reminders": 2,
+      "repeatReads": 3,
+      "afterRepeatReadCny": 0.024768,
+      "beyondOfficialStepsCny": 0.18045972,
+      "firstCallUncachedCny": 0.48511936,
+      "allCallsUncachedCny": 3.226736
+    }
+  },
+  "questions": {
+    "1127": {
+      "official": {
+        "traceSha256": "7470eb4cd5ef03ce9009bea420b9130542fb689bce947ebb562049b256276334",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 1
+      },
+      "candidate": {
+        "traceSha256": "4901de092398102180fffb0371d3ad12072ea42dfc192d267aec6ecd20e5fdcc",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0.00374212,
+        "repeatReads": 0,
+        "evidenceRecall": 1
+      }
+    },
+    "761": {
+      "official": {
+        "traceSha256": "e481b9bfac92fe305c8d1af44c947e501bf314f342da5fddb73f48e5684e7d61",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 1
+      },
+      "candidate": {
+        "traceSha256": "fea9f3606e99517df802c7eb02caa21337683be81614d2c18e934ea7e65a04c2",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0.01772224,
+        "beyondOfficialStepsCny": 0.00212084,
+        "repeatReads": 2,
+        "evidenceRecall": 1
+      }
+    },
+    "177": {
+      "official": {
+        "traceSha256": "65a7617869ec8f69e57467c1f7a894aabfd6be6b181649ca2ed89e7a4686af71",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0.4
+      },
+      "candidate": {
+        "traceSha256": "bae567e40ffc630784cfcfedf6406ad32005b757e11dd5231ef5c777c22e3709",
+        "reminderSteps": [
+          21
+        ],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0.02179352,
+        "repeatReads": 0,
+        "evidenceRecall": 0.4
+      }
+    },
+    "283": {
+      "official": {
+        "traceSha256": "0ea0621a4d78c4ef374adda146b8ea9908bcc179210d01d4e8de5e9ff6d304bc",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0.6666666666666666
+      },
+      "candidate": {
+        "traceSha256": "af3c2e7d5719b9672af1a45f35f52d651bf490f68d72c16f9747d3254814e9ca",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0.06436516,
+        "repeatReads": 0,
+        "evidenceRecall": 0.6666666666666666
+      }
+    },
+    "689": {
+      "official": {
+        "traceSha256": "7cc85334504e157ed9180a9d61a212564124c7e85297448667addab8408ac2f6",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0
+      },
+      "candidate": {
+        "traceSha256": "05cac3c97d98baedefe4ec1b194aefe48712045ff48b4129cda9d058b1684417",
+        "reminderSteps": [
+          22
+        ],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0.00206552,
+        "repeatReads": 0,
+        "evidenceRecall": 0
+      }
+    },
+    "684": {
+      "official": {
+        "traceSha256": "b7067889978ef12511020f7e01865587e75c5f9dec2f9b3ef4b2616d92e2fbaa",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0.4
+      },
+      "candidate": {
+        "traceSha256": "eedabbd2536dddd8124b30b5d8caf9bd0f8947f0b83bf5e7a56360e5c8620530",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0.4
+      }
+    },
+    "493": {
+      "official": {
+        "traceSha256": "01f19a63eb7173c853983ae9762d18cbd274bc02cf47c8498332090df2b40087",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0.6666666666666666
+      },
+      "candidate": {
+        "traceSha256": "d0bed9d8a903eb6135b230a68bebdbc34b761039b1ebad0b0c79eaf65205402e",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0.02874176,
+        "repeatReads": 0,
+        "evidenceRecall": 0
+      }
+    },
+    "171": {
+      "official": {
+        "traceSha256": "22d2bcc28d329a8183b39b94b5c9e58278726b7da28a7e4885383ea383b4316f",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 1
+      },
+      "candidate": {
+        "traceSha256": "68ddcfe470bbd11d6f469c2cf1a5e026764748122e2c9fe2d477e3a92af9a4d4",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0.00704576,
+        "beyondOfficialStepsCny": 0.02853852,
+        "repeatReads": 1,
+        "evidenceRecall": 1
+      }
+    },
+    "1208": {
+      "official": {
+        "traceSha256": "1682c88f7a32487749834cb4ba25f316efd05635f15528aa551a7fecdc3f45d1",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0.5
+      },
+      "candidate": {
+        "traceSha256": "8b4e9759803ea82e83aca37044fe0f439da5cf78f0e34c436705b91bb3a05f13",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0
+      }
+    },
+    "594": {
+      "official": {
+        "traceSha256": "475c8f22d9fb179dd53a066e3e5ebfd9df705e2404cf178d08a79d5e72e78a28",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0.2
+      },
+      "candidate": {
+        "traceSha256": "102424883fe739740ff43a96c25d34f0ee1ba755ec157aad8a1a8cbba2724f45",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0.2
+      }
+    },
+    "366": {
+      "official": {
+        "traceSha256": "5c1712377e874acae2d3866154c91123dbf7bace2b3cc7be3817064f386b7b94",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0
+      },
+      "candidate": {
+        "traceSha256": "313852defc5d87f27aede14e6ff9687ffa400f6510e313d32d89e5b0d4794432",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0.02227248,
+        "repeatReads": 0,
+        "evidenceRecall": 0
+      }
+    },
+    "809": {
+      "official": {
+        "traceSha256": "668da525f10bb360ca3b219c94567a27c4e62672144a40481e0309382fbf1ecb",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0,
+        "repeatReads": 0,
+        "evidenceRecall": 0.6666666666666666
+      },
+      "candidate": {
+        "traceSha256": "fcf160a9b94d4794ab7967dceb39400a1726d25648bbf49b0c09a658b89a7097",
+        "reminderSteps": [],
+        "afterRepeatReadCny": 0,
+        "beyondOfficialStepsCny": 0.0068198,
+        "repeatReads": 0,
+        "evidenceRecall": 0.6666666666666666
+      }
+    }
+  }
+}
