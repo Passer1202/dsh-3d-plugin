@@ -1,0 +1,78 @@
+{
+  "diagnosticOnly": true,
+  "maxRank": 100,
+  "bestEvidenceRank": {
+    "1127": {
+      "existingQueries": 1,
+      "fullQuestion": 1,
+      "leads": 1,
+      "entities": 1
+    },
+    "761": {
+      "existingQueries": 1,
+      "fullQuestion": 1,
+      "leads": 1,
+      "entities": 1
+    },
+    "177": {
+      "existingQueries": 67,
+      "fullQuestion": null,
+      "leads": 100,
+      "entities": null
+    },
+    "283": {
+      "existingQueries": 1,
+      "fullQuestion": null,
+      "leads": 13,
+      "entities": null
+    },
+    "689": {
+      "existingQueries": null,
+      "fullQuestion": null,
+      "leads": null,
+      "entities": null
+    },
+    "684": {
+      "existingQueries": 1,
+      "fullQuestion": 3,
+      "leads": 1,
+      "entities": 1
+    },
+    "493": {
+      "existingQueries": 9,
+      "fullQuestion": 43,
+      "leads": 19,
+      "entities": 13
+    },
+    "171": {
+      "existingQueries": 8,
+      "fullQuestion": null,
+      "leads": 1,
+      "entities": 1
+    },
+    "1208": {
+      "existingQueries": 40,
+      "fullQuestion": null,
+      "leads": null,
+      "entities": 16
+    },
+    "594": {
+      "existingQueries": 1,
+      "fullQuestion": null,
+      "leads": 1,
+      "entities": 1
+    },
+    "366": {
+      "existingQueries": null,
+      "fullQuestion": null,
+      "leads": null,
+      "entities": null
+    },
+    "809": {
+      "existingQueries": 1,
+      "fullQuestion": null,
+      "leads": 1,
+      "entities": 1
+    }
+  }
+}

@@ -13,7 +13,8 @@ const read = path => readFile(new URL(path, here), 'utf8');
 const parse = async path => JSON.parse(await read(path));
 const sha = text => createHash('sha256').update(text).digest('hex');
 const [action, name = 'leads'] = process.argv.slice(2);
-assert.ok(['freeze', 'sample'].includes(action) && ['leads', 'entities'].includes(name));
+const phases = {leads: 'search_leads', entities: 'entity_leads', bridge: 'bridge_leads'};
+assert.ok(['freeze', 'sample'].includes(action) && Object.hasOwn(phases, name));
 const dir = new URL(name + '/', here);
 const save = (file, data) => writeFile(new URL(file, dir), JSON.stringify(data, null, 2) + '\n', {flag: 'wx', mode: 0o600});
 const original = await parse('../iteration-v12/flash/protocol.json');
@@ -25,9 +26,9 @@ assert.deepEqual([...questions.keys()], original.cohorts.development);
 const files = ['src/checker.js', 'src/search-leads.js', 'src/openai-request.js', 'evaluation/config.json',
   'evaluation/run.mjs', 'evaluation/flash-transport.mjs', 'artifacts/benchmark/iteration-v14/screen.mjs',
   'artifacts/benchmark/iteration-v14/screen-recall.py'];
-const plan = { phase: name === 'entities' ? 'entity_leads' : 'search_leads', cohort: [...questions.keys()], questionSha256: sha(raw),
+const plan = { phase: phases[name], cohort: [...questions.keys()], questionSha256: sha(raw),
   indexRevision: original.indexRevision, qrelsGitBlob: original.sourceGitBlob, model: config.checker, topK: 5,
-  stopCny: 0.045, maxQueries: name === 'entities' ? 14 : 8, concurrency: 3,
+  stopCny: 0.045, maxQueries: name === 'leads' ? 8 : 14, concurrency: 3,
   admission: { minimumPreviouslyMissedQuestions: 2, compare: 'v13 balanced', developmentOnly: true },
   hashes: Object.fromEntries(await Promise.all(files.map(async path => [path, sha(await read('../../../' + path))]))) };
 if (action === 'freeze') {

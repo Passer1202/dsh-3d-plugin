@@ -1,0 +1,52 @@
+{
+  "phase": "bridge_leads",
+  "cohort": [
+    "1127",
+    "761",
+    "177",
+    "283",
+    "689",
+    "684",
+    "493",
+    "171",
+    "1208",
+    "594",
+    "366",
+    "809"
+  ],
+  "questionSha256": "bc326543f80be31cfa0c62f9c540f9075222a9bdebacbca829cf4e6a1f5a0986",
+  "indexRevision": "100f8848487496770ad776df1af822690da79c3a",
+  "qrelsGitBlob": "d99a06aeb30dcf0dd9c41003c2bca8d775e4519c",
+  "model": {
+    "baseUrl": "https://api.deepseek.com",
+    "model": "deepseek-flash",
+    "documentedVersion": "DeepSeek-V4.1-Flash-1017",
+    "timeoutMs": 30000,
+    "maxOutputTokens": 800,
+    "requestOptions": {
+      "thinking": {
+        "type": "disabled"
+      },
+      "temperature": 0
+    }
+  },
+  "topK": 5,
+  "stopCny": 0.045,
+  "maxQueries": 14,
+  "concurrency": 3,
+  "admission": {
+    "minimumPreviouslyMissedQuestions": 2,
+    "compare": "v13 balanced",
+    "developmentOnly": true
+  },
+  "hashes": {
+    "src/checker.js": "7ee4ade916172f7d3ceff1772ef762b89ce95531b3a530bdde13e4c690317454",
+    "src/search-leads.js": "f4a2976cb4fe46eb526400e65e57c25c6197a4e2d7a6d54ded13536512796a43",
+    "src/openai-request.js": "741d9b7a2e67178bbb7260e7302f427cabdef6aa73a0535c9a664678d0838487",
+    "evaluation/config.json": "9fe0d622a0b1d28a0725be2979b53ec1bf542e933605f4f8411ae04f59cd366f",
+    "evaluation/run.mjs": "0d06d7ce41156c129944d3e1752310cac5a304c7aaf7d87c3789589a9f643f17",
+    "evaluation/flash-transport.mjs": "f058085d5f1e8a65f3a1d1183403e48daf2f970d2c855b6a5ddc352c755905ce",
+    "artifacts/benchmark/iteration-v14/screen.mjs": "a97ba65b8b3838322c78d13f6d8b12417d7bafdffc55c900ffa88be5cf8cca92",
+    "artifacts/benchmark/iteration-v14/screen-recall.py": "ce028473213cb9a0da6566ed4d0e759bc29fac8b45d9eea24109a3518c768ab3"
+  }
+}

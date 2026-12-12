@@ -1,0 +1,115 @@
+{
+  "questions": {
+    "1127": {
+      "queries": 14,
+      "previousMiss": false,
+      "firstHit": [
+        1,
+        1
+      ],
+      "hits": 1
+    },
+    "761": {
+      "queries": 14,
+      "previousMiss": false,
+      "firstHit": [
+        2,
+        1
+      ],
+      "hits": 2
+    },
+    "177": {
+      "queries": 14,
+      "previousMiss": true,
+      "firstHit": null,
+      "hits": 0
+    },
+    "283": {
+      "queries": 14,
+      "previousMiss": false,
+      "firstHit": null,
+      "hits": 0
+    },
+    "689": {
+      "queries": 14,
+      "previousMiss": true,
+      "firstHit": null,
+      "hits": 0
+    },
+    "684": {
+      "queries": 14,
+      "previousMiss": false,
+      "firstHit": [
+        1,
+        3
+      ],
+      "hits": 8
+    },
+    "493": {
+      "queries": 14,
+      "previousMiss": true,
+      "firstHit": null,
+      "hits": 0
+    },
+    "171": {
+      "queries": 14,
+      "previousMiss": true,
+      "firstHit": [
+        2,
+        1
+      ],
+      "hits": 4
+    },
+    "1208": {
+      "queries": 14,
+      "previousMiss": true,
+      "firstHit": null,
+      "hits": 0
+    },
+    "594": {
+      "queries": 14,
+      "previousMiss": false,
+      "firstHit": [
+        1,
+        1
+      ],
+      "hits": 1
+    },
+    "366": {
+      "queries": 13,
+      "previousMiss": true,
+      "firstHit": null,
+      "hits": 0
+    },
+    "809": {
+      "queries": 14,
+      "previousMiss": false,
+      "firstHit": [
+        2,
+        2
+      ],
+      "hits": 3
+    }
+  },
+  "independentQueries": 167,
+  "hitQuestions": 6,
+  "newHitQuestions": 1,
+  "passed": false,
+  "plannerCalls": 12,
+  "plannerCny": 0.0127036,
+  "resultSha256": {
+    "1127": "2c89130862db5797810ec75c0d76507fe64c419e43ba5ccd42859555451549fc",
+    "761": "649975cfee4ca19641b955afa70de852fc827b8387a75049926baa2262cc5224",
+    "177": "9d7f8bdfa23f181bab79b2725911d237bd3213664bcf1a39437ef7f631f120fb",
+    "283": "0c01e9668f34ad59909c21d90640785685ec6c69696fc04135fa68db7d03a687",
+    "689": "7f2fcdd13a4244701bb5006bcdd4329bce1fc79a7fe2257f184ed9619d07c9a9",
+    "684": "3f3627659279162e108fc065c8a5dc42768d1500732ffa8fc3a931f0b6eb6970",
+    "493": "bca0ea77a8c3e77bf1615f807588ebed8dff07f85ccfedf42f8e01753c2ff83b",
+    "171": "2c04409bc199b0af43fa5b6a61bfb7acc4a51f5c592608f0c856c932e5c28d17",
+    "1208": "b6ead62cfb8283876edb45773cbe844945d7cc0e557b59120479bea6caabc24f",
+    "594": "39be45d36b80f7c34f11024d4c039768f65498027b3690afc8f62544457e4a38",
+    "366": "0d6ff41ed5550ad2c2bd113e7af558fc421ef6d29d74abed010f95facce5469b",
+    "809": "b9b74460955ac18f2df918e878520d15fcbf691c57290c1882764291bd29f905"
+  },
+  "ledgerSha256": "ef75c326d56637293a511596d35afc91da6c17f41ff01a673af14d1dfaed638d"
+}
