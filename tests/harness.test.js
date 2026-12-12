@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { setTimeout } from 'node:timers/promises';
 import test from 'node:test';
 import { runHarnessTask } from '../src/runner.js';
+import { NOT_DISPATCHED } from '../src/checker.js';
 
 const QUESTION = 'When did the director release her first feature?';
 const EXCERPT = 'Ava Lee directed The Forest.';
@@ -368,6 +369,23 @@ test('C compacts identical returned text and keeps call IDs and evidence in the 
     assert.equal(repeat.same_text_as_earlier, mode === 'C' ? 'snippet' : undefined);
     assert.equal(run.events.filter(event => event.type === 'tool')[1].documents[0].text, snippet);
   }
+});
+
+test('a route check cancelled in the queue can still run on a later step', async () => {
+  const calls = Array.from({ length: 26 }, (_, i) => [search(`c${i}`, `film ${i}`)]);
+  let attempts = 0;
+  const { result } = runScript('C', [...calls, '1971'], {
+    maxSteps: 100, detectorOptions: { recoverStalledRoute: true, maxChecks: 0 },
+    async checkProgress({ phase }) {
+      assert.equal(phase, 'route_recovery');
+      if (attempts++ === 0) return { [NOT_DISPATCHED]: true, issue: 'checker-queue-timeout' };
+      return { status: 'continue', usage: { inputTokens: 12 } };
+    },
+  });
+  const run = await result;
+  assert.equal(attempts, 2);
+  assert.equal(run.events.filter(e => e.type === 'checker_skipped').length, 1);
+  assert.deepEqual(run.events.filter(e => e.role === 'checker').map(e => e.type), ['usage']);
 });
 
 test('C can actually execute a different search and move the stalled model off the previous history', async () => {

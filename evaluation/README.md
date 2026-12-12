@@ -90,6 +90,10 @@ C 提交无法确定的草稿且此前已有检索结果时，允许一次复核
 
 `confirmation.py` 的 `freeze` 根据固定种子生成互不重叠的开发题和确认题，`questions` 从固定数据版本提取题号和题干。用 `run-pairs.mjs --protocol`、`--cohort`、`--questions` 和 `--output` 开跑，`--plan` 可以先检查冻结清单。续跑使用 `--resume`，有效尝试会复用，失败尝试与轨迹仍保存。每道题交替安排原版与新版的先后。开发集支持 `--max-pairs` 小范围检查，确认集始终使用完整清单。
 
+`--concurrency 1` 至 `4` 控制同批并行题数，默认 1。主模型和核验器共用同一进程的请求及 token 额度，按服务端响应头调整间隔。使用同一配额时，分批顺序启动，每次只让一个会话负责采样。跨进程没有共享额度，重启会丢失冷却状态。长题的排队时间计入每题 15 分钟，多个长上下文同时接近 100 轮时，先降低并发再续跑。用 `requests.jsonl` 检查 429、排队时长和实际并发，费用同时报告有效运行与全部尝试。
+
+当前开发版合并了两层 HTTP 重试，单个逻辑请求含首次发送至多四次。额度允许时，短请求可在等待 token 的大请求前发出。每个排队请求最多被越过两次，累计估算量不超过其自身的四分之一且不超过 16,384 token。限流冷却、请求间隔和安全余量始终生效。进展核验在排队中超时会标记为 `checker-queue-timeout`，保留次数和检查间隔。已经发送但缺少 usage 的情况继续按费用未知处理。
+
 采样完成后，`confirmation.py answers` 读取本地评分用的参考答案，`confirmation.py blind` 生成匿名评分材料。揭盲后先运行 `metrics.mjs`，再用 `confirmation.py assess` 核对配对调度、正确率与费用。只有确认集两项预设门槛全部通过才记为联合胜出。开发集单独汇总。Luna 新清单包含缓存写入和长上下文费率，旧清单可按其原有价格重算。[当前冻结协议](../artifacts/benchmark/iteration-v9/protocol.json)
 
 ### 恢复本地检索故障
@@ -104,6 +108,12 @@ node --env-file=.env evaluation/run.mjs --stage formal --questions artifacts/ben
 ```
 
 ### Codex 盲评
+
+项目的 [Codex 配置](../.codex/config.toml) 默认使用 GPT‑6.3 Astra，独立代码审查由 [reviewer](../.codex/agents/reviewer.toml) 负责。离线判分单独选择 [blind_judge](../.codex/agents/blind_judge.toml)，使用 GPT‑6.2 Sol ultra。模型分工只影响 Codex 会话，受测模型由实验协议指定。[Codex 子智能体配置说明](https://developers.openai.com/codex/subagents/)
+
+在 36 题开发对照中，使用 [score.py](../artifacts/benchmark/iteration-v12/score.py) 的 `prepare` 生成两份独立材料。每名评分员在全新会话中只读自己的 `reviews/review-N/input.jsonl`，只写同目录的 `votes.jsonl`。每行仅含原样的 `id` 和布尔值 `correct`。每份材料按独立编号重新排序，编号绑定匿名原始 ID、题干、参考答案、待评答复和评分员角色。交换文件、修改材料、缺项、重复或混入其他批次会报错。`assess` 遇到分歧会生成 `reviews/adjudicated/input.jsonl`，交给第三个全新会话，待其提交后再次执行。评分材料与映射分目录，独立会话遵守读写范围，仍共享宿主机文件权限。汇总保存所请求的模型、档位和文件哈希，这些信息本身无法证明服务端实际使用的模型。
+
+以下命令用于早期三组实验的单份裁决导入。
 
 采样结束后，将可判答复分配给 Codex 盲评。相同题目的答复放在同一份评阅材料中。评阅员只接触指定的 `shard-XX.jsonl`，依据官方参考答案比对规则逐条记录 `{id,correct}`。每个 `correct` 都为 JSON 布尔值，可附简短理由和信心等级。`private-map.json` 单独用于结果揭盲。抽查和分歧复核在揭盲前完成。 [官方评分规则](https://github.com/texttron/BrowseComp-Plus/blob/046949032b0328319cc9a02663a759ec601d9402/search_agent/prompts.py)
 

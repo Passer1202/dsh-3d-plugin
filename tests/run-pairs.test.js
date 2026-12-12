@@ -3,7 +3,7 @@ import { link, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { pairedSchedule, runPairedTrial } from '../evaluation/run-pairs.mjs';
+import { pairedSchedule, runPairedTrial, verifyPublishedBatch } from '../evaluation/run-pairs.mjs';
 
 const config = { agent: { maxSteps: 100 } };
 const [[trial]] = pairedSchedule(['77']);
@@ -54,4 +54,17 @@ test('resume publishes an already valid attempt interrupted between trace and re
   const completed = await runPairedTrial({ trial, output, config, record: () => assert.fail('Valid attempt was replayed') });
   assert.equal(completed.reused, true);
   assert.equal(JSON.parse(await readFile(join(output, resultName), 'utf8')).status, 'budget_exhausted');
+});
+
+test('resuming a completed batch rechecks published records and traces', async t => {
+  const output = await mkdtemp(join(tmpdir(), 'dsh-paired-'));
+  t.after(() => rm(output, { recursive: true, force: true }));
+  const verify = () => verifyPublishedBatch(output, { config, schedule: [trial] });
+  await assert.rejects(verify(), /Invalid published record/u);
+  await saveAttempt(output, 'completed');
+  await verify();
+  await writeFile(join(output, traceName), '');
+  await assert.rejects(verify(), /Invalid complete record/u);
+  await saveAttempt(output, 'timeout');
+  await assert.rejects(verify(), /Invalid published record/u);
 });

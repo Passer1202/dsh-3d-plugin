@@ -3,6 +3,7 @@ import { link, mkdir, open, readFile, unlink, writeFile } from 'node:fs/promises
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
+import { createOpenAIPacer } from './openai-pacer.mjs';
 
 export const CONDITIONS = ['A', 'B', 'C'];
 const TOOLS = ['search', 'get_document'];
@@ -296,6 +297,7 @@ async function main() {
     await writeFile(manifestPath, JSON.stringify({ ...manifest, startedAt: new Date().toISOString() }, null, 2) + '\n',
       { flag: 'wx', mode: 0o600 });
   }
+  const fetchImpl = values.provider === 'openai' ? createOpenAIPacer({ maxConcurrent: 1 }).fetch : fetch;
   for (const trial of schedule) {
     if (values.resume) {
       const { resultPath, tracePath } = trialPaths(values.output, trial);
@@ -316,7 +318,7 @@ async function main() {
     }
     await verifyRetrieval(retrieval, config);
     const checkProgress = trial.condition === 'C'
-      ? createOpenAIProgressChecker({ ...config.checker, apiKey })
+      ? createOpenAIProgressChecker({ ...config.checker, apiKey, fetchImpl })
       : undefined;
     const status = await recordTrial({
       trial,
@@ -325,6 +327,7 @@ async function main() {
       provider: {
         ...config.agent,
         apiKey,
+        fetchImpl,
         retrieval,
         checkProgress,
         detectorOptions: config.detector,

@@ -1,5 +1,7 @@
 const MINUTE = 60_000;
 const MAX_TIMER_MS = 2_147_483_647;
+const MAX_BYPASSES = 2;
+const MAX_BYPASS_TOKENS = 16_384;
 const BACKOFF_MS = [6_000, 15_000, 30_000, 45_000];
 const DURATION_UNIT_MS = { ms: 1, s: 1_000, m: MINUTE, h: 60 * MINUTE, d: 1_440 * MINUTE };
 
@@ -101,18 +103,22 @@ function observe(bucket, sample, outstanding, id, now) {
 
 /** Schedule each HTTP attempt once. The callers retain their retry and response handling. */
 export function createOpenAIPacer({ fetchImpl = fetch, onAttempt = () => {}, maxConcurrent = 4,
-  fallbackRequestsPerMinute = 60, fallbackTokensPerMinute = 1_600_000, minSpacingMs = 200 } = {}) {
+  fallbackRequestsPerMinute = 60, fallbackTokensPerMinute = 1_600_000, minSpacingMs = 200,
+  allowSmallBypass = false } = {}) {
+  if (typeof allowSmallBypass !== 'boolean') throw new TypeError('allowSmallBypass must be a boolean');
   if (![maxConcurrent, fallbackRequestsPerMinute, fallbackTokensPerMinute, minSpacingMs].every(positiveInteger)) {
     throw new RangeError('Pacer rates, concurrency, and spacing must be positive integers');
   }
   const requests = bucket(fallbackRequestsPerMinute);
   const tokens = bucket(fallbackTokensPerMinute);
   const queue = [];
+  const dispatched = new WeakSet();
   const inFlight = new Map();
   const recentStarts = new Map();
   const summary = { attempts: 0, responses: 0, rateLimited: 0, throttleEpisodes: 0, transportErrors: 0,
     abortedBeforeStart: 0, abortedInFlight: 0, responsesWithRateLimits: 0, observerErrors: 0,
-    estimatedTokens: 0, queueWaitMs: 0, networkMs: 0, maxInFlight: 0, maxQueued: 0 };
+    estimatedTokens: 0, queueWaitMs: 0, networkMs: 0, maxInFlight: 0, maxQueued: 0,
+    bypasses: 0, bypassTokens: 0 };
   let timer;
   let lastStart = -Infinity;
   let lastEstimatedTokens = 0;
@@ -134,16 +140,45 @@ export function createOpenAIPacer({ fetchImpl = fetch, onAttempt = () => {}, max
       const tokenRate = Math.min(tokens.fallback, (tokens.knownLimit ?? Infinity) * 0.8);
       const spacing = Math.max(minSpacingMs, MINUTE / requestRate,
         tokenFeedback ? 0 : lastEstimatedTokens * MINUTE / tokenRate) / scale;
-      const entry = queue[0];
-      const delay = Math.max(lastStart + spacing - now, cooldownUntil - now,
-        waitForBalance(requests, 1, now, scale), waitForBalance(tokens, entry.estimate.estimatedTokens, now, scale));
+      const sharedDelay = Math.max(lastStart + spacing - now, cooldownUntil - now,
+        waitForBalance(requests, 1, now, scale));
+      let index = 0;
+      let delay = Math.max(sharedDelay, waitForBalance(tokens, queue[0].estimate.estimatedTokens, now, scale));
+      if (allowSmallBypass && tokenFeedback && delay > sharedDelay) {
+        // Each pass costs at most one second of refill. Respect every skipped entry's
+        // lifetime budget, even if an earlier head is cancelled or leaves the queue.
+        let budget = tokens.rate * 1_000;
+        for (let i = 1; i < queue.length; i++) {
+          const skipped = queue[i - 1];
+          if (skipped.passes >= MAX_BYPASSES) break;
+          const cap = Math.min(MAX_BYPASS_TOKENS, skipped.estimate.estimatedTokens / 4);
+          budget = Math.min(budget, cap - skipped.passedTokens);
+          const size = queue[i].estimate.estimatedTokens;
+          if (size > budget) continue;
+          const wait = Math.max(sharedDelay, waitForBalance(tokens, size, now, scale));
+          if (wait < delay) {
+            index = i;
+            delay = wait;
+          }
+          if (delay === sharedDelay) break;
+        }
+      }
       if (delay > 0) {
         timer = setTimeout(pump, Math.min(MAX_TIMER_MS, Math.ceil(delay)));
         return;
       }
 
-      queue.shift();
+      const [entry] = queue.splice(index, 1);
+      if (index > 0) {
+        summary.bypasses++;
+        summary.bypassTokens += entry.estimate.estimatedTokens;
+        for (let i = 0; i < index; i++) {
+          queue[i].passes++;
+          queue[i].passedTokens += entry.estimate.estimatedTokens;
+        }
+      }
       entry.signal?.removeEventListener('abort', entry.abort);
+      if (entry.signal) dispatched.add(entry.signal);
       lastStart = now;
       lastEstimatedTokens = entry.estimate.estimatedTokens;
       const id = ++summary.attempts;
@@ -232,7 +267,8 @@ export function createOpenAIPacer({ fetchImpl = fetch, onAttempt = () => {}, max
         reject(signal.reason);
         return;
       }
-      const entry = { input, options, signal, resolve, reject, queuedAt: Date.now(), estimate: estimateRequest(options?.body) };
+      const entry = { input, options, signal, resolve, reject, queuedAt: Date.now(),
+        estimate: estimateRequest(options?.body), passes: 0, passedTokens: 0 };
       entry.abort = () => {
         queue.splice(queue.indexOf(entry), 1);
         summary.abortedBeforeStart++;
@@ -246,8 +282,10 @@ export function createOpenAIPacer({ fetchImpl = fetch, onAttempt = () => {}, max
     });
   }
 
+  // The checker uses one unique signal for its entire logical request, including retries.
+  pacedFetch.wasDispatched = signal => dispatched.has(signal);
   return { fetch: pacedFetch, snapshot: () => ({ ...summary, waiting: queue.length, inFlight: inFlight.size,
     cooldownRemainingMs: Math.max(0, cooldownUntil - Date.now()), throttleLevel,
     limits: { tokens: tokens.knownLimit, requests: requests.knownLimit },
-    configuration: { maxConcurrent, fallbackRequestsPerMinute, fallbackTokensPerMinute, minSpacingMs } }) };
+    configuration: { maxConcurrent, fallbackRequestsPerMinute, fallbackTokensPerMinute, minSpacingMs, allowSmallBypass } }) };
 }

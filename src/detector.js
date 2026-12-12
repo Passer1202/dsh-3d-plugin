@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { NOT_DISPATCHED } from './checker.js';
 
 const TRACKED_TOOLS = new Set(['search', 'get_document']);
 const REASONS = {
@@ -347,7 +348,6 @@ export function createDetector({
 
   async function semanticCheck(candidate, priorCalls, calls, signal) {
     signal?.throwIfAborted();
-    checks += 1;
     const checkerHistory = checkerCalls(priorCalls, 12_000);
     const visibleIds = new Set([...priorCalls, ...calls].flatMap(call => call.documents.map(document => document.id)));
     const earlierEvidence = [...seenDocuments.values()].filter(document => document.excerpt && !visibleIds.has(document.id))
@@ -384,6 +384,7 @@ export function createDetector({
     } catch (error) {
       return { status: 'uncertain', issue: signal?.aborted || error?.name === 'AbortError' ? 'aborted' : 'checker-error', usage: null };
     }
+    if (verdict?.[NOT_DISPATCHED]) return verdict;
     lastCheckedCallId = calls.at(-1).id;
 
     const validate = evidenceValidator(allEvidence);
@@ -531,10 +532,16 @@ export function createDetector({
         report.suppressed = 'check-spacing';
       } else {
         if (mode === 'C') {
-          lastCheckStep = decisionStep;
-          report.check = await semanticCheck(candidate, priorCalls, calls, signal);
+          const check = await semanticCheck(candidate, priorCalls, calls, signal);
+          if (check[NOT_DISPATCHED]) {
+            report.suppressed = check.issue;
+          } else {
+            checks++;
+            lastCheckStep = decisionStep;
+            report.check = check;
+          }
         }
-        if (mode === 'B' || (report.check.status === 'stalled' && !signal?.aborted)) {
+        if (mode === 'B' || (report.check?.status === 'stalled' && !signal?.aborted)) {
           const { message, probes, exposedHits = [] } = await intervention(candidate, report.check, calls, signal);
           report.probes = probes;
           if (!signal?.aborted) {

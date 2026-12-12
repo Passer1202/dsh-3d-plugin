@@ -2,7 +2,6 @@ import { createHash } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, readdir, link, stat, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
-import { setTimeout } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from './run.mjs';
@@ -11,7 +10,6 @@ import { createOpenAIPacer } from './openai-pacer.mjs';
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const COHORTS = ['development', 'confirmation'];
 const VALID_STATUS = new Set(['completed', 'budget_exhausted']);
-const RATE_LIMIT_CODES = new Set(['rate_limited', 'too_many_requests']);
 const sha256 = value => createHash('sha256').update(value).digest('hex');
 const absent = error => {
   if (error.code !== 'ENOENT') throw error;
@@ -22,20 +20,6 @@ export function pairedSchedule(ids) {
   return ids.map((queryId, index) => (index % 2 ? ['C', 'A'] : ['A', 'C']).map(condition => ({
     queryId, condition, repeat: 1, id: `${queryId}-${condition}-1`,
   })));
-}
-
-// The shared OpenAI adapter handles Retry-After and documented rate-limit codes.
-// Handle the additional provider responses observed in earlier runs here.
-async function fetchBatch(pacer, url, options) {
-  for (const delay of [6_000, 20_000, 45_000, null]) {
-    const response = await pacer.fetch(url, options);
-    if (delay === null || response.status !== 429 || response.headers.has('retry-after')) return response;
-    const payload = await response.clone().json().catch(() => null);
-    const code = payload?.error?.code;
-    if (code && !RATE_LIMIT_CODES.has(code)) return response;
-    await response.body?.cancel();
-    await setTimeout(delay, undefined, { signal: options.signal });
-  }
 }
 
 function selectedIds(protocol, cohort, split, config) {
@@ -79,11 +63,13 @@ async function inspect(directory, trial, maxSteps) {
     throw new Error(`Trial identity mismatch: ${result}`);
   }
   if (VALID_STATUS.has(saved.status)) {
-    const hasAnswer = saved.result?.length === 1 && saved.result[0].type === 'output_text'
+    const traceInfo = await stat(trace);
+    const hasAnswer = saved.result?.length === 1 && saved.result[0]?.type === 'output_text'
       && typeof saved.result[0].output === 'string' && Boolean(saved.result[0].output.trim());
     if (!Number.isSafeInteger(saved.steps) || saved.steps < 1 || saved.steps > maxSteps
         || !Array.isArray(saved.usage) || !Array.isArray(saved.result)
-        || (saved.status === 'completed') !== hasAnswer || !(await stat(trace)).isFile()) {
+        || (saved.status === 'completed') !== hasAnswer || (saved.status === 'budget_exhausted' && saved.result.length)
+        || !traceInfo.isFile() || !traceInfo.size) {
       throw new Error(`Invalid complete record: ${result}`);
     }
   }
@@ -132,6 +118,13 @@ export async function runPairedTrial({ trial, output, config, record }) {
   await publish(source.trace, destination.trace);
   await publish(source.result, destination.result);
   return { saved, reused };
+}
+
+export async function verifyPublishedBatch(output, manifest) {
+  for (const trial of manifest.schedule) {
+    const saved = await inspect(output, trial, manifest.config.agent.maxSteps);
+    if (!VALID_STATUS.has(saved?.status)) throw new Error(`Invalid published record for ${trial.id}`);
+  }
 }
 
 async function main() {
@@ -207,13 +200,14 @@ async function main() {
     const priorCompletion = await readJson(marker).catch(absent);
     if (priorCompletion) {
       if (priorCompletion.recorded !== manifest.schedule.length) throw new Error('Invalid completion marker');
+      await verifyPublishedBatch(values.output, manifest);
       console.log(`Already completed ${priorCompletion.recorded} trials.`);
       return;
     }
     const concurrency = Number(values.concurrency);
     const traffic = join(values.output, 'requests.jsonl');
     const pacer = createOpenAIPacer({
-      maxConcurrent: concurrency,
+      maxConcurrent: concurrency, allowSmallBypass: true,
       fetchImpl(url, options) {
         const deadline = AbortSignal.timeout(60_000);
         const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
@@ -223,7 +217,8 @@ async function main() {
         appendFileSync(traffic, JSON.stringify({ at: Date.now(), concurrency, ...event }) + '\n', { mode: 0o600 });
       },
     });
-    const fetchImpl = (url, options) => fetchBatch(pacer, url, options);
+    // A single retry budget in fetchOpenAI covers both the checker and agent.
+    const fetchImpl = pacer.fetch;
     const checkProgress = checker.createOpenAIProgressChecker({ ...config.checker, apiKey, fetchImpl });
     let next = 0;
     let failure;

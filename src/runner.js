@@ -11,6 +11,7 @@ import * as nativeToolRegistry from '@deepseek-ai/dsh-tool-registry-native';
 import ToolsService from '@deepseek-ai/dsh-tools';
 import { ChatCompletionsAdapter } from './chat-completions.js';
 import { auditPassages } from './audit-passages.js';
+import { NOT_DISPATCHED } from './checker.js';
 import * as progressReminder from './harness.js';
 import { compactRepeatedEvidence } from './retrieval-context.js';
 import { messagesFromNewRoute, newRoute, trackRetrieval } from './route-recovery.js';
@@ -92,6 +93,15 @@ export async function runHarnessTask({
     });
     ctx.llm.registerAdapter([provider], llm);
 
+    function recordCheck(verdict, phase, event) {
+      if (verdict?.[NOT_DISPATCHED]) {
+        emit({ type: 'checker_skipped', phase, issue: verdict.issue });
+        return;
+      }
+      if (event) emit(event);
+      emit({ type: verdict?.usage ? 'usage' : 'missing_usage', role: 'checker', model: verdict?.model ?? null, ...verdict?.usage });
+    }
+
     ctx.on('agent/pre-step', async ({ agent, step, signal }, next) => {
       if (agent.id !== sessionId) return next();
       if (step > latestDecision) {
@@ -103,7 +113,6 @@ export async function runHarnessTask({
       draftOnly = false;
       if (mode !== 'C' || answer || decision.kind !== 'enter' || signal.aborted) return decision;
       if (routes && !adapter && !routeAttempted && step >= 24 && step < maxSteps - 15 && routes.stalledSince(1)) {
-        routeAttempted = true;
         const passages = auditPassages(events, '');
         const attempts = routes.attempts.slice(-12);
         let verdict;
@@ -112,7 +121,8 @@ export async function runHarnessTask({
         } catch {
           verdict = null;
         }
-        emit({ type: verdict?.usage ? 'usage' : 'missing_usage', role: 'checker', model: verdict?.model ?? null, ...verdict?.usage });
+        routeAttempted = !verdict?.[NOT_DISPATCHED];
+        recordCheck(verdict, 'route_recovery');
         const route = newRoute(verdict, question, passages, routes.queries);
         if (route && !signal.aborted) {
           let hits;
@@ -145,8 +155,7 @@ export async function runHarnessTask({
         const plan = await checkProgress({ phase: 'initial_plan', question }, { signal }).catch(() => null);
         const queries = Array.isArray(plan?.queries) ? [...new Set(plan.queries.slice(0, 2).flatMap(query =>
           typeof query === 'string' && query.trim() ? [query.trim().slice(0, 200)] : []))] : [];
-        emit({ type: 'planning', queries });
-        emit({ type: plan?.usage ? 'usage' : 'missing_usage', role: 'checker', model: plan?.model ?? null, ...plan?.usage });
+        recordCheck(plan, 'initial_plan', { type: 'planning', queries });
         if (queries.length && !signal.aborted) {
           const focus = typeof plan?.focus === 'string' ? plan.focus.slice(0, 330) : question.slice(0, 330);
           const notice = createUserMessage({
@@ -222,8 +231,8 @@ export async function runHarnessTask({
             if (result.length) correction += ` Alternative search snippets for verification: ${JSON.stringify(result)}.`;
           }
         }
-        emit({ type: 'answer_audit', status: verdict?.status ?? 'unknown', source: source?.id, correction });
-        emit({ type: verdict?.usage ? 'usage' : 'missing_usage', role: 'checker', model: verdict?.model ?? null, ...verdict?.usage });
+        recordCheck(verdict, 'answer_audit',
+          { type: 'answer_audit', status: verdict?.status ?? 'unknown', source: source?.id, correction });
       }
       if (signal.aborted || (!correction && !(detectorOptions?.reviewUnresolvedAnswer && needsReview))) return;
       latestDecision = Math.min(latestDecision, steps + REVIEW_DECISIONS);
