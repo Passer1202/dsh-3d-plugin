@@ -2,9 +2,9 @@
 
 课程项目以 DeepSeek Harness 的重复调用提醒为基线，研究多轮检索问答中何时该提醒 Agent 调整检索方向。任务使用 `search` 和 `get_document` 两个原生只读工具。在 GPT‑6 Luna 的 24 道配对开发题上，官方插件答对 12 题，本文插件答对 15 题，平均每题模型费用降低 69.8%。[选题实验报告](实验报告.md) · [选题方案](进展感知重复调用提醒_选题方案.md)
 
-**部署模型检查。** 换成 DeepSeek Flash，在原开发集前 12 题重新对照，官方插件答对 9 题，本文插件答对 4 题，每题费用由 0.0708 元增至 0.1085 元。Luna 上的优势未在这批 Flash 测试中出现。[Flash 实验及失分分析](artifacts/benchmark/iteration-v12/flash/README.md)
+**DeepSeek Flash 开发测试**　同一批 12 题上，官方插件答对 9 题，平均每题 0.07075 元。精简摘要版答对 6 题，平均每题 0.04009 元，节省 43.3%。三个节费候选均未保住正确率，暂不替换默认配置。[节费实验与未读文档分析](artifacts/benchmark/iteration-v13/README.md) · [原有配置的迁移检查](artifacts/benchmark/iteration-v12/flash/README.md)
 
-本文插件确认停滞后会锁定一个证据缺口，最多试查两个候选查询，并把与该缺口相关的新片段连同待查文档交给 Agent。试查没有合适结果时，提示 Agent 换线索或来源验证同一个事实。[检索转向验证](report.md#停滞后的检索转向)
+默认配置确认停滞后会锁定一个证据缺口，最多试查两个候选查询，并把与该缺口相关的新片段连同待查文档交给 Agent。试查没有合适结果时，提示 Agent 换线索或来源验证同一个事实。[检索转向验证](report.md#停滞后的检索转向)
 
 插件也会在提交前核对候选答案和引用证据，必要时直接试查替代来源，给 Agent 留出复查轮次。[逐题轮次与费用](artifacts/benchmark/iteration-v10/analysis.json) · [实验记录](report.md)
 

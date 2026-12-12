@@ -1,0 +1,21 @@
+{
+  "reference": "balanced",
+  "all": {
+    "questions": 12,
+    "queries": 48,
+    "noPriorEvidence": 6,
+    "firstEvidence": 0,
+    "extraEvidence": 0,
+    "fullQuestionGain": 0,
+    "clauseGain": 0
+  },
+  "unresolved": {
+    "questions": 6,
+    "queries": 24,
+    "noPriorEvidence": 5,
+    "firstEvidence": 0,
+    "extraEvidence": 0,
+    "fullQuestionGain": 0,
+    "clauseGain": 0
+  }
+}
