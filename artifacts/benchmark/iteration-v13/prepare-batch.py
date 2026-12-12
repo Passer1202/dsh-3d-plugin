@@ -8,7 +8,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ARCHIVE = HERE.parent / "iteration-v12/flash"
-LIMITS = {"lean": 0.85}
+LIMITS = {"lean": 0.85, "balanced": 0.85}
 
 
 def digest(path):

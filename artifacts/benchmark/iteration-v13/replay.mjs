@@ -1,13 +1,15 @@
 // Only examine tool responses, never labels, scores or the final answer.
 import { readFile } from 'node:fs/promises';
 import { strict as assert } from 'node:assert';
-import { leanMessages } from '../../../src/lean-retrieval.js';
+import { leanMessages, localFlashProfile } from '../../../src/lean-retrieval.js';
 
 const dir = new URL('../iteration-v12/flash/', import.meta.url);
 const read = file => readFile(new URL(file, dir), 'utf8');
 const ids = JSON.parse(await read('protocol.json')).cohorts.development;
 const empty = () => ({ calls: 0, documents: 0, reused: 0, originalBytes: 0, projectedBytes: 0 });
-const report = { profile: 'lean', original: 'v12 Flash A', trials: ids.length, search: empty(), get_document: empty() };
+const profile = process.argv[2] ?? 'lean';
+assert.ok(localFlashProfile(profile));
+const report = { profile, original: 'v12 Flash A', trials: ids.length, search: empty(), get_document: empty() };
 for (const id of ids) {
   const events = (await read('runs/traces/' + id + '-A-1.jsonl')).trim().split('\n').map(line => JSON.parse(line));
   const question = events[0].question;
@@ -18,9 +20,9 @@ for (const id of ids) {
     history.push({ role: 'assistant', tool_calls: [call] },
       { role: 'tool', tool_call_id: call.id, content: JSON.stringify(item.result) });
   }
-  const projected = leanMessages(history, question);
+  const projected = leanMessages(history, question, profile);
   const middle = 2 * Math.floor(history.length / 4);
-  assert.deepEqual(projected.slice(0, middle), leanMessages(history.slice(0, middle), question));
+  assert.deepEqual(projected.slice(0, middle), leanMessages(history.slice(0, middle), question, profile));
   for (let i = 1; i < projected.length; i += 2) {
     const kind = history[i - 1].tool_calls[0].function.name;
     const stats = report[kind];

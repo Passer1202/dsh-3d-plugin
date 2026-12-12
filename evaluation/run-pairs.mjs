@@ -7,6 +7,7 @@ import { parseArgs } from 'node:util';
 import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from './run.mjs';
 import { createFlashTransport, flashConfig } from './flash-transport.mjs';
 import { createOpenAIPacer } from './openai-pacer.mjs';
+import { localFlashProfile } from '../src/lean-retrieval.js';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const COHORTS = ['development', 'confirmation'];
@@ -156,7 +157,7 @@ async function main() {
   if (!flash && protocol.flashSettings) throw new Error('Flash requires --provider deepseek');
   const config = flash ? flashConfig(baseConfig, protocol) : JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
   if (protocol.profile !== undefined) {
-    if (!flash || protocol.profile !== 'lean' || values['focus-repeated-document']) throw new Error('Invalid Flash profile');
+    if (!flash || !localFlashProfile(protocol.profile) || values['focus-repeated-document']) throw new Error('Invalid Flash profile');
     if (threshold === undefined) throw new Error('Flash candidates require --flash-stop-cny');
     config.detector = { flashProfile: protocol.profile, finalizeAtLimit: true };
   }

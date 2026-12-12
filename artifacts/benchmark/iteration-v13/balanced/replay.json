@@ -1,0 +1,19 @@
+{
+  "profile": "balanced",
+  "original": "v12 Flash A",
+  "trials": 12,
+  "search": {
+    "calls": 197,
+    "documents": 985,
+    "reused": 255,
+    "originalBytes": 2098127,
+    "projectedBytes": 603776
+  },
+  "get_document": {
+    "calls": 24,
+    "documents": 24,
+    "reused": 0,
+    "originalBytes": 430682,
+    "projectedBytes": 146101
+  }
+}

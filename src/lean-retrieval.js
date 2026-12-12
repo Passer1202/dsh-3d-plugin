@@ -7,6 +7,7 @@ const words = text => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
   .filter(term => term.length > 1 && !ignored.has(term));
 const pairs = terms => terms.slice(1).map((term, i) => terms[i] + ' ' + term);
 const gap = '\n[…]\n';
+export const localFlashProfile = profile => profile === 'lean' || profile === 'balanced';
 
 function boundary(text, offset) {
   if (offset >= text.length) return text.length;
@@ -14,8 +15,8 @@ function boundary(text, offset) {
   return space >= 0 ? offset + space : offset + Number(/[\uDC00-\uDFFF]/u.test(text[offset]));
 }
 
-export function extractPassages(text, question, query, body = false) {
-  const [lead, width, limit] = body ? [2000, 1050, 5] : [150, 410, 1];
+export function extractPassages(text, question, query, body = false, expanded = false) {
+  const [lead, width, limit] = body ? [2000, 1050, 5] : expanded ? [250, 390, 2] : [150, 410, 1];
   if (text.length <= lead + width * limit + 120) return text;
   const ask = words(question);
   const target = new Set(words(query));
@@ -57,11 +58,13 @@ export function extractPassages(text, question, query, body = false) {
 }
 
 // Recreate the same prefix on every request, even when a later query opens a different passage.
-export function leanMessages(messages, question) {
+export function leanMessages(messages, question, profile = 'lean') {
+  const balanced = profile === 'balanced';
   const calls = new Map();
   const queries = new Map();
   const seen = new Map();
   const bodies = new Set();
+  const complete = new Map();
   return messages.map(message => {
     if (message.role === 'assistant') {
       for (const call of message.tool_calls ?? []) calls.set(call.id, call.function);
@@ -77,20 +80,31 @@ export function leanMessages(messages, question) {
     } catch { return message; }
     if (call.name === 'get_document') {
       if (!value || typeof value.text !== 'string' || typeof value.docid !== 'string'
-        || value.docid !== args?.doc_id || bodies.has(value.docid)) return message;
+        || value.docid !== args?.doc_id) return message;
+      if (bodies.has(value.docid)) {
+        if (balanced && complete.get(value.docid) === message.content) {
+          return { ...message, content: JSON.stringify({ docid: value.docid, same_body: true }) };
+        }
+        complete.set(value.docid, message.content);
+        return message;
+      }
       bodies.add(value.docid);
       const excerpt = extractPassages(value.text, question, queries.get(value.docid) ?? '', true);
-      if (excerpt === value.text) return message;
+      if (excerpt === value.text) {
+        complete.set(value.docid, message.content);
+        return message;
+      }
       return { ...message, content: JSON.stringify({ docid: value.docid, text: excerpt,
         truncated: true, note: 'Read this ID again for the complete available text.' }) };
     }
     if (typeof args?.query !== 'string' || !Array.isArray(value)
         || !value.every(h => typeof h?.docid === 'string' && typeof h.snippet === 'string')) return message;
-    const results = value.map(({ docid, snippet }) => {
+    const results = value.map(({ docid, snippet }, rank) => {
       queries.set(docid, args.query);
       const prior = seen.get(docid) ?? new Set();
-      const excerpt = extractPassages(snippet, question, args.query);
-      if (prior.has(excerpt)) return { docid, same_excerpt: true };
+      const excerpt = extractPassages(snippet, question, args.query, false, balanced && rank < 2);
+      if (prior.has(excerpt) || (balanced && [...prior].some(shown => shown === snippet ||
+        excerpt.split(gap).every(part => shown.includes(part))))) return { docid, same_excerpt: true };
       prior.add(excerpt);
       seen.set(docid, prior);
       return { docid, snippet: excerpt };
@@ -100,13 +114,16 @@ export function leanMessages(messages, question) {
 }
 
 // Track novelty per completed decision so parallel queries cannot trigger an early warning.
-export function leanDetector(question) {
+export function leanDetector(question, profile = 'lean') {
   const seen = new Set();
   const tried = new Set();
   let pending = [];
   let dry = 0;
   let notices = 0;
   let calls = 0;
+  let searchSteps = 0;
+  let searches = 0;
+  let prompted = false;
   const hints = question.split(/[.?!;,:]+\s+/u).map(value => value.trim()).filter(Boolean);
   return {
     record(call) { pending.push({ ...call, id: ++calls }); },
@@ -117,9 +134,11 @@ export function leanDetector(question) {
       const result = { calls: batch, candidate: null, reminder: null, check: null, probes: [], suppressed: null };
       const hits = new Set();
       let read = false;
+      let count = 0;
       for (const call of batch) {
         if (call.error) continue;
         if (call.tool === 'search') {
+          count++;
           for (const term of words(call.arguments.query ?? '')) tried.add(term);
           for (const doc of call.documents) hits.add(doc.id);
         } else if (call.documents.length) read = true;
@@ -127,15 +146,23 @@ export function leanDetector(question) {
       const fresh = [...hits].filter(id => !seen.has(id));
       dry = !read && hits.size && fresh.length / hits.size <= 0.2 ? dry + 1 : 0;
       for (const id of hits) seen.add(id);
-      if (dry < 2 || signal?.aborted || notices >= 2) return result;
+      searchSteps = read || !count ? 0 : searchSteps + 1;
+      searches = searchSteps ? searches + count : 0;
+      const broad = profile === 'balanced' && !prompted && searchSteps >= 3 && searches >= 5;
+      if ((!broad && dry < 2) || signal?.aborted || notices >= 2) return result;
       const score = clue => new Set(words(clue).filter(word => !tried.has(word))).size;
       const clue = hints.filter(score).sort((a, b) => score(b) - score(a))[0];
       const pivot = clue ? 'check this underused clue independently: ' + JSON.stringify(clue.slice(0, 180))
         : 'test a different candidate by dropping the assumed name and combining two independent facts.';
-      const message = 'Repeated results. If the requested fact is supported, answer now. Otherwise ' + pivot;
-      result.candidate = { reason: 'low-novelty', callIds: batch.map(call => call.id) };
+      const message = broad
+        ? 'Several searches without opening a source. If ready, answer. Otherwise use the most distinctive clue ' +
+          'to infer one or two plausible candidates. Treat them as hypotheses. Test a name against an independent ' +
+          'clue in a short query, or open the most promising source. Drop a name if the evidence contradicts it.'
+        : 'Repeated results. If the requested fact is supported, answer now. Otherwise ' + pivot;
+      result.candidate = { reason: broad ? 'search-without-read' : 'low-novelty', callIds: batch.map(call => call.id) };
       result.reminder = { callId: calls, message };
       notices++;
+      prompted = true;
       dry = 0;
       return result;
     },

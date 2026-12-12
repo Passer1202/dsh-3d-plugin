@@ -77,3 +77,31 @@ test('only C projects excerpts in the real native agent loop without a checker',
     assert.deepEqual(result.events.find(event => event.type === 'tool').result, [hit]);
   }
 });
+
+test('balanced leaves more context at the top and references only already delivered complete bodies', () => {
+  const hits = Array.from({ length: 5 }, (_, i) => ({ ...hit, docid: String(i + 1) }));
+  const messages = [...exchange('s', 'search', { query: 'Glasgow' }, hits),
+    ...read('a'), ...read('b'), ...read('c'),
+    ...exchange('d', 'get_document', { doc_id: '9' }, { ...doc, text: 'changed body' })];
+  const projected = leanMessages(messages, question, 'balanced');
+  const shown = JSON.parse(projected[1].content);
+  assert.ok(shown[1].snippet.length > shown[2].snippet.length);
+  assert.deepEqual(shown.map(item => item.docid), hits.map(item => item.docid));
+  assert.deepEqual(projected[5], messages[5]);
+  assert.deepEqual(JSON.parse(projected[7].content), { docid: '9', same_body: true });
+  assert.deepEqual(projected[9], messages[9]);
+});
+
+test('balanced redirects broad search once per task only after several decisions and a read resets the count', async () => {
+  const d = leanDetector(question, 'balanced');
+  let n = 0;
+  async function step(tool = 'search') {
+    for (let i = 0; i < 2; ++i) d.record({ tool, arguments: { query: 'writer' }, documents: [{ id: String(n++) }] });
+    return d.flush({});
+  }
+  for (const t of ['search', 'search', 'get_document', 'search', 'search']) assert.equal((await step(t)).reminder, null);
+  const redirect = await step();
+  assert.equal(redirect.candidate.reason, 'search-without-read');
+  assert.match(redirect.reminder.message, /independent clue/u);
+  for (let i = 0; i < 5; ++i) assert.equal((await step()).reminder, null);
+});

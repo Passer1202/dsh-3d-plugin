@@ -13,7 +13,7 @@ import { ChatCompletionsAdapter } from './chat-completions.js';
 import { auditPassages } from './audit-passages.js';
 import { NOT_DISPATCHED } from './checker.js';
 import * as progressReminder from './harness.js';
-import { leanMessages } from './lean-retrieval.js';
+import { leanMessages, localFlashProfile } from './lean-retrieval.js';
 import { compactRepeatedEvidence } from './retrieval-context.js';
 import { messagesFromNewRoute, newRoute, trackRetrieval } from './route-recovery.js';
 import { registerSearchTools, searchObservation, TRACKED_TOOLS, trackRepeatedReads } from './search-tools.js';
@@ -44,8 +44,9 @@ export async function runHarnessTask({
   if (typeof question !== 'string' || !question.trim()) throw new TypeError('A question is required');
   if (typeof model !== 'string' || !model.trim()) throw new TypeError('An Agent model is required');
   // Selecting the local profile must also disable inherited paid reviews.
-  if (mode === 'C' && detectorOptions?.flashProfile === 'lean') {
-    detectorOptions = { flashProfile: 'lean', finalizeAtLimit: true };
+  const local = mode === 'C' && localFlashProfile(detectorOptions?.flashProfile);
+  if (local) {
+    detectorOptions = { flashProfile: detectorOptions.flashProfile, finalizeAtLimit: true };
   }
   for (const [name, value] of Object.entries({ maxSteps, maxTokens, maxParallelToolCalls })) {
     if (!Number.isSafeInteger(value) || value < 1) throw new TypeError(`${name} must be a positive integer`);
@@ -87,7 +88,7 @@ export async function runHarnessTask({
       baseUrl, apiKey, provider, thinking, fetchImpl,
       shouldFinish: () => finalDecision || draftOnly,
       projectMessages(messages) {
-        if (mode === 'C' && detectorOptions?.flashProfile === 'lean') return leanMessages(messages, question);
+        if (local) return leanMessages(messages, question, detectorOptions.flashProfile);
         const visible = routeNotice ? messagesFromNewRoute(messages, routeNotice, question) : messages;
         return mode === 'C' && detectorOptions?.compactEvidence ? compactRepeatedEvidence(visible) : visible;
       },

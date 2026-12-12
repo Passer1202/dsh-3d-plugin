@@ -1,5 +1,5 @@
 import { createUserMessage } from '@deepseek-ai/dsh-llm';
-import { leanDetector } from './lean-retrieval.js';
+import { leanDetector, localFlashProfile } from './lean-retrieval.js';
 import { createDetector } from './detector.js';
 import { searchObservation } from './search-tools.js';
 
@@ -10,7 +10,7 @@ export const reminderSource = 'progress-repeat-reminder';
 /** The append-only session log supplies model call order for parallel results. */
 export function apply(ctx, { mode = 'B', checkProgress, probeSearch, onEvent = () => {}, detectorOptions } = {}) {
   if (mode !== 'B' && mode !== 'C') throw new TypeError('Reminder mode must be B or C');
-  const lean = mode === 'C' && detectorOptions?.flashProfile === 'lean';
+  const lean = mode === 'C' && localFlashProfile(detectorOptions?.flashProfile);
   if (mode === 'C' && !lean && typeof checkProgress !== 'function') {
     throw new TypeError('Condition C requires a progress checker');
   }
@@ -38,7 +38,8 @@ export function apply(ctx, { mode = 'B', checkProgress, probeSearch, onEvent = (
       if (!question.trim()) return decision;
       state = {
         turn,
-        detector: lean ? leanDetector(question) : createDetector({ ...detectorOptions, mode, question, checkProgress, probeSearch }),
+        detector: lean ? leanDetector(question, detectorOptions.flashProfile)
+          : createDetector({ ...detectorOptions, mode, question, checkProgress, probeSearch }),
       };
       states.set(agent, state);
     }
