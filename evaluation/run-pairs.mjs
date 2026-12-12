@@ -5,6 +5,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from './run.mjs';
+import { createFlashTransport, flashConfig } from './flash-transport.mjs';
 import { createOpenAIPacer } from './openai-pacer.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -134,22 +135,31 @@ async function main() {
     'max-pairs': { type: 'string' },
     'focus-repeated-document': { type: 'boolean' },
     concurrency: { type: 'string', default: '1' },
+    provider: { type: 'string', default: 'openai' }, 'flash-stop-cny': { type: 'string' },
   } });
+  const flash = values.provider === 'deepseek';
+  const threshold = values['flash-stop-cny'];
+  if (!['openai', 'deepseek'].includes(values.provider) ||
+      (threshold !== undefined && (!flash || !Number.isFinite(Number(threshold)) || Number(threshold) <= 0))) {
+    throw new Error('Invalid provider or Flash spending threshold');
+  }
   if (!values.protocol || !values.questions || (!values.output && !values.plan)
-      || !/^[1-4]$/u.test(values.concurrency) || (values.plan && values.resume)) {
-    throw new Error('Provide --protocol, --cohort, --questions, and --output (or --plan), with --concurrency 1–4');
+      || !(flash ? /^(?:[1-9]|1[0-6])$/u : /^[1-4]$/u).test(values.concurrency) || (values.plan && values.resume)) {
+    throw new Error('Provide --protocol, --cohort, --questions, and --output (or --plan), with --concurrency 1–4 (1–16 for Flash)');
   }
   const [protocolText, questionText, split, baseConfig, runtime, checker] = await Promise.all([
     readFile(values.protocol, 'utf8'), readFile(values.questions, 'utf8'),
     readJson(join(ROOT, 'evaluation/split.json')), readJson(join(ROOT, 'evaluation/config.json')),
     import('../src/runner.js'), import('../src/checker.js'),
   ]);
-  const config = JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
-  if (values['focus-repeated-document']) config.detector.focusRepeatedDocument = true;
   const protocol = JSON.parse(protocolText);
+  if (!flash && protocol.flashSettings) throw new Error('Flash requires --provider deepseek');
+  const config = flash ? flashConfig(baseConfig, protocol) : JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
+  if (values['focus-repeated-document']) config.detector.focusRepeatedDocument = true;
   const ids = selectedIds(protocol, values.cohort, split, config);
   const questions = questionMap(questionText.split(/\r?\n/u).filter(line => line.trim()).map(line => JSON.parse(line)));
-  if (questions.size !== ids.length || ids.some(id => !questions.has(id))) {
+  if ((protocol.questionSha256 && sha256(questionText) !== protocol.questionSha256)
+      || questions.size !== ids.length || ids.some(id => !questions.has(id))) {
     throw new Error('Question-only input must match the selected cohort exactly');
   }
   const pairs = pairedSchedule(ids);
@@ -161,20 +171,22 @@ async function main() {
   }
   const production = (await readdir(join(ROOT, 'src'))).filter(file => file.endsWith('.js')).sort();
   const files = ['package-lock.json', 'evaluation/config.json', 'evaluation/split.json', 'evaluation/retriever.py',
-    'evaluation/run.mjs', 'evaluation/run-pairs.mjs', 'evaluation/openai-pacer.mjs',
+    'evaluation/run.mjs', 'evaluation/run-pairs.mjs', 'evaluation/openai-pacer.mjs', 'evaluation/flash-transport.mjs',
     ...production.map(file => `src/${file}`)];
   const sourceHashes = Object.fromEntries(await Promise.all(files.map(async path => [path, sha256(await readFile(join(ROOT, path)))])));
   const manifest = {
     stage: 'dev', confirmationCohort: values.cohort, confirmationProtocolSha256: sha256(protocolText),
     nodeVersion: process.version, config, split: { ...split, dev: ids }, schedule: pairs.flat(),
+    ...(flash && threshold !== undefined && { flashStopCny: Number(threshold) }),
     systemPrompt: runtime.SYSTEM_PROMPT, questionSha256: sha256(questionText), sourceHashes,
   };
   if (values.plan) {
     console.log(JSON.stringify(manifest, null, 2));
     return;
   }
-  const apiKey = process.env.OPENAI_API_KEY?.trim();
-  if (!apiKey) throw new Error('OPENAI_API_KEY is required');
+  const keyName = flash ? 'DEEPSEEK_API_KEY' : 'OPENAI_API_KEY';
+  const apiKey = process.env[keyName]?.trim();
+  if (!apiKey) throw new Error(`${keyName} is required`);
   const retrieval = retrievalBridge(config.retrieval.baseUrl);
   const path = join(values.output, 'manifest.json');
   const marker = join(values.output, 'complete.json');
@@ -206,16 +218,18 @@ async function main() {
     }
     const concurrency = Number(values.concurrency);
     const traffic = join(values.output, 'requests.jsonl');
-    const pacer = createOpenAIPacer({
+    const onAttempt = event => appendFileSync(traffic, JSON.stringify({ at: Date.now(), concurrency, ...event }) + '\n', { mode: 0o600 });
+    const pacer = flash ? createFlashTransport({
+      onAttempt, stopCny: threshold === undefined ? Infinity : Number(threshold),
+      prior: (await readFile(traffic, 'utf8').catch(absent) ?? '').split('\n').filter(Boolean).map(line => JSON.parse(line)),
+    }) : createOpenAIPacer({
       maxConcurrent: concurrency, allowSmallBypass: true,
       fetchImpl(url, options) {
         const deadline = AbortSignal.timeout(60_000);
         const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
         return fetch(url, { ...options, signal });
       },
-      onAttempt(event) {
-        appendFileSync(traffic, JSON.stringify({ at: Date.now(), concurrency, ...event }) + '\n', { mode: 0o600 });
-      },
+      onAttempt,
     });
     // A single retry budget in fetchOpenAI covers both the checker and agent.
     const fetchImpl = pacer.fetch;

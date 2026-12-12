@@ -17,6 +17,10 @@ SEED = "dsh-paired-accuracy-and-usage-confirmation-v1"
 CONDITIONS = ("A", "C")
 COHORTS = ("development", "confirmation")
 USABLE = {"completed", "budget_exhausted"}
+MODELS = {"openai": "gpt-6-luna", "deepseek": "deepseek-flash"}
+MAX_STEPS = 100
+TIMEOUT_MS = 900_000
+FLASH_RATES = {"input": 0.3, "cachedInput": 0.006, "output": 1.2}
 LUNA_RATES = {
     "input": 0.1, "cachedInput": 0.01, "cacheWrite": 0.125, "output": 0.5,
     "longContext": {"inputTokensAbove": 272_000, "inputMultiplier": 2, "outputMultiplier": 1.5},
@@ -77,8 +81,46 @@ def accuracy_power(size, discordance, gain):
     return probability
 
 
-def freeze(root, output, development_count, confirmation_count, seed):
+def flash_settings(config):
+    """Only publish model parameters and standard USD rates in the protocol."""
+    identity = {"baseUrl": "https://api.deepseek.com", "model": MODELS["deepseek"],
+                "documentedVersion": "DeepSeek-V4.1-Flash-1017"}
+    agent = {**identity, "provider": "deepseek", "thinking": "disabled", "maxSteps": MAX_STEPS}
+    checker = {**identity, "requestOptions": {"thinking": {"type": "disabled"}, "temperature": 0}}
+    for role, required, limits in (
+        ("agent", agent, {"maxParallelToolCalls", "maxTokens"}),
+        ("checker", checker, {"timeoutMs", "maxOutputTokens"}),
+    ):
+        settings = config.get(role)
+        if (not isinstance(settings, dict) or settings.keys() != required.keys() | limits
+                or any(settings[key] != value for key, value in required.items())
+                or any(type(settings[key]) is not int or settings[key] <= 0 for key in limits)):
+            raise ValueError(f"Invalid Flash {role} settings.")
+    if type(config["checker"]["requestOptions"]["temperature"]) is not int:
+        raise ValueError("Invalid Flash checker temperature.")
+    if config.get("pricingUsdPerMillion") != {"agent": FLASH_RATES, "checker": FLASH_RATES}:
+        raise ValueError("Invalid Flash standard USD pricing.")
+    return {key: config[key] for key in ("agent", "checker", "pricingUsdPerMillion")}
+
+
+def validate_model(plan):
+    if plan.get("maxSteps") != MAX_STEPS or plan.get("timeoutMs") != TIMEOUT_MS:
+        raise ValueError("Invalid paired evaluation limits.")
+    if plan.get("model") == MODELS["deepseek"]:
+        settings = plan.get("flashSettings")
+        if (plan.get("provider", "deepseek") != "deepseek" or not isinstance(settings, dict)
+                or settings != flash_settings(settings)):
+            raise ValueError("Invalid frozen Flash settings.")
+    elif (plan.get("model") != MODELS["openai"] or plan.get("provider", "openai") != "openai"
+          or "flashSettings" in plan):
+        raise ValueError("Incompatible frozen model or provider.")
+
+
+def freeze(root, output, development_count, confirmation_count, seed, provider="openai"):
     config = blind_judge.read_json(HERE / "config.json")
+    if provider not in MODELS:
+        raise ValueError("Unsupported paired evaluation provider.")
+    settings = {"flashSettings": flash_settings(config)} if provider == "deepseek" else {}
     split = blind_judge.read_json(HERE / "split.json")
     upstream = checked_upstream(root / "upstream", config)
     verify_split(upstream, split)
@@ -92,9 +134,10 @@ def freeze(root, output, development_count, confirmation_count, seed):
         "seed": seed,
         "selection": "Ascending SHA-256 of UTF-8 seed:question ID, then question ID. Development takes the first block.",
         "groups": list(CONDITIONS),
-        "model": "gpt-6-luna",
-        "maxSteps": 100,
-        "timeoutMs": 900_000,
+        "model": MODELS[provider],
+        **settings,
+        "maxSteps": MAX_STEPS,
+        "timeoutMs": TIMEOUT_MS,
         "datasetRevision": config["upstream"]["datasetRevision"],
         "indexRevision": config["upstream"]["indexRevision"],
         "sourceGitBlob": split["source_git_blob"],
@@ -122,6 +165,7 @@ def load_protocol(path, cohort=None):
     plan = blind_judge.read_json(path)
     if plan["version"] != 1 or plan["groups"] != list(CONDITIONS) or plan["criteria"] != CRITERIA:
         raise ValueError("Incompatible frozen protocol.")
+    validate_model(plan)
     development_only = plan.get("developmentOnly") is True
     if development_only and ("confirmation" in plan["cohorts"] or cohort == "confirmation"):
         raise ValueError("A development-only protocol cannot include or run confirmation questions.")
@@ -146,15 +190,22 @@ def check_schedule(rows, plan, cohort):
 
 
 def verify_manifest(runs, protocol, plan, cohort):
+    validate_model(plan)
     manifest = blind_judge.read_json(runs / "manifest.json")
     config = manifest["config"]
-    if (manifest["confirmationProtocolSha256"] != hashlib.sha256(protocol.read_bytes()).hexdigest() or
+    if plan["model"] == MODELS["deepseek"]:
+        matches = flash_settings(config) == plan["flashSettings"]
+    else:
+        identity = {"provider": "openai", "model": MODELS["openai"], "baseUrl": "https://api.openai.com/v1"}
+        matches = (all(isinstance(config.get(role), dict) and identity.items() <= config[role].items()
+                       for role in ("agent", "checker"))
+                   and config.get("pricingUsdPerMillion") == {"agent": LUNA_RATES, "checker": LUNA_RATES})
+    if (not matches or manifest["confirmationProtocolSha256"] != hashlib.sha256(protocol.read_bytes()).hexdigest() or
             manifest["confirmationCohort"] != cohort or
-            config["agent"]["model"] != plan["model"] or config["agent"]["maxSteps"] != plan["maxSteps"] or
+            config["agent"]["maxSteps"] != plan["maxSteps"] or
             config["timeoutMs"] != plan["timeoutMs"] or
             config["upstream"]["datasetRevision"] != plan["datasetRevision"] or
             config["upstream"]["indexRevision"] != plan["indexRevision"] or
-            config["pricingUsdPerMillion"] != {"agent": LUNA_RATES, "checker": LUNA_RATES} or
             manifest["split"]["source_git_blob"] != plan["sourceGitBlob"]):
         raise ValueError("Run manifest does not match the frozen protocol.")
     check_schedule(manifest["schedule"], plan, cohort)
@@ -311,6 +362,7 @@ def main():
     parser.add_argument("--benchmark", type=Path, default=ROOT)
     subparsers = parser.add_subparsers(dest="action", required=True)
     freeze_command = subparsers.add_parser("freeze")
+    freeze_command.add_argument("--provider", choices=MODELS, default="openai")
     freeze_command.add_argument("--development-count", type=int, default=12)
     freeze_command.add_argument("--confirmation-count", type=int, default=80)
     freeze_command.add_argument("--seed", default=SEED)
@@ -330,7 +382,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.action == "freeze":
-            freeze(args.benchmark, args.output, args.development_count, args.confirmation_count, args.seed)
+            freeze(args.benchmark, args.output, args.development_count, args.confirmation_count, args.seed, args.provider)
             print(f"Froze {args.development_count} development and {args.confirmation_count} confirmation IDs.")
             return
         plan = load_protocol(args.protocol, args.cohort)

@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+from copy import deepcopy
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
@@ -67,6 +68,7 @@ class ConfirmationTest(unittest.TestCase):
     def test_development_only_protocol_cannot_be_used_for_confirmation(self):
         plan = {
             "version": 1, "developmentOnly": True, "groups": ["A", "C"], "criteria": CRITERIA,
+            "model": "gpt-6-luna", "maxSteps": 100, "timeoutMs": 900_000,
             "cohorts": {"development": self.ids}, "excludedQuestionIds": [],
         }
         with TemporaryDirectory() as directory:
@@ -81,6 +83,98 @@ class ConfirmationTest(unittest.TestCase):
                 load_protocol(path, "development")
 
 
+class FreezeTest(unittest.TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        self.root = Path(directory.name)
+        identity = {"model": "deepseek-flash", "baseUrl": "https://api.deepseek.com",
+                    "documentedVersion": "DeepSeek-V4.1-Flash-1017"}
+        self.config = {
+            "upstream": {"datasetRevision": "data", "indexRevision": "index"},
+            "agent": {**identity, "provider": "deepseek", "thinking": "disabled", "maxSteps": 100,
+                      "maxParallelToolCalls": 3, "maxTokens": 2048},
+            "checker": {**identity, "timeoutMs": 25000, "maxOutputTokens": 500,
+                        "requestOptions": {"thinking": {"type": "disabled"}, "temperature": 0}},
+            "pricingUsdPerMillion": {role: {"input": 0.3, "cachedInput": 0.006, "output": 1.2}
+                                     for role in ("agent", "checker")},
+            "timeoutMs": 300_000,
+        }
+        confirmation.write_json(self.root / "split.json", {
+            "dev": [], "formal": [], "replay_pool": [], "source_git_blob": "blob", "source": "ids",
+        })
+        (self.root / "ids").write_text("1\n2\n3\n4\n")
+
+    def freeze(self, *options):
+        self.protocol = self.root / ("-".join(options) or "default")
+        (self.root / "config.json").write_text(json.dumps(self.config))
+        argv = ["confirmation", "--benchmark", str(self.root), "freeze", "--output", str(self.protocol),
+                "--development-count", "2", "--confirmation-count", "2", *options]
+        with patch("sys.argv", argv), patch("sys.stdout", new_callable=io.StringIO), \
+                patch.object(confirmation, "HERE", self.root), patch.object(confirmation, "verify_split"), \
+                patch.object(confirmation, "checked_upstream", return_value=self.root):
+            confirmation.main()
+        return load_protocol(self.protocol)
+
+    def test_flash_preserves_cohorts_limits_and_decision_rules(self):
+        luna = self.freeze()
+        self.assertEqual(luna, self.freeze("--provider", "openai"))
+        self.assertEqual(luna["model"], "gpt-6-luna")
+        self.assertNotIn("flashSettings", luna)
+        flash = self.freeze("--provider", "deepseek")
+        expected = {key: self.config[key] for key in ("agent", "checker", "pricingUsdPerMillion")}
+        self.assertEqual(flash, {**luna, "model": "deepseek-flash", "flashSettings": expected})
+        self.assertEqual((flash["maxSteps"], flash["timeoutMs"]), (100, 900_000))
+
+    def test_invalid_flash_settings_rejected_at_freeze_and_load(self):
+        plan = self.freeze("--provider", "deepseek")
+        for section, change in (
+            ("agent", {"baseUrl": "https://api.deepseek.com.invalid"}),
+            ("checker", {"baseUrl": "http://api.deepseek.com"}),
+            ("agent", {"provider": "openai"}),
+            ("checker", {"model": "gpt-6-luna"}),
+            ("checker", {"documentedVersion": "other"}),
+            ("agent", {"maxSteps": 101}),
+            ("agent", {"apiKey": "synthetic"}),
+            ("pricingUsdPerMillion", {"checker": {"input": 0.1, "cachedInput": 0.002, "output": 0.4}}),
+        ):
+            with self.subTest(section=section, change=change), patch.dict(self.config[section], change), \
+                    patch("sys.stderr", new_callable=io.StringIO) as err:
+                with self.assertRaises(SystemExit):
+                    self.freeze("--provider", "deepseek")
+                self.assertIn("Invalid Flash", err.getvalue())
+                changed = deepcopy(plan)
+                changed["flashSettings"][section].update(change)
+                self.protocol.write_text(json.dumps(changed))
+                with self.assertRaisesRegex(ValueError, "Invalid Flash"):
+                    load_protocol(self.protocol)
+        for change in ({"model": "gpt-6-luna"}, {"provider": "openai"}, {"flashSettings": None},
+                       {"timeoutMs": 300_000}, {"maxSteps": 101}):
+            self.protocol.write_text(json.dumps({**plan, **change}))
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                load_protocol(self.protocol)
+
+    def test_manifest_must_match_all_frozen_flash_settings(self):
+        plan = self.freeze("--provider", "deepseek")
+        schedule = [{"id": f"{qid}-{side}-1", "queryId": qid, "condition": side, "repeat": 1}
+                    for qid in plan["cohorts"]["development"] for side in ("A", "C")]
+        manifest = {
+            "confirmationProtocolSha256": hashlib.sha256(self.protocol.read_bytes()).hexdigest(),
+            "confirmationCohort": "development", "split": {"source_git_blob": "blob"}, "schedule": schedule,
+            "config": {**self.config, "timeoutMs": 900_000},
+        }
+
+        def verify():
+            (self.root / "manifest.json").write_text(json.dumps(manifest))
+            return confirmation.verify_manifest(self.root, self.protocol, plan, "development")
+
+        self.assertEqual(verify(), manifest)
+        for section, change in (("agent", {"maxTokens": 4096}), ("checker", {"maxOutputTokens": 800}),
+                                ("pricingUsdPerMillion", {"agent": confirmation.LUNA_RATES})):
+            with self.subTest(section=section), patch.dict(manifest["config"][section], change), self.assertRaises(ValueError):
+                verify()
+
+
 class CompletionTest(unittest.TestCase):
     def setUp(self):
         directory = TemporaryDirectory()
@@ -91,15 +185,16 @@ class CompletionTest(unittest.TestCase):
         self.plan = {
             "version": 1, "groups": ["A", "C"], "criteria": CRITERIA, "excludedQuestionIds": [],
             "cohorts": {"development": ["1", "2"], "confirmation": ["3", "4"]},
-            "model": "synthetic", "maxSteps": 10, "timeoutMs": 100,
+            "model": "gpt-6-luna", "maxSteps": 100, "timeoutMs": 900_000,
             "datasetRevision": "data", "indexRevision": "index", "sourceGitBlob": "blob",
         }
         confirmation.write_json(self.protocol, self.plan)
         schedule = [{"id": f"{qid}-{side}-1", "queryId": qid, "condition": side, "repeat": 1}
                     for qid in ("1", "2") for side in ("A", "C")]
         pricing = dict.fromkeys(("agent", "checker"), confirmation.LUNA_RATES)
+        identity = {"provider": "openai", "model": "gpt-6-luna", "baseUrl": "https://api.openai.com/v1"}
         config = {
-            "agent": {"model": "synthetic", "maxSteps": 10}, "timeoutMs": 100,
+            "agent": {**identity, "maxSteps": 100}, "checker": identity, "timeoutMs": 900_000,
             "upstream": {"datasetRevision": "data", "indexRevision": "index"}, "pricingUsdPerMillion": pricing,
         }
         confirmation.write_json(self.root / "config.json", config)
@@ -136,6 +231,14 @@ class CompletionTest(unittest.TestCase):
             confirmation.main()
         return output
 
+    def test_luna_cannot_use_flash_checker(self):
+        path = self.root / "manifest.json"
+        manifest = json.loads(path.read_text())
+        manifest["config"]["checker"]["model"] = "deepseek-flash"
+        path.write_text(json.dumps(manifest))
+        with self.assertRaisesRegex(ValueError, "manifest"):
+            confirmation.verify_manifest(self.root, self.protocol, self.plan, "development")
+
     def test_all_commands_stop_before_reading_labels_or_summary(self):
         def assert_blocked(reason):
             unused = self.root / "unused"
@@ -160,7 +263,7 @@ class CompletionTest(unittest.TestCase):
         assert_blocked("Invalid published trial record")
 
     def test_invalid_published_trials_are_rejected(self):
-        for change in ({"repeat": True}, {"query_id": "1"}, {"steps": 11}, {"usage": None},
+        for change in ({"repeat": True}, {"query_id": "1"}, {"steps": 101}, {"usage": None},
                        {"result": []}, {"result": [{"type": "output_text", "output": " "}]},
                        {"status": "budget_exhausted"}):
             self.path.write_text(json.dumps({**self.record, **change}))
