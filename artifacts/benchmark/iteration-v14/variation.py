@@ -33,25 +33,23 @@ def variations(terms, main, other):
             yield f'remove{length}', terms[:k] + terms[k+length:]
     for k in range(2):
         yield 'alternating', terms[k::2]
-    if terms:
-        low = [w for w in part if w[0].islower()]
-        derived = [w for w in part if w.lower() not in main]
-        literal = [w for w in part if w.lower() in main]
-        caps = [w for w in part if w[0].isupper()]
-        nums = [w for w in part if w[0].isdigit()]
-        for line in (low, derived, literal, caps + nums, low+nums):
-            yield 'type',line
-        for suffix in ['wiki', 'Wikipedia', 'biography', 'history','list','statistics','profile','name']:
-            yield 'genre', part+[suffix]
-        for other_terms in other:
-            if part == other_terms: continue
-            for first, second in [(part[:2],other_terms[-3:]),(part[-3:],other_terms[-3:]),
-                                  (low,other_terms[:2]), (derived,other_terms[:3])]:
-                yield 'cross',first+second
-        for size in [2,3,4]:
-            if len(part)>=size:
-                for k in range(len(part)-size+1):
-                    yield 'sliding',part[k:k+size]
+    low = [w for w in terms if w[0].islower()]
+    derived = [w for w in terms if w.lower() not in main]
+    literal = [w for w in terms if w.lower() in main]
+    caps = [w for w in terms if w[0].isupper()]
+    nums = [w for w in terms if w[0].isdigit()]
+    for line in (low, derived, literal, caps + nums, low+nums):
+        yield 'type',line
+    for suffix in ['wiki', 'Wikipedia', 'biography', 'history','list','statistics','profile','name']:
+        yield 'genre', terms+[suffix]
+    for other_terms in other:
+        if terms == other_terms: continue
+        for first, second in [(terms[:2],other_terms[-3:]),(terms[-3:],other_terms[-3:]),
+                              (low,other_terms[:2]), (derived,other_terms[:3])]:
+            yield 'cross',first+second
+    for size in [2,3,4]:
+        for k in range(len(terms)-size+1):
+            yield 'sliding',terms[k:k+size]
 
 
 records = {}

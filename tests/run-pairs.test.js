@@ -3,12 +3,34 @@ import { link, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
-import { pairedSchedule, runPairedTrial, verifyPublishedBatch } from '../evaluation/run-pairs.mjs';
+import { createHash } from 'node:crypto';
+import { pairedSchedule, runPairedTrial, verifyFlashArchive, verifyPublishedBatch } from '../evaluation/run-pairs.mjs';
 
 const config = { agent: { maxSteps: 100 } };
 const [[trial]] = pairedSchedule(['77']);
 const resultName = 'repeat-1/A/77.json';
 const traceName = 'traces/77-A-1.jsonl';
+
+test('before any paid Flash launch, check frozen code, budget, and both baseline files', async t => {
+  const output = await mkdtemp(join(tmpdir(), 'flash-check-'));
+  t.after(() => rm(output,{recursive:true,force:true}));
+  const sha = value => createHash('sha256').update(value).digest('hex');
+  const manifest = {flashStopCny:0.05,sourceHashes:{test:'frozen'},schedule:[trial]};
+  const protocol = {baseline:{[trial.id]:{resultSha256:sha('record'),traceSha256:sha('log')}}};
+  const input = {manifest,protocol,output,protocolPath:join(output,'protocol.json')};
+  await writeFile(join(output,'plan.json'),JSON.stringify(manifest));
+  await assert.rejects(verifyFlashArchive(input),{code:'ENOENT'});
+  for (const [file,content] of [[resultName,'record'],[traceName,'log']]) {
+    await mkdir(join(output,dirname(file)),{recursive:true});
+    await writeFile(join(output,file),content);
+  }
+  await verifyFlashArchive(input);
+  for (const change of [{sourceHashes:{test:'updated'}},{flashStopCny:1}]) {
+    await assert.rejects(verifyFlashArchive({...input,manifest:{...manifest,...change}}),/plan differs/u);
+  }
+  await writeFile(join(output,traceName),'drift');
+  await assert.rejects(verifyFlashArchive(input),/official record changed/u);
+});
 
 async function saveAttempt(directory, status) {
   const result = join(directory, resultName);

@@ -132,6 +132,23 @@ export async function verifyPublishedBatch(output, manifest) {
   }
 }
 
+// An archived Flash comparison must not silently pay for a new baseline or
+// start sampling a different candidate than the one frozen before launch.
+export async function verifyFlashArchive({ protocolPath, output, protocol, manifest }) {
+  const plan = await readJson(join(dirname(protocolPath), 'plan.json'));
+  if (!isDeepStrictEqual(plan, manifest)) throw new Error('Frozen Flash plan differs from the requested run');
+  const trials = manifest.schedule.filter(t => t.condition === 'A');
+  if (!trials.length || Object.keys(protocol.baseline).length !== trials.length) {
+    throw new Error('Unexpected frozen baseline size');
+  }
+  for (const trial of trials) {
+    const signature = protocol.baseline[trial.id];
+    const { result, trace } = paths(output, trial);
+    if (!signature || sha256(await readFile(result)) !== signature.resultSha256 ||
+        sha256(await readFile(trace)) !== signature.traceSha256) throw new Error('Frozen official record changed');
+  }
+}
+
 async function main() {
   const { values } = parseArgs({ options: {
     protocol: { type: 'string' }, cohort: { type: 'string' }, questions: { type: 'string' },
@@ -220,6 +237,9 @@ async function main() {
   if (values.plan) {
     console.log(JSON.stringify(manifest, null, 2));
     return;
+  }
+  if (flash && protocol.baseline) {
+    await verifyFlashArchive({protocolPath:values.protocol, output:values.output, protocol, manifest});
   }
   const keyName = flash ? 'DEEPSEEK_API_KEY' : 'OPENAI_API_KEY';
   const apiKey = process.env[keyName]?.trim();
