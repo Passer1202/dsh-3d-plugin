@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { leadQueries, LEAD_PROMPT } from '../src/search-leads.js';
+import { entityQueries, leadQueries, LEAD_PROMPT } from '../src/search-leads.js';
 import { createOpenAIProgressChecker } from '../src/checker.js';
 
 test('lead queries keep distinct valid hypotheses in order and bound fanout', () => {
@@ -10,6 +10,13 @@ test('lead queries keep distinct valid hypotheses in order and bound fanout', ()
   assert.equal(leadQueries({ queries }).length, 8);
   assert.deepEqual(leadQueries({ queries: 2 }), []);
   assert.deepEqual(leadQueries(null), []);
+});
+
+test('search derived facts and test each name in its domain without passing on unverified predictions', () => {
+  const queries = entityQueries({ keys: ['original event', 'year source', 'discarded key'],
+    inference: 'Unverified', names: ['A Person', '', 'a person', null, 'Another Person'], context: 'published' });
+  assert.deepEqual(queries, ['original event', 'year source', 'A Person published', 'Another Person published']);
+  assert.deepEqual(entityQueries({ names: [null, {}] }), []);
 });
 
 test('a separate query planning request sees only the question and reports its own usage', async () => {

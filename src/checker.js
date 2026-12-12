@@ -1,4 +1,4 @@
-import { LEAD_PROMPT } from './search-leads.js';
+import { ENTITY_PROMPT, LEAD_PROMPT } from './search-leads.js';
 import { fetchOpenAI } from './openai-request.js';
 
 // A response cannot forge this local marker via its JSON verdict.
@@ -73,7 +73,8 @@ export function createOpenAIProgressChecker({
           ...(openai && input.phase === 'answer_audit' && { reasoning_effort: 'medium', max_completion_tokens: Math.max(maxOutputTokens, 3_200) }),
           model,
           messages: [
-            { role: 'system', content: input.phase === 'search_leads' ? LEAD_PROMPT
+            { role: 'system', content: input.phase === 'entity_leads' ? ENTITY_PROMPT
+              : input.phase === 'search_leads' ? LEAD_PROMPT
               : input.phase === 'initial_plan' ? INITIAL_PLAN_PROMPT
               : input.phase === 'answer_audit' ? ANSWER_AUDIT_PROMPT
               : input.phase === 'route_recovery' ? ROUTE_PROMPT : CHECKER_PROMPT },

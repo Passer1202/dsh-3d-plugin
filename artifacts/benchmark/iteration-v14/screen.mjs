@@ -3,9 +3,8 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { createOpenAIProgressChecker } from '../../../src/checker.js';
-import { leadQueries } from '../../../src/search-leads.js';
+import { entityQueries, leadQueries } from '../../../src/search-leads.js';
 import { createFlashTransport, flashConfig } from '../../../evaluation/flash-transport.mjs';
 import { questionMap } from '../../../evaluation/run.mjs';
 
@@ -14,7 +13,7 @@ const read = path => readFile(new URL(path, here), 'utf8');
 const parse = async path => JSON.parse(await read(path));
 const sha = text => createHash('sha256').update(text).digest('hex');
 const [action, name = 'leads'] = process.argv.slice(2);
-assert.ok(['freeze', 'sample'].includes(action) && name === 'leads');
+assert.ok(['freeze', 'sample'].includes(action) && ['leads', 'entities'].includes(name));
 const dir = new URL(name + '/', here);
 const save = (file, data) => writeFile(new URL(file, dir), JSON.stringify(data, null, 2) + '\n', {flag: 'wx', mode: 0o600});
 const original = await parse('../iteration-v12/flash/protocol.json');
@@ -26,9 +25,9 @@ assert.deepEqual([...questions.keys()], original.cohorts.development);
 const files = ['src/checker.js', 'src/search-leads.js', 'src/openai-request.js', 'evaluation/config.json',
   'evaluation/run.mjs', 'evaluation/flash-transport.mjs', 'artifacts/benchmark/iteration-v14/screen.mjs',
   'artifacts/benchmark/iteration-v14/screen-recall.py'];
-const plan = { phase: 'search_leads', cohort: [...questions.keys()], questionSha256: sha(raw),
+const plan = { phase: name === 'entities' ? 'entity_leads' : 'search_leads', cohort: [...questions.keys()], questionSha256: sha(raw),
   indexRevision: original.indexRevision, qrelsGitBlob: original.sourceGitBlob, model: config.checker, topK: 5,
-  stopCny: 0.045, maxQueries: 8, concurrency: 3,
+  stopCny: 0.045, maxQueries: name === 'entities' ? 14 : 8, concurrency: 3,
   admission: { minimumPreviouslyMissedQuestions: 2, compare: 'v13 balanced', developmentOnly: true },
   hashes: Object.fromEntries(await Promise.all(files.map(async path => [path, sha(await read('../../../' + path))]))) };
 if (action === 'freeze') {
@@ -52,7 +51,7 @@ if (action === 'freeze') {
       const started = Date.now();
       const proposal = await check({phase:plan.phase, question});
       const elapsedMs = Date.now() - started;
-      const queries = leadQueries(proposal, plan.maxQueries);
+      const queries = (name === 'entities' ? entityQueries : leadQueries)(proposal, plan.maxQueries);
       const { model, usage } = proposal;
       await save('private/' + id + '.json', { model, usage, elapsedMs, queries, questionSha256:sha(question) });
       if (!usage || model !== plan.model.model || proposal.issue) throw new Error(proposal.issue ?? 'Invalid planner usage');
