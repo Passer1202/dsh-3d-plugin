@@ -1,0 +1,362 @@
+{
+  "analysisSha256": "91866a192afe2ef614fa26ae0cb5045af1853ac10ac5bb60407ec88651024f3b",
+  "summary": {
+    "requestSpanMs": 257380,
+    "maxInFlight": 4,
+    "currentEvents": {
+      "reminder": 6,
+      "draft_review": 6,
+      "answer_audit": 7
+    },
+    "currentTotals": {
+      "checkerCny": 0.15918496,
+      "pivotCalls": 13,
+      "newEvidenceFromPivots": 0
+    }
+  },
+  "questions": {
+    "1127": {
+      "evidenceCount": 2,
+      "official": {
+        "traceSha256": "7470eb4cd5ef03ce9009bea420b9130542fb689bce947ebb562049b256276334",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 2,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "7bce158dbbbb5919ab20aa9ee7a430a72b24ed7f82df6da033fbc1ec483f7235",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 2,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "deltaCny": 0.00495272
+    },
+    "761": {
+      "evidenceCount": 2,
+      "official": {
+        "traceSha256": "e481b9bfac92fe305c8d1af44c947e501bf314f342da5fddb73f48e5684e7d61",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 2,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "58c99488067cf6e34752661321875f6e3fb9e31f47434c061bb3bb4b39103ed3",
+        "interventions": [
+          {
+            "step": 4,
+            "event": "reminder",
+            "status": null
+          },
+          {
+            "step": 7,
+            "event": "draft_review",
+            "status": null
+          }
+        ],
+        "pivotCalls": 1,
+        "evidenceSeen": 2,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0.011754
+      },
+      "deltaCny": 0.00721452
+    },
+    "177": {
+      "evidenceCount": 5,
+      "official": {
+        "traceSha256": "65a7617869ec8f69e57467c1f7a894aabfd6be6b181649ca2ed89e7a4686af71",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 2,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "83ce343d7b671e8929947ef57b3fa40ee793b58b910e6c70a6bbab0713157847",
+        "interventions": [
+          {
+            "step": 12,
+            "event": "reminder",
+            "status": null
+          },
+          {
+            "step": 26,
+            "event": "answer_audit",
+            "status": "revise"
+          },
+          {
+            "step": 26,
+            "event": "draft_review",
+            "status": null
+          }
+        ],
+        "pivotCalls": 3,
+        "evidenceSeen": 1,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0.03626216
+      },
+      "deltaCny": 0.08384308
+    },
+    "283": {
+      "evidenceCount": 9,
+      "official": {
+        "traceSha256": "0ea0621a4d78c4ef374adda146b8ea9908bcc179210d01d4e8de5e9ff6d304bc",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 6,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "6ac59f5e85251e8f6197e85744f46f4ad42c6836bc67a2725b6bb108134949e1",
+        "interventions": [
+          {
+            "step": 12,
+            "event": "reminder",
+            "status": null
+          },
+          {
+            "step": 24,
+            "event": "answer_audit",
+            "status": "uncertain"
+          }
+        ],
+        "pivotCalls": 2,
+        "evidenceSeen": 0,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0.0182158
+      },
+      "deltaCny": 0.099904
+    },
+    "689": {
+      "evidenceCount": 8,
+      "official": {
+        "traceSha256": "7cc85334504e157ed9180a9d61a212564124c7e85297448667addab8408ac2f6",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 0,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "592cc7c731d7d11c841ab9fb8dfc0e4937d9a86743274c7fc34e242d57a5be68",
+        "interventions": [
+          {
+            "step": 29,
+            "event": "reminder",
+            "status": null
+          },
+          {
+            "step": 39,
+            "event": "answer_audit",
+            "status": "uncertain"
+          },
+          {
+            "step": 39,
+            "event": "draft_review",
+            "status": null
+          },
+          {
+            "step": 43,
+            "event": "reminder",
+            "status": null
+          }
+        ],
+        "pivotCalls": 4,
+        "evidenceSeen": 0,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0.0354596
+      },
+      "deltaCny": 0.20601748
+    },
+    "684": {
+      "evidenceCount": 10,
+      "official": {
+        "traceSha256": "b7067889978ef12511020f7e01865587e75c5f9dec2f9b3ef4b2616d92e2fbaa",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 4,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "a60c307016b5b6e83e05d22d3efe9c23ab3b100fe8c783ecc13937292811d9d7",
+        "interventions": [
+          {
+            "step": 10,
+            "event": "answer_audit",
+            "status": "supported"
+          }
+        ],
+        "pivotCalls": 0,
+        "evidenceSeen": 4,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0.01437524
+      },
+      "deltaCny": 0.03260456
+    },
+    "493": {
+      "evidenceCount": 6,
+      "official": {
+        "traceSha256": "01f19a63eb7173c853983ae9762d18cbd274bc02cf47c8498332090df2b40087",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 4,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "2cb4c8db9915335e6724c075b1428e3c612bae5b3a548e826f43fd453b0ace80",
+        "interventions": [
+          {
+            "step": 19,
+            "event": "answer_audit",
+            "status": "revise"
+          },
+          {
+            "step": 19,
+            "event": "draft_review",
+            "status": null
+          }
+        ],
+        "pivotCalls": 1,
+        "evidenceSeen": 5,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0.0198168
+      },
+      "deltaCny": 0.08604162
+    },
+    "171": {
+      "evidenceCount": 4,
+      "official": {
+        "traceSha256": "22d2bcc28d329a8183b39b94b5c9e58278726b7da28a7e4885383ea383b4316f",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 4,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "2969ac82f9c40a23037e76d33a8131fd55f05f21b92c10f1ca48af204f6a5878",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 3,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "deltaCny": -0.00769324
+    },
+    "1208": {
+      "evidenceCount": 6,
+      "official": {
+        "traceSha256": "1682c88f7a32487749834cb4ba25f316efd05635f15528aa551a7fecdc3f45d1",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 3,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "e2d3ad1f409fe1a24f8c9f65b2574bce7a58060f8a81d949e88d49113a704548",
+        "interventions": [
+          {
+            "step": 13,
+            "event": "answer_audit",
+            "status": "uncertain"
+          },
+          {
+            "step": 13,
+            "event": "draft_review",
+            "status": null
+          }
+        ],
+        "pivotCalls": 0,
+        "evidenceSeen": 0,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0.00340656
+      },
+      "deltaCny": -0.07606868
+    },
+    "594": {
+      "evidenceCount": 5,
+      "official": {
+        "traceSha256": "475c8f22d9fb179dd53a066e3e5ebfd9df705e2404cf178d08a79d5e72e78a28",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 1,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "563b274a62692a8ce5fef82418ad553f67c9dc887a0cd21c0bf0d501aa39ff03",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 1,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "deltaCny": -0.00057548
+    },
+    "366": {
+      "evidenceCount": 9,
+      "official": {
+        "traceSha256": "5c1712377e874acae2d3866154c91123dbf7bace2b3cc7be3817064f386b7b94",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 0,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "a48c399aa372dcff90ec2fa82ec958e6b56e618386fd1197b7abf9111af83323",
+        "interventions": [
+          {
+            "step": 11,
+            "event": "reminder",
+            "status": null
+          },
+          {
+            "step": 17,
+            "event": "answer_audit",
+            "status": "uncertain"
+          },
+          {
+            "step": 17,
+            "event": "draft_review",
+            "status": null
+          }
+        ],
+        "pivotCalls": 2,
+        "evidenceSeen": 0,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0.0198948
+      },
+      "deltaCny": 0.01929024
+    },
+    "809": {
+      "evidenceCount": 6,
+      "official": {
+        "traceSha256": "668da525f10bb360ca3b219c94567a27c4e62672144a40481e0309382fbf1ecb",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 4,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "current": {
+        "traceSha256": "43d97e9bca3d7bd47d3810de13d085742793a1416c21db5392b3c157f1b3e1d6",
+        "interventions": [],
+        "pivotCalls": 0,
+        "evidenceSeen": 5,
+        "newEvidenceFromPivots": 0,
+        "checkerCny": 0
+      },
+      "deltaCny": -0.00245
+    }
+  }
+}
