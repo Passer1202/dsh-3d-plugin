@@ -79,7 +79,7 @@ def trace_events(path):
 
 def check_recovery(flash, trials, plan, questions):
     # Recheck the original trials and their HTTP ledger without opening old labels or votes.
-    balanced = candidate(flash.HERE.parent / "balanced")
+    balanced = candidate((flash.HERE.parent if plan["profile"] == "recovery" else HERE) / "balanced")
     previous, _, original_billing, _ = checked_run(balanced)
     frozen = plan["firstPass"]
     runs, prior = flash.RUNS, balanced.RUNS
@@ -162,7 +162,7 @@ def checked_run(flash):
         raise ValueError("Unexpected published results or traces.")
     verify_baseline(runs, [t for t in schedule if t["condition"] == "A"], plan["baseline"], questions)
     fresh = [t for t in schedule if t["condition"] == "C"]
-    billing = (check_recovery(flash, fresh, plan, questions) if plan["profile"] == "recovery"
+    billing = (check_recovery(flash, fresh, plan, questions) if "firstPass" in plan
                else flash.check_attempts({"schedule": fresh}, questions))
     billing.update(check_budget(lines(runs / "requests.jsonl"), manifest["flashStopCny"]))
     incremental = billing.get("incrementalUsage", billing["allAttempts"])
@@ -293,7 +293,7 @@ def summarize(flash, plan, rows, billing, votes, old_votes, historical):
                      indent=2))
 
 
-def main():
+def main(directory=HERE):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profile")
     parser.add_argument("action", choices=("prepare", "assess"))
@@ -302,7 +302,7 @@ def main():
     if not re.fullmatch(r"[a-z0-9][a-z0-9_-]*", args.profile):
         parser.error("Invalid candidate profile.")
     try:
-        flash = candidate(HERE / args.profile)
+        flash = candidate(directory / args.profile)
         plan, manifest, billing, references, answers, old_votes, historical = checked_inputs(flash)
         votes = review(flash, answers, references, old_votes, args.action == "assess")
         if args.action == "assess":

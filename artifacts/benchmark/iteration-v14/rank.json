@@ -1,0 +1,86 @@
+{
+  "171": {
+    "risk": true,
+    "queries": 29,
+    "uniqueNew": 91,
+    "newRelevantPositions": [
+      1
+    ]
+  },
+  "177": {
+    "risk": true,
+    "queries": 31,
+    "uniqueNew": 98,
+    "newRelevantPositions": []
+  },
+  "283": {
+    "risk": false,
+    "queries": 16,
+    "uniqueNew": 45,
+    "newRelevantPositions": [
+      13
+    ]
+  },
+  "366": {
+    "risk": true,
+    "queries": 31,
+    "uniqueNew": 83,
+    "newRelevantPositions": []
+  },
+  "493": {
+    "risk": true,
+    "queries": 31,
+    "uniqueNew": 99,
+    "newRelevantPositions": [
+      51
+    ]
+  },
+  "594": {
+    "risk": false,
+    "queries": 4,
+    "uniqueNew": 8,
+    "newRelevantPositions": []
+  },
+  "684": {
+    "risk": false,
+    "queries": 12,
+    "uniqueNew": 19,
+    "newRelevantPositions": [
+      13,
+      15,
+      19
+    ]
+  },
+  "689": {
+    "risk": true,
+    "queries": 24,
+    "uniqueNew": 78,
+    "newRelevantPositions": []
+  },
+  "761": {
+    "risk": true,
+    "queries": 14,
+    "uniqueNew": 30,
+    "newRelevantPositions": []
+  },
+  "809": {
+    "risk": false,
+    "queries": 18,
+    "uniqueNew": 52,
+    "newRelevantPositions": []
+  },
+  "1127": {
+    "risk": false,
+    "queries": 12,
+    "uniqueNew": 40,
+    "newRelevantPositions": []
+  },
+  "1208": {
+    "risk": true,
+    "queries": 18,
+    "uniqueNew": 74,
+    "newRelevantPositions": [
+      9
+    ]
+  }
+}

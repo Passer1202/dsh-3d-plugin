@@ -1,0 +1,262 @@
+{
+  "flash": {
+    "base": {
+      "additionalQueries": 124,
+      "hitQuestions": 6,
+      "recoveredFromZero": []
+    },
+    "edges": {
+      "additionalQueries": 123,
+      "hitQuestions": 5,
+      "recoveredFromZero": [
+        "493"
+      ]
+    },
+    "end": {
+      "additionalQueries": 122,
+      "hitQuestions": 7,
+      "recoveredFromZero": [
+        "171",
+        "1208"
+      ]
+    },
+    "middle": {
+      "additionalQueries": 123,
+      "hitQuestions": 8,
+      "recoveredFromZero": [
+        "493",
+        "171"
+      ]
+    },
+    "mix": {
+      "additionalQueries": 111,
+      "hitQuestions": 7,
+      "recoveredFromZero": [
+        "171"
+      ]
+    },
+    "names": {
+      "additionalQueries": 62,
+      "hitQuestions": 6,
+      "recoveredFromZero": []
+    },
+    "noCap": {
+      "additionalQueries": 85,
+      "hitQuestions": 3,
+      "recoveredFromZero": []
+    },
+    "noNumbers": {
+      "additionalQueries": 88,
+      "hitQuestions": 4,
+      "recoveredFromZero": []
+    },
+    "numbers": {
+      "additionalQueries": 86,
+      "hitQuestions": 4,
+      "recoveredFromZero": [
+        "493"
+      ]
+    },
+    "otherArea": {
+      "additionalQueries": 84,
+      "hitQuestions": 5,
+      "recoveredFromZero": []
+    },
+    "start": {
+      "additionalQueries": 121,
+      "hitQuestions": 7,
+      "recoveredFromZero": [
+        "493"
+      ]
+    }
+  },
+  "bridge": {
+    "base": {
+      "additionalQueries": 168,
+      "hitQuestions": 7,
+      "recoveredFromZero": []
+    },
+    "edges": {
+      "additionalQueries": 167,
+      "hitQuestions": 7,
+      "recoveredFromZero": []
+    },
+    "end": {
+      "additionalQueries": 167,
+      "hitQuestions": 7,
+      "recoveredFromZero": [
+        "171"
+      ]
+    },
+    "middle": {
+      "additionalQueries": 166,
+      "hitQuestions": 7,
+      "recoveredFromZero": [
+        "171"
+      ]
+    },
+    "mix": {
+      "additionalQueries": 155,
+      "hitQuestions": 7,
+      "recoveredFromZero": [
+        "171"
+      ]
+    },
+    "names": {
+      "additionalQueries": 40,
+      "hitQuestions": 2,
+      "recoveredFromZero": []
+    },
+    "noCap": {
+      "additionalQueries": 114,
+      "hitQuestions": 5,
+      "recoveredFromZero": []
+    },
+    "noNumbers": {
+      "additionalQueries": 82,
+      "hitQuestions": 6,
+      "recoveredFromZero": []
+    },
+    "numbers": {
+      "additionalQueries": 81,
+      "hitQuestions": 4,
+      "recoveredFromZero": []
+    },
+    "otherArea": {
+      "additionalQueries": 142,
+      "hitQuestions": 6,
+      "recoveredFromZero": []
+    },
+    "start": {
+      "additionalQueries": 164,
+      "hitQuestions": 7,
+      "recoveredFromZero": [
+        "1208"
+      ]
+    }
+  },
+  "entities": {
+    "base": {
+      "additionalQueries": 167,
+      "hitQuestions": 6,
+      "recoveredFromZero": []
+    },
+    "edges": {
+      "additionalQueries": 24,
+      "hitQuestions": 5,
+      "recoveredFromZero": []
+    },
+    "end": {
+      "additionalQueries": 24,
+      "hitQuestions": 5,
+      "recoveredFromZero": []
+    },
+    "middle": {
+      "additionalQueries": 24,
+      "hitQuestions": 2,
+      "recoveredFromZero": []
+    },
+    "mix": {
+      "additionalQueries": 12,
+      "hitQuestions": 1,
+      "recoveredFromZero": []
+    },
+    "names": {
+      "additionalQueries": 4,
+      "hitQuestions": 2,
+      "recoveredFromZero": []
+    },
+    "noCap": {
+      "additionalQueries": 17,
+      "hitQuestions": 4,
+      "recoveredFromZero": []
+    },
+    "noNumbers": {
+      "additionalQueries": 19,
+      "hitQuestions": 5,
+      "recoveredFromZero": []
+    },
+    "numbers": {
+      "additionalQueries": 19,
+      "hitQuestions": 2,
+      "recoveredFromZero": []
+    },
+    "otherArea": {
+      "additionalQueries": 9,
+      "hitQuestions": 2,
+      "recoveredFromZero": []
+    },
+    "start": {
+      "additionalQueries": 24,
+      "hitQuestions": 4,
+      "recoveredFromZero": []
+    }
+  },
+  "luna": {
+    "base": {
+      "additionalQueries": 169,
+      "hitQuestions": 7,
+      "recoveredFromZero": []
+    },
+    "edges": {
+      "additionalQueries": 164,
+      "hitQuestions": 7,
+      "recoveredFromZero": [
+        "630"
+      ]
+    },
+    "end": {
+      "additionalQueries": 164,
+      "hitQuestions": 4,
+      "recoveredFromZero": [
+        "432"
+      ]
+    },
+    "middle": {
+      "additionalQueries": 165,
+      "hitQuestions": 4,
+      "recoveredFromZero": [
+        "630"
+      ]
+    },
+    "mix": {
+      "additionalQueries": 154,
+      "hitQuestions": 5,
+      "recoveredFromZero": []
+    },
+    "names": {
+      "additionalQueries": 69,
+      "hitQuestions": 5,
+      "recoveredFromZero": []
+    },
+    "noCap": {
+      "additionalQueries": 120,
+      "hitQuestions": 2,
+      "recoveredFromZero": []
+    },
+    "noNumbers": {
+      "additionalQueries": 117,
+      "hitQuestions": 7,
+      "recoveredFromZero": []
+    },
+    "numbers": {
+      "additionalQueries": 110,
+      "hitQuestions": 6,
+      "recoveredFromZero": [
+        "630"
+      ]
+    },
+    "otherArea": {
+      "additionalQueries": 116,
+      "hitQuestions": 5,
+      "recoveredFromZero": []
+    },
+    "start": {
+      "additionalQueries": 157,
+      "hitQuestions": 7,
+      "recoveredFromZero": [
+        "497"
+      ]
+    }
+  }
+}

@@ -8,6 +8,7 @@ import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, 
 import { createFlashTransport, flashConfig } from './flash-transport.mjs';
 import { createOpenAIPacer } from './openai-pacer.mjs';
 import { localFlashProfile } from '../src/lean-retrieval.js';
+import { isRecoveryProfile } from '../src/recovery.js';
 import { readPass, reuseFirstPass } from './reuse-first-pass.mjs';
 import { isDeepStrictEqual } from 'node:util';
 
@@ -159,7 +160,7 @@ async function main() {
   if (!flash && protocol.flashSettings) throw new Error('Flash requires --provider deepseek');
   const config = flash ? flashConfig(baseConfig, protocol) : JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
   if (protocol.profile !== undefined) {
-    if (!flash || (!localFlashProfile(protocol.profile) && protocol.profile !== 'recovery')
+    if (!flash || (!localFlashProfile(protocol.profile) && !isRecoveryProfile(protocol.profile))
       || values['focus-repeated-document']) throw new Error('Invalid Flash profile');
     if (threshold === undefined) throw new Error('Flash candidates require --flash-stop-cny');
     config.detector = { flashProfile: protocol.profile, finalizeAtLimit: true };
@@ -174,12 +175,12 @@ async function main() {
   const pairs = pairedSchedule(ids);
   const passes = new Map();
   if (protocol.firstPass) {
-    if (protocol.profile !== 'recovery' || Object.keys(protocol.firstPass).length !== ids.length) {
+    if (!isRecoveryProfile(protocol.profile) || Object.keys(protocol.firstPass).length !== ids.length) {
       throw new Error('Invalid first-pass manifest');
     }
-    const root = join(dirname(values.protocol), '../balanced/runs');
+    const root = join(dirname(values.protocol), '../../iteration-v13/balanced/runs');
     for (const id of ids) {
-      const pass = await readPass(root, id);
+      const pass = await readPass(root, id, protocol.profile, config.agent.maxSteps);
       if (!isDeepStrictEqual(pass.signature, protocol.firstPass[id + '-C-1']) || pass.question !== questions.get(id)) {
         throw new Error('First-pass results or retry decisions changed');
       }

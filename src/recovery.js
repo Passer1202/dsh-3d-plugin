@@ -1,3 +1,12 @@
+import { secondarySearch } from './secondary-search.js';
+
+export const isRecoveryProfile = profile => profile === 'recovery' || profile === 'split';
+
+export function needsRecovery(profile, first, maxSteps) {
+  return first.status === 'completed' && maxSteps - first.steps >= 2 &&
+    (unresolvedDraft(first.answer) || (profile === 'split' && first.events.some(e => e.type === 'reminder')));
+}
+
 // No reference labels, answer keys or task IDs are involved in the retry decision.
 export function unresolvedDraft(answer) {
   const text = answer.replace(/[*_`]/gu, '').replace(/\s+/gu, ' ');
@@ -59,15 +68,21 @@ export function recoveryPlan(question, events) {
 // not the abandoned transcript. Both passes use one signal and one decision budget.
 export async function withRecovery(options, run, firstPass = run) {
   const { maxSteps = 20, question, signal, onEvent } = options;
+  const profile = options.detectorOptions?.flashProfile;
   const original = await firstPass({ ...options, detectorOptions: { flashProfile: 'balanced' } });
-  if (signal?.aborted || original.status !== 'completed' || maxSteps - original.steps < 2 ||
-      !unresolvedDraft(original.answer)) return original;
-  const plan = recoveryPlan(question, original.events);
-  const marker = { type: 'recovery_start', previousSteps: original.steps, unread: plan.unread, unused: plan.unused };
+  if (signal?.aborted || !needsRecovery(profile, original, maxSteps)) return original;
+  const firstPlan = profile === 'split' ? {} : recoveryPlan(question, original.events);
+  const marker = { type: 'recovery_start', previousSteps: original.steps,
+    unread: firstPlan.unread ?? [], unused: firstPlan.unused ?? [] };
   onEvent?.(marker);
+  const plan = profile === 'split'
+    ? await secondarySearch({ question, events: original.events, retrieval: options.retrieval, signal, onErrorRecord: onEvent })
+    : firstPlan;
+  const records = plan.records ?? [];
+  for (const event of records) onEvent?.(event);
   const extra = await run({ ...options, maxSteps: maxSteps - original.steps, recoveryNotice: plan.guidance,
     detectorOptions: { flashProfile: 'lean' } });
   return { ...extra, steps: original.steps + extra.steps,
-    events: [...original.events, marker, ...extra.events],
+    events: [...original.events, marker, ...records, ...extra.events],
     sessionLog: [...original.sessionLog, ...extra.sessionLog] };
 }

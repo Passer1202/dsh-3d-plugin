@@ -14,7 +14,7 @@ import { auditPassages } from './audit-passages.js';
 import { NOT_DISPATCHED } from './checker.js';
 import * as progressReminder from './harness.js';
 import { leanMessages, localFlashProfile } from './lean-retrieval.js';
-import { withRecovery } from './recovery.js';
+import { isRecoveryProfile, withRecovery } from './recovery.js';
 import { compactRepeatedEvidence } from './retrieval-context.js';
 import { messagesFromNewRoute, newRoute, trackRetrieval } from './route-recovery.js';
 import { registerSearchTools, searchObservation, TRACKED_TOOLS, trackRepeatedReads } from './search-tools.js';
@@ -37,7 +37,7 @@ function trialStatus(reason, exhausted, signal) {
 
 /** Run one task on the official DSH Native registry and agent loop. */
 export async function runHarnessTask(options) {
-  if (options.mode === 'C' && options.detectorOptions?.flashProfile === 'recovery') {
+  if (options.mode === 'C' && isRecoveryProfile(options.detectorOptions?.flashProfile)) {
     return withRecovery(options, runSingleTask);
   }
   return runSingleTask(options);
