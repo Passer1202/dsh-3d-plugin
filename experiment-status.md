@@ -1,10 +1,18 @@
 # 多轮检索插件实验进展
 
+## DeepSeek Flash 冻结版新题验证
+
+2026 年 12 月 12 日，先把 `53bfdf7` 推到 GitHub 并加上 `flash-split-fast-20261212` 标签，再锁定一批新题。排除历史和预留的 272 个题号后，抽取 12 道，两组各从头作答一次。此前暂停的 80 题确认集没有续跑，本批与其没有交集。两位 GPT‑6.2 Sol ultra 评审对 24 份匿名答卷判定一致。
+
+官方答对 6 题，冻结版答对 8 题。冻结版新增 4 题、失去 2 题，双侧精确检验 *p* = 0.6875。模型费从 1.09938 元降至 0.61544 元，降幅 44.0%，配对重采样 95% 区间为 24.3% 至 61.7%。共 358 次成功请求，无重跑，估算合计 1.71483 元。达到本批答对数不降、费用至少省 25% 的目标。正式检验中费用项通过，正确率项未通过。
+
+冻结版未触发长文重新选段，工具调用从 286 增至 605 次，平均每题用时由 24.2 秒升至 30.9 秒。第 943 题搜到所有标注来源却仍答错，第 760 题用 51 轮只找到 7 篇中的 1 篇。保留冻结版本和当前默认设置。[新题实验报告](artifacts/benchmark/iteration-v15/README.md) · [分段统计](artifacts/benchmark/iteration-v15/trace-summary.json) · [独立复算](artifacts/benchmark/iteration-v15/verify.py)
+
 ## DeepSeek Flash 提前核验实验
 
 2026 年 12 月 12 日，提前核验版在 12 道开发题上答对 11 题，官方原版答对 9 题。新增 2 题、失去 0 题，配对检验 *p* = 0.50。完整模型费用从 0.84904 元降至 0.40874 元，节省 51.9%。本地工具调用从 221 次增至 431 次。若两组都只能读取原版文档开头，事后重算为 10/12，节省 48.6%。
 
-当补搜阶段累计发起至少 12 次有效搜索、却只成功读取至多一次正文时，插件组合并行查询中的线索，直接交给模型一篇新的候选文档，留出最多两轮核验。各阶段共享 100 轮，未向模型提供标准答案或标注来源。新配置通过开发筛选，待新题验证。本轮开发实际新增 158 次 Flash 请求，按用量估算共 0.41725 元。80 题确认集未启动。[完整报告](artifacts/benchmark/iteration-v14/README.md) · [配对结果](artifacts/benchmark/iteration-v14/split-fast/analysis.json) · [原生循环回放](artifacts/benchmark/iteration-v14/native-replay.json)
+当补搜阶段累计发起至少 12 次有效搜索、却只成功读取至多一次正文时，插件组合并行查询中的线索，直接交给模型一篇新的候选文档，留出最多两轮核验。各阶段共享 100 轮，未向模型提供标准答案或标注来源。新配置通过开发筛选。本轮开发实际新增 158 次 Flash 请求，按用量估算共 0.41725 元。80 题确认集保持暂停。[完整报告](artifacts/benchmark/iteration-v14/README.md) · [配对结果](artifacts/benchmark/iteration-v14/split-fast/analysis.json) · [原生循环回放](artifacts/benchmark/iteration-v14/native-replay.json)
 
 ## DeepSeek Flash 节费实验
 

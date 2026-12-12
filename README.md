@@ -2,7 +2,9 @@
 
 课程项目以 DeepSeek Harness 的重复调用提醒为基线，研究多轮检索问答中何时该提醒 Agent 调整检索方向。任务使用 `search` 和 `get_document` 两个原生只读工具。在 GPT‑6 Luna 的 24 道配对开发题上，官方插件答对 12 题，本文插件答对 15 题，平均每题模型费用降低 69.8%。[选题实验报告](实验报告.md) · [选题方案](进展感知重复调用提醒_选题方案.md)
 
-**DeepSeek Flash 开发测试**　同一批 12 题上，官方插件答对 9 题，提前核验版 `split-fast` 答对 11 题。平均每题模型费用由 0.07075 元降到 0.03406 元，**节省 51.9%**。本地工具调用从 221 次增至 431 次。新版有一道题受益于对长文重新选段。仅使用原版文档开头的事后对照为 10/12，节省 48.6%。开发题参与过调参，正确率提升尚未达到统计显著，默认配置保持不变。[实验设置、逐题轮次与费用](artifacts/benchmark/iteration-v14/README.md) · [核账脚本](artifacts/benchmark/iteration-v14/verify.py)
+**DeepSeek Flash 新题验证**　将 `split-fast` [冻结在 53bfdf7](https://github.com/Passer1202/dsh-3d-plugin/tree/flash-split-fast-20261212) 后，另抽 12 道没参与过开发的题，两组从头作答。官方答对 **6/12**，冻结版答对 **8/12**，每题模型费由 0.09162 元降至 0.05129 元，**节省 44.0%**。冻结版在 11 题上更便宜，但平均每题多用 6.6 秒。正确率差异未达到统计显著，默认配置不变。[新题逐题结果与费用](artifacts/benchmark/iteration-v15/README.md) · [离线复算](artifacts/benchmark/iteration-v15/verify.py)
+
+**DeepSeek Flash 开发测试**　用于筛选方案的另 12 题上，官方插件答对 9 题，提前核验版答对 11 题。平均每题模型费用由 0.07075 元降到 0.03406 元，节省 51.9%。本地工具调用从 221 次增至 431 次。新版有一道题受益于对长文重新选段。仅使用原版文档开头的事后对照为 10/12，节省 48.6%。开发结果与新题验证分开报告。[开发题实验记录](artifacts/benchmark/iteration-v14/README.md) · [核账脚本](artifacts/benchmark/iteration-v14/verify.py)
 
 默认配置确认停滞后会锁定一个证据缺口，最多试查两个候选查询，并把与该缺口相关的新片段连同待查文档交给 Agent。试查没有合适结果时，提示 Agent 换线索或来源验证同一个事实。[检索转向验证](report.md#停滞后的检索转向)
 
