@@ -83,6 +83,50 @@ test('the real Native DSH runner installs just the selected reminder condition',
   }
 });
 
+test('C focuses only previously visible truncated reads and falls back to the original tool response', async () => {
+  const script = [
+    [search('original', 'original query')],
+    [read('first', 'D1'), read('same-batch', 'D1'), read('short', 'D2')],
+    [search('new-query', 'new query'), read('focused', 'D1')],
+    [read('fallback', 'D1'), read('short-repeat', 'D2')],
+    '1971 [D1]',
+  ];
+  const original = { docid: 'D1', text: 'Original prefix', truncated: true };
+  const focused = { ...original, text: 'Relevant passage in 1971' };
+  const short = { docid: 'D2', text: 'Short original', truncated: false };
+  const focusedRequests = [];
+  const retrieval = {
+    search: async () => [hit],
+    getDocument: async docid => (docid === original.docid ? original : short),
+    async getFocusedDocument(docid, { question, query }) {
+      focusedRequests.push({ docid, question, query });
+      if (query === 'new query') throw new Error('Focus route failed');
+      return focused;
+    },
+  };
+  const readsOf = run => run.events.filter(event => event.type === 'tool' && event.tool === 'get_document')
+    .map(event => event.content[0].text);
+  const encode = values => values.map(value => JSON.stringify(value));
+  const options = { retrieval, maxParallelToolCalls: 1, checkProgress: async () => null };
+  const enabled = runScript('C', script, { ...options, detectorOptions: { focusRepeatedDocument: true } });
+  const disabled = runScript('C', script, options);
+  const control = runScript('A', script, { ...options, detectorOptions: { focusRepeatedDocument: true } });
+  const [c, cDisabled, a] = await Promise.all([enabled.result, disabled.result, control.result]);
+  const other = await runScript('C', [[read('separate', 'D1')], 'Answer'], {
+    ...options, question: 'Different question', detectorOptions: { focusRepeatedDocument: true },
+  }).result;
+  assert.deepEqual([c, cDisabled, a, other].map(run => run.status), Array(4).fill('completed'));
+  assert.deepEqual(enabled.requests[0].tools, control.requests[0].tools);
+  assert.deepEqual(readsOf(c), encode([original, original, short, focused, original, short]));
+  assert.deepEqual(readsOf(cDisabled), encode([original, original, short, original, original, short]));
+  assert.deepEqual(readsOf(a), readsOf(cDisabled));
+  assert.deepEqual(readsOf(other), encode([original]));
+  assert.deepEqual(focusedRequests, [
+    { docid: 'D1', question: QUESTION, query: 'original query' },
+    { docid: 'D1', question: QUESTION, query: 'new query' },
+  ]);
+});
+
 test('C uses a targeted pivot excerpt to change the next Native DSH tool action', async () => {
   const weakTerms = ['festival', 'biography'];
   const usefulTerms = ['film archive', 'first feature', 'release'];

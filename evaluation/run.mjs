@@ -81,6 +81,7 @@ export function retrievalBridge(baseUrl, fetchImpl = fetch) {
     health: () => request('/health', { signal: AbortSignal.timeout(5_000) }),
     search: (query, { signal } = {}) => post('/search', { query }, signal),
     getDocument: (docid, { signal } = {}) => post('/get_document', { docid }, signal),
+    getFocusedDocument: (docid, { question, query, signal }) => post('/get_document/focused', { docid, question, query }, signal),
   };
 }
 

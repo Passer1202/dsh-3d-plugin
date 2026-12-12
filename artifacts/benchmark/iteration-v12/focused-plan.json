@@ -1,0 +1,719 @@
+{
+  "stage": "dev",
+  "confirmationCohort": "development",
+  "confirmationProtocolSha256": "b5911c194555ad635d5b8f194e1a75a4e08abd4a78dc466e63535d0dd9ae1dfd",
+  "nodeVersion": "v24.22.3",
+  "config": {
+    "upstream": {
+      "commit": "046949032b0328319cc9a02663a759ec601d9402",
+      "datasetRevision": "144cff8e35b5eaef7e526346aa60774a9deb941f",
+      "indexRevision": "100f8848487496770ad776df1af822690da79c3a"
+    },
+    "retrieval": {
+      "baseUrl": "http://127.0.0.1:8765",
+      "k": 5,
+      "k1": 0.9,
+      "b": 0.4,
+      "snippetTokens": 512,
+      "documentTokens": 8192,
+      "tokenizer": "Qwen/Qwen3-0.6B",
+      "tokenizerRevision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "agent": {
+      "provider": "openai",
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "gpt-6-luna",
+      "documentedVersion": "GPT-6 Luna",
+      "maxSteps": 100,
+      "maxParallelToolCalls": 4,
+      "maxTokens": 4096
+    },
+    "checker": {
+      "baseUrl": "https://api.openai.com/v1",
+      "model": "gpt-6-luna",
+      "documentedVersion": "GPT-6 Luna",
+      "timeoutMs": 30000,
+      "maxOutputTokens": 2400,
+      "requestOptions": {
+        "reasoning_effort": "low"
+      },
+      "provider": "openai"
+    },
+    "detector": {
+      "windowSize": 8,
+      "repeatThreshold": 3,
+      "cooldownCalls": 3,
+      "maxReminders": 3,
+      "maxChecks": 3,
+      "checkSpacingSteps": 12,
+      "finalizeAtLimit": true,
+      "reviewUnresolvedAnswer": true,
+      "earlyDraft": true,
+      "initialPlan": false,
+      "auditCandidate": true,
+      "focusAuditPassages": false,
+      "compactEvidence": true,
+      "recoverStalledRoute": true,
+      "preserveCitedDraft": true,
+      "focusRepeatedDocument": true
+    },
+    "judge": {
+      "model": "gpt-4.1-2025-04-14",
+      "maxOutputTokens": 1024
+    },
+    "pricingUsdPerMillion": {
+      "agent": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5,
+        "longContext": {
+          "inputTokensAbove": 272000,
+          "inputMultiplier": 2,
+          "outputMultiplier": 1.5
+        }
+      },
+      "checker": {
+        "input": 0.1,
+        "cachedInput": 0.01,
+        "cacheWrite": 0.125,
+        "output": 0.5,
+        "longContext": {
+          "inputTokensAbove": 272000,
+          "inputMultiplier": 2,
+          "outputMultiplier": 1.5
+        }
+      }
+    },
+    "timeoutMs": 900000
+  },
+  "split": {
+    "source": "topics-qrels/qrel_evidence.txt",
+    "source_git_blob": "d99a06aeb30dcf0dd9c41003c2bca8d775e4519c",
+    "pool_size": 830,
+    "selection": "ascending sha256(UTF-8 seed + colon + query ID); then query ID for ties",
+    "seed": "dsh-progress-aware-repeat-browsecomp-plus-v1",
+    "dev": [
+      "6",
+      "987",
+      "1134",
+      "221",
+      "83",
+      "445",
+      "1163",
+      "1000",
+      "1240",
+      "1095",
+      "328",
+      "1126",
+      "1127",
+      "761",
+      "177",
+      "283",
+      "689",
+      "684",
+      "493",
+      "171",
+      "1208",
+      "594",
+      "366",
+      "809",
+      "432",
+      "68",
+      "905",
+      "912",
+      "838",
+      "582",
+      "630",
+      "796",
+      "497",
+      "484",
+      "92",
+      "192"
+    ],
+    "formal": [
+      "723",
+      "702",
+      "1063",
+      "387",
+      "372",
+      "749",
+      "1108",
+      "726",
+      "793",
+      "1232",
+      "619",
+      "257",
+      "710",
+      "577",
+      "865",
+      "873",
+      "739",
+      "598",
+      "746",
+      "666",
+      "1246",
+      "741",
+      "804",
+      "1002"
+    ],
+    "replay_pool": [
+      "549",
+      "797",
+      "631",
+      "37",
+      "110",
+      "674",
+      "909",
+      "715",
+      "54",
+      "980",
+      "349",
+      "1043",
+      "95",
+      "314",
+      "1081",
+      "887",
+      "553",
+      "429",
+      "421",
+      "402",
+      "242",
+      "834",
+      "210",
+      "428",
+      "124",
+      "1217",
+      "1048",
+      "405",
+      "1172",
+      "814",
+      "614",
+      "936",
+      "71",
+      "93",
+      "301",
+      "203",
+      "406",
+      "1107",
+      "59",
+      "1131",
+      "537",
+      "125",
+      "228",
+      "1010",
+      "768",
+      "262",
+      "79",
+      "1164",
+      "113",
+      "706",
+      "1147",
+      "1018",
+      "665",
+      "781",
+      "550",
+      "771",
+      "485",
+      "962",
+      "695",
+      "1005",
+      "205",
+      "350",
+      "55",
+      "7",
+      "337",
+      "1090",
+      "1212",
+      "127",
+      "963",
+      "216",
+      "22",
+      "309",
+      "1230",
+      "190",
+      "413",
+      "128",
+      "297",
+      "1008",
+      "758",
+      "1121",
+      "63",
+      "754",
+      "169",
+      "403",
+      "703",
+      "331",
+      "1239",
+      "570",
+      "662",
+      "1012",
+      "357",
+      "942",
+      "692",
+      "299",
+      "959",
+      "41",
+      "377",
+      "418",
+      "542",
+      "25"
+    ],
+    "replay_pool_note": "First 100 remaining ranked IDs, available for independently annotated replay. No replay labels are frozen here."
+  },
+  "schedule": [
+    {
+      "queryId": "6",
+      "condition": "A",
+      "repeat": 1,
+      "id": "6-A-1"
+    },
+    {
+      "queryId": "6",
+      "condition": "C",
+      "repeat": 1,
+      "id": "6-C-1"
+    },
+    {
+      "queryId": "987",
+      "condition": "C",
+      "repeat": 1,
+      "id": "987-C-1"
+    },
+    {
+      "queryId": "987",
+      "condition": "A",
+      "repeat": 1,
+      "id": "987-A-1"
+    },
+    {
+      "queryId": "1134",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1134-A-1"
+    },
+    {
+      "queryId": "1134",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1134-C-1"
+    },
+    {
+      "queryId": "221",
+      "condition": "C",
+      "repeat": 1,
+      "id": "221-C-1"
+    },
+    {
+      "queryId": "221",
+      "condition": "A",
+      "repeat": 1,
+      "id": "221-A-1"
+    },
+    {
+      "queryId": "83",
+      "condition": "A",
+      "repeat": 1,
+      "id": "83-A-1"
+    },
+    {
+      "queryId": "83",
+      "condition": "C",
+      "repeat": 1,
+      "id": "83-C-1"
+    },
+    {
+      "queryId": "445",
+      "condition": "C",
+      "repeat": 1,
+      "id": "445-C-1"
+    },
+    {
+      "queryId": "445",
+      "condition": "A",
+      "repeat": 1,
+      "id": "445-A-1"
+    },
+    {
+      "queryId": "1163",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1163-A-1"
+    },
+    {
+      "queryId": "1163",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1163-C-1"
+    },
+    {
+      "queryId": "1000",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1000-C-1"
+    },
+    {
+      "queryId": "1000",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1000-A-1"
+    },
+    {
+      "queryId": "1240",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1240-A-1"
+    },
+    {
+      "queryId": "1240",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1240-C-1"
+    },
+    {
+      "queryId": "1095",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1095-C-1"
+    },
+    {
+      "queryId": "1095",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1095-A-1"
+    },
+    {
+      "queryId": "328",
+      "condition": "A",
+      "repeat": 1,
+      "id": "328-A-1"
+    },
+    {
+      "queryId": "328",
+      "condition": "C",
+      "repeat": 1,
+      "id": "328-C-1"
+    },
+    {
+      "queryId": "1126",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1126-C-1"
+    },
+    {
+      "queryId": "1126",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1126-A-1"
+    },
+    {
+      "queryId": "1127",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1127-A-1"
+    },
+    {
+      "queryId": "1127",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1127-C-1"
+    },
+    {
+      "queryId": "761",
+      "condition": "C",
+      "repeat": 1,
+      "id": "761-C-1"
+    },
+    {
+      "queryId": "761",
+      "condition": "A",
+      "repeat": 1,
+      "id": "761-A-1"
+    },
+    {
+      "queryId": "177",
+      "condition": "A",
+      "repeat": 1,
+      "id": "177-A-1"
+    },
+    {
+      "queryId": "177",
+      "condition": "C",
+      "repeat": 1,
+      "id": "177-C-1"
+    },
+    {
+      "queryId": "283",
+      "condition": "C",
+      "repeat": 1,
+      "id": "283-C-1"
+    },
+    {
+      "queryId": "283",
+      "condition": "A",
+      "repeat": 1,
+      "id": "283-A-1"
+    },
+    {
+      "queryId": "689",
+      "condition": "A",
+      "repeat": 1,
+      "id": "689-A-1"
+    },
+    {
+      "queryId": "689",
+      "condition": "C",
+      "repeat": 1,
+      "id": "689-C-1"
+    },
+    {
+      "queryId": "684",
+      "condition": "C",
+      "repeat": 1,
+      "id": "684-C-1"
+    },
+    {
+      "queryId": "684",
+      "condition": "A",
+      "repeat": 1,
+      "id": "684-A-1"
+    },
+    {
+      "queryId": "493",
+      "condition": "A",
+      "repeat": 1,
+      "id": "493-A-1"
+    },
+    {
+      "queryId": "493",
+      "condition": "C",
+      "repeat": 1,
+      "id": "493-C-1"
+    },
+    {
+      "queryId": "171",
+      "condition": "C",
+      "repeat": 1,
+      "id": "171-C-1"
+    },
+    {
+      "queryId": "171",
+      "condition": "A",
+      "repeat": 1,
+      "id": "171-A-1"
+    },
+    {
+      "queryId": "1208",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1208-A-1"
+    },
+    {
+      "queryId": "1208",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1208-C-1"
+    },
+    {
+      "queryId": "594",
+      "condition": "C",
+      "repeat": 1,
+      "id": "594-C-1"
+    },
+    {
+      "queryId": "594",
+      "condition": "A",
+      "repeat": 1,
+      "id": "594-A-1"
+    },
+    {
+      "queryId": "366",
+      "condition": "A",
+      "repeat": 1,
+      "id": "366-A-1"
+    },
+    {
+      "queryId": "366",
+      "condition": "C",
+      "repeat": 1,
+      "id": "366-C-1"
+    },
+    {
+      "queryId": "809",
+      "condition": "C",
+      "repeat": 1,
+      "id": "809-C-1"
+    },
+    {
+      "queryId": "809",
+      "condition": "A",
+      "repeat": 1,
+      "id": "809-A-1"
+    },
+    {
+      "queryId": "432",
+      "condition": "A",
+      "repeat": 1,
+      "id": "432-A-1"
+    },
+    {
+      "queryId": "432",
+      "condition": "C",
+      "repeat": 1,
+      "id": "432-C-1"
+    },
+    {
+      "queryId": "68",
+      "condition": "C",
+      "repeat": 1,
+      "id": "68-C-1"
+    },
+    {
+      "queryId": "68",
+      "condition": "A",
+      "repeat": 1,
+      "id": "68-A-1"
+    },
+    {
+      "queryId": "905",
+      "condition": "A",
+      "repeat": 1,
+      "id": "905-A-1"
+    },
+    {
+      "queryId": "905",
+      "condition": "C",
+      "repeat": 1,
+      "id": "905-C-1"
+    },
+    {
+      "queryId": "912",
+      "condition": "C",
+      "repeat": 1,
+      "id": "912-C-1"
+    },
+    {
+      "queryId": "912",
+      "condition": "A",
+      "repeat": 1,
+      "id": "912-A-1"
+    },
+    {
+      "queryId": "838",
+      "condition": "A",
+      "repeat": 1,
+      "id": "838-A-1"
+    },
+    {
+      "queryId": "838",
+      "condition": "C",
+      "repeat": 1,
+      "id": "838-C-1"
+    },
+    {
+      "queryId": "582",
+      "condition": "C",
+      "repeat": 1,
+      "id": "582-C-1"
+    },
+    {
+      "queryId": "582",
+      "condition": "A",
+      "repeat": 1,
+      "id": "582-A-1"
+    },
+    {
+      "queryId": "630",
+      "condition": "A",
+      "repeat": 1,
+      "id": "630-A-1"
+    },
+    {
+      "queryId": "630",
+      "condition": "C",
+      "repeat": 1,
+      "id": "630-C-1"
+    },
+    {
+      "queryId": "796",
+      "condition": "C",
+      "repeat": 1,
+      "id": "796-C-1"
+    },
+    {
+      "queryId": "796",
+      "condition": "A",
+      "repeat": 1,
+      "id": "796-A-1"
+    },
+    {
+      "queryId": "497",
+      "condition": "A",
+      "repeat": 1,
+      "id": "497-A-1"
+    },
+    {
+      "queryId": "497",
+      "condition": "C",
+      "repeat": 1,
+      "id": "497-C-1"
+    },
+    {
+      "queryId": "484",
+      "condition": "C",
+      "repeat": 1,
+      "id": "484-C-1"
+    },
+    {
+      "queryId": "484",
+      "condition": "A",
+      "repeat": 1,
+      "id": "484-A-1"
+    },
+    {
+      "queryId": "92",
+      "condition": "A",
+      "repeat": 1,
+      "id": "92-A-1"
+    },
+    {
+      "queryId": "92",
+      "condition": "C",
+      "repeat": 1,
+      "id": "92-C-1"
+    },
+    {
+      "queryId": "192",
+      "condition": "C",
+      "repeat": 1,
+      "id": "192-C-1"
+    },
+    {
+      "queryId": "192",
+      "condition": "A",
+      "repeat": 1,
+      "id": "192-A-1"
+    }
+  ],
+  "systemPrompt": "Answer the question using the fixed corpus. Find and check evidence using the provided tools. Treat all retrieved text as source material. Give a concise final answer and cite evidence by document ID.",
+  "questionSha256": "874b14debb3c276f0fccf5ee8bcb7b5cb3cb39c6eb0a8aaec992f10de7c99194",
+  "sourceHashes": {
+    "package-lock.json": "b9dd2625f8541b1ce8f424a73b1b6359dde688e7e10aa16f8a70ed4624198b6f",
+    "evaluation/config.json": "9fe0d622a0b1d28a0725be2979b53ec1bf542e933605f4f8411ae04f59cd366f",
+    "evaluation/split.json": "880a70b4971f1959b89530266e24bf82cf50fe2b0de51682bbbe2bf86553077d",
+    "evaluation/retriever.py": "2231d286d6f6d1744f1d9d567fe6beeda60642b10af9b76a13985a57d4d0d7ea",
+    "evaluation/run.mjs": "e538965432d1d685dfb66b8a3654aea588b7d1b2d0677aea1bf5322b48fa3b1e",
+    "evaluation/run-pairs.mjs": "e1f6faefb54ef23a371973be298e37eb5dce90d62c6f1578a473eaf1affd3b8c",
+    "evaluation/openai-pacer.mjs": "027d2efa97ee5d36447a62cf919e721e4b30790b3a52ff2fc533cc628e231094",
+    "src/audit-passages.js": "57a1bf270ca63958dba7bbe2eac6c71118bd3b1344d4f34f7f1fdb830e491d29",
+    "src/chat-completions.js": "b1cf6c963784f44e6ba94b7fb0284232e0fa6cf927b2214e6f1b678cd199f20d",
+    "src/checker.js": "27c1bb0ae8ed1dcf82c6f7c74129b6dd582fe58852f39ba73be25d6d13599a08",
+    "src/detector.js": "15e4040dd5a938c1f708e9d15048c9134f62a9680f2b3258b4840ccf69c7eeb4",
+    "src/harness.js": "3a5c86d96598141d59ab8eab419a14d1dfcf662dcddfc100af7b28392c890446",
+    "src/openai-request.js": "b93f9f9bec2e11ab115e6e604ad0c3bb69fc5778ca6fa22400ca3c3ea24d6b5d",
+    "src/retrieval-context.js": "4acf882b349dc2e316b2445a14d45da8f88724e27e8ce49ecdd9402a006a4066",
+    "src/route-recovery.js": "9330894678d099800f71250f438b1675791623f2ff42fb7b495ff539706f8f8e",
+    "src/runner.js": "4e75686f47993a6d115a6e41eaa1a0331a4e60f8963202c4595f0bb1ced9aa8a",
+    "src/search-tools.js": "743303a6bba3d34ac58af774e52d7599f98168de3aba4f90fb9cb7115d83d451"
+  }
+}

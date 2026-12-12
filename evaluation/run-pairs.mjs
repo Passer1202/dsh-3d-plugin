@@ -1,10 +1,12 @@
 import { createHash } from 'node:crypto';
+import { appendFileSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, readdir, link, stat, unlink, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { setTimeout } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from './run.mjs';
+import { createOpenAIPacer } from './openai-pacer.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const COHORTS = ['development', 'confirmation'];
@@ -24,11 +26,9 @@ export function pairedSchedule(ids) {
 
 // The shared OpenAI adapter handles Retry-After and documented rate-limit codes.
 // Handle the additional provider responses observed in earlier runs here.
-async function fetchBatch(url, options) {
+async function fetchBatch(pacer, url, options) {
   for (const delay of [6_000, 20_000, 45_000, null]) {
-    const deadline = AbortSignal.timeout(60_000);
-    const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
-    const response = await fetch(url, { ...options, signal });
+    const response = await pacer.fetch(url, options);
     if (delay === null || response.status !== 429 || response.headers.has('retry-after')) return response;
     const payload = await response.clone().json().catch(() => null);
     const code = payload?.error?.code;
@@ -139,11 +139,12 @@ async function main() {
     protocol: { type: 'string' }, cohort: { type: 'string' }, questions: { type: 'string' },
     output: { type: 'string' }, plan: { type: 'boolean' }, resume: { type: 'boolean' },
     'max-pairs': { type: 'string' },
+    'focus-repeated-document': { type: 'boolean' },
     concurrency: { type: 'string', default: '1' },
   } });
   if (!values.protocol || !values.questions || (!values.output && !values.plan)
-      || !/^[1-3]$/u.test(values.concurrency) || (values.plan && values.resume)) {
-    throw new Error('Provide --protocol, --cohort, --questions, and --output (or --plan), with --concurrency 1–3');
+      || !/^[1-4]$/u.test(values.concurrency) || (values.plan && values.resume)) {
+    throw new Error('Provide --protocol, --cohort, --questions, and --output (or --plan), with --concurrency 1–4');
   }
   const [protocolText, questionText, split, baseConfig, runtime, checker] = await Promise.all([
     readFile(values.protocol, 'utf8'), readFile(values.questions, 'utf8'),
@@ -151,6 +152,7 @@ async function main() {
     import('../src/runner.js'), import('../src/checker.js'),
   ]);
   const config = JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
+  if (values['focus-repeated-document']) config.detector.focusRepeatedDocument = true;
   const protocol = JSON.parse(protocolText);
   const ids = selectedIds(protocol, values.cohort, split, config);
   const questions = questionMap(questionText.split(/\r?\n/u).filter(line => line.trim()).map(line => JSON.parse(line)));
@@ -166,7 +168,8 @@ async function main() {
   }
   const production = (await readdir(join(ROOT, 'src'))).filter(file => file.endsWith('.js')).sort();
   const files = ['package-lock.json', 'evaluation/config.json', 'evaluation/split.json', 'evaluation/retriever.py',
-    'evaluation/run.mjs', 'evaluation/run-pairs.mjs', ...production.map(file => `src/${file}`)];
+    'evaluation/run.mjs', 'evaluation/run-pairs.mjs', 'evaluation/openai-pacer.mjs',
+    ...production.map(file => `src/${file}`)];
   const sourceHashes = Object.fromEntries(await Promise.all(files.map(async path => [path, sha256(await readFile(join(ROOT, path)))])));
   const manifest = {
     stage: 'dev', confirmationCohort: values.cohort, confirmationProtocolSha256: sha256(protocolText),
@@ -207,7 +210,21 @@ async function main() {
       console.log(`Already completed ${priorCompletion.recorded} trials.`);
       return;
     }
-    const checkProgress = checker.createOpenAIProgressChecker({ ...config.checker, apiKey, fetchImpl: fetchBatch });
+    const concurrency = Number(values.concurrency);
+    const traffic = join(values.output, 'requests.jsonl');
+    const pacer = createOpenAIPacer({
+      maxConcurrent: concurrency,
+      fetchImpl(url, options) {
+        const deadline = AbortSignal.timeout(60_000);
+        const signal = options.signal ? AbortSignal.any([options.signal, deadline]) : deadline;
+        return fetch(url, { ...options, signal });
+      },
+      onAttempt(event) {
+        appendFileSync(traffic, JSON.stringify({ at: Date.now(), concurrency, ...event }) + '\n', { mode: 0o600 });
+      },
+    });
+    const fetchImpl = (url, options) => fetchBatch(pacer, url, options);
+    const checkProgress = checker.createOpenAIProgressChecker({ ...config.checker, apiKey, fetchImpl });
     let next = 0;
     let failure;
     async function worker() {
@@ -221,7 +238,7 @@ async function main() {
               await verifyRetrieval(retrieval, config);
               return recordTrial({
                 trial, output, config, question: questions.get(trial.queryId), run: runtime.runHarnessTask,
-                provider: { ...config.agent, apiKey, retrieval, detectorOptions: config.detector, fetchImpl: fetchBatch,
+                provider: { ...config.agent, apiKey, retrieval, detectorOptions: config.detector, fetchImpl,
                   systemPrompt: runtime.SYSTEM_PROMPT, checkProgress: trial.condition === 'C' ? checkProgress : undefined },
               });
             },
@@ -230,7 +247,8 @@ async function main() {
         }
       }
     }
-    await Promise.all(Array.from({ length: Number(values.concurrency) }, () => worker().catch(error => { failure ??= error; })));
+    await Promise.all(Array.from({ length: concurrency }, () => worker().catch(error => { failure ??= error; })));
+    console.log('API pacing', pacer.snapshot());
     if (failure) throw failure;
     if (count === pairs.length) {
       await writeFile(marker, JSON.stringify({ recorded: manifest.schedule.length }) + '\n', { flag: 'wx', mode: 0o600 });

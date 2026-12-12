@@ -2,7 +2,7 @@ import { defineTool } from '@deepseek-ai/dsh-tools';
 
 export const TRACKED_TOOLS = Object.freeze(['search', 'get_document']);
 
-export function registerSearchTools(ctx, retrieval) {
+export function registerSearchTools(ctx, retrieval, repeatedReads) {
   if (typeof retrieval?.search !== 'function' || typeof retrieval.getDocument !== 'function') {
     throw new TypeError('retrieval must provide search and getDocument');
   }
@@ -29,10 +29,53 @@ export function registerSearchTools(ctx, retrieval) {
     parameters: { doc_id: { type: 'string', required: true, description: 'Exact docid from a search hit.' } },
     isConcurrencySafe: () => true,
     output,
-    async execute({ doc_id }, { signal }) {
-      return JSON.stringify(await retrieval.getDocument(doc_id, { signal }));
+    async execute({ doc_id }, execution) {
+      const read = repeatedReads?.read(doc_id, execution)
+        ?? retrieval.getDocument(doc_id, { signal: execution.signal });
+      return JSON.stringify(await read);
     },
   }));
+}
+
+export function trackRepeatedReads(retrieval, sessionId, question) {
+  const readDocuments = new Set();
+  const visibleQueries = new Map();
+  const pendingReads = new Set();
+  const pendingQueries = new Map();
+
+  async function getFocusedDocument(docid, signal) {
+    try {
+      const result = await retrieval.getFocusedDocument(docid, { question, query: visibleQueries.get(docid) ?? '', signal });
+      if (result?.docid === docid && result.truncated === true && typeof result.text === 'string') return result;
+    } catch {
+      signal?.throwIfAborted();
+    }
+    return retrieval.getDocument(docid, { signal });
+  }
+
+  return {
+    observe({ tool, arguments: args, result, documents, error }) {
+      if (error) return;
+      if (tool === 'search' && typeof args?.query === 'string') {
+        for (const { id } of documents) pendingQueries.set(id, args.query);
+      }
+      if (tool === 'get_document' && result?.docid === args?.doc_id
+        && result?.truncated === true && typeof result.text === 'string') {
+        pendingReads.add(result.docid);
+      }
+    },
+    advance() {
+      // All calls in a model step must use evidence committed before that step.
+      for (const docid of pendingReads) readDocuments.add(docid);
+      for (const [docid, query] of pendingQueries) visibleQueries.set(docid, query);
+      pendingReads.clear();
+      pendingQueries.clear();
+    },
+    read(docid, { agent, parent, signal }) {
+      if (agent?.id !== sessionId || parent !== undefined || !readDocuments.has(docid)) return undefined;
+      return getFocusedDocument(docid, signal);
+    },
+  };
 }
 
 export function searchObservation(exec, result) {

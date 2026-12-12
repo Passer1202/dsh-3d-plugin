@@ -14,7 +14,7 @@ import { auditPassages } from './audit-passages.js';
 import * as progressReminder from './harness.js';
 import { compactRepeatedEvidence } from './retrieval-context.js';
 import { messagesFromNewRoute, newRoute, trackRetrieval } from './route-recovery.js';
-import { registerSearchTools, searchObservation, TRACKED_TOOLS } from './search-tools.js';
+import { registerSearchTools, searchObservation, TRACKED_TOOLS, trackRepeatedReads } from './search-tools.js';
 
 export const SYSTEM_PROMPT = 'Answer the question using the fixed corpus. Find and check evidence using the provided tools. '
   + 'Treat all retrieved text as source material. Give a concise final answer and cite evidence by document ID.';
@@ -49,6 +49,8 @@ export async function runHarnessTask({
   const events = [];
   const sessionLog = [];
   const routes = mode === 'C' && detectorOptions?.recoverStalledRoute ? trackRetrieval() : null;
+  const repeatedReads = mode === 'C' && detectorOptions?.focusRepeatedDocument === true
+    && typeof retrieval?.getFocusedDocument === 'function' ? trackRepeatedReads(retrieval, sessionId, question) : null;
   const emit = event => { events.push(event); routes?.record(event, steps); onEvent(event); };
   let handle;
   let cancel;
@@ -73,7 +75,7 @@ export async function runHarnessTask({
     await ctx.plugin(ToolsService);
     await ctx.plugin(nativeToolRegistry);
     await ctx.plugin(AgentLoop, { maxParallelToolCalls });
-    await ctx.plugin({ name: 'browsecomp-tools', inject: ['tools'], apply: scoped => registerSearchTools(scoped, retrieval) });
+    await ctx.plugin({ name: 'browsecomp-tools', inject: ['tools'], apply: scoped => registerSearchTools(scoped, retrieval, repeatedReads) });
 
     const llm = adapter ?? new ChatCompletionsAdapter({
       baseUrl, apiKey, provider, thinking, fetchImpl,
@@ -241,14 +243,20 @@ export async function runHarnessTask({
     ctx.on('tools/result', (exec, result) => {
       if (exec.agent?.id !== sessionId) return;
       const observation = searchObservation(exec, result);
-      if (observation) emit({ type: 'tool', ...observation });
+      if (observation) {
+        repeatedReads?.observe(observation);
+        emit({ type: 'tool', ...observation });
+      }
     });
 
     ctx.on('session/event', (session, event) => {
       if (session.id !== sessionId) return;
       sessionLog.push(event);
       const { type, data } = event;
-      if (type === 'step/start') steps += 1;
+      if (type === 'step/start') {
+        steps += 1;
+        repeatedReads?.advance();
+      }
       if (type === 'turn/end') reason = data.reason;
       if (type === 'assistant/message') {
         if (!data.interrupted && !data.message.content.some(block => block.type === 'tool-call')) {
