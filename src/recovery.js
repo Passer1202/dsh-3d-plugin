@@ -10,6 +10,9 @@ export function previewBoundary(events, maxSteps) {
   for (let i = 0; i < events.length; i++) {
     const e = events[i];
     if (e.type === 'recovery_start') second = true;
+    // A successful focused read uses its own verification route. Empty reads
+    // fall back to normal search and can still benefit from an early preview.
+    if (second && e.type === 'tool' && e.source === 'focused' && !e.error && e.result?.text) return null;
     if (['usage', 'missing_usage'].includes(e.type) && e.role === 'agent') steps++;
     if (!second || e.type !== 'tool' || e.source) continue;
     if (!e.error && e.tool === 'search' && Array.isArray(e.result)) searches++;
@@ -48,7 +51,8 @@ export function unresolvedDraft(answer) {
 export function declinedAnswer(answer) {
   const text = answer.replace(/[*_#`]/gu, '').trim();
   const conclusion = text.split(/\n\s*\n/u).at(-1).replace(/\s+/gu, ' ');
-  return /\b(?:insufficient (?:evidence |information )?to (?:confirm|establish|identify|answer|determine)|unresolved (?:identification|question)|(?:cannot|unable to|can['’]t|declin(?:e|ing) to) (?:give|provide|name|assert|identify)|would be (?:a guess|speculation))\b/iu.test(conclusion);
+  return /\b(?:insufficient (?:evidence |information )?to (?:confirm|establish|identify|answer|determine)|unresolved (?:identification|question)|would be (?:a guess|speculation))\b/iu.test(conclusion)
+    || /\b(?:cannot|unable to|can['’]t|declin(?:e|ing) to) (?:confidently |reliably )?(?:answer|name|assert|identify|(?:determine|give|provide) (?:\w+ ){0,3}(?:answer|name|identity|candidate|identification))\b/iu.test(conclusion);
 }
 
 const common = new Set(('the a an for from have that their this then more than they were been are which who what into ' +
@@ -130,7 +134,7 @@ export async function withRecovery(options, run, firstPass) {
   }
   const remaining = maxSteps - original.steps;
   const spent = [...original.events, marker, ...records];
-  const redirectAfter = options.previewEarly && profile === 'split-focus' && !focused?.guidance
+  const redirectAfter = options.previewEarly && profile === 'split-focus'
     ? events => previewBoundary([...spent,...events],maxSteps) !== null : undefined;
   const extra = await run({ ...options, maxSteps: plus ? Math.min(fast ? 2 : 6, remaining) : remaining,
     recoveryNotice: plan.guidance, redirectAfter,

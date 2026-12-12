@@ -22,6 +22,8 @@ const options = { mode:'C', detectorOptions:{flashProfile:'split-plus'}, questio
 test('refusals only reopen after a second search and with at least two decisions remaining', () => {
   assert.ok(declinedAnswer('After the search.\n\n**There is insufficient evidence to identify this.**'));
   assert.ok(declinedAnswer('Any specific title would be speculation.'));
+  assert.ok(declinedAnswer('I cannot determine the answer.'));
+  assert.ok(!declinedAnswer('The author is R [1]. I cannot provide the exact date.'));
   assert.ok(!declinedAnswer('It would be speculation.\n\nAfter verifying, I found the publisher [3].'));
   assert.ok(!declinedAnswer('The answer is R [3]. I could not verify one date.'));
   assert.ok(needsRecovery('split-plus', done, 5));
@@ -123,6 +125,11 @@ test('count complete second-pass search batches and respect parallel reads and s
   assert.equal(previewBoundary([...prefix,read,read],9),null);
   assert.equal(previewBoundary([...prefix,read,detect,decision,...pair],9),prefix.length+1);
   assert.equal(previewBoundary([...prefix,detect,decision,read,read],9),prefix.length);
+  const focused = {...read,source:'focused'};
+  const afterRead = history => [marker,history,...prefix.slice(prefix.indexOf(marker)+1)];
+  assert.equal(previewBoundary(afterRead(focused),9),null);
+  const fallback = afterRead({...focused,result:null});
+  assert.equal(previewBoundary(fallback,9),fallback.length);
 });
 
 test('native early redirection and frozen prefix replay agree on the exact boundary and charges', async () => {
