@@ -2,7 +2,7 @@
 
 **当前研究**　详见[独立评测手册](../../artifacts/benchmark/iteration-v17/README.md)、[预注册协议](../../artifacts/benchmark/iteration-v17/study.json)和[公开复算脚本](verify_replication.py)。新方案把开发、20 题验证和 120 题一次性正式测试分开。每通过一阶段，才开启下一阶段。
 
-**原方案归档**　以下内容保留 2026 年 12 月 14 日的研究设计、费用估算和 8 题短测。后续筛选出现[未完成且缺少计费回执的批次](../../artifacts/benchmark/iteration-v16/stages/transfer2/incident.json)。该批只作开发诊断，不评分、不纳入主比较。下文的样本量和预算均属历史计划。
+**原方案归档**　以下内容保留 2026 年 12 月 14 日的研究设计、费用估算和 8 题短测。后续筛选出现[未完成且缺少计费回执的批次](../../artifacts/benchmark/iteration-v16/stages/transfer2/incident.json)。其[事后补评](../../artifacts/benchmark/iteration-v17/completed-only/diagnostics.json)只作开发诊断，不纳入主比较。下文的样本量和预算均属历史计划。
 
 [短测报告与逐题明细](../../artifacts/benchmark/iteration-v16/README.md) · [预注册分组](../../artifacts/benchmark/iteration-v16/protocol-study.json) · [实际部署预算](../../artifacts/benchmark/iteration-v16/deployment.json) · [检验效力与费用测算](../../artifacts/benchmark/iteration-v16/budget.json)
 
