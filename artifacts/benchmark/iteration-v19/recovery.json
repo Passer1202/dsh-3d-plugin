@@ -1,0 +1,30 @@
+{
+  "planSha256": "1f1901c5d522177fdede49d35b7fc250f6241fb1a5235d6c6d6135346810b775",
+  "transportSha256": "3c132882a5507f60700d234ba4d4045cd90e83535e5acf976cc8a97df13b8cdb",
+  "originalRunsSha256": "ff056dc90446ebba8e480c7f1c2ff59e18753a7544889232203935e20bccace3",
+  "originalWitnessSha256": "46dbff1717d2e5ac3bc3e699d1b75a4f0e044fb5a68ad30f95128e34e900c238",
+  "completed": 7,
+  "inProgress": [
+    {
+      "position": 8,
+      "paidToolSteps": 39
+    },
+    {
+      "position": 9,
+      "paidToolSteps": 6
+    }
+  ],
+  "interruption": {
+    "physical": 217,
+    "status": 522,
+    "chargeCny": null,
+    "bodySha256": "f1e16bca9e324d83cd4e0e6b590a4c54f59883bdd8f38f120d7e7e35737b19e6",
+    "bytes": 315322
+  },
+  "knownCny": 0.55860728,
+  "temporaryReserveCny": 0.8,
+  "concurrency": 1,
+  "reason": "One gateway error ended the first batch. No grades opened. Two delayed balance readings agree within 0.02 CNY of priced usage. This is a cross-check, not proof of a zero charge.",
+  "procedure": "One manual continuation. Preserve all published outputs. Restore only matching tool responses on the two unfinished paths. Subtract their elapsed times. First resend the exact failed request, refuse a further unpriced call and keep all original limits, treatment, cohort and analysis.",
+  "reserve": "Before that send reserve 0.80 CNY for the gap (more than twice the measured request bytes at one input token per byte plus 65536 overhead tokens and maximum output). This is a working assumption corroborated by the balance, not a tokenizer bound. Reserve a full 1.06496 CNY for each new in-flight dispatch. After matching, the old charge interval is [0, (same prompt tokens + 4 * 4096)/1e6] at off-peak uncached prices."
+}
