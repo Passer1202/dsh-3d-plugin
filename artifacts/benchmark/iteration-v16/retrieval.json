@@ -1,0 +1,1660 @@
+{
+  "studySha256": "c855c498cc19ef30cba72364b8dc07ba7b42190bdd08098a3e571017f3c43422",
+  "modelRequests": 0,
+  "uniqueSearches": 2826,
+  "queryResultsSha256": "ade55d640df9312719b8a23908596ed4a505fe116b2794701a569cecdd86e459",
+  "sources": {
+    "gpt5": {
+      "summary": {
+        "questions": 100,
+        "withExtraSearches": 98,
+        "prefixSearches": 499,
+        "extraSearchesPerArm": 474,
+        "macroRecall": {
+          "prefix": 0.26762409812409815,
+          "recorded": 0.3779224386724387,
+          "split": 0.29592171717171717
+        },
+        "anyHit": {
+          "prefix": 49,
+          "recorded": 58,
+          "split": 54
+        },
+        "addedAtLeastOne": {
+          "recorded": 26,
+          "split": 13
+        },
+        "splitHigher": 9,
+        "recordedHigher": 23
+      },
+      "questions": {
+        "661": {
+          "prefix": 4,
+          "extra": 0,
+          "evidenceCount": 7,
+          "prefixHits": 6,
+          "recordedHits": 6,
+          "splitHits": 6
+        },
+        "528": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1022": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 1
+        },
+        "1234": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 0,
+          "recordedHits": 4,
+          "splitHits": 0
+        },
+        "442": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 3,
+          "recordedHits": 4,
+          "splitHits": 3
+        },
+        "922": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1040": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "948": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "249": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "653": {
+          "prefix": 5,
+          "extra": 3,
+          "evidenceCount": 3,
+          "prefixHits": 3,
+          "recordedHits": 3,
+          "splitHits": 3
+        },
+        "1220": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 11,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "875": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 1,
+          "recordedHits": 3,
+          "splitHits": 1
+        },
+        "751": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 5,
+          "recordedHits": 5,
+          "splitHits": 5
+        },
+        "672": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "81": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 2,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "775": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "293": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 1
+        },
+        "87": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "506": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 3,
+          "splitHits": 0
+        },
+        "397": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 2,
+          "recordedHits": 4,
+          "splitHits": 3
+        },
+        "356": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 2,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1250": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 5,
+          "recordedHits": 5,
+          "splitHits": 5
+        },
+        "270": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "944": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "236": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "551": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 1,
+          "recordedHits": 4,
+          "splitHits": 5
+        },
+        "785": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 4,
+          "splitHits": 0
+        },
+        "610": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "1257": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 1,
+          "recordedHits": 3,
+          "splitHits": 1
+        },
+        "1259": {
+          "prefix": 5,
+          "extra": 2,
+          "evidenceCount": 9,
+          "prefixHits": 8,
+          "recordedHits": 8,
+          "splitHits": 8
+        },
+        "1096": {
+          "prefix": 5,
+          "extra": 0,
+          "evidenceCount": 3,
+          "prefixHits": 3,
+          "recordedHits": 3,
+          "splitHits": 3
+        },
+        "605": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "367": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        },
+        "501": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 1,
+          "recordedHits": 4,
+          "splitHits": 1
+        },
+        "535": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 7,
+          "recordedHits": 7,
+          "splitHits": 7
+        },
+        "747": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "253": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 6,
+          "splitHits": 0
+        },
+        "1065": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "517": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 5,
+          "recordedHits": 6,
+          "splitHits": 6
+        },
+        "530": {
+          "prefix": 5,
+          "extra": 1,
+          "evidenceCount": 8,
+          "prefixHits": 6,
+          "recordedHits": 6,
+          "splitHits": 6
+        },
+        "380": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 4,
+          "recordedHits": 5,
+          "splitHits": 7
+        },
+        "688": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        },
+        "3": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "1153": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 2,
+          "recordedHits": 5,
+          "splitHits": 2
+        },
+        "1060": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 1
+        },
+        "1243": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 6,
+          "recordedHits": 6,
+          "splitHits": 6
+        },
+        "632": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 5,
+          "splitHits": 0
+        },
+        "731": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "1046": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 1,
+          "recordedHits": 8,
+          "splitHits": 2
+        },
+        "287": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 1
+        },
+        "885": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 0,
+          "recordedHits": 6,
+          "splitHits": 0
+        },
+        "396": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1036": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "867": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 1,
+          "recordedHits": 3,
+          "splitHits": 1
+        },
+        "1152": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "571": {
+          "prefix": 5,
+          "extra": 2,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 1,
+          "splitHits": 0
+        },
+        "930": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "543": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "602": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 3,
+          "splitHits": 2
+        },
+        "70": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 11,
+          "prefixHits": 2,
+          "recordedHits": 4,
+          "splitHits": 2
+        },
+        "85": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "176": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "323": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "237": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "395": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        },
+        "1138": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "138": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "425": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 1,
+          "recordedHits": 6,
+          "splitHits": 1
+        },
+        "1223": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 4,
+          "recordedHits": 6,
+          "splitHits": 4
+        },
+        "708": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "371": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1045": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "512": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1253": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "97": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1007": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 5,
+          "recordedHits": 5,
+          "splitHits": 5
+        },
+        "719": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1222": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "322": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "422": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 5,
+          "recordedHits": 5,
+          "splitHits": 6
+        },
+        "984": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "155": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 5
+        },
+        "960": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "72": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        },
+        "895": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 3,
+          "recordedHits": 3,
+          "splitHits": 4
+        },
+        "700": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "206": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 8,
+          "recordedHits": 8,
+          "splitHits": 8
+        },
+        "240": {
+          "prefix": 5,
+          "extra": 2,
+          "evidenceCount": 6,
+          "prefixHits": 6,
+          "recordedHits": 6,
+          "splitHits": 6
+        },
+        "454": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        },
+        "1079": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "30": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 1,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "711": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 1,
+          "splitHits": 0
+        },
+        "152": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "515": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1103": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "438": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "1016": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 8,
+          "recordedHits": 9,
+          "splitHits": 8
+        },
+        "520": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 4,
+          "recordedHits": 5,
+          "splitHits": 4
+        },
+        "389": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 4,
+          "recordedHits": 8,
+          "splitHits": 4
+        },
+        "593": {
+          "prefix": 5,
+          "extra": 4,
+          "evidenceCount": 4,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        }
+      }
+    },
+    "o3": {
+      "summary": {
+        "questions": 100,
+        "withExtraSearches": 97,
+        "prefixSearches": 497,
+        "extraSearchesPerArm": 474,
+        "macroRecall": {
+          "prefix": 0.2120793650793651,
+          "recorded": 0.30996825396825395,
+          "split": 0.2223015873015873
+        },
+        "anyHit": {
+          "prefix": 46,
+          "recorded": 56,
+          "split": 48
+        },
+        "addedAtLeastOne": {
+          "recorded": 27,
+          "split": 6
+        },
+        "splitHigher": 3,
+        "recordedHigher": 25
+      },
+      "questions": {
+        "661": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 1,
+          "splitHits": 0
+        },
+        "528": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1022": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 5,
+          "splitHits": 0
+        },
+        "1234": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "442": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 3,
+          "recordedHits": 3,
+          "splitHits": 3
+        },
+        "922": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1040": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "948": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "249": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "653": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 1,
+          "recordedHits": 3,
+          "splitHits": 1
+        },
+        "1220": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 11,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "875": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "751": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "672": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 1,
+          "splitHits": 0
+        },
+        "81": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 2,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "775": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "293": {
+          "prefix": 5,
+          "extra": 4,
+          "evidenceCount": 4,
+          "prefixHits": 1,
+          "recordedHits": 2,
+          "splitHits": 1
+        },
+        "87": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "506": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 2,
+          "recordedHits": 3,
+          "splitHits": 2
+        },
+        "397": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 2,
+          "recordedHits": 4,
+          "splitHits": 3
+        },
+        "356": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 2,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1250": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 5,
+          "recordedHits": 5,
+          "splitHits": 5
+        },
+        "270": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "944": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "236": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 1,
+          "recordedHits": 3,
+          "splitHits": 1
+        },
+        "551": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "785": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 1,
+          "recordedHits": 3,
+          "splitHits": 1
+        },
+        "610": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "1257": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 2,
+          "splitHits": 0
+        },
+        "1259": {
+          "prefix": 5,
+          "extra": 3,
+          "evidenceCount": 9,
+          "prefixHits": 5,
+          "recordedHits": 8,
+          "splitHits": 5
+        },
+        "1096": {
+          "prefix": 3,
+          "extra": 0,
+          "evidenceCount": 3,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "605": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "367": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "501": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "535": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 4,
+          "recordedHits": 6,
+          "splitHits": 4
+        },
+        "747": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "253": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1065": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "517": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 4,
+          "recordedHits": 6,
+          "splitHits": 4
+        },
+        "530": {
+          "prefix": 4,
+          "extra": 0,
+          "evidenceCount": 8,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        },
+        "380": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 5,
+          "recordedHits": 6,
+          "splitHits": 6
+        },
+        "688": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        },
+        "3": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 1,
+          "splitHits": 0
+        },
+        "1153": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 3,
+          "recordedHits": 3,
+          "splitHits": 3
+        },
+        "1060": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 2,
+          "recordedHits": 6,
+          "splitHits": 2
+        },
+        "1243": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 5,
+          "splitHits": 0
+        },
+        "632": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "731": {
+          "prefix": 5,
+          "extra": 4,
+          "evidenceCount": 4,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "1046": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 1,
+          "recordedHits": 5,
+          "splitHits": 1
+        },
+        "287": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 1
+        },
+        "885": {
+          "prefix": 5,
+          "extra": 4,
+          "evidenceCount": 9,
+          "prefixHits": 0,
+          "recordedHits": 5,
+          "splitHits": 0
+        },
+        "396": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1036": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "867": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 1,
+          "splitHits": 0
+        },
+        "1152": {
+          "prefix": 5,
+          "extra": 4,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "571": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "930": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "543": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "602": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 2,
+          "recordedHits": 7,
+          "splitHits": 2
+        },
+        "70": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 11,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "85": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "176": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "323": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "237": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "395": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "1138": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 3,
+          "recordedHits": 3,
+          "splitHits": 3
+        },
+        "138": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "425": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 3,
+          "recordedHits": 4,
+          "splitHits": 3
+        },
+        "1223": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 7,
+          "recordedHits": 8,
+          "splitHits": 8
+        },
+        "708": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "371": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1045": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "512": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 1,
+          "splitHits": 0
+        },
+        "1253": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "97": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "1007": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 1,
+          "recordedHits": 5,
+          "splitHits": 1
+        },
+        "719": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 7,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "1222": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 1,
+          "splitHits": 0
+        },
+        "322": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "422": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "984": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 2,
+          "recordedHits": 2,
+          "splitHits": 2
+        },
+        "155": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "960": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 3,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "72": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 1
+        },
+        "895": {
+          "prefix": 5,
+          "extra": 4,
+          "evidenceCount": 7,
+          "prefixHits": 3,
+          "recordedHits": 3,
+          "splitHits": 3
+        },
+        "700": {
+          "prefix": 5,
+          "extra": 1,
+          "evidenceCount": 7,
+          "prefixHits": 5,
+          "recordedHits": 6,
+          "splitHits": 5
+        },
+        "206": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 9,
+          "prefixHits": 7,
+          "recordedHits": 7,
+          "splitHits": 7
+        },
+        "240": {
+          "prefix": 5,
+          "extra": 0,
+          "evidenceCount": 6,
+          "prefixHits": 6,
+          "recordedHits": 6,
+          "splitHits": 6
+        },
+        "454": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        },
+        "1079": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "30": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 1,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "711": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "152": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 6,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "515": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 8,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        },
+        "1103": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "438": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 1
+        },
+        "1016": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 1,
+          "recordedHits": 1,
+          "splitHits": 2
+        },
+        "520": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 5,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "389": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 10,
+          "prefixHits": 0,
+          "recordedHits": 0,
+          "splitHits": 0
+        },
+        "593": {
+          "prefix": 5,
+          "extra": 5,
+          "evidenceCount": 4,
+          "prefixHits": 4,
+          "recordedHits": 4,
+          "splitHits": 4
+        }
+      }
+    }
+  }
+}
