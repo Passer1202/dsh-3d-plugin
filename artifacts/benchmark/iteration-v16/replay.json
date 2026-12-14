@@ -1,0 +1,182 @@
+{
+  "paidRequests": 0,
+  "localLookups": 777,
+  "results": {
+    "1042-A-1": {
+      "full": {
+        "matched": 20,
+        "firstMismatch": null
+      },
+      "control": "N",
+      "ablation": {
+        "matched": 20,
+        "firstMismatch": null
+      }
+    },
+    "1042-C-1": {
+      "full": {
+        "matched": 22,
+        "firstMismatch": null
+      },
+      "control": "initial",
+      "ablation": {
+        "matched": 14,
+        "firstMismatch": null
+      }
+    },
+    "679-C-1": {
+      "full": {
+        "matched": 41,
+        "firstMismatch": null
+      },
+      "control": "initial",
+      "ablation": {
+        "matched": 10,
+        "firstMismatch": null
+      }
+    },
+    "679-A-1": {
+      "full": {
+        "matched": 9,
+        "firstMismatch": null
+      },
+      "control": "N",
+      "ablation": {
+        "matched": 9,
+        "firstMismatch": null
+      }
+    },
+    "999-A-1": {
+      "full": {
+        "matched": 30,
+        "firstMismatch": null
+      },
+      "control": "N",
+      "ablation": {
+        "matched": 30,
+        "firstMismatch": null
+      }
+    },
+    "999-C-1": {
+      "full": {
+        "matched": 41,
+        "firstMismatch": null
+      },
+      "control": "initial",
+      "ablation": {
+        "matched": 33,
+        "firstMismatch": null
+      }
+    },
+    "1264-C-1": {
+      "full": {
+        "matched": 41,
+        "firstMismatch": null
+      },
+      "control": "initial",
+      "ablation": {
+        "matched": 8,
+        "firstMismatch": null
+      }
+    },
+    "1264-A-1": {
+      "full": {
+        "matched": 6,
+        "firstMismatch": null
+      },
+      "control": "N",
+      "ablation": {
+        "matched": 6,
+        "firstMismatch": null
+      }
+    },
+    "1092-A-1": {
+      "full": {
+        "matched": 11,
+        "firstMismatch": null
+      },
+      "control": "N",
+      "ablation": {
+        "matched": 11,
+        "firstMismatch": null
+      }
+    },
+    "1092-C-1": {
+      "full": {
+        "matched": 5,
+        "firstMismatch": null
+      },
+      "control": "initial",
+      "ablation": {
+        "matched": 5,
+        "firstMismatch": null
+      }
+    },
+    "86-C-1": {
+      "full": {
+        "matched": 5,
+        "firstMismatch": null
+      },
+      "control": "initial",
+      "ablation": {
+        "matched": 5,
+        "firstMismatch": null
+      }
+    },
+    "86-A-1": {
+      "full": {
+        "matched": 4,
+        "firstMismatch": null
+      },
+      "control": "N",
+      "ablation": {
+        "matched": 4,
+        "firstMismatch": null
+      }
+    },
+    "491-A-1": {
+      "full": {
+        "matched": 17,
+        "firstMismatch": null
+      },
+      "control": "N",
+      "ablation": {
+        "matched": 17,
+        "firstMismatch": null
+      }
+    },
+    "491-C-1": {
+      "full": {
+        "matched": 15,
+        "firstMismatch": null
+      },
+      "control": "initial",
+      "ablation": {
+        "matched": 7,
+        "firstMismatch": null
+      }
+    },
+    "324-C-1": {
+      "full": {
+        "matched": 20,
+        "firstMismatch": null
+      },
+      "control": "initial",
+      "ablation": {
+        "matched": 10,
+        "firstMismatch": null
+      }
+    },
+    "324-A-1": {
+      "full": {
+        "matched": 12,
+        "firstMismatch": null
+      },
+      "control": "N",
+      "ablation": {
+        "matched": 12,
+        "firstMismatch": null
+      }
+    }
+  }
+}
