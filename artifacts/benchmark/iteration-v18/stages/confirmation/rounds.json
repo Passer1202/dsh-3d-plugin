@@ -1,0 +1,125 @@
+{
+  "stage": "confirmation",
+  "paidRequests": 0,
+  "closureSha256": "865082e99194b98698095f5385f00b6ff76940baa8e99faf38ad57749e33c1ad",
+  "diagnosticsSha256": "2cf933dfe63c2487886e29e0493a6401f7c019c276f7c163989a74ab9cd4cea0",
+  "scope": "Observed decisions of published attempts only, counted through each cutoff, inclusive. No forced answer, no resampling. Zero additional calls. Retry and uncertain costs are separate.",
+  "retryCny": 0.0,
+  "unpricedUpperCny": 0.286225,
+  "arms": {
+    "A": [
+      {
+        "requests": 1233,
+        "longer": 78,
+        "answers": 42,
+        "correct": 38,
+        "through": 12,
+        "inputTokens": 37689588,
+        "cachedInputTokens": 31097590,
+        "outputTokens": 158465,
+        "cny": 7.8478098
+      },
+      {
+        "requests": 1935,
+        "longer": 35,
+        "answers": 85,
+        "correct": 54,
+        "through": 24,
+        "inputTokens": 110973860,
+        "cachedInputTokens": 100206326,
+        "outputTokens": 261761,
+        "cny": 13.81870452
+      },
+      {
+        "requests": 2302,
+        "longer": 3,
+        "answers": 117,
+        "correct": 61,
+        "through": 48,
+        "inputTokens": 180280785,
+        "cachedInputTokens": 167390198,
+        "outputTokens": 317712,
+        "cny": 17.50923896
+      },
+      {
+        "requests": 2314,
+        "longer": 0,
+        "answers": 120,
+        "correct": 61,
+        "through": 72,
+        "inputTokens": 183669143,
+        "cachedInputTokens": 170713078,
+        "outputTokens": 319903,
+        "cny": 17.64993856
+      },
+      {
+        "requests": 2314,
+        "longer": 0,
+        "answers": 120,
+        "correct": 61,
+        "through": 100,
+        "inputTokens": 183669143,
+        "cachedInputTokens": 170713078,
+        "outputTokens": 319903,
+        "cny": 17.64993856
+      }
+    ],
+    "C": [
+      {
+        "requests": 1219,
+        "longer": 69,
+        "answers": 51,
+        "correct": 40,
+        "through": 12,
+        "inputTokens": 16316398,
+        "cachedInputTokens": 13852657,
+        "outputTokens": 177894,
+        "cny": 3.45237014
+      },
+      {
+        "requests": 1765,
+        "longer": 32,
+        "answers": 88,
+        "correct": 54,
+        "through": 24,
+        "inputTokens": 35064690,
+        "cachedInputTokens": 31753073,
+        "outputTokens": 287928,
+        "cny": 5.09839046
+      },
+      {
+        "requests": 2203,
+        "longer": 9,
+        "answers": 111,
+        "correct": 61,
+        "through": 48,
+        "inputTokens": 61382022,
+        "cachedInputTokens": 57459825,
+        "outputTokens": 389323,
+        "cny": 6.6286855
+      },
+      {
+        "requests": 2348,
+        "longer": 3,
+        "answers": 117,
+        "correct": 63,
+        "through": 72,
+        "inputTokens": 75649975,
+        "cachedInputTokens": 71546865,
+        "outputTokens": 422371,
+        "cny": 7.2235313
+      },
+      {
+        "requests": 2384,
+        "longer": 0,
+        "answers": 120,
+        "correct": 64,
+        "through": 100,
+        "inputTokens": 81420726,
+        "cachedInputTokens": 77091953,
+        "outputTokens": 429152,
+        "cny": 7.58722006
+      }
+    ]
+  }
+}

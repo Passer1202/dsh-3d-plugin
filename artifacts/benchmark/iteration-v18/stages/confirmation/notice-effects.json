@@ -1,0 +1,119 @@
+{
+  "stage": "confirmation",
+  "planSha256": "71a6404078b528e1c83928530ae17b9ed495ab49cb79aff363068be439e58bac",
+  "closureSha256": "865082e99194b98698095f5385f00b6ff76940baa8e99faf38ad57749e33c1ad",
+  "providerRequests": 0,
+  "pairs": 120,
+  "notices": {
+    "delivered": 177,
+    "withNextDecision": 177,
+    "immediateRead": 43,
+    "immediateSearch": 156,
+    "immediateNoTool": 0,
+    "withUnopened": 177,
+    "readSuggestionNext": 41,
+    "readSuggestionWithinTwo": 48,
+    "searchedWithinTwo": 173,
+    "newDocumentWithinTwo": 171,
+    "withRecentAssumption": 129,
+    "assumptionThenSearch": 125,
+    "omittedAssumptionsWithinTwo": 92,
+    "changedAndFoundNewWithinTwo": 91
+  },
+  "questions": {
+    "delivered": 108,
+    "withNextDecision": 108,
+    "immediateRead": 41,
+    "immediateSearch": 93,
+    "immediateNoTool": 0,
+    "withUnopened": 108,
+    "readSuggestionNext": 39,
+    "readSuggestionWithinTwo": 46,
+    "searchedWithinTwo": 104,
+    "newDocumentWithinTwo": 102,
+    "withRecentAssumption": 88,
+    "assumptionThenSearch": 84,
+    "omittedAssumptionsWithinTwo": 69,
+    "changedAndFoundNewWithinTwo": 68
+  },
+  "projection": {
+    "A": {
+      "fullBytes": 53015261,
+      "compressedBytes": 14261858,
+      "tools": 4583
+    },
+    "C": {
+      "fullBytes": 53613884,
+      "compressedBytes": 15115143,
+      "tools": 4599
+    }
+  },
+  "simulatedOpportunitiesA": {
+    "delivered": 185,
+    "withNextDecision": 185,
+    "immediateRead": 19,
+    "immediateSearch": 175,
+    "immediateNoTool": 2,
+    "withUnopened": 185,
+    "readSuggestionNext": 12,
+    "readSuggestionWithinTwo": 18,
+    "searchedWithinTwo": 183,
+    "newDocumentWithinTwo": 182,
+    "withRecentAssumption": 141,
+    "assumptionThenSearch": 139,
+    "omittedAssumptionsWithinTwo": 105,
+    "changedAndFoundNewWithinTwo": 101
+  },
+  "sameOpeningFirstOpportunity": {
+    "count": 0,
+    "A": {
+      "delivered": 0,
+      "withNextDecision": 0,
+      "immediateRead": 0,
+      "immediateSearch": 0,
+      "immediateNoTool": 0,
+      "withUnopened": 0,
+      "readSuggestionNext": 0,
+      "readSuggestionWithinTwo": 0,
+      "searchedWithinTwo": 0,
+      "newDocumentWithinTwo": 0,
+      "withRecentAssumption": 0,
+      "assumptionThenSearch": 0,
+      "omittedAssumptionsWithinTwo": 0,
+      "changedAndFoundNewWithinTwo": 0
+    },
+    "C": {
+      "delivered": 0,
+      "withNextDecision": 0,
+      "immediateRead": 0,
+      "immediateSearch": 0,
+      "immediateNoTool": 0,
+      "withUnopened": 0,
+      "readSuggestionNext": 0,
+      "readSuggestionWithinTwo": 0,
+      "searchedWithinTwo": 0,
+      "newDocumentWithinTwo": 0,
+      "withRecentAssumption": 0,
+      "assumptionThenSearch": 0,
+      "omittedAssumptionsWithinTwo": 0,
+      "changedAndFoundNewWithinTwo": 0
+    },
+    "both": {
+      "delivered": 0,
+      "withNextDecision": 0,
+      "immediateRead": 0,
+      "immediateSearch": 0,
+      "immediateNoTool": 0,
+      "withUnopened": 0,
+      "readSuggestionNext": 0,
+      "readSuggestionWithinTwo": 0,
+      "searchedWithinTwo": 0,
+      "newDocumentWithinTwo": 0,
+      "withRecentAssumption": 0,
+      "assumptionThenSearch": 0,
+      "omittedAssumptionsWithinTwo": 0,
+      "changedAndFoundNewWithinTwo": 0
+    }
+  },
+  "scope": "Descriptive only. Within two decisions of a delivered notice. A new ID was unseen at notice time. In A, delivered means an offline opportunity only. No guidance was shown. Same opening compares the first opportunity given identical ordered raw tool calls and outputs. Compressed views may differ. An omitted assumption is a recurring agent-added term present in the preceding search batch. Every such term must be absent from the same subsequent query. Projection holds successful tool outputs fixed and counts UTF-8 bytes once per tool, not billed tokens."
+}

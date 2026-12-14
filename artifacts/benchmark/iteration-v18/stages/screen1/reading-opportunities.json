@@ -1,0 +1,27 @@
+{
+  "stage": "screen1",
+  "providerRequests": 0,
+  "diagnosticsSha256": "fa5e6315961687285cd5ffbfc447d03726f3f3dc03730ffbac8eaef4ea77b22e",
+  "actionsSha256": "c6e22eb28a228730d2c3cb40f31cb9d5ac2f8ac91364433624c92217c7266ddc",
+  "scope": "Exploratory post-grading diagnostic for C. Available means previously returned by search and unopened, including earlier suggestions. Shown and read refer to the same labelled document ID. Questions count any qualifying event once. No causal effect is estimated.",
+  "notices": {
+    "delivered": 32,
+    "available": 12,
+    "shown": 10,
+    "readLaterOrWithinTwo": 9,
+    "readWithinTwo": 8
+  },
+  "questions": {
+    "delivered": 22,
+    "available": 11,
+    "shown": 10,
+    "readLaterOrWithinTwo": 9,
+    "readWithinTwo": 8
+  },
+  "retrievedButNeverOpenedOnErrors": {
+    "offered": 0,
+    "availableButNotOffered": 0,
+    "retrievedAfterLastNotice": 0,
+    "noNotice": 0
+  }
+}

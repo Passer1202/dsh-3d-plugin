@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>提醒发出时，模型已经搜到相关文档了吗？</title>
+<desc>共 177 次提醒。其中 50 次已有未读相关文档，39 次建议中包含相关文档，27 次在两轮内打开了推荐的相关文档。</desc>
+<rect width="1600" height="900" fill="#FAFCFB"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1600" height="11" fill="#006D64"/>
+<text x="72" y="74" font-size="24" fill="#006D64" font-weight="700" text-anchor="start">DEEPSEEK FLASH 1214     /     BROWSECOMP-PLUS</text>
+<text x="1528" y="74" font-size="28" fill="#132C38" font-weight="700" text-anchor="end">独立测试    ·    120 道题</text>
+<text x="70" y="151" font-size="50" fill="#132C38" font-weight="700" text-anchor="start">提醒发出时，模型已经搜到相关文档了吗？</text>
+<rect x="72" y="190" width="1456" height="2" fill="#D6E3E5"/>
+<text x="72" y="263" font-size="30" fill="#132C38" font-weight="700" text-anchor="start">本文插件的实际提醒</text>
+<text x="547" y="263" font-size="27" fill="#132C38" font-weight="700" text-anchor="start">符合条件的提醒次数</text>
+<text x="1290" y="263" font-size="27" fill="#132C38" font-weight="700" text-anchor="end">占上一步</text>
+<text x="1527" y="263" font-size="27" fill="#132C38" font-weight="700" text-anchor="end">涉及题数</text>
+<rect x="72" y="296" width="1456" height="2" fill="#D6E3E5"/>
+<text x="72" y="366" font-size="28" fill="#132C38" font-weight="400" text-anchor="start">插件发出提醒</text>
+<rect x="548" y="340" width="448" height="32" fill="#E7EEEF"/>
+<rect x="548" y="340" width="448.0" height="32" fill="#526D86"/>
+<text x="1090" y="367" font-size="34" fill="#526D86" font-weight="700" text-anchor="end">177</text>
+<text x="1290" y="366" font-size="30" fill="#132C38" font-weight="400" text-anchor="end">—</text>
+<text x="1527" y="366" font-size="30" fill="#445E69" font-weight="400" text-anchor="end">108</text>
+<text x="72" y="476" font-size="28" fill="#132C38" font-weight="400" text-anchor="start">已搜到未读的相关文档</text>
+<rect x="548" y="450" width="448" height="32" fill="#E7EEEF"/>
+<rect x="548" y="450" width="126.55367231638418" height="32" fill="#006D64"/>
+<text x="1090" y="477" font-size="34" fill="#006D64" font-weight="700" text-anchor="end">50</text>
+<text x="1290" y="476" font-size="30" fill="#132C38" font-weight="400" text-anchor="end">28.2%</text>
+<text x="1527" y="476" font-size="30" fill="#445E69" font-weight="400" text-anchor="end">43</text>
+<text x="72" y="586" font-size="28" fill="#132C38" font-weight="400" text-anchor="start">建议中包含这类文档</text>
+<rect x="548" y="560" width="448" height="32" fill="#E7EEEF"/>
+<rect x="548" y="560" width="98.71186440677967" height="32" fill="#006D64"/>
+<text x="1090" y="587" font-size="34" fill="#006D64" font-weight="700" text-anchor="end">39</text>
+<text x="1290" y="586" font-size="30" fill="#132C38" font-weight="400" text-anchor="end">78.0%</text>
+<text x="1527" y="586" font-size="30" fill="#445E69" font-weight="400" text-anchor="end">37</text>
+<text x="72" y="696" font-size="28" fill="#132C38" font-weight="700" text-anchor="start">两轮内打开了推荐的相关文档</text>
+<rect x="548" y="670" width="448" height="32" fill="#E7EEEF"/>
+<rect x="548" y="670" width="68.33898305084746" height="32" fill="#006D64"/>
+<text x="1090" y="697" font-size="34" fill="#006D64" font-weight="700" text-anchor="end">27</text>
+<text x="1290" y="696" font-size="30" fill="#132C38" font-weight="400" text-anchor="end">69.2%</text>
+<text x="1527" y="696" font-size="30" fill="#445E69" font-weight="400" text-anchor="end">26</text>
+<rect x="72" y="765" width="1456" height="2" fill="#D6E3E5"/>
+<text x="72" y="820" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">有 127 次提醒发出时，当前搜索结果中没有尚未打开的标注相关文档。</text>
+<text x="72" y="862" font-size="23" fill="#445E69" font-weight="400" text-anchor="start">相关性仅在交卷后核对。每题最多两次提醒，最右列按题去重。打开文档不等于答对。</text>
+</g></svg>

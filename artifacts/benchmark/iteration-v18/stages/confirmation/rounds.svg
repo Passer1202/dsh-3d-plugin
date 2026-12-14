@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>回答轮数与累计正确数</title>
+<desc>截至第 24 轮，官方与本文分别答对 54 和 54 题。最终分别答对 61 和 64 题。</desc>
+<rect width="1600" height="900" fill="#FAFCFB"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1600" height="11" fill="#006D64"/>
+<text x="72" y="74" font-size="24" fill="#006D64" font-weight="700" text-anchor="start">DEEPSEEK FLASH 1214     /     BROWSECOMP-PLUS</text>
+<text x="1528" y="74" font-size="28" fill="#132C38" font-weight="700" text-anchor="end">独立测试    ·    120 道题</text>
+<text x="70" y="151" font-size="50" fill="#132C38" font-weight="700" text-anchor="start">回答轮数与累计正确数</text>
+<rect x="72" y="190" width="1456" height="2" fill="#D6E3E5"/>
+<text x="72" y="254" font-size="31" fill="#132C38" font-weight="700" text-anchor="start">截至该轮已答对的题数</text>
+<text x="938" y="254" font-size="31" fill="#132C38" font-weight="700" text-anchor="start">累计模型费（元）</text>
+<rect x="130" y="659.0" width="714" height="1.3" fill="#D6E3E5"/>
+<text x="117" y="667.0" font-size="22" fill="#445E69" font-weight="400" text-anchor="end">0</text>
+<rect x="130" y="613.8571428571429" width="714" height="1.3" fill="#D6E3E5"/>
+<text x="117" y="621.8571428571429" font-size="22" fill="#445E69" font-weight="400" text-anchor="end">10</text>
+<rect x="130" y="568.7142857142857" width="714" height="1.3" fill="#D6E3E5"/>
+<text x="117" y="576.7142857142857" font-size="22" fill="#445E69" font-weight="400" text-anchor="end">20</text>
+<rect x="130" y="523.5714285714286" width="714" height="1.3" fill="#D6E3E5"/>
+<text x="117" y="531.5714285714286" font-size="22" fill="#445E69" font-weight="400" text-anchor="end">30</text>
+<rect x="130" y="478.42857142857144" width="714" height="1.3" fill="#D6E3E5"/>
+<text x="117" y="486.42857142857144" font-size="22" fill="#445E69" font-weight="400" text-anchor="end">40</text>
+<rect x="130" y="433.2857142857143" width="714" height="1.3" fill="#D6E3E5"/>
+<text x="117" y="441.2857142857143" font-size="22" fill="#445E69" font-weight="400" text-anchor="end">50</text>
+<rect x="130" y="388.14285714285717" width="714" height="1.3" fill="#D6E3E5"/>
+<text x="117" y="396.14285714285717" font-size="22" fill="#445E69" font-weight="400" text-anchor="end">60</text>
+<rect x="130" y="343.0" width="714" height="1.3" fill="#D6E3E5"/>
+<text x="117" y="351.0" font-size="22" fill="#445E69" font-weight="400" text-anchor="end">70</text>
+<text x="130.0" y="697" font-size="23" fill="#445E69" font-weight="400" text-anchor="middle">0</text>
+<text x="215.68" y="697" font-size="23" fill="#445E69" font-weight="400" text-anchor="middle">12</text>
+<path d="M301.36 343V659" stroke="#445E69" stroke-width="1.4" stroke-dasharray="5 6"/>
+<text x="301.36" y="697" font-size="23" fill="#445E69" font-weight="400" text-anchor="middle">24</text>
+<path d="M472.72 343V659" stroke="#445E69" stroke-width="1.4" stroke-dasharray="5 6"/>
+<text x="472.72" y="697" font-size="23" fill="#445E69" font-weight="400" text-anchor="middle">48</text>
+<text x="644.08" y="697" font-size="23" fill="#445E69" font-weight="400" text-anchor="middle">72</text>
+<text x="844.0" y="697" font-size="23" fill="#445E69" font-weight="400" text-anchor="middle">100</text>
+<path d="M130 659H137.14V659.00H144.28V659.00H151.42V659.00H158.56V622.89H165.70V604.83H172.84V568.71H179.98V550.66H187.12V528.09H194.26V505.51H201.40V501.00H208.54V482.94H215.68V478.43H222.82V460.37H229.96V451.34H237.10V446.83H244.24V428.77H251.38V424.26H258.52V419.74H265.66V419.74H272.80V415.23H279.94V415.23H287.08V415.23H294.22V415.23H301.36V415.23H308.50V415.23H315.64V415.23H322.78V415.23H329.92V415.23H337.06V415.23H344.20V415.23H351.34V415.23H358.48V410.71H365.62V406.20H372.76V401.69H379.90V397.17H387.04V397.17H394.18V392.66H401.32V392.66H408.46V388.14H415.60V388.14H422.74V388.14H429.88V388.14H437.02V388.14H444.16V388.14H451.30V388.14H458.44V383.63H465.58V383.63H472.72V383.63H479.86V383.63H487.00V383.63H494.14V383.63H501.28V383.63H508.42V383.63H515.56V383.63H522.70V383.63H529.84V383.63H536.98V383.63H544.12V383.63H551.26V383.63H558.40V383.63H565.54V379.11H572.68V379.11H579.82V379.11H586.96V379.11H594.10V379.11H601.24V374.60H608.38V374.60H615.52V374.60H622.66V374.60H629.80V374.60H636.94V374.60H644.08V374.60H651.22V374.60H658.36V374.60H665.50V374.60H672.64V374.60H679.78V374.60H686.92V370.09H694.06V370.09H701.20V370.09H708.34V370.09H715.48V370.09H722.62V370.09H729.76V370.09H736.90V370.09H744.04V370.09H751.18V370.09H758.32V370.09H765.46V370.09H772.60V370.09H779.74V370.09H786.88V370.09H794.02V370.09H801.16V370.09H808.30V370.09H815.44V370.09H822.58V370.09H829.72V370.09H836.86V370.09H844.00V370.09" fill="none" stroke="#006D64" stroke-width="5"/>
+<path d="M277 300h60" stroke="#006D64" stroke-width="5"/>
+<text x="350" y="307" font-size="24" fill="#006D64" font-weight="700" text-anchor="start">本文</text>
+<path d="M130 659H137.14V659.00H144.28V659.00H151.42V654.49H158.56V636.43H165.70V600.31H172.84V564.20H179.98V546.14H187.12V532.60H194.26V523.57H201.40V510.03H208.54V491.97H215.68V487.46H222.82V478.43H229.96V478.43H237.10V473.91H244.24V473.91H251.38V464.89H258.52V446.83H265.66V437.80H272.80V433.29H279.94V424.26H287.08V419.74H294.22V419.74H301.36V415.23H308.50V415.23H315.64V410.71H322.78V406.20H329.92V401.69H337.06V401.69H344.20V401.69H351.34V397.17H358.48V397.17H365.62V397.17H372.76V397.17H379.90V397.17H387.04V388.14H394.18V388.14H401.32V388.14H408.46V388.14H415.60V388.14H422.74V388.14H429.88V388.14H437.02V388.14H444.16V388.14H451.30V383.63H458.44V383.63H465.58V383.63H472.72V383.63H479.86V383.63H487.00V383.63H494.14V383.63H501.28V383.63H508.42V383.63H515.56V383.63H522.70V383.63H529.84V383.63H536.98V383.63H544.12V383.63H551.26V383.63H558.40V383.63H565.54V383.63H572.68V383.63H579.82V383.63H586.96V383.63H594.10V383.63H601.24V383.63H608.38V383.63H615.52V383.63H622.66V383.63H629.80V383.63H636.94V383.63H644.08V383.63H651.22V383.63H658.36V383.63H665.50V383.63H672.64V383.63H679.78V383.63H686.92V383.63H694.06V383.63H701.20V383.63H708.34V383.63H715.48V383.63H722.62V383.63H729.76V383.63H736.90V383.63H744.04V383.63H751.18V383.63H758.32V383.63H765.46V383.63H772.60V383.63H779.74V383.63H786.88V383.63H794.02V383.63H801.16V383.63H808.30V383.63H815.44V383.63H822.58V383.63H829.72V383.63H836.86V383.63H844.00V383.63" fill="none" stroke="#526D86" stroke-width="5" stroke-dasharray="9 7"/>
+<path d="M90 300h60" stroke="#526D86" stroke-width="5" stroke-dasharray="9 7"/>
+<text x="163" y="307" font-size="24" fill="#526D86" font-weight="700" text-anchor="start">官方</text>
+<circle cx="301.36" cy="415.2285714285714" r="7" fill="#132C38"/>
+<rect x="285.36" y="378.2285714285714" width="32" height="24" fill="#FAFCFB"/>
+<text x="301.36" y="400.2285714285714" font-size="23" fill="#132C38" font-weight="700" text-anchor="middle">54</text>
+<circle cx="472.72" cy="383.62857142857143" r="7" fill="#132C38"/>
+<rect x="456.72" y="346.62857142857143" width="32" height="24" fill="#FAFCFB"/>
+<text x="472.72" y="368.62857142857143" font-size="23" fill="#132C38" font-weight="700" text-anchor="middle">61</text>
+<text x="856" y="367.0857142857143" font-size="24" fill="#006D64" font-weight="700" text-anchor="start">64</text>
+<text x="856" y="405.62857142857143" font-size="24" fill="#526D86" font-weight="700" text-anchor="start">61</text>
+<text x="487" y="738" font-size="23" fill="#445E69" font-weight="400" text-anchor="middle">模型决策轮数</text>
+<rect x="911" y="227" width="2" height="498" fill="#D6E3E5"/>
+<text x="946" y="318" font-size="26" fill="#132C38" font-weight="700" text-anchor="start">截至</text>
+<text x="1262" y="318" font-size="26" fill="#526D86" font-weight="700" text-anchor="end">官方</text>
+<text x="1514" y="318" font-size="26" fill="#006D64" font-weight="700" text-anchor="end">本文</text>
+<rect x="938" y="342" width="590" height="74" fill="#EDF4F4"/>
+<text x="948" y="391" font-size="26" fill="#132C38" font-weight="400" text-anchor="start">第 12 轮</text>
+<text x="1262" y="391" font-size="29" fill="#526D86" font-weight="700" text-anchor="end">7.848</text>
+<text x="1514" y="391" font-size="29" fill="#006D64" font-weight="700" text-anchor="end">3.452</text>
+<text x="948" y="467" font-size="26" fill="#132C38" font-weight="400" text-anchor="start">第 24 轮</text>
+<text x="1262" y="467" font-size="29" fill="#526D86" font-weight="700" text-anchor="end">13.819</text>
+<text x="1514" y="467" font-size="29" fill="#006D64" font-weight="700" text-anchor="end">5.098</text>
+<rect x="938" y="494" width="590" height="74" fill="#EDF4F4"/>
+<text x="948" y="543" font-size="26" fill="#132C38" font-weight="400" text-anchor="start">第 48 轮</text>
+<text x="1262" y="543" font-size="29" fill="#526D86" font-weight="700" text-anchor="end">17.509</text>
+<text x="1514" y="543" font-size="29" fill="#006D64" font-weight="700" text-anchor="end">6.629</text>
+<text x="948" y="619" font-size="26" fill="#132C38" font-weight="400" text-anchor="start">第 72 轮</text>
+<text x="1262" y="619" font-size="29" fill="#526D86" font-weight="700" text-anchor="end">17.650</text>
+<text x="1514" y="619" font-size="29" fill="#006D64" font-weight="700" text-anchor="end">7.224</text>
+<rect x="938" y="646" width="590" height="74" fill="#EDF4F4"/>
+<text x="948" y="695" font-size="26" fill="#132C38" font-weight="400" text-anchor="start">第 100 轮</text>
+<text x="1262" y="695" font-size="29" fill="#526D86" font-weight="700" text-anchor="end">17.650</text>
+<text x="1514" y="695" font-size="29" fill="#006D64" font-weight="700" text-anchor="end">7.587</text>
+<rect x="72" y="765" width="1456" height="2" fill="#D6E3E5"/>
+<text x="72" y="820" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">第 48 轮后，官方新增 0 份正确答案，本文新增 3 份。</text>
+<text x="72" y="862" font-size="23" fill="#445E69" font-weight="400" text-anchor="start">按 100 轮上限下实际提交的答案统计，费用只计已知用量。提前限制轮数可能改变模型策略。</text>
+</g></svg>

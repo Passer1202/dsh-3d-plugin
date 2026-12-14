@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>检索引导对正确率与模型费用的影响 · 正式测试 120 题</title>
+<desc>官方答对 61 题，本文答对 64 题，每题模型费分别为 0.14708 和 0.06410 元。</desc>
+<rect width="1600" height="900" fill="#FAFCFB"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1600.00" height="11" fill="#006D64"/>
+<text x="72" y="77" font-size="24" fill="#006D64" font-weight="700">DEEPSEEK FLASH 1214     /     BROWSECOMP-PLUS</text>
+<text x="1528" y="77" font-size="28" fill="#132C38" font-weight="700" text-anchor="end">正式测试     ·     120 对题</text>
+<text x="70" y="162" font-size="52" fill="#132C38" font-weight="700">检索引导对正确率与模型费用的影响</text>
+<rect x="72" y="205" width="1456.00" height="2" fill="#E4ECEF"/>
+<text x="72" y="269" font-size="31" fill="#132C38" font-weight="700">回答正确率</text>
+<text x="72" y="344" font-size="27" fill="#49667B" font-weight="700">官方</text>
+<rect x="164" y="311" width="385.00" height="41" fill="#E4ECEF"/>
+<rect x="164" y="311" width="195.71" height="41" fill="#49667B"/>
+<text x="737" y="344" font-size="30" fill="#49667B" font-weight="700" text-anchor="end">50.83%</text>
+<text x="72" y="434" font-size="27" fill="#006D64" font-weight="700">本文</text>
+<rect x="164" y="401" width="385.00" height="41" fill="#E4ECEF"/>
+<rect x="164" y="401" width="205.33" height="41" fill="#006D64"/>
+<text x="737" y="434" font-size="30" fill="#006D64" font-weight="700" text-anchor="end">53.33%</text>
+<text x="72" y="519" font-size="32" fill="#132C38" font-weight="700">正确率差  +2.50 个百分点</text>
+<text x="72" y="566" font-size="23" fill="#445E69">双侧精确 McNemar 检验   p = 0.7359</text>
+<rect x="796" y="245" width="2.00" height="332" fill="#E4ECEF"/>
+<text x="851" y="269" font-size="31" fill="#132C38" font-weight="700">每题模型费（元）</text>
+<text x="851" y="344" font-size="27" fill="#49667B" font-weight="700">官方</text>
+<rect x="943" y="311" width="385.00" height="41" fill="#E4ECEF"/>
+<rect x="943" y="311" width="385.00" height="41" fill="#49667B"/>
+<text x="1516" y="344" font-size="30" fill="#49667B" font-weight="700" text-anchor="end">0.14708</text>
+<text x="851" y="434" font-size="27" fill="#006D64" font-weight="700">本文</text>
+<rect x="943" y="401" width="385.00" height="41" fill="#E4ECEF"/>
+<rect x="943" y="401" width="167.79" height="41" fill="#006D64"/>
+<text x="1516" y="434" font-size="30" fill="#006D64" font-weight="700" text-anchor="end">0.06410</text>
+<text x="851" y="519" font-size="32" fill="#132C38" font-weight="700">费用降幅  56.4%</text>
+<text x="851" y="566" font-size="23" fill="#445E69">降幅的配对重采样 95% 区间   46.8% 至 64.3%</text>
+<rect x="72" y="616" width="1456.00" height="2" fill="#E4ECEF"/>
+<text x="72" y="679" font-size="26" fill="#445E69">两组都对</text>
+<text x="72" y="750" font-size="51" fill="#132C38" font-weight="700">45</text>
+<text x="443" y="679" font-size="26" fill="#445E69">仅官方答对</text>
+<text x="443" y="750" font-size="51" fill="#49667B" font-weight="700">16</text>
+<text x="814" y="679" font-size="26" fill="#445E69">仅本文答对</text>
+<text x="814" y="750" font-size="51" fill="#006D64" font-weight="700">19</text>
+<text x="1185" y="679" font-size="26" fill="#445E69">两组都错</text>
+<text x="1185" y="750" font-size="51" fill="#132C38" font-weight="700">40</text>
+<rect x="72" y="790" width="1456.00" height="2" fill="#E4ECEF"/>
+<text x="72" y="848" font-size="23" fill="#445E69">相同题目各作答一次，最多 100 轮。缺失回执按本文上界和官方下界计算。费用不含本地检索和盲评。</text>
+</g></svg>

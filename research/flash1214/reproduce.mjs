@@ -106,7 +106,7 @@ await verifyRetrieval(local,plan.config);
 const summary={stage,planSha256:sha(await readFile(join(folder,'plan.json'))),
   ledgerSha256:sha(await readFile(join(runs,'requests.jsonl'))),providerRequests:0,trialCount:0,
   matchedRequests:0,withoutReminderIdentical:0,withoutReminderDiverged:0,firstChangeByTrial:{}};
-for(const t of plan.schedule){
+async function verifyOne(t){
   const result=join(runs,'repeat-1',t.condition,t.queryId+'.json');
   const trace=join(runs,'traces',t.id+'.jsonl');
   const saved=await readJson(result);
@@ -125,19 +125,32 @@ for(const t of plan.schedule){
   const run=mode=>replayTrial({plan,retrieval,receipts},saved,user,events,mode,plan.config.detector.flashProfile);
   try {
     const full=await run(t.condition);
-    summary.matchedRequests+=full.matched;
-    summary.trialCount++;
-    if(t.condition==='A'){
-      const n=await run('N');
-      if(n.firstMismatch===null)summary.withoutReminderIdentical++;
-      else {
-        summary.withoutReminderDiverged++;
-        summary.firstChangeByTrial[t.id]=n.firstMismatch;
-      }
-    }
+    const change=t.condition==='A'?(await run('N')).firstMismatch:undefined;
+    return {matched:full.matched,change};
   } catch {
     throw new Error('Local reproduction failed for trial '+t.id);
   }
-  if(!(summary.trialCount%16))console.error('Verified '+summary.trialCount+' trials');
+}
+// Bounded local concurrency only after closure. Never share retrieval results
+// between arms, and reduce in frozen order so the summary is byte-stable.
+const completed=new Array(plan.schedule.length);
+let cursor=0,done=0;
+async function worker() {
+  while(cursor<plan.schedule.length) {
+    const i=cursor++;
+    completed[i]=await verifyOne(plan.schedule[i]);
+    if(!(++done%16))console.error('Verified '+done+' trials');
+  }
+}
+await Promise.all(Array.from({length:economy?3:1},worker));
+for (const [i,{matched,change}] of completed.entries()) {
+  summary.matchedRequests+=matched;
+  summary.trialCount++;
+  if (change===undefined) continue;
+  if (change===null)summary.withoutReminderIdentical++;
+  else {
+    summary.withoutReminderDiverged++;
+    summary.firstChangeByTrial[plan.schedule[i].id]=change;
+  }
 }
 console.log(JSON.stringify(summary,null,2));

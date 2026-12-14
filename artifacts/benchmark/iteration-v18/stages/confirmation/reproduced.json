@@ -1,0 +1,11 @@
+{
+  "stage": "confirmation",
+  "planSha256": "71a6404078b528e1c83928530ae17b9ed495ab49cb79aff363068be439e58bac",
+  "ledgerSha256": "9e28a932d28adc7e8fab83ee04252ece06c16a96356035594fa92e3f912d33f5",
+  "providerRequests": 0,
+  "trialCount": 240,
+  "matchedRequests": 4698,
+  "withoutReminderIdentical": 120,
+  "withoutReminderDiverged": 0,
+  "firstChangeByTrial": {}
+}

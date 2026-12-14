@@ -12,6 +12,8 @@ from figure import figure
 from tables import render
 from mechanisms import metrics
 from rounds import validate as validate_rounds
+from trajectory_figures import round_figure, reading_figure
+from reading_opportunities import validate as validate_reading
 
 
 SUBSETS=(("readSuggestionNext","readSuggestionWithinTwo","withUnopened","withNextDecision"),
@@ -107,10 +109,13 @@ def release(git=False):
              and actions["planSha256"]==bill["planSha256"],"Unbound offline exhibit")
         check_replay(replay,bill,diag)
         check_actions(actions,diag,len(score["official"]))
+        validate_reading(stage,read(path/"reading-opportunities.json"),diag,actions)
         validate_rounds(stage,read(path/"rounds.json"),bill,diag)
         check_value(metrics(stage,STAGES),read(path/"mechanisms.json"),"mechanisms")
         documents=render(stage,STAGES)
         documents.update({"comparison.svg":figure(stage,STAGES),"costs.svg":cost_figure(stage)})
+        if stage=="confirmation":
+            documents.update({"rounds.svg":round_figure(),"reading.svg":reading_figure()})
         for name,contents in documents.items():
             need((path/name).read_text(encoding="utf8")==contents,"Drift in "+stage+"/"+name)
         pairs=paired_quality(diag["questions"])

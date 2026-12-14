@@ -1,0 +1,108 @@
+{
+  "stage": "confirmation",
+  "diagnosticsSha256": "2cf933dfe63c2487886e29e0493a6401f7c019c276f7c163989a74ab9cd4cea0",
+  "note": "Post-hoc diagnostics only. Components include all known fees. Savings use C upper vs A lower. Conditioning on read, recovery or completion does not identify a treatment effect.",
+  "official": {
+    "n": 120,
+    "knownSpend": 17.64993856,
+    "cacheMissCny": 12.956065,
+    "cacheReadCny": 3.41426156,
+    "generationCny": 1.279612,
+    "cacheFraction": 0.9294597623292662,
+    "inputPerQuestion": 1530576.1916666667,
+    "uncachedInputPerQuestion": 107967.20833333333,
+    "outputPerQuestion": 2665.858333333333,
+    "toolActionsPerQuestion": 38.19166666666667,
+    "noVerbatimRepeatButStale": 84,
+    "invalidToolArguments": 0,
+    "topThreeCostShare": 0.08709364708406102,
+    "byEvidence": {
+      "noHit": {
+        "n": 37,
+        "correct": 0,
+        "meanCost": 0.21065385837837838
+      },
+      "retrievedNotRead": {
+        "n": 17,
+        "correct": 1,
+        "meanCost": 0.2087247882352941
+      },
+      "read": {
+        "n": 66,
+        "correct": 60,
+        "meanCost": 0.09556703636363637
+      }
+    },
+    "bySecondPass": {
+      "no": {
+        "n": 120,
+        "correct": 61,
+        "meanCost": 0.14708282133333334
+      },
+      "yes": {
+        "n": 0,
+        "correct": 0,
+        "meanCost": null
+      }
+    },
+    "reminderReasons": {}
+  },
+  "candidate": {
+    "n": 120,
+    "knownSpend": 7.58722006,
+    "cacheMissCny": 4.328773,
+    "cacheReadCny": 1.54183906,
+    "generationCny": 1.716608,
+    "cacheFraction": 0.9468345074692652,
+    "inputPerQuestion": 678506.05,
+    "uncachedInputPerQuestion": 36073.10833333333,
+    "outputPerQuestion": 3576.266666666667,
+    "toolActionsPerQuestion": 38.325,
+    "noVerbatimRepeatButStale": 75,
+    "invalidToolArguments": 0,
+    "topThreeCostShare": 0.168567255185162,
+    "byEvidence": {
+      "noHit": {
+        "n": 36,
+        "correct": 0,
+        "meanCost": 0.06912410666666667
+      },
+      "retrievedNotRead": {
+        "n": 10,
+        "correct": 0,
+        "meanCost": 0.133151718
+      },
+      "read": {
+        "n": 74,
+        "correct": 64,
+        "meanCost": 0.050908581621621624
+      }
+    },
+    "bySecondPass": {
+      "no": {
+        "n": 120,
+        "correct": 64,
+        "meanCost": 0.06322683383333333
+      },
+      "yes": {
+        "n": 0,
+        "correct": 0,
+        "meanCost": null
+      }
+    },
+    "reminderReasons": {
+      "search-without-read": 173,
+      "low-novelty": 4
+    }
+  },
+  "leaveOneOutSavingRange": [
+    0.5536654281437637,
+    0.5923855707392693
+  ],
+  "bothCompleted": {
+    "n": 120,
+    "correctDelta": 3,
+    "saving": 0.5641744568203189
+  },
+  "pairedCostPerCorrectSaving": null
+}
