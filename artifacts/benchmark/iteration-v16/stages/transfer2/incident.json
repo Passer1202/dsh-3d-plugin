@@ -1,0 +1,41 @@
+{
+  "phase": "transfer2",
+  "developmentOnly": true,
+  "gapRequest": 157,
+  "gapTrial": "971-C-1",
+  "http": 522,
+  "unknownCny": null,
+  "knownCny": 0.88201242,
+  "retained": [
+    "11-A-1",
+    "286-C-1",
+    "286-A-1",
+    "342-A-1",
+    "342-C-1",
+    "919-C-1",
+    "919-A-1",
+    "575-A-1"
+  ],
+  "frozenProtocolSha256": "8e2f6f9b4e22806d797e5c3b53a1f2d594997b3aeea3dc0b896003ab7ca9520e",
+  "frozenPlanSha256": "e05973babefac7d200f2d1999a79656586794a048f99ae79309737e173259d77",
+  "candidateSha256": "2707c6955ce4a36c822b0f3af163f3463a40b02cb09312cda6e6c454de02ad33",
+  "snapshotSha256": "9cdfe02e14b4f7111d25c3847ec0705c827a32b235223828ef1e47d6433d2677",
+  "runnerSha256": "6513e0353203c588177a13e49c1f5c93e2d9e591e384b8ffb79f30ca0f781427",
+  "oldDispatchSha256": "03bb8a0f20eaa2f86c1bf90f4a10e1b1abedd29fb483c07b57384fb7d0a49ebf",
+  "oldLedgerSha256": "b9fc98b0d3acb8a77fd08815db0c40f99dc6921c135173680baae9a77abcc22b",
+  "contextReserveCny": 1.06496,
+  "remainingStopCny": 1.5,
+  "contextAssumption": "1,048,576 uncached input tokens + 4,096 output tokens, one off-peak request.",
+  "balanceCrossCheck": {
+    "netChangeCny": 2.63,
+    "knownAcrossBothStagesCny": 2.63491632,
+    "conditionalGapCny": [
+      0.0,
+      0.01508368
+    ],
+    "assumptions": "Settled account with no other flows and up to one cent error per balance display."
+  },
+  "descriptiveScreen": "Require no fewer correct and C + 0.02 CNY <= 0.75 * A, including all known retries.",
+  "confirmationAllowed": false,
+  "decision": "A missing fee is never a zero-cost refusal. No canonical scored.json or test lock from this supplement."
+}
