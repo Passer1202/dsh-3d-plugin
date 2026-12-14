@@ -133,6 +133,17 @@ class FreezeTest(unittest.TestCase):
         with self.assertRaises(SystemExit), patch("sys.stderr", new_callable=io.StringIO):
             self.freeze("--flash-profile", "split-fast")
 
+    def test_release_must_match_both_roles_and_allow_historical_records(self):
+        old = deepcopy(confirmation.flash_settings(self.config))
+        self.config["agent"]["documentedVersion"] = "DeepSeek-V4.1-Flash-1214"
+        with self.assertRaises(ValueError):
+            confirmation.flash_settings(self.config)
+        self.config["checker"]["documentedVersion"] = "DeepSeek-V4.1-Flash-1214"
+        self.assertEqual(confirmation.flash_settings(self.config)["agent"]["documentedVersion"],
+                         "DeepSeek-V4.1-Flash-1214")
+        self.assertEqual(confirmation.flash_settings(old)["agent"]["documentedVersion"],
+                         "DeepSeek-V4.1-Flash-1017")
+
     def test_invalid_flash_settings_rejected_at_freeze_and_load(self):
         plan = self.freeze("--provider", "deepseek")
         for section, change in (

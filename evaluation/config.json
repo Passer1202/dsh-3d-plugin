@@ -18,7 +18,7 @@
     "provider": "deepseek",
     "baseUrl": "https://api.deepseek.com",
     "model": "deepseek-flash",
-    "documentedVersion": "DeepSeek-V4.1-Flash-1017",
+    "documentedVersion": "DeepSeek-V4.1-Flash-1214",
     "thinking": "disabled",
     "maxSteps": 100,
     "maxParallelToolCalls": 4,
@@ -27,7 +27,7 @@
   "checker": {
     "baseUrl": "https://api.deepseek.com",
     "model": "deepseek-flash",
-    "documentedVersion": "DeepSeek-V4.1-Flash-1017",
+    "documentedVersion": "DeepSeek-V4.1-Flash-1214",
     "timeoutMs": 30000,
     "maxOutputTokens": 800,
     "requestOptions": {"thinking": {"type": "disabled"}, "temperature": 0}

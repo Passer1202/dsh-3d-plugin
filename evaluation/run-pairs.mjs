@@ -174,6 +174,11 @@ async function main() {
     import('../src/runner.js'), import('../src/checker.js'),
   ]);
   const protocol = JSON.parse(protocolText);
+  if (protocol.requireFrozenPlan && (!flash || protocol.concurrency !== Number(values.concurrency)
+      || protocol.flashStopCny !== Number(threshold) || protocol.offPeakOnly !== true
+      || values['max-pairs'] !== undefined || values.cohort !== protocol.lockedCohort)) {
+    throw new Error('Flash phase, pacing or budget differs from the frozen study');
+  }
   if (!flash && protocol.flashSettings) throw new Error('Flash requires --provider deepseek');
   const config = flash ? flashConfig(baseConfig, protocol) : JSON.parse(JSON.stringify(evaluationConfig(baseConfig, 'openai', 'dev')));
   if (protocol.profile !== undefined) {
@@ -238,6 +243,9 @@ async function main() {
     console.log(JSON.stringify(manifest, null, 2));
     return;
   }
+  if (protocol.requireFrozenPlan && !isDeepStrictEqual(manifest, await readJson(join(dirname(values.protocol), 'plan.json')))) {
+    throw new Error('Flash code, questions or configuration differs from the frozen study');
+  }
   if (flash && protocol.baseline) {
     await verifyFlashArchive({protocolPath:values.protocol, output:values.output, protocol, manifest});
   }
@@ -278,6 +286,7 @@ async function main() {
     const onAttempt = event => appendFileSync(traffic, JSON.stringify({ at: Date.now(), concurrency, ...event }) + '\n', { mode: 0o600 });
     const pacer = flash ? createFlashTransport({
       onAttempt, stopCny: threshold === undefined ? Infinity : Number(threshold),
+      offPeakOnly: protocol.offPeakOnly === true,
       prior: (await readFile(traffic, 'utf8').catch(absent) ?? '').split('\n').filter(Boolean).map(line => JSON.parse(line)),
     }) : createOpenAIPacer({
       maxConcurrent: concurrency, allowSmallBypass: true,

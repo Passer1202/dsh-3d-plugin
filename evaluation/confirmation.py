@@ -84,8 +84,14 @@ def accuracy_power(size, discordance, gain):
 
 def flash_settings(config):
     """Only publish model parameters and standard USD rates in the protocol."""
+    # Preserve the original snapshot in historical protocols. Never mix two
+    # documented releases in a single run or infer the version from the alias.
+    agent_config = config.get("agent")
+    version = agent_config.get("documentedVersion") if isinstance(agent_config, dict) else None
+    if version not in ("DeepSeek-V4.1-Flash-1017", "DeepSeek-V4.1-Flash-1214"):
+        raise ValueError("Invalid Flash release.")
     identity = {"baseUrl": "https://api.deepseek.com", "model": MODELS["deepseek"],
-                "documentedVersion": "DeepSeek-V4.1-Flash-1017"}
+                "documentedVersion": version}
     agent = {**identity, "provider": "deepseek", "thinking": "disabled", "maxSteps": MAX_STEPS}
     checker = {**identity, "requestOptions": {"thinking": {"type": "disabled"}, "temperature": 0}}
     for role, required, limits in (

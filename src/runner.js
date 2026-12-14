@@ -48,7 +48,7 @@ async function runSingleTask({
   baseUrl, apiKey, thinking, fetchImpl, adapter, maxSteps = 20, maxTokens = 2048,
   maxParallelToolCalls = 4, systemPrompt = SYSTEM_PROMPT, signal, onEvent = () => {}, recoveryNotice, redirectAfter,
 }) {
-  if (!['A', 'B', 'C'].includes(mode)) throw new TypeError('Condition must be A, B, or C');
+  if (!['A', 'B', 'C', 'N'].includes(mode)) throw new TypeError('Unknown reminder condition');
   if (typeof question !== 'string' || !question.trim()) throw new TypeError('A question is required');
   if (typeof model !== 'string' || !model.trim()) throw new TypeError('An Agent model is required');
   // Selecting the local profile must also disable inherited paid reviews.
@@ -269,7 +269,7 @@ async function runSingleTask({
     });
 
     if (mode === 'A') await ctx.plugin(upstreamReminder, { include: [...TRACKED_TOOLS] });
-    else await ctx.plugin(progressReminder, {
+    else if (mode !== 'N') await ctx.plugin(progressReminder, {
       mode, checkProgress, onEvent: emit, detectorOptions,
       probeSearch: mode === 'C' ? (query, options) => retrieval.search(query, options) : undefined,
     });

@@ -39,6 +39,18 @@ function runScript(mode, script, options = {}) {
   };
 }
 
+test('no-reminder requests match official until the first delivered notice', async () => {
+  const script = [[search('c1','A')], [search('c2','A')], [search('c3','A')], '1971 [D1]'];
+  const official = runScript('A', script);
+  const bare = runScript('N', script);
+  const [a, n] = await Promise.all([official.result, bare.result]);
+  assert.equal(a.events.filter(e => e.type === 'reminder').length, 1);
+  assert.equal(n.events.filter(e => e.type === 'reminder' || e.type === 'detection').length, 0);
+  assert.deepEqual(official.requests.slice(0, 3), bare.requests.slice(0, 3));
+  assert.notDeepEqual(official.requests[3], bare.requests[3]);
+  assert.equal(n.status, 'completed');
+});
+
 test('the real Native DSH runner installs just the selected reminder condition', async () => {
   const script = [[search('c1', 'director')], [search('c2', 'who directed')], [search('c3', 'filmmaker')], '1971 [D1]'];
   const checker = async ({ question, batch, history }) => {

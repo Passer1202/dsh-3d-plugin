@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readJson } from '../evaluation/run.mjs';
 import { createFlashTransport, flashCny, flashConfig } from '../evaluation/flash-transport.mjs';
 
@@ -48,4 +49,21 @@ test('missing usage and payment failures stop Flash requests across workers', as
     await assert.rejects(transport.fetch('https://example.invalid', {}), /usage|account/u);
     assert.equal(count, 1);
   }
+});
+
+test('a locked study never sends during peak hours and binds each request to its response', async t => {
+  const now = t.mock.method(Date, 'now', () => Date.parse('2026-12-14T01:00:00Z'));
+  const log = [];
+  const channel = createFlashTransport({ offPeakOnly:true, onAttempt:e=>log.push(e),
+    fetchImpl: async () => Response.json({ id:'private-id', usage }) });
+  const request = {body:'private prompt'};
+  await assert.rejects(channel.fetch('https://example.invalid', request), /peak pricing/);
+  assert.equal(log.length, 0);
+  now.mock.mockImplementation(() => Date.parse('2026-12-14T10:00:00Z'));
+  await channel.fetch('https://example.invalid', request);
+  assert.equal(log[0].estimatedCny, 0.53);
+  const hash = text => createHash('sha256').update(text).digest('hex');
+  assert.equal(log[0].bodySha256, hash(request.body));
+  assert.equal(log[0].responseIdSha256, hash('private-id'));
+  assert.doesNotMatch(JSON.stringify(log), /private/);
 });
