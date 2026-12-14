@@ -4,7 +4,7 @@ import { runHarnessTask } from '../../src/runner.js';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
 
-function reply(content, usage, truncated) {
+export function reply(content, usage, truncated) {
   const text = content.filter(b=>b.type==='text').map(b=>b.text).join('');
   const reasoning = content.filter(b=>b.type==='reasoning').map(b=>b.text).join('');
   const calls = content.filter(b=>b.type==='tool-call').map(b=>({
