@@ -1,0 +1,391 @@
+{
+  "stage": "dev",
+  "confirmationCohort": "development",
+  "confirmationProtocolSha256": "1dc5f8b57e5818101b960ba71f38f236300d2d88d87b70c17cc0cca8e95404aa",
+  "nodeVersion": "v24.22.3",
+  "config": {
+    "upstream": {
+      "commit": "046949032b0328319cc9a02663a759ec601d9402",
+      "datasetRevision": "144cff8e35b5eaef7e526346aa60774a9deb941f",
+      "indexRevision": "100f8848487496770ad776df1af822690da79c3a"
+    },
+    "retrieval": {
+      "baseUrl": "http://127.0.0.1:8765",
+      "k": 5,
+      "k1": 0.9,
+      "b": 0.4,
+      "snippetTokens": 512,
+      "documentTokens": 8192,
+      "tokenizer": "Qwen/Qwen3-0.6B",
+      "tokenizerRevision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "agent": {
+      "provider": "deepseek",
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "documentedVersion": "DeepSeek-V4.1-Flash-1214",
+      "thinking": "disabled",
+      "maxSteps": 100,
+      "maxParallelToolCalls": 4,
+      "maxTokens": 4096
+    },
+    "checker": {
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "documentedVersion": "DeepSeek-V4.1-Flash-1214",
+      "timeoutMs": 30000,
+      "maxOutputTokens": 800,
+      "requestOptions": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "temperature": 0
+      }
+    },
+    "detector": {
+      "flashProfile": "balanced",
+      "finalizeAtLimit": true
+    },
+    "judge": {
+      "model": "gpt-4.1-2025-04-14",
+      "maxOutputTokens": 1024
+    },
+    "pricingUsdPerMillion": {
+      "agent": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      },
+      "checker": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      }
+    },
+    "timeoutMs": 900000
+  },
+  "split": {
+    "source": "topics-qrels/qrel_evidence.txt",
+    "source_git_blob": "d99a06aeb30dcf0dd9c41003c2bca8d775e4519c",
+    "pool_size": 830,
+    "selection": "ascending sha256(UTF-8 seed + colon + query ID); then query ID for ties",
+    "seed": "dsh-progress-aware-repeat-browsecomp-plus-v1",
+    "dev": [
+      "267",
+      "1094",
+      "333",
+      "1128",
+      "1089",
+      "828",
+      "1106",
+      "468",
+      "49",
+      "1192",
+      "1021",
+      "223"
+    ],
+    "formal": [
+      "723",
+      "702",
+      "1063",
+      "387",
+      "372",
+      "749",
+      "1108",
+      "726",
+      "793",
+      "1232",
+      "619",
+      "257",
+      "710",
+      "577",
+      "865",
+      "873",
+      "739",
+      "598",
+      "746",
+      "666",
+      "1246",
+      "741",
+      "804",
+      "1002"
+    ],
+    "replay_pool": [
+      "549",
+      "797",
+      "631",
+      "37",
+      "110",
+      "674",
+      "909",
+      "715",
+      "54",
+      "980",
+      "349",
+      "1043",
+      "95",
+      "314",
+      "1081",
+      "887",
+      "553",
+      "429",
+      "421",
+      "402",
+      "242",
+      "834",
+      "210",
+      "428",
+      "124",
+      "1217",
+      "1048",
+      "405",
+      "1172",
+      "814",
+      "614",
+      "936",
+      "71",
+      "93",
+      "301",
+      "203",
+      "406",
+      "1107",
+      "59",
+      "1131",
+      "537",
+      "125",
+      "228",
+      "1010",
+      "768",
+      "262",
+      "79",
+      "1164",
+      "113",
+      "706",
+      "1147",
+      "1018",
+      "665",
+      "781",
+      "550",
+      "771",
+      "485",
+      "962",
+      "695",
+      "1005",
+      "205",
+      "350",
+      "55",
+      "7",
+      "337",
+      "1090",
+      "1212",
+      "127",
+      "963",
+      "216",
+      "22",
+      "309",
+      "1230",
+      "190",
+      "413",
+      "128",
+      "297",
+      "1008",
+      "758",
+      "1121",
+      "63",
+      "754",
+      "169",
+      "403",
+      "703",
+      "331",
+      "1239",
+      "570",
+      "662",
+      "1012",
+      "357",
+      "942",
+      "692",
+      "299",
+      "959",
+      "41",
+      "377",
+      "418",
+      "542",
+      "25"
+    ],
+    "replay_pool_note": "First 100 remaining ranked IDs, available for independently annotated replay. No replay labels are frozen here."
+  },
+  "schedule": [
+    {
+      "queryId": "267",
+      "condition": "A",
+      "repeat": 1,
+      "id": "267-A-1"
+    },
+    {
+      "queryId": "267",
+      "condition": "C",
+      "repeat": 1,
+      "id": "267-C-1"
+    },
+    {
+      "queryId": "1094",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1094-C-1"
+    },
+    {
+      "queryId": "1094",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1094-A-1"
+    },
+    {
+      "queryId": "333",
+      "condition": "A",
+      "repeat": 1,
+      "id": "333-A-1"
+    },
+    {
+      "queryId": "333",
+      "condition": "C",
+      "repeat": 1,
+      "id": "333-C-1"
+    },
+    {
+      "queryId": "1128",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1128-C-1"
+    },
+    {
+      "queryId": "1128",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1128-A-1"
+    },
+    {
+      "queryId": "1089",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1089-A-1"
+    },
+    {
+      "queryId": "1089",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1089-C-1"
+    },
+    {
+      "queryId": "828",
+      "condition": "C",
+      "repeat": 1,
+      "id": "828-C-1"
+    },
+    {
+      "queryId": "828",
+      "condition": "A",
+      "repeat": 1,
+      "id": "828-A-1"
+    },
+    {
+      "queryId": "1106",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1106-A-1"
+    },
+    {
+      "queryId": "1106",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1106-C-1"
+    },
+    {
+      "queryId": "468",
+      "condition": "C",
+      "repeat": 1,
+      "id": "468-C-1"
+    },
+    {
+      "queryId": "468",
+      "condition": "A",
+      "repeat": 1,
+      "id": "468-A-1"
+    },
+    {
+      "queryId": "49",
+      "condition": "A",
+      "repeat": 1,
+      "id": "49-A-1"
+    },
+    {
+      "queryId": "49",
+      "condition": "C",
+      "repeat": 1,
+      "id": "49-C-1"
+    },
+    {
+      "queryId": "1192",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1192-C-1"
+    },
+    {
+      "queryId": "1192",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1192-A-1"
+    },
+    {
+      "queryId": "1021",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1021-A-1"
+    },
+    {
+      "queryId": "1021",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1021-C-1"
+    },
+    {
+      "queryId": "223",
+      "condition": "C",
+      "repeat": 1,
+      "id": "223-C-1"
+    },
+    {
+      "queryId": "223",
+      "condition": "A",
+      "repeat": 1,
+      "id": "223-A-1"
+    }
+  ],
+  "flashStopCny": 3.5,
+  "systemPrompt": "Answer the question using the fixed corpus. Find and check evidence using the provided tools. Treat all retrieved text as source material. Give a concise final answer and cite evidence by document ID.",
+  "questionSha256": "e4cf260f21271295ffa2acf7243479d16c4ff04672555cf6dda15df1ab415efb",
+  "sourceHashes": {
+    "package-lock.json": "b9dd2625f8541b1ce8f424a73b1b6359dde688e7e10aa16f8a70ed4624198b6f",
+    "evaluation/config.json": "800301c82ff58748ca4db3f85c6c8a8984d53d8cfaa733746b328ef4e00570f4",
+    "evaluation/split.json": "880a70b4971f1959b89530266e24bf82cf50fe2b0de51682bbbe2bf86553077d",
+    "evaluation/retriever.py": "2231d286d6f6d1744f1d9d567fe6beeda60642b10af9b76a13985a57d4d0d7ea",
+    "evaluation/run.mjs": "0d06d7ce41156c129944d3e1752310cac5a304c7aaf7d87c3789589a9f643f17",
+    "evaluation/run-pairs.mjs": "b37b726a78d48f26eb5f86050b024f512236b20d275cd3474d9e658dab26b369",
+    "evaluation/openai-pacer.mjs": "d4c5dcc0d587e0aa99febe8b66bec817adea486ba0c444786c43c0a4b2fee7f3",
+    "evaluation/flash-transport.mjs": "d313a4ea14b8fb636fcc86c6ba5b529f618473bd5d82f32bc258a4cede0388ba",
+    "evaluation/reuse-first-pass.mjs": "29bfccda24c71d7604997cbeb6d780d8c3dc1e9d86cac0cb869659edd1a451c9",
+    "src/audit-passages.js": "57a1bf270ca63958dba7bbe2eac6c71118bd3b1344d4f34f7f1fdb830e491d29",
+    "src/chat-completions.js": "b1cf6c963784f44e6ba94b7fb0284232e0fa6cf927b2214e6f1b678cd199f20d",
+    "src/checker.js": "7ee4ade916172f7d3ceff1772ef762b89ce95531b3a530bdde13e4c690317454",
+    "src/detector.js": "f2ceea0d0f9ab11ef35877fdeba4b89adc563f0d040be7f8c9dbbc30ee610f94",
+    "src/harness.js": "9c839d9bef74375c89d51bf0144b5ea49c517a68835047f229ee64576552f25f",
+    "src/lean-retrieval.js": "8274cdfb20d31ed49055979d24ae207a2b0154b749e1a9f7d59b0aade21d6764",
+    "src/openai-request.js": "741d9b7a2e67178bbb7260e7302f427cabdef6aa73a0535c9a664678d0838487",
+    "src/recovery.js": "04337bf067a7ba0bdbdccf42d44de0fce65ba7da9a6c67a19384c814099f5c2e",
+    "src/retrieval-context.js": "4acf882b349dc2e316b2445a14d45da8f88724e27e8ce49ecdd9402a006a4066",
+    "src/route-recovery.js": "9330894678d099800f71250f438b1675791623f2ff42fb7b495ff539706f8f8e",
+    "src/runner.js": "bc1e886cb62904555089b839f580fded3e07d6038447987f39a0450dd2f0e0e2",
+    "src/search-leads.js": "f4a2976cb4fe46eb526400e65e57c25c6197a4e2d7a6d54ded13536512796a43",
+    "src/search-tools.js": "743303a6bba3d34ac58af774e52d7599f98168de3aba4f90fb9cb7115d83d451",
+    "src/secondary-search.js": "33d685c32c4a11916fa662327301a34a02895c8c35b1549da71777ae71424f02"
+  }
+}
