@@ -35,12 +35,18 @@ def verify(git=False,pool=False):
     study=design(pool)
     need(study==read(FROZEN),"Registered design changed")
     closed={}
+    incomplete=0
     for stage in PHASES:
         p=BATCHES/stage
         if not (p/"scored.json").exists():
             if p.exists() and (p/"protocol.json").exists():
                 check_plan(stage,closed,git)
-                print(stage,"frozen, no completed grades")
+                if stage=="dev4" and (p/"incomplete.json").exists():
+                    from close_replication import verify as check_stop
+                    check_stop()
+                    incomplete=read(p/"incomplete.json")["knownCny"]
+                else:
+                    print(stage,"frozen, no completed grades")
             continue
         plan=check_plan(stage,closed,git)
         profile=plan["config"]["detector"]["flashProfile"]
@@ -64,9 +70,9 @@ def verify(git=False,pool=False):
         closed[stage]=batch
         print(stage,profile,len(ids),"pairs",receipt["httpAttempts"],"HTTP",
               receipt["cny"],"to",receipt["upperCny"],"CNY verified")
-    total=round(fsum(b["spendUpperCny"] for b in closed.values()),8)
+    total=round(fsum(b["spendUpperCny"] for b in closed.values())+incomplete,8)
     need(total<=study["budget"]["availableCny"],"Past funding ceiling")
-    print("Closed replication stages, upper total",total,"CNY. No provider calls.")
+    print("Replication including any archived incomplete stage, upper total",total,"CNY. No provider calls.")
     return closed
 
 
