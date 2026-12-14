@@ -1,6 +1,33 @@
 # DeepSeek Flash 1214 实验索引
 
-**当前研究**　详见[独立评测手册](../../artifacts/benchmark/iteration-v17/README.md)、[预注册协议](../../artifacts/benchmark/iteration-v17/study.json)和[公开复算脚本](verify_replication.py)。新方案把开发、20 题验证和 120 题一次性正式测试分开。每通过一阶段，才开启下一阶段。
+**当前研究**　[配对研究手册](../../artifacts/benchmark/iteration-v18/README.md) · [预注册协议](../../artifacts/benchmark/iteration-v18/study.json) · [公开复算](verify_release.py)
+
+开发阶段固定复用 24 份官方答卷，只支付新插件变更后的请求。已通过筛选的 `contrast` 候选与官方插件在另一批 120 道题上配对比较。正式测试不复用任何答案。选版和测试共用同一候选摘要，开发结果单列。
+
+### 复算公开结果
+
+以下命令在仓库根目录执行，无需任何模型服务、密钥或私有轨迹。已安装本项目 Node 依赖时，还可以运行最后一条，在原生 DSH 中查看合成示例的实际提醒。
+
+```sh
+python3 -B research/flash1214/verify_release.py
+python3 -B -m unittest discover -s research/flash1214
+node scripts/demo-contrast.js
+```
+
+使用完整 Git 历史时，给第一条命令添加 `--git` 可对照冻结版本源码。复算从账本与逐题数值出发，核对分组、支出、预算耗尽、配对统计和图表。校验通过不代表每一份私有原文或评审判断都可由外部读者独立核实。
+
+| 复现范围 | 主要入口 | 额外依赖 |
+|---|---|---|
+| 分组、费用上限、候选准入 | [economy.py](economy.py)、[verify_economy.py](verify_economy.py) | 复算只需已提交的数据 |
+| 模型请求防重复、按实际用量核账 | [economy.mjs](../../evaluation/economy.mjs)、[accounting.py](accounting.py) | 重新核账需要私有回执 |
+| 费用与正确率检验 | [statistics_paired.py](statistics_paired.py)、[replication.py 中的 endpoints](replication.py) | 只需脱敏结果 |
+| 提醒后的行为、固定动作压缩、轮次贡献 | [notice_effects.mjs](notice_effects.mjs)、[rounds.py](rounds.py) | 重新生成需要已封存轨迹 |
+| 逐轮验证请求、去掉原提醒的对照 | [reproduce.mjs](reproduce.mjs) | 已封存轨迹及本地 BM25，不调用模型 |
+| 逐题表、汇报图、稳健性检查 | [tables.py](tables.py)、[figure.py](figure.py)、[costs.py](costs.py)、[mechanisms.py](mechanisms.py) | 只需脱敏结果 |
+
+### 前期研究归档
+
+[前次独立评测](../../artifacts/benchmark/iteration-v17/README.md)在开发停止线处结项，20 道验证题和 120 道原计划测试题均未启用。[中断批次补评](../../artifacts/benchmark/iteration-v17/completed-only/README.md)只用于诊断。旧题与本次正式测试题不重叠。
 
 **原方案归档**　以下内容保留 2026 年 12 月 14 日的研究设计、费用估算和 8 题短测。后续筛选出现[未完成且缺少计费回执的批次](../../artifacts/benchmark/iteration-v16/stages/transfer2/incident.json)。其[事后补评](../../artifacts/benchmark/iteration-v17/completed-only/diagnostics.json)只作开发诊断，不纳入主比较。下文的样本量和预算均属历史计划。
 
