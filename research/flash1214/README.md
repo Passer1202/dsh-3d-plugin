@@ -1,6 +1,6 @@
 # DeepSeek Flash 1214 实验索引
 
-**当前研究**　[配对研究手册](../../artifacts/benchmark/iteration-v18/README.md) · [预注册协议](../../artifacts/benchmark/iteration-v18/study.json) · [公开复算](verify_release.py)
+**当前研究**　[实验报告](../../实验报告.md) · [PDF 版](../../output/pdf/检索引导插件实验报告.pdf) · [配对研究手册](../../artifacts/benchmark/iteration-v18/README.md) · [预注册协议](../../artifacts/benchmark/iteration-v18/study.json) · [公开复算](verify_release.py)
 
 开发阶段固定复用 24 份官方答卷，只支付新插件变更后的请求。已通过筛选的 `contrast` 候选与官方插件在另一批 120 道题上配对比较。正式测试不复用任何答案。选版和测试共用同一候选摘要，开发结果单列。
 
@@ -22,8 +22,22 @@ node scripts/demo-contrast.js
 | 模型请求防重复、按实际用量核账 | [economy.mjs](../../evaluation/economy.mjs)、[accounting.py](accounting.py) | 重新核账需要私有回执 |
 | 费用与正确率检验 | [statistics_paired.py](statistics_paired.py)、[replication.py 中的 endpoints](replication.py) | 只需脱敏结果 |
 | 提醒后的行为、固定动作压缩、轮次贡献 | [notice_effects.mjs](notice_effects.mjs)、[rounds.py](rounds.py) | 重新生成需要已封存轨迹 |
+| 提醒时已有的相关文档及其后续阅读情况 | [reading_opportunities.py](reading_opportunities.py) | 交卷与评分完成后，只读已封存轨迹和对应题目的相关性标注 |
 | 逐轮验证请求、去掉原提醒的对照 | [reproduce.mjs](reproduce.mjs) | 已封存轨迹及本地 BM25，不调用模型 |
-| 逐题表、汇报图、稳健性检查 | [tables.py](tables.py)、[figure.py](figure.py)、[costs.py](costs.py)、[mechanisms.py](mechanisms.py) | 只需脱敏结果 |
+| 逐题表、汇报图、稳健性检查 | [tables.py](tables.py)、[figure.py](figure.py)、[costs.py](costs.py)、[trajectory_figures.py](trajectory_figures.py)、[mechanisms.py](mechanisms.py) | 只需脱敏结果 |
+
+### 复用图表与生成报告
+
+四张 16∶9 矢量图可直接用于课设汇报。图中只含汇总值。
+
+- [正确率与费用](../../artifacts/benchmark/iteration-v18/stages/confirmation/comparison.svg)使用正式测试的 120 个题对。
+- [逐题费用与用量](../../artifacts/benchmark/iteration-v18/stages/confirmation/costs.svg)左侧按保守费用差排序，右侧只拆分有回执的用量。
+- [提醒与阅读](../../artifacts/benchmark/iteration-v18/stages/confirmation/reading.svg)区分提醒次数与涉及题数，事后使用文档相关性标注。
+- [轮数与累计答对数](../../artifacts/benchmark/iteration-v18/stages/confirmation/rounds.svg)按实际交卷轮次累计，没有对不同上限重新采样。
+
+[排版脚本](print_report.cjs)读取仓库根目录的实验报告、[打印样式](paper.css)和上述图表。生成 PDF 时使用 Node.js 24.22.3、marked 17.0.5、Playwright 1.62.1 和本机 Chrome 158，以苹方为中文首选字体。[文字映射检查](normalize_pdf_text.py)使用 Python 3.12 和 pypdf 6.21.4，修正字体中被映射到偏旁码位的汉字，便于搜索和复制。排版工具独立于插件依赖，只复算统计时无需安装。
+
+若上述模块已在本机可用，运行 `node research/flash1214/print_report.cjs`。若模块位于其他目录，可将 `NODE_PATH` 指向其 `node_modules`，`PDF_PYTHON` 指向安装了 pypdf 的 Python 解释器。脚本启动离线浏览器，检查各页溢出和文字映射后写入 `output/pdf/检索引导插件实验报告.pdf`，中间文件保存在 `tmp/pdfs/`。转用其他字体时页宽和断行可能变化。
 
 ### 前期研究归档
 
