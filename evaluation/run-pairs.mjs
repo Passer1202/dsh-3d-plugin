@@ -29,15 +29,62 @@ const absent = error => {
 // The 1214 study has one billable directory per stage. The separate claim
 // survives a lost results directory. Never start the same phase twice.
 export function studyDirectory({protocol, protocolPath, output, root = ROOT}) {
-  if (!['transfer1','transfer2','validation','confirmation'].includes(protocol.studyPhase)) {
+  const replication=protocol.series==='replication-v1';
+  const allowed=replication?['dev1','dev2','dev3','dev4','validation','confirmation']:
+    ['transfer1','transfer2','validation','confirmation'];
+  if (!allowed.includes(protocol.studyPhase) || (protocol.series!==undefined && !replication)) {
     throw new Error('Unexpected Flash study phase');
   }
-  const parent = resolve(root, 'artifacts/benchmark/iteration-v16/stages');
+  const parent = resolve(root, 'artifacts/benchmark',replication?'iteration-v17':'iteration-v16','stages');
   const batch = join(parent, protocol.studyPhase);
   if (resolve(protocolPath) !== join(batch,'protocol.json') || resolve(output) !== join(batch,'runs')) {
     throw new Error('Flash study directory differs from its unique stage location');
   }
   return {parent,batch};
+}
+
+export async function checkReplication({parent}, protocol, plan) {
+  const study=await readJson(join(parent,'..','study.json'));
+  if (protocol.studySha256!==sha256(await readFile(join(parent,'..','study.json'))) ||
+      (protocol.studyPhase==='dev1' && protocol.profile!==study.firstCandidate) ||
+      protocol.profile!==plan.config.detector.flashProfile ||
+      !isDeepStrictEqual(study.cohorts[protocol.studyPhase],plan.split.dev) ||
+      protocol.journalFingerprint!==study.fingerprint || protocol.offPeakOnly!==true ||
+      protocol.concurrency!==3 || !protocol.requireFrozenPlan || protocol.previewOnly ||
+      protocol.flashStopCny!==plan.flashStopCny || plan.flashStopCny>study.budget.availableCny ||
+      !['development','confirmation'].includes(protocol.lockedCohort) ||
+      (protocol.studyPhase==='confirmation')!==(protocol.lockedCohort==='confirmation')) {
+    throw new Error('Replication schedule or budget mismatch');
+  }
+  const history=protocol.previousEvidence;
+  const stages=Object.keys(history);
+  const dev=stages.filter(name=>name.startsWith('dev'));
+  const final=protocol.studyPhase==='confirmation';
+  const eligible=protocol.studyPhase==='validation'||final;
+  if (dev.length>4 || (eligible && !dev.length) ||
+      (!eligible && protocol.studyPhase!=='dev'+(dev.length+1)) ||
+      !isDeepStrictEqual(stages,[...dev.map((_,i)=>'dev'+(i+1)),...(final?['validation']:[])])) {
+    throw new Error('Invalid replication order');
+  }
+  let spent=0;
+  for (const stage of stages) {
+    const file=join(parent,stage,'scored.json');
+    if (sha256(await readFile(file))!==history[stage]) throw new Error('Changed screening record');
+    const prior=await readJson(file);
+    const last=stage===dev.at(-1)||stage==='validation';
+    if (!prior.closed || !Number.isFinite(prior.spendUpperCny) || prior.spendUpperCny<=0 ||
+        (!eligible && Object.hasOwn(prior.candidateSha256,protocol.profile)) ||
+        prior.qualified!==(last && eligible) ||
+        (prior.qualified && prior.candidateSha256[protocol.profile]!==candidateDigest(plan))) {
+      throw new Error('Ineligible replication stage or different candidate');
+    }
+    spent+=prior.spendUpperCny;
+  }
+  const b=study.budget;
+  const cap=final?b.availableCny-spent:eligible?Math.min(b.validationLimit,b.beforeTestLimit-spent):
+    Math.min(b.devBlockLimit,b.devLimit-spent);
+  if (!(cap>0) || (!eligible && cap<3) || (eligible && !final && cap<4) ||
+      Math.abs(cap-plan.flashStopCny)>1e-8) throw new Error('Replication cost limit drift');
 }
 
 export async function claimStudy({parent, batch}, protocolSha, resume) {
@@ -287,7 +334,12 @@ async function main() {
     throw new Error('Flash code, questions or configuration differs from the frozen study');
   }
   const location = protocol.journalFingerprint && studyDirectory({protocol,protocolPath:values.protocol,output:values.output});
-  if (location && protocol.studyPhase === 'confirmation') {
+  const replication=protocol.series==='replication-v1';
+  if (replication) {
+    if (!location) throw new Error('Missing journal or study directory');
+    await checkReplication(location,protocol,manifest);
+  }
+  if (location && protocol.studyPhase === 'confirmation' && !replication) {
     const lock = await readJson(join(location.parent,'test-lock.json'));
     if (!isDeepStrictEqual(protocol.selection, lock)) throw new Error('Changed test lock');
     for (const stage of ['transfer1','transfer2','validation']) {
@@ -343,6 +395,12 @@ async function main() {
     const journal = protocol.journalFingerprint && {
       fingerprint: protocol.journalFingerprint, starts: await readLedger(dispatches),
       onDispatch: entry => appendFileSync(dispatches, JSON.stringify(entry) + '\n', {mode:0o600,flush:true}),
+      ...(replication && {
+        ...(protocol.studyPhase==='confirmation' && {hardCny:protocol.flashStopCny+0.75}),
+        interruptions:await readLedger(join(values.output,'interrupted.jsonl')),
+        onInterrupt:entry=>appendFileSync(join(values.output,'interrupted.jsonl'),
+          JSON.stringify(entry)+'\n',{mode:0o600,flush:true}),
+      }),
     };
     const onAttempt = event => appendFileSync(traffic, JSON.stringify({ at: Date.now(), concurrency, ...event }) + '\n', { mode: 0o600 });
     const pacer = flash ? createFlashTransport({

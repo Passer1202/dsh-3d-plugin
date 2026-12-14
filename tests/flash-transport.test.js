@@ -2,10 +2,42 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readJson } from '../evaluation/run.mjs';
-import { createFlashTransport, flashCny, flashConfig, verifyDispatches } from '../evaluation/flash-transport.mjs';
+import { createFlashTransport, flashCny, flashConfig, verifyDispatches, interruptedReserve } from '../evaluation/flash-transport.mjs';
 
 const usage = { prompt_tokens: 1_000_000, completion_tokens: 5_000, prompt_cache_hit_tokens: 500_000 };
 const weekend = Date.parse('2026-12-12T04:00:00Z');
+
+test('replication reserves the full outstanding context before dispatching', async ()=>{
+  const pacer=createFlashTransport({stopCny:1,journal:{starts:[],fingerprint:'1',hardCny:1,
+    onDispatch:()=>assert.fail('no charge')},onAttempt:()=>assert.fail('no charge')});
+  await assert.rejects(pacer.fetch('https://fixture.invalid',{body:'{}'},'1-C-1/attempt-1'),/reserve/);
+});
+
+test('one transient outage reissues identical bytes and bounds the first charge separately',async t=>{
+  t.mock.method(Date,'now',()=>weekend);
+  const starts=[],extra=[],paid=[],calls=[];
+  const channel=createFlashTransport({offPeakOnly:true,stopCny:3,onAttempt:r=>paid.push({...r,at:Date.now()}),
+    journal:{starts:[],fingerprint:'abc',onDispatch:r=>starts.push(r),onInterrupt:r=>extra.push(r)},
+    fetchImpl:async(url,opts)=>{
+      calls.push(opts.body);
+      if (calls.length===1)return new Response('gateway',{status:522});
+      assert.equal(extra.length,1);
+      return Response.json({model:'deepseek-flash',id:'receipt',system_fingerprint:'abc',usage});
+    }});
+  await channel.fetch('https://fixture.invalid',{body:JSON.stringify({max_tokens:4096})},'8-A-1/attempt-1');
+  assert.equal(calls.length,2);
+  assert.equal(calls[0],calls[1]);
+  assert.equal(paid[0].estimatedCny,.53);
+  assert.equal(extra[0].chargeCny,null);
+  assert.equal(interruptedReserve(extra,paid),1.016384);
+  assert.ok(Math.abs(channel.snapshot().estimatedCny-1.546384)<1e-10);
+  verifyDispatches(starts,paid,'abc');
+  for (const e of [[],[...extra,...extra],[{...extra[0],bodySha256:'x'}],[{...extra[0],http:200}]]){
+    assert.throws(()=>interruptedReserve(e,paid));
+  }
+  assert.throws(()=>interruptedReserve(extra,[]));
+  assert.throws(()=>interruptedReserve(extra,[{...paid[0],extraChargeUpperCny:0}]));
+});
 
 test('a journal rejects ambiguous cache counts and accepts an explicit zero', async () => {
   const flat={prompt_tokens:100,completion_tokens:10};

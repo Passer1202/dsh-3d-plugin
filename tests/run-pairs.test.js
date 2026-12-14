@@ -6,7 +6,21 @@ import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { claimStudy, studyDirectory, pairedSchedule, runPairedTrial, verifyFlashArchive, verifyPublishedBatch } from '../evaluation/run-pairs.mjs';
+import { checkReplication, claimStudy, studyDirectory, pairedSchedule, runPairedTrial, verifyFlashArchive, verifyPublishedBatch } from '../evaluation/run-pairs.mjs';
+
+test('reject a different initial candidate before any billable dispatch',async()=>{
+  const base=join(process.cwd(),'artifacts/benchmark/iteration-v17');
+  const raw=await readFile(join(base,'study.json'));
+  const study=JSON.parse(raw);
+  const p={studySha256:createHash('sha256').update(raw).digest('hex'),studyPhase:'dev1',profile:study.firstCandidate,
+    journalFingerprint:study.fingerprint,offPeakOnly:true,concurrency:3,requireFrozenPlan:true,
+    flashStopCny:study.budget.devBlockLimit,lockedCohort:'development',previousEvidence:{}};
+  const plan={config:{detector:{flashProfile:p.profile}},split:{dev:study.cohorts.dev1},flashStopCny:p.flashStopCny};
+  const location={parent:join(base,'stages')};
+  await checkReplication(location,p,plan);
+  plan.config.detector.flashProfile='split-fast';
+  await assert.rejects(checkReplication(location,{...p,profile:'split-fast'},plan),/mismatch/);
+});
 
 const config = { agent: { maxSteps: 100 } };
 const [[trial]] = pairedSchedule(['77']);

@@ -36,6 +36,33 @@ function explicitCacheCount(usage) {
   return Number.isSafeInteger(flat ?? nested) && (flat == null || nested == null || flat === nested);
 }
 
+const recoverable = status => status === null || [502,503,504,520,521,522,523,524].includes(status);
+const maxGap = (1_048_576 + 4 * 4096) / 1e6;
+
+// Optional for the replication study only. One extra physical send is journaled
+// before dispatch. The first attempt stays unpriced and can never count as free.
+export function interruptedReserve(extra, rows) {
+  const pending = new Map(extra.map(x=>[x.id,x]));
+  if (pending.size !== extra.length) throw new Error('Duplicate interruption');
+  let reserve = 0;
+  for (const row of rows) {
+    const x=pending.get(row.id);
+    if (!x && row.extraChargeUpperCny === undefined) continue;
+    if (!x || !recoverable(x.http) || x.chargeCny !== null || x.maxTokens !== 4096 ||
+        !['startedAtMs','bodySha256','attempt'].every(k=>x[k]===row[k]) ||
+        !Number.isSafeInteger(row.tokens?.prompt_tokens) || row.tokens.prompt_tokens > 1_048_576 ||
+        row.status !== 200 || x.startedAtMs > x.failedAt || x.failedAt > x.retryAt || x.retryAt > row.at ||
+        flashPeak(x.retryAt) || flashPeak(x.startedAtMs) ||
+        row.extraChargeUpperCny !== (row.tokens.prompt_tokens+4*x.maxTokens)/1e6) {
+      throw new Error('Unmatched interrupted Flash request');
+    }
+    reserve+=row.extraChargeUpperCny;
+    pending.delete(row.id);
+  }
+  if (pending.size) throw new Error('Incomplete interrupted Flash request');
+  return reserve;
+}
+
 // A paid batch can be resumed only when the durable pre-send journal and
 // response ledger agree. One missing response could hide a billable request.
 export function verifyDispatches(starts, ends, fingerprint) {
@@ -65,14 +92,17 @@ export function createFlashTransport({ fetchImpl = fetch, onAttempt, prior = [],
   if (!(stopCny > 0) || prior.some(event => !Number.isFinite(event.estimatedCny) || event.estimatedCny < 0)) {
     throw new Error('Invalid Flash spending threshold or incomplete usage ledger');
   }
-  let estimatedCny = prior.reduce((sum, row) => sum + row.estimatedCny, 0);
+  let estimatedCny = prior.reduce((sum, row) => sum + row.estimatedCny, 0)
+    + interruptedReserve(journal?.interruptions ?? [],prior);
   let attempts = prior.length;
   let active = 0;
   let maxInFlight = 0;
   let stopped;
   let cooldownUntil = 0;
+  const exceedsFunding = count => journal?.hardCny !== undefined && estimatedCny+count*maxGap>journal.hardCny;
   async function attempt(url, options, scope) {
     if (stopped || estimatedCny >= stopCny) throw new Error(stopped ?? 'Flash spending threshold reached');
+    if (exceedsFunding(active+1)) throw new Error('Insufficient reserve for in-flight Flash requests');
     if (Date.now() < cooldownUntil) {
       await setTimeout(Math.max(0, cooldownUntil - Date.now()), undefined, { signal: options.signal });
       return attempt(url, options, scope);
@@ -92,8 +122,33 @@ export function createFlashTransport({ fetchImpl = fetch, onAttempt, prior = [],
     let responseIdSha256;
     let amount = null;
     try {
-      response = await fetchImpl(url, options);
-      const data = await response.clone().json().catch(() => null);
+      let data, retry;
+      for (;;) {
+        let error;
+        try {
+          response = await fetchImpl(url, options);
+        } catch (e) {
+          if (!(e instanceof TypeError) || options.signal?.aborted) throw e;
+          error=e;
+          response=undefined;
+        }
+        data = response ? await response.clone().json().catch(() => null) : null;
+        if (!retry && journal?.onInterrupt && offPeakOnly && !stopped &&
+            recoverable(response?.status ?? null) && !data?.id && !data?.usage && !data?.choices &&
+            estimatedCny+maxGap < stopCny && JSON.parse(options.body).max_tokens===4096) {
+          const failedAt=Date.now();
+          await setTimeout(1250, undefined, {signal:options.signal});
+          const retryAt=Date.now();
+          if (stopped || estimatedCny+maxGap>=stopCny || exceedsFunding(active+1) || flashPeak(retryAt) ||
+              digest(options.body)!==receipt.bodySha256) throw new Error('Unsafe repeat of interrupted request');
+          retry={...receipt,failedAt,retryAt,http:response?.status ?? null,chargeCny:null,maxTokens:4096};
+          journal.onInterrupt({...retry});
+          estimatedCny+=maxGap;
+          continue;
+        }
+        if (error) throw error;
+        break;
+      }
       if (typeof data?.id === 'string') responseIdSha256 = digest(data.id);
       amount = data?.usage != null ? flashCny(data.usage, startedAtMs) : response.ok ? null : 0;
       if (journal && data?.usage != null && !explicitCacheCount(data.usage)) amount = null;
@@ -115,6 +170,14 @@ export function createFlashTransport({ fetchImpl = fetch, onAttempt, prior = [],
           stopped = 'Flash version or receipt changed. Do not pool versions.';
           throw new Error(stopped);
         }
+      }
+      if (retry) {
+        if (response.status!==200 || !receipt.tokens || receipt.tokens.prompt_tokens>1_048_576) {
+          stopped='Unresolved interrupted receipt';
+          throw new Error(stopped);
+        }
+        receipt.extraChargeUpperCny=(receipt.tokens.prompt_tokens+4*retry.maxTokens)/1e6;
+        estimatedCny+=receipt.extraChargeUpperCny-maxGap;
       }
       if ([401, 402, 403].includes(response.status)) stopped = 'Flash account unavailable';
       if ([429, 503].includes(response.status)) {

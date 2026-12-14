@@ -53,11 +53,39 @@ def journal(starts, ends, protocol):
             group[h] = tok
     total,stop = 0,None
     for r in ends:
-        total += r["estimatedCny"]
+        total += r["estimatedCny"] + r.get("extraChargeUpperCny",0)
         if stop is None and total>=protocol["flashStopCny"]:
             stop = r["at"]
     need(stop is None or all(r["startedAtMs"]<=stop for r in ends), "New request after stop")
     return paid
+
+
+def interruptions(gaps,ends,protocol):
+    """No charge or token count imputation. Bound a lost call using an identical resend."""
+    items={r["id"]:r for r in gaps}
+    need(len(items)==len(gaps),"Duplicate extra dispatch")
+    totals=defaultdict(float)
+    entries=[]
+    for row in ends:
+        gap=items.pop(row["id"],None)
+        if gap is None:
+            need("extraChargeUpperCny" not in row,"Unmatched recovery")
+            continue
+        need(protocol.get("series")=="replication-v1" and protocol["flashSettings"]["agent"]["maxTokens"]==4096
+             and gap["http"] in (None,502,503,504,520,521,522,523,524) and gap["chargeCny"] is None
+             and gap["maxTokens"]==4096 and row["status"]==200 and row["tokens"]["prompt_tokens"]<=1_048_576
+             and all(row[k]==gap[k] for k in ("bodySha256","startedAtMs","attempt"))
+             and row["startedAtMs"]<=gap["failedAt"]<=gap["retryAt"]<=row["at"],"Mismatched recovery receipt")
+        tm=datetime.fromtimestamp(gap["retryAt"]/1000,LOCAL)
+        need(tm.weekday()>=5 or not (9<=tm.hour<12 or 14<=tm.hour<18),"Peak recovery")
+        upper=(row["tokens"]["prompt_tokens"]+4*gap["maxTokens"])/1e6
+        need(upper==row["extraChargeUpperCny"],"Unverified upper limit")
+        trial=row["attempt"].split("/")[0]
+        totals[trial]+=upper
+        entries.append({"trial":trial,"status":gap["http"],"promptTokensOnRetry":row["tokens"]["prompt_tokens"],
+                        "chargeCny":None,"upperCny":upper})
+    need(not items,"Missing retry")
+    return entries,totals
 
 
 def charged_attempt(folder, trial, query, live, charges):
@@ -106,6 +134,8 @@ def reconcile(directory, questions):
     starts = lines(runs/"dispatches.jsonl")
     ends = lines(runs/"requests.jsonl")
     paid = journal(starts,ends,plan)
+    gaps=runs/"interrupted.jsonl"
+    extras,reserves=interruptions(lines(gaps) if gaps.exists() else [],ends,plan)
     attempts = runs/"attempts"
     need({p.name for p in attempts.iterdir()}=={t["id"] for t in manifest["schedule"]},"Attempt set")
     records,by_trial = [],{}
@@ -133,5 +163,12 @@ def reconcile(directory, questions):
                "httpAttempts":len(ends),"cny":total,"exhausted":sum(r["status"]=="budget_exhausted" for r in records),
                "retryCny":round(fsum(t["retryCny"] for t in by_trial.values()),8),
                "attempts":records,"trials":by_trial}
+    if plan.get("series")=="replication-v1":
+        need(reserves.keys()<=by_trial.keys(),"Lost receipt for unrelated trial")
+        for k,t in by_trial.items():
+            t["upperCny"]=round(t["cny"]+reserves[k],8)
+        receipt.update(httpAttempts=len(ends)+len(extras),interruptions=extras,
+                       interruptedSha256=digest(gaps) if gaps.exists() else None,
+                       upperCny=round(total+fsum(reserves.values()),8))
     save(directory/"closure.json",receipt)
     return receipt
