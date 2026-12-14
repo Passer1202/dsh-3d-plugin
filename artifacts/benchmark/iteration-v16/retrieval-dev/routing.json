@@ -1,0 +1,105 @@
+{
+  "description": "Each count pair is [incorrect, correct] among drafts that would be rechecked. No recovery answers were generated. Historical cohorts can overlap.",
+  "observations": {
+    "luna": {
+      "cases": 24,
+      "correct": 15,
+      "weak": [
+        7,
+        0
+      ],
+      "broad": [
+        5,
+        5
+      ],
+      "selective": [
+        5,
+        2
+      ],
+      "reasons": {
+        "unsupported-answer": [
+          4,
+          0
+        ],
+        "repeated-truncation": [
+          1,
+          1
+        ],
+        "stalled-search": [
+          0,
+          1
+        ]
+      },
+      "scoresSha256": "c08c8aada5d9a539dabdf2bd24c139b41435efae474eddd73bbb6b4378b546d8"
+    },
+    "flash1017": {
+      "cases": 12,
+      "correct": 5,
+      "weak": [
+        6,
+        0
+      ],
+      "broad": [
+        7,
+        0
+      ],
+      "selective": [
+        7,
+        0
+      ],
+      "reasons": {
+        "unsupported-answer": [
+          7,
+          0
+        ]
+      },
+      "scoresSha256": "5169fa6ac4c4bccbdbd18f678c3f183b3314f65cbd129e9d69916a8c46489f17"
+    },
+    "pilot": {
+      "cases": 8,
+      "correct": 5,
+      "weak": [
+        3,
+        0
+      ],
+      "broad": [
+        3,
+        3
+      ],
+      "selective": [
+        3,
+        0
+      ],
+      "reasons": {
+        "unsupported-answer": [
+          3,
+          0
+        ]
+      },
+      "scoresSha256": "7fba6b089a1c419959e21b232215be6f6fa3a608999467becb19462a33160304"
+    },
+    "transfer1": {
+      "cases": 12,
+      "correct": 1,
+      "weak": [
+        7,
+        0
+      ],
+      "broad": [
+        11,
+        0
+      ],
+      "selective": [
+        10,
+        0
+      ],
+      "reasons": {
+        "unsupported-answer": [
+          10,
+          0
+        ]
+      },
+      "scoresSha256": "60c04e78a2945a6fa10ac31b01d558895a8f28dbfe07d0db9b59af0dac226a71"
+    }
+  }
+}

@@ -1,7 +1,8 @@
 import { followupQueries, repeatedTruncation, revisitDocument, secondarySearch } from './secondary-search.js';
+import { guidedRecovery, recoverySignal } from './selective.js';
 
 export const usesSplitPrefix = profile => profile === 'split-plus' || profile === 'split-fast';
-export const isRecoveryProfile = profile => ['recovery', 'split', 'split-focus'].includes(profile) || usesSplitPrefix(profile);
+export const isRecoveryProfile = profile => ['recovery', 'split', 'split-focus','selective'].includes(profile) || usesSplitPrefix(profile);
 
 // Snapshot at the end of a *whole* tool batch, before another model decision.
 // Live and replay use the same boundary. A source opened in parallel counts.
@@ -27,6 +28,7 @@ export function previewBoundary(events, maxSteps) {
 export function needsRecovery(profile, first, maxSteps) {
   if (profile === 'split-fast') return first.status === 'redirected' && maxSteps - first.steps >= 2;
   if (first.status !== 'completed' || maxSteps - first.steps < 2) return false;
+  if (profile === 'selective') return selectiveReason(first) !== null;
   if (profile === 'split-plus') return declinedAnswer(first.answer) && followupQueries(first.events).length > 0;
   return unresolvedDraft(first.answer) ||
     (isRecoveryProfile(profile) && profile !== 'recovery' && first.events.some(e => e.type === 'reminder'));
@@ -34,10 +36,14 @@ export function needsRecovery(profile, first, maxSteps) {
 
 export function recoveryRoute(profile, first, maxSteps) {
   if (!needsRecovery(profile, first, maxSteps)) return 'keep';
+  if (profile === 'selective') return 'selective';
   if (usesSplitPrefix(profile)) return 'followup';
   if (profile === 'split-focus' && repeatedTruncation(first.events)) return 'focus';
   return !profile || profile === 'recovery' ? 'recovery' : 'split';
 }
+
+const uncertainAnswer = answer => unresolvedDraft(answer) || declinedAnswer(answer);
+const selectiveReason = first => recoverySignal(first,uncertainAnswer(first.answer));
 
 // No reference labels, answer keys or task IDs are involved in the retry decision.
 export function unresolvedDraft(answer) {
@@ -117,6 +123,9 @@ export async function withRecovery(options, run, firstPass) {
   const original = firstPass ? await firstPass(prefix) : plus ? await withRecovery(prefix, run) : await run(prefix);
   const route = recoveryRoute(profile, original, maxSteps);
   if (signal?.aborted || route === 'keep') return original;
+  if (route === 'selective') {
+    return guidedRecovery(options,original,run,selectiveReason(original),previewBoundary,uncertainAnswer);
+  }
   const firstPlan = route === 'recovery' ? recoveryPlan(question, original.events) : {};
   const marker = { type: plus ? 'followup_start' : 'recovery_start', previousSteps: original.steps,
     unread: firstPlan.unread ?? [], unused: firstPlan.unused ?? [] };
