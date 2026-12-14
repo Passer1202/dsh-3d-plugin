@@ -1,0 +1,63 @@
+{
+  "study": "Development-only paired ablation of visible search guidance",
+  "dateBeijing": "2026-12-15",
+  "sourceStage": "iteration-v18/stages/screen1",
+  "sourceClosure": "38b14e26c9322203fdd1f20cb7b47efd5ddcc27f4cbcab7d020ff1a8b06de2aa",
+  "sourcePlan": "aea1af47a67b4d9885c39db3b07942e56a7d42ca3f343db5eb3569f0a65ea5d2",
+  "ids": [
+    "661",
+    "528",
+    "1022",
+    "1234",
+    "442",
+    "922",
+    "1040",
+    "948",
+    "293",
+    "87",
+    "506",
+    "397",
+    "356",
+    "1250",
+    "270",
+    "944",
+    "367",
+    "501",
+    "535",
+    "747",
+    "253",
+    "1065",
+    "517",
+    "530"
+  ],
+  "node": "v24.22.3",
+  "extraSources": {
+    "research/flash1214/ablate.mjs": "4eb5066711a3b78288506b384b40542886ff46cd26373131b163f019cfbd6a0b",
+    "research/flash1214/ablate.py": "de72515ee6b8e03753b2c1d87a51b2f985ef0bf89685d56fa50796c99ed501fc",
+    "research/flash1214/notice_effects.mjs": "e053e0bf3ce7c1291b454f433e446de38d4203535e1200e6217e24a1fe016117",
+    "evaluation/independent_reviews.py": "e388bd411faf49096f1d93be805724cc8777a7ae807ee860eaebc7a39c1c549b"
+  },
+  "fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+  "budget": {
+    "stopCny": 1.5,
+    "hardCny": 2.6,
+    "concurrency": 2,
+    "offPeakOnly": true
+  },
+  "arms": {
+    "A": "Archived official plugin, descriptive reference only.",
+    "M": "Same contrast agent as C, omit only progress-repeat-reminder messages in every outgoing request. Keep compression, tools, system prompt and final decision. Native logs call it C.",
+    "C": "Archived full contrast agent. Primary comparison C minus M."
+  },
+  "scope": "All 24 previously selected development questions, original order. Existing A and C outcomes were known when designing this analysis. No confirmation data or inference about a fresh test.",
+  "branch": "Match request hashes including the unmodified request at first guidance. Share only identical tool decisions until this step. After it, sample all M decisions anew. If no reminder would be sent, verify the entire path locally and count it once per arm, with no new call.",
+  "billing": "Count prefixes at historical cost in each arm. Incremental spend is new suffixes only. Report cache sensitivity and retry bounds separately. Require all 24 pairs, matched model fingerprint, full source checks and no unbounded receipts. No outcome-based stopping or retries.",
+  "analysis": "Primary exploratory contrast on all questions: correct count, exact two-sided McNemar, mean model cost, paired 95% percentile bootstrap (20000 draws, seed 124003). Report the changed-request subset separately. Secondary: first suggestion opened within two decisions, dropping recurring assumptions and finding a new document, total turns, tools, token counts. No selection gate or changes to the frozen 120-pair results. Do not claim equivalence.",
+  "review": {
+    "model": "gpt-6.2-sol",
+    "effort": "ultra",
+    "independent": 2,
+    "adjudication": "disagreements only"
+  },
+  "grading": "Only after closure. Reblind all three arms together, collapsing identical answers per question. Count budget exhaustion as wrong. Reconcile with earlier votes."
+}
