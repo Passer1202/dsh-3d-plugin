@@ -1,0 +1,771 @@
+{
+  "status": "planning only, no permission or payment implied",
+  "studySha256": "c855c498cc19ef30cba72364b8dc07ba7b42190bdd08098a3e571017f3c43422",
+  "analysisSha256": "7fba6b089a1c419959e21b232215be6f6fa3a608999467becb19462a33160304",
+  "currency": "CNY",
+  "billing": "off-peak Flash model usage only, pilot excluded",
+  "tuningModel": "Existing Luna and offline traces for development. Flash for transfer and deployment.",
+  "stopsCny": {
+    "transfer1": 3.5,
+    "transfer2": 3.5,
+    "validation": 2.6
+  },
+  "testCostMultiplier": 1.2,
+  "selection": "Before test inputs, largest allowed prefix within remaining funds divided by 1.20 times projected pair rate. Rate is the greater of pilot A+initial and the selected A+C mean over transfer 2 and validation including retries. Cap at the initial scenario size for the funded budget. Zero means do not start.",
+  "idHash": "sha256 of newline-terminated UTF-8 IDs in draw order",
+  "rates": {
+    "initial": {
+      "pair": 0.13374344,
+      "transfer": 4.02279684,
+      "validation": 1.60492128
+    },
+    "full": {
+      "pair": 0.16725932,
+      "transfer": 5.63155908,
+      "validation": 2.00711184
+    }
+  },
+  "budgets": {
+    "30": {
+      "initial": {
+        "pairs": 140,
+        "testCny": 18.7241,
+        "allFutureCny": 24.3518,
+        "withTestReserveCny": 28.0966
+      },
+      "full": {
+        "pairs": 100,
+        "testCny": 16.7259,
+        "allFutureCny": 24.3646,
+        "withTestReserveCny": 27.7098
+      }
+    },
+    "40": {
+      "initial": {
+        "pairs": 200,
+        "testCny": 26.7487,
+        "allFutureCny": 32.3764,
+        "withTestReserveCny": 37.7261
+      },
+      "full": {
+        "pairs": 160,
+        "testCny": 26.7615,
+        "allFutureCny": 34.4002,
+        "withTestReserveCny": 39.7525
+      }
+    },
+    "50": {
+      "initial": {
+        "pairs": 260,
+        "testCny": 34.7733,
+        "allFutureCny": 40.401,
+        "withTestReserveCny": 47.3557
+      },
+      "full": {
+        "pairs": 200,
+        "testCny": 33.4519,
+        "allFutureCny": 41.0905,
+        "withTestReserveCny": 47.7809
+      }
+    }
+  },
+  "bySize": {
+    "80": {
+      "idListSha256": "db05aed55e865cbbe18b7fbac296c9e6d52d56ef1c04f55544d6c99d0d35459f",
+      "fees": {
+        "initial": {
+          "testCny": 10.6995,
+          "allFutureCny": 16.3272,
+          "withTestReserveCny": 18.4671
+        },
+        "full": {
+          "testCny": 13.3807,
+          "allFutureCny": 21.0194,
+          "withTestReserveCny": 23.6956
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.294823,
+          "pAlsoGainTenPoints": 0.294818
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.634178,
+          "pAlsoGainTenPoints": 0.634167
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.197964,
+          "pAlsoGainTenPoints": 0.197964
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.420031,
+          "pAlsoGainTenPoints": 0.420031
+        }
+      ]
+    },
+    "100": {
+      "idListSha256": "3ec444c9181fe838281101e56e325b2e608493554fc0b352368e83a827c3201e",
+      "fees": {
+        "initial": {
+          "testCny": 13.3743,
+          "allFutureCny": 19.0021,
+          "withTestReserveCny": 21.6769
+        },
+        "full": {
+          "testCny": 16.7259,
+          "allFutureCny": 24.3646,
+          "withTestReserveCny": 27.7098
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.373046,
+          "pAlsoGainTenPoints": 0.372827
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.746597,
+          "pAlsoGainTenPoints": 0.746265
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.249828,
+          "pAlsoGainTenPoints": 0.249828
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.520299,
+          "pAlsoGainTenPoints": 0.520299
+        }
+      ]
+    },
+    "120": {
+      "idListSha256": "334372cef3136498b74cb02e0510d1728203802f408ac0c6653e61afc64a3ef2",
+      "fees": {
+        "initial": {
+          "testCny": 16.0492,
+          "allFutureCny": 21.6769,
+          "withTestReserveCny": 24.8868
+        },
+        "full": {
+          "testCny": 20.0711,
+          "allFutureCny": 27.7098,
+          "withTestReserveCny": 31.724
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.454428,
+          "pAlsoGainTenPoints": 0.452911
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.83338,
+          "pAlsoGainTenPoints": 0.831549
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.297758,
+          "pAlsoGainTenPoints": 0.297758
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.604628,
+          "pAlsoGainTenPoints": 0.604628
+        }
+      ]
+    },
+    "140": {
+      "idListSha256": "1c7bc48d478ae59446063443633edec8cb06b64be32bfc7c2c5cb4de6123f7ae",
+      "fees": {
+        "initial": {
+          "testCny": 18.7241,
+          "allFutureCny": 24.3518,
+          "withTestReserveCny": 28.0966
+        },
+        "full": {
+          "testCny": 23.4163,
+          "allFutureCny": 31.055,
+          "withTestReserveCny": 35.7382
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.530391,
+          "pAlsoGainTenPoints": 0.513013
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.894144,
+          "pAlsoGainTenPoints": 0.881018
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.345451,
+          "pAlsoGainTenPoints": 0.345451
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.678686,
+          "pAlsoGainTenPoints": 0.678686
+        }
+      ]
+    },
+    "160": {
+      "idListSha256": "ec9fee66459a83477893f64c46638c75c565913ecd233b675a4b2455d18df79d",
+      "fees": {
+        "initial": {
+          "testCny": 21.399,
+          "allFutureCny": 27.0267,
+          "withTestReserveCny": 31.3065
+        },
+        "full": {
+          "testCny": 26.7615,
+          "allFutureCny": 34.4002,
+          "withTestReserveCny": 39.7525
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.596203,
+          "pAlsoGainTenPoints": 0.527545
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.933397,
+          "pAlsoGainTenPoints": 0.899228
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.38854,
+          "pAlsoGainTenPoints": 0.38854
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.738376,
+          "pAlsoGainTenPoints": 0.738376
+        }
+      ]
+    },
+    "180": {
+      "idListSha256": "d242d1f59da4f186842c050da8b22d24b2846101972c64a9a7dcb5fe6d58f91c",
+      "fees": {
+        "initial": {
+          "testCny": 24.0738,
+          "allFutureCny": 29.7015,
+          "withTestReserveCny": 34.5163
+        },
+        "full": {
+          "testCny": 30.1067,
+          "allFutureCny": 37.7453,
+          "withTestReserveCny": 43.7667
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.652939,
+          "pAlsoGainTenPoints": 0.527215
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.958244,
+          "pAlsoGainTenPoints": 0.910998
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.43577,
+          "pAlsoGainTenPoints": 0.435748
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.792645,
+          "pAlsoGainTenPoints": 0.792623
+        }
+      ]
+    },
+    "200": {
+      "idListSha256": "6b4cb9a77df5e51bd1dc90571b90477a27ddbdc0ba10cd725d1e8c60f4931925",
+      "fees": {
+        "initial": {
+          "testCny": 26.7487,
+          "allFutureCny": 32.3764,
+          "withTestReserveCny": 37.7261
+        },
+        "full": {
+          "testCny": 33.4519,
+          "allFutureCny": 41.0905,
+          "withTestReserveCny": 47.7809
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.703402,
+          "pAlsoGainTenPoints": 0.525831
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.974075,
+          "pAlsoGainTenPoints": 0.921076
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.479346,
+          "pAlsoGainTenPoints": 0.47884
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.836436,
+          "pAlsoGainTenPoints": 0.835999
+        }
+      ]
+    },
+    "220": {
+      "idListSha256": "eb297a8ce6d04b733de8349ec4e1cf8091804fa056e89460bdd8911f5f38b3b1",
+      "fees": {
+        "initial": {
+          "testCny": 29.4236,
+          "allFutureCny": 35.0513,
+          "withTestReserveCny": 40.936
+        },
+        "full": {
+          "testCny": 36.7971,
+          "allFutureCny": 44.4357,
+          "withTestReserveCny": 51.7951
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.748269,
+          "pAlsoGainTenPoints": 0.524629
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.984183,
+          "pAlsoGainTenPoints": 0.929878
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.519535,
+          "pAlsoGainTenPoints": 0.510204
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.871023,
+          "pAlsoGainTenPoints": 0.864835
+        }
+      ]
+    },
+    "240": {
+      "idListSha256": "878510d50cbbbc9d6dbbc7615c61d0cb8fa9c106c3fb2435b0e352e981a2b70d",
+      "fees": {
+        "initial": {
+          "testCny": 32.0984,
+          "allFutureCny": 37.7261,
+          "withTestReserveCny": 44.1458
+        },
+        "full": {
+          "testCny": 40.1422,
+          "allFutureCny": 47.7809,
+          "withTestReserveCny": 55.8094
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.786271,
+          "pAlsoGainTenPoints": 0.52358
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.990422,
+          "pAlsoGainTenPoints": 0.937597
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.558693,
+          "pAlsoGainTenPoints": 0.518764
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.899441,
+          "pAlsoGainTenPoints": 0.878323
+        }
+      ]
+    },
+    "260": {
+      "idListSha256": "6d660f6d97a1afa364026b492033d3de61e87165bffcc6d432ebb6e3c9d9fb9b",
+      "fees": {
+        "initial": {
+          "testCny": 34.7733,
+          "allFutureCny": 40.401,
+          "withTestReserveCny": 47.3557
+        },
+        "full": {
+          "testCny": 43.4874,
+          "allFutureCny": 51.1261,
+          "withTestReserveCny": 59.8236
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.81884,
+          "pAlsoGainTenPoints": 0.522655
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.994199,
+          "pAlsoGainTenPoints": 0.944384
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.596413,
+          "pAlsoGainTenPoints": 0.518239
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.922338,
+          "pAlsoGainTenPoints": 0.887
+        }
+      ]
+    },
+    "280": {
+      "idListSha256": "73c684dccea5295512ad53c4ea29ca5d517fecbc000dac6ba703121103c26bba",
+      "fees": {
+        "initial": {
+          "testCny": 37.4482,
+          "allFutureCny": 43.0759,
+          "withTestReserveCny": 50.5655
+        },
+        "full": {
+          "testCny": 46.8326,
+          "allFutureCny": 54.4713,
+          "withTestReserveCny": 63.8378
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.847894,
+          "pAlsoGainTenPoints": 0.521831
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.996528,
+          "pAlsoGainTenPoints": 0.95037
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.631718,
+          "pAlsoGainTenPoints": 0.517577
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.940454,
+          "pAlsoGainTenPoints": 0.894893
+        }
+      ]
+    },
+    "300": {
+      "idListSha256": "9b84bc0cb91a3fb258f6740de88ead8b853e642bcd8c2b0738a2dfa4b0dfb4c8",
+      "fees": {
+        "initial": {
+          "testCny": 40.123,
+          "allFutureCny": 45.7508,
+          "withTestReserveCny": 53.7754
+        },
+        "full": {
+          "testCny": 50.1778,
+          "allFutureCny": 57.8165,
+          "withTestReserveCny": 67.852
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.873567,
+          "pAlsoGainTenPoints": 0.521091
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.997964,
+          "pAlsoGainTenPoints": 0.95566
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.662988,
+          "pAlsoGainTenPoints": 0.516982
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.954136,
+          "pAlsoGainTenPoints": 0.902142
+        }
+      ]
+    },
+    "320": {
+      "idListSha256": "7adc0a2907d0e79937345d94b7dad3b07c80f941ab7fe698e9b37fe16ba2b1c7",
+      "fees": {
+        "initial": {
+          "testCny": 42.7979,
+          "allFutureCny": 48.4256,
+          "withTestReserveCny": 56.9852
+        },
+        "full": {
+          "testCny": 53.523,
+          "allFutureCny": 61.1617,
+          "withTestReserveCny": 71.8662
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.89527,
+          "pAlsoGainTenPoints": 0.520421
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.998826,
+          "pAlsoGainTenPoints": 0.960344
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.692579,
+          "pAlsoGainTenPoints": 0.516443
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.964881,
+          "pAlsoGainTenPoints": 0.908813
+        }
+      ]
+    },
+    "340": {
+      "idListSha256": "c1bd9fba334caebc300532f9c51b2e64b684f401cd13dbb66976e68cb9e349bd",
+      "fees": {
+        "initial": {
+          "testCny": 45.4728,
+          "allFutureCny": 51.1005,
+          "withTestReserveCny": 60.195
+        },
+        "full": {
+          "testCny": 56.8682,
+          "allFutureCny": 64.5068,
+          "withTestReserveCny": 75.8805
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.913158,
+          "pAlsoGainTenPoints": 0.519811
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.999325,
+          "pAlsoGainTenPoints": 0.964501
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.720394,
+          "pAlsoGainTenPoints": 0.515952
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.973297,
+          "pAlsoGainTenPoints": 0.914964
+        }
+      ]
+    },
+    "360": {
+      "idListSha256": "d81e20597d5ca68ed110f3dab3b8a6819e1f07634ff01a1072040bc9d51622f3",
+      "fees": {
+        "initial": {
+          "testCny": 48.1476,
+          "allFutureCny": 53.7754,
+          "withTestReserveCny": 63.4049
+        },
+        "full": {
+          "testCny": 60.2134,
+          "allFutureCny": 67.852,
+          "withTestReserveCny": 79.8947
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.928088,
+          "pAlsoGainTenPoints": 0.519253
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.999611,
+          "pAlsoGainTenPoints": 0.968194
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.746536,
+          "pAlsoGainTenPoints": 0.515503
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.97983,
+          "pAlsoGainTenPoints": 0.920644
+        }
+      ]
+    },
+    "380": {
+      "idListSha256": "06850354a354a9d436f9c033a7e7769c4fba06086bed86ec1c63af224fe5463e",
+      "fees": {
+        "initial": {
+          "testCny": 50.8225,
+          "allFutureCny": 56.4502,
+          "withTestReserveCny": 66.6147
+        },
+        "full": {
+          "testCny": 63.5585,
+          "allFutureCny": 71.1972,
+          "withTestReserveCny": 83.9089
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.940707,
+          "pAlsoGainTenPoints": 0.518739
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.999777,
+          "pAlsoGainTenPoints": 0.971481
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.770749,
+          "pAlsoGainTenPoints": 0.51509
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.98486,
+          "pAlsoGainTenPoints": 0.925896
+        }
+      ]
+    },
+    "400": {
+      "idListSha256": "f0374b5046a246066fd82144c3d54fef68bc6823db4d343a03fa97dc97fba03c",
+      "fees": {
+        "initial": {
+          "testCny": 53.4974,
+          "allFutureCny": 59.1251,
+          "withTestReserveCny": 69.8246
+        },
+        "full": {
+          "testCny": 66.9037,
+          "allFutureCny": 74.5424,
+          "withTestReserveCny": 87.9231
+        }
+      },
+      "power": [
+        {
+          "discordance": 0.3,
+          "gain": 0.1,
+          "pSignificantGain": 0.951322,
+          "pAlsoGainTenPoints": 0.518265
+        },
+        {
+          "discordance": 0.3,
+          "gain": 0.15,
+          "pSignificantGain": 0.999873,
+          "pAlsoGainTenPoints": 0.97441
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.1,
+          "pSignificantGain": 0.792197,
+          "pAlsoGainTenPoints": 0.514708
+        },
+        {
+          "discordance": 0.5,
+          "gain": 0.15,
+          "pSignificantGain": 0.988603,
+          "pAlsoGainTenPoints": 0.93076
+        }
+      ]
+    }
+  }
+}
