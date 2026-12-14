@@ -1,0 +1,8 @@
+{
+  "recoverySha256": "52e7030936c9ba6e58351d32bc9f080e2ef65a9563185904ada0edeba79ab8b2",
+  "stopPolicySha256": "d3eac1d7ed17d475ef8c8bd89774d31ad830c0d4ed25da1a9eacb86c3bf5f623",
+  "continuationRunsSha256": "d2ec9c2194e28bbebdb7f032db540c9431567096e1c3a8ac4f28df283da72fc0",
+  "continuationWitnessSha256": "ac0bec4a3909d9c4ce836888468c0dd41cb921beb17782195a556adc8cf1c03c",
+  "completed": 19,
+  "allPairs": false
+}

@@ -37,14 +37,33 @@ def lock():
     return plan, rec
 
 
-def payment_journal(folder, concurrency, plan, gap=None):
+def seal():
+    """Freeze the physical files after exit. Recheck before and after replay."""
+    plan, rec = lock()
+    done = read(NEXT/"finished.json")
+    need(done["recoverySha256"] == digest(RECOVERY)
+         and snapshot(RUNS) == rec["originalRunsSha256"]
+         and digest(BASE/"send-witness.txt") == rec["originalWitnessSha256"]
+         and done["closed"] == (done["done"] == len(plan["ids"])), "Unsealed run")
+    target = BASE/"snapshots.json"
+    if not target.exists():
+        need(not any((BASE/n).exists() for n in ("replayed.json","diagnostic-replay.json","reviews")),
+             "Seal the files before replay")
+    save(target,{"recoverySha256":digest(RECOVERY),"stopPolicySha256":digest(BASE/"stop-policy.md"),
+                 "continuationRunsSha256":snapshot(NEXT),
+                 "continuationWitnessSha256":digest(NEXT.parent/"send-witness.txt"),
+                 "completed":done["done"],"allPairs":done["closed"]})
+    return read(target)
+
+
+def payment_journal(folder, concurrency, plan, gap=None, local_stops=0):
     receipts, starts = [lines(folder/(key+".jsonl")) for key in ("requests","dispatches")]
     sent = (folder/"dispatches.jsonl").read_bytes().splitlines()
     witness = Counter("dispatches " + sha256(line).hexdigest() for line in sent)
     by_id = {r["id"]:r for r in receipts}
     need(not (folder/"interrupted.jsonl").stat().st_size
          and witness == Counter((folder.parent/"send-witness.txt").read_text().splitlines())
-         and len(by_id) == len(receipts) == len(starts) == read(folder/"finished.json")["attempts"],
+         and len(by_id) == len(receipts) == len(starts) == read(folder/"finished.json")["attempts"]-local_stops,
          "Incomplete send ledger, extra retry, or unmatched witness")
     for i, start in enumerate(starts,1):
         row = by_id.get(i)
@@ -65,17 +84,18 @@ def payment_journal(folder, concurrency, plan, gap=None):
     return receipts
 
 
-def reconcile(plan, rec):
+def reconcile(plan, rec, *, local_stop=False):
     need(read(RUNS/"manifest.json")["planSha256"] == digest(PLAN)
          and snapshot(RUNS) == rec["originalRunsSha256"]
          and digest(BASE/"send-witness.txt") == rec["originalWitnessSha256"], "First leg changed")
     earlier, done = (read(folder/"finished.json") for folder in (RUNS, NEXT))
     need(not earlier["closed"] and earlier["done"] == rec["completed"]
-         and done["closed"] and done["done"] == len(plan["ids"]) and done["maxInFlight"] == 1
+         and done["closed"] == (not local_stop) and done["maxInFlight"] == 1
+         and (done["done"] == len(plan["ids"]) if not local_stop else 9 <= done["done"] < len(plan["ids"]))
          and done["recoverySha256"] == read(NEXT/"manifest.json")["recoverySha256"] == digest(RECOVERY),
          "Wait for complete closure")
     old = payment_journal(RUNS,plan["budget"]["concurrency"],plan,rec["interruption"])
-    resumed = payment_journal(NEXT,rec["concurrency"],plan)
+    resumed = payment_journal(NEXT,rec["concurrency"],plan,local_stops=int(local_stop))
     gap, retry = old[-1], resumed[0]
     tid = trial(plan["ids"][rec["completed"]],"M")["id"]
     need(gap["id"] == rec["interruption"]["physical"] and retry["id"] == 1
@@ -100,6 +120,9 @@ def reconcile(plan, rec):
     need(round(spent-known,8) == round(done["estimatedCny"],8)
          and round(spent+upper,8) == done["combinedUpperCny"] <= plan["budget"]["hardCny"],
          "Final total mismatch")
+    if local_stop:
+        need(spent < plan["budget"]["stopCny"] <= done["combinedUpperCny"],
+             "Only a local budget refusal can close this diagnostic")
     paid = old[:-1] + resumed
     charged = defaultdict(list)
     need(len({e["responseIdSha256"] for e in paid}) == len(paid), "Duplicate paid response")
@@ -114,10 +137,20 @@ def muted_folder(q, ids):
 
 def close():
     plan, rec = lock()
+    need(seal()["allPairs"], "Do not score an unfinished run as a full comparison")
     charged, uncertain, extra, payments = reconcile(plan, rec)
     replay = read(BASE/"replayed.json")
     need(replay["planSha256"] == digest(PLAN) and replay["modelCalls"] == 0
          and list(replay["rows"]) == plan["ids"], "Missing replay")
+    return bind(plan,rec,replay["rows"],charged,uncertain,extra,payments)
+
+
+def bind(plan,rec,observed,charged,uncertain,extra,payments,*,unfinished=None):
+    diagnostic = unfinished is not None
+    replay_file = "diagnostic-replay.json" if diagnostic else "replayed.json"
+    target = "diagnostic-bill.json" if diagnostic else "closure.json"
+    need(list(observed) == plan["ids"][:len(observed)]
+         and diagnostic == (len(observed) < len(plan["ids"])), "Invalid cohort")
     archived = read(ORIGINAL / "closure.json")
     archive = {r["trial"]: r for r in archived["attempts"] if r["published"]}
     need(archived["complete"] and not archived["interruptions"] and len(archived["attempts"]) == len(archive) == 48,
@@ -133,9 +166,13 @@ def close():
     rows, all_usage = {}, set()
     retained = {plan["ids"][p["position"]-1]:p["paidToolSteps"] for p in rec["inProgress"]}
     active_scopes = set()
-    for q in plan["ids"]:
+    if diagnostic:
+        partial_scope = unfinished.pop("scope")
+        active_scopes.add(partial_scope)
+        need(credited.pop(partial_scope) == unfinished.pop("credited"), "Partial credit mismatch")
+    for q in observed:
         t = trial(q, "M")
-        branch = replay["rows"][q]
+        branch = observed[q]
         folder = muted_folder(q,plan["ids"])
         attempt, = (folder / "attempts" / t["id"]).iterdir()
         scope = t["id"] + "/" + attempt.name
@@ -188,19 +225,25 @@ def close():
         rows[q] = row
     scopes = {d.parent.name+"/"+d.name for folder in (RUNS,NEXT)
               for d in (folder/"attempts").glob("*/*") if d.is_dir()}
-    need(not charged and not credited and scopes == active_scopes and len(scopes) == 26, "Unmatched attempt")
+    need(not charged and not credited and scopes == active_scopes
+         and len(scopes) == len(observed)+2+int(diagnostic), "Unmatched attempt")
     new = round(fsum(x["estimatedCny"] for x in payments), 8)
     high = round(new+fsum(extra.values()), 8)
-    need(high == read(NEXT/"finished.json")["combinedUpperCny"] and new == round(fsum(
+    unused = unfinished["cny"] if diagnostic else 0
+    need(high == read(NEXT/"finished.json")["combinedUpperCny"] and new == round(unused + fsum(
         r["M"]["cny"] - r["shared"]["cny"] for r in rows.values()), 8), "Unreconciled credit")
-    record = {"planSha256": digest(PLAN), "replaySha256": digest(BASE / "replayed.json"),
-              "recoverySha256":digest(RECOVERY), "continuationRunsSha256":snapshot(NEXT),
+    record = {"planSha256": digest(PLAN), "replaySha256": digest(BASE / replay_file),
+              "recoverySha256":digest(RECOVERY), "snapshotsSha256":digest(BASE/"snapshots.json"),
+              "continuationRunsSha256":snapshot(NEXT),
               "continuationWitnessSha256":digest(NEXT.parent/"send-witness.txt"),
-              "rows":rows,"complete":True, "newCny":new, "newUpperCny":high, "interruptions":uncertain,
+              "rows":rows,"complete":not diagnostic, "newCny":new, "newUpperCny":high, "interruptions":uncertain,
               "http":len(payments)+len(uncertain), "refusals":0}
-    save(BASE / "closure.json", record)
+    seal()
+    if diagnostic:
+        record.update(unfinished=unfinished,notStarted=len(plan["ids"])-len(observed)-1,localRefusals=1)
+    save(BASE / target, record)
     print("Closed", len(rows), "triples,", record["http"], "physical HTTP, new CNY", new, "to", high)
-    return qs, record
+    return {q:qs[q] for q in observed}, record
 
 
 def grade(collect):
@@ -234,6 +277,12 @@ def grade(collect):
 def verify():
     plan, rec = lock()
     bill = read(BASE/"closure.json")
+    sealed = read(BASE/"snapshots.json")
+    need(sealed["allPairs"] and sealed["completed"] == len(plan["ids"])
+         and sealed["stopPolicySha256"] == digest(BASE/"stop-policy.md")
+         and bill["snapshotsSha256"] == digest(BASE/"snapshots.json")
+         and all(sealed[k] == bill[k] for k in ("recoverySha256","continuationRunsSha256",
+                                                "continuationWitnessSha256")), "Unbound replay")
     need(bill["recoverySha256"] == digest(RECOVERY) and len(bill["interruptions"]) == 1
          and bill["interruptions"][0]["trial"] == trial(plan["ids"][rec["completed"]],"M")["id"]
          and bill["interruptions"][0]["status"] == rec["interruption"]["status"]
@@ -243,9 +292,11 @@ def verify():
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command",choices=["close","prepare","collect","verify"])
+    parser.add_argument("command",choices=["seal","close","prepare","collect","verify"])
     command = parser.parse_args().command
-    if command == "close":
+    if command == "seal":
+        print("Snapshot matches",seal()["completed"],"completed pairs.")
+    elif command == "close":
         close()
     elif command == "verify":
         verify()

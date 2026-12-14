@@ -1,0 +1,759 @@
+{
+  "planSha256": "1f1901c5d522177fdede49d35b7fc250f6241fb1a5235d6c6d6135346810b775",
+  "modelCalls": 0,
+  "closedPairs": 19,
+  "matchedPaid": 484,
+  "entries": [
+    [
+      "661",
+      {
+        "split": 3,
+        "masked": 1,
+        "requests": 8,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "528",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 18,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          }
+        }
+      }
+    ],
+    [
+      "1022",
+      {
+        "split": 3,
+        "masked": 1,
+        "requests": 5,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          }
+        }
+      }
+    ],
+    [
+      "1234",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 22,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "442",
+      {
+        "split": null,
+        "masked": 0,
+        "requests": 7,
+        "reused": 7,
+        "first": null
+      }
+    ],
+    [
+      "922",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 97,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "1040",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 33,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          }
+        }
+      }
+    ],
+    [
+      "948",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 88,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "293",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 20,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          }
+        }
+      }
+    ],
+    [
+      "87",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 48,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 0,
+            "assumptionThenSearch": 0,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          }
+        }
+      }
+    ],
+    [
+      "506",
+      {
+        "split": 3,
+        "masked": 1,
+        "requests": 5,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "397",
+      {
+        "split": 3,
+        "masked": 1,
+        "requests": 11,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "356",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 14,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "1250",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 17,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "270",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 59,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          }
+        }
+      }
+    ],
+    [
+      "944",
+      {
+        "split": 3,
+        "masked": 1,
+        "requests": 9,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "367",
+      {
+        "split": 7,
+        "masked": 2,
+        "requests": 11,
+        "reused": 6,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 0,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 0,
+            "readSuggestionWithinTwo": 0,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 1,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 1,
+            "changedAndFoundNewWithinTwo": 1
+          }
+        }
+      }
+    ],
+    [
+      "501",
+      {
+        "split": 3,
+        "masked": 2,
+        "requests": 42,
+        "reused": 2,
+        "first": {
+          "M": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          },
+          "C": {
+            "delivered": 1,
+            "withNextDecision": 1,
+            "immediateRead": 1,
+            "immediateSearch": 0,
+            "immediateNoTool": 0,
+            "withUnopened": 1,
+            "readSuggestionNext": 1,
+            "readSuggestionWithinTwo": 1,
+            "searchedWithinTwo": 1,
+            "newDocumentWithinTwo": 1,
+            "withRecentAssumption": 1,
+            "assumptionThenSearch": 1,
+            "omittedAssumptionsWithinTwo": 0,
+            "changedAndFoundNewWithinTwo": 0
+          }
+        }
+      }
+    ],
+    [
+      "535",
+      {
+        "split": null,
+        "masked": 0,
+        "requests": 4,
+        "reused": 4,
+        "first": null
+      }
+    ]
+  ]
+}
