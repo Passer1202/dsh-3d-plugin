@@ -1,0 +1,30 @@
+{
+  "scope": "Development only, closed first-pass histories of dev1 + dev2. No new model calls. Run on every task whether or not the model would ask for recovery. Count questions with a labeled source. SnippetSix and passageSix restrict each ranking to its first six IDs. Wide selects one previously unopened ID per local read by snippet rank. Queue prioritizes the first result per query. Shown verifies that each successfully read source contributes text. A labeled document does not guarantee the answer is in the excerpt. No estimate of answer quality or causal effect.",
+  "nSearch": 0,
+  "nRead": 626,
+  "nShown": 626,
+  "all": {
+    "n": 32,
+    "opened": 17,
+    "prior": 15,
+    "snippetSix": 8,
+    "passageSix": 6,
+    "wide": 11,
+    "queue": 15,
+    "shown": 15
+  },
+  "noInitialEvidenceRead": {
+    "n": 15,
+    "opened": 0,
+    "prior": 4,
+    "snippetSix": 0,
+    "passageSix": 1,
+    "wide": 2,
+    "queue": 4,
+    "shown": 4
+  },
+  "sha256": {
+    "src/grounding.js": "4a665c41aee0ad4a639f928556ac94750de44b3cbd48a81fd8fbfb8b10f1f4b3",
+    "src/secondary-search.js": "33d685c32c4a11916fa662327301a34a02895c8c35b1549da71777ae71424f02"
+  }
+}

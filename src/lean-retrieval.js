@@ -8,7 +8,7 @@ const words = text => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
   .filter(term => term.length > 1 && !ignored.has(term));
 const pairs = terms => terms.slice(1).map((term, i) => terms[i] + ' ' + term);
 const gap = '\n[…]\n';
-export const localFlashProfile = profile => ['lean','balanced','reading'].includes(profile);
+export const localFlashProfile = profile => ['lean','balanced','reading','evidence'].includes(profile);
 
 function boundary(text, offset) {
   if (offset >= text.length) return text.length;
@@ -60,7 +60,8 @@ export function extractPassages(text, question, query, body = false, expanded = 
 
 // Recreate the same prefix on every request, even when a later query opens a different passage.
 export function leanMessages(messages, question, profile = 'lean') {
-  const reading = profile === 'reading';
+  const evidence = profile === 'evidence';
+  const reading = evidence || profile === 'reading';
   const balanced = reading || profile === 'balanced';
   let decision = 0;
   const calls = new Map();
@@ -105,7 +106,7 @@ export function leanMessages(messages, question, profile = 'lean') {
         || !value.every(h => typeof h?.docid === 'string' && typeof h.snippet === 'string')) return message;
     // Preserve the exact opening retrieval, including attribution and dates.
     // Only later results are shortened. Never rewrite the cached prefix.
-    if (reading && decision === 1) {
+    if (reading && (decision === 1 || (evidence && decision === 2))) {
       for (const {docid,snippet} of value) {
         queries.set(docid,args.query);
         const prior=seen.get(docid) ?? new Set();
@@ -117,7 +118,10 @@ export function leanMessages(messages, question, profile = 'lean') {
     const results = value.map(({ docid, snippet }, rank) => {
       queries.set(docid, args.query);
       const prior = seen.get(docid) ?? new Set();
-      const excerpt = extractPassages(snippet, question, args.query, false, balanced && rank < 2);
+      // Preserve the leading result for each hypothesis. A date, author or
+      // identifier can be essential even if it barely overlaps the question.
+      const excerpt = evidence && rank === 0 ? snippet
+        : extractPassages(snippet, question, args.query, false, balanced && rank < 2);
       if (prior.has(excerpt) || (balanced && [...prior].some(shown => shown === snippet ||
         excerpt.split(gap).every(part => shown.includes(part))))) return { docid, same_excerpt: true };
       prior.add(excerpt);
@@ -130,7 +134,7 @@ export function leanMessages(messages, question, profile = 'lean') {
 
 // Track novelty per completed decision so parallel queries cannot trigger an early warning.
 export function leanDetector(question, profile = 'lean') {
-  const suggestions=profile==='reading' ? unreadSources() : null;
+  const suggestions=['reading','evidence'].includes(profile) ? unreadSources() : null;
   const seen = new Set();
   const tried = new Set();
   let pending = [];
@@ -180,7 +184,13 @@ export function leanDetector(question, profile = 'lean') {
       const guidance=suggestions && readingNotice(question,suggestions,clue,dry>=2);
       result.candidate = { reason: broad || stillSearching ? 'search-without-read' : 'low-novelty',
         callIds: batch.map(call => call.id),...(guidance && {unopened:guidance.leads}) };
-      result.reminder = { callId: calls, message:guidance?.message ?? message };
+      const reasoning = profile==='evidence' && prompted
+        ? 'Your last batch surfaced '+fresh.length+' new document IDs out of '+hits.size+'. ' +
+          'If the trail is still inconclusive, reconsider the assumption behind the searches. '+
+          'Translate a clue into the terms a source would actually use. Test that clue without the leading candidate, '+
+          'then verify a new hypothesis against another constraint.\n'
+        : '';
+      result.reminder = { callId: calls, message:reasoning+(guidance?.message ?? message) };
       notices++;
       prompted = true;
       dry = 0;
