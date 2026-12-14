@@ -1,6 +1,6 @@
 # Flash 1214 上，补搜值得花多少钱？
 
-**2026 年 12 月 14 日 · 短测与检索诊断**　[下一阶段实验方案与预算](../../../research/flash1214/README.md) · [逐题数据](analysis.json) · [离线对照](retrieval.json)
+**2026 年 12 月 14 日 · 短测与检索诊断**　[原始方案与预算](../../../research/flash1214/README.md) · [逐题数据](analysis.json) · [离线对照](retrieval.json) · [后续独立评测](../iteration-v17/README.md)
 
 ## 摘要
 

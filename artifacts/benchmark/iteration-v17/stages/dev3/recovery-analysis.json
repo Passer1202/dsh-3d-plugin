@@ -1,0 +1,114 @@
+{
+  "stage": "dev3",
+  "scope": "Secondary diagnostic. Same observed first-pass trajectory; compare stopping at the initial draft to the final answer, scoring changed drafts separately. No additional model sampling. Extra cost is the second pass of the published trial, including bounded missing receipts. Document hits signal a labeled source, not the presence of the answer in the excerpt.",
+  "hashes": {
+    "diagnostics.json": "25127df6db6fbc9ba6571314a8fba42c56c58e2179178d6aa81873a713e3d8e4",
+    "scored.json": "bfcc69ac284b2f4c3f7c20da401e80344c7ff9ab558e1b0c92533476e5ef7e8b",
+    "reproduced.json": "fbb0b6e5f02fe2defd9591ba6cb20ad861bd5ae46d49360f1855ea641d162d93"
+  },
+  "summary": {
+    "n": 16,
+    "reopened": 6,
+    "priorCorrectTotal": 8,
+    "finalCorrectTotal": 9,
+    "fixed": 2,
+    "regressed": 1,
+    "sameCorrectness": 3,
+    "knownAdditionalCny": 0.26228448,
+    "upperAdditionalCny": 0.26228448,
+    "additionalSteps": 54,
+    "previewCalls": 140,
+    "previewed": 140,
+    "previousReadHit": 1,
+    "unreadHitAvailable": 2,
+    "previewedHit": 1
+  },
+  "review": {
+    "outputs": 6,
+    "unique": 6,
+    "adjudications": 0,
+    "hashes": {
+      "blind/shard-01.jsonl": "288dfc4339002a0c5f2cf68846c61e7e62215e0bd0f16134db40196784051f6a",
+      "references.jsonl": "4e630722a13cdb88eeb2b0f61ba9222dda72623e80c6758c0a7a916fc5579908",
+      "judgments.json": "7e006bc7a26937ed53b347b8a5a10bcd9bf9f86bebe36b63bdd72b7c99637536",
+      "reviews/review-1/input.jsonl": "37b988795e68018a24dc6b300424027e2a46a6ea2b21a07984337c6f4ac53b7f",
+      "reviews/review-1/votes.jsonl": "c05b7de526b01e27b900188cb08e12c25c044f1a28376ac70a1de7f32832bc44",
+      "reviews/review-2/input.jsonl": "2be8b2172e6599442be47ed22d1d7233c1366d181f966e4b92014cbbbbb3a97a",
+      "reviews/review-2/votes.jsonl": "c798f31e67ee069e0ac94443aa4efb690fd313fe5c949d8ec4af94f203686853"
+    }
+  },
+  "questions": {
+    "501": {
+      "priorSteps": 25,
+      "additionalSteps": 12,
+      "knownAdditionalCny": 0.05484008,
+      "upperAdditionalCny": 0.05484008,
+      "previewCalls": 20,
+      "previewed": 20,
+      "previousReadHit": true,
+      "unreadHitAvailable": false,
+      "previewedHit": false,
+      "priorCorrect": true
+    },
+    "747": {
+      "priorSteps": 19,
+      "additionalSteps": 2,
+      "knownAdditionalCny": 0.01080352,
+      "upperAdditionalCny": 0.01080352,
+      "previewCalls": 28,
+      "previewed": 28,
+      "previousReadHit": false,
+      "unreadHitAvailable": true,
+      "previewedHit": true,
+      "priorCorrect": false
+    },
+    "253": {
+      "priorSteps": 31,
+      "additionalSteps": 12,
+      "knownAdditionalCny": 0.05482428,
+      "upperAdditionalCny": 0.05482428,
+      "previewCalls": 32,
+      "previewed": 32,
+      "previousReadHit": false,
+      "unreadHitAvailable": false,
+      "previewedHit": false,
+      "priorCorrect": false
+    },
+    "530": {
+      "priorSteps": 12,
+      "additionalSteps": 4,
+      "knownAdditionalCny": 0.0168358,
+      "upperAdditionalCny": 0.0168358,
+      "previewCalls": 20,
+      "previewed": 20,
+      "previousReadHit": false,
+      "unreadHitAvailable": false,
+      "previewedHit": false,
+      "priorCorrect": false
+    },
+    "1243": {
+      "priorSteps": 8,
+      "additionalSteps": 12,
+      "knownAdditionalCny": 0.0608294,
+      "upperAdditionalCny": 0.0608294,
+      "previewCalls": 12,
+      "previewed": 12,
+      "previousReadHit": false,
+      "unreadHitAvailable": false,
+      "previewedHit": false,
+      "priorCorrect": false
+    },
+    "632": {
+      "priorSteps": 21,
+      "additionalSteps": 12,
+      "knownAdditionalCny": 0.0641514,
+      "upperAdditionalCny": 0.0641514,
+      "previewCalls": 28,
+      "previewed": 28,
+      "previousReadHit": false,
+      "unreadHitAvailable": true,
+      "previewedHit": false,
+      "priorCorrect": false
+    }
+  }
+}

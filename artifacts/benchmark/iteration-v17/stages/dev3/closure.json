@@ -1,0 +1,593 @@
+{
+  "complete": true,
+  "planSha256": "ee18f6d9305b900df059c6283f0b436e4217aa80a34d41ab335999831e6d82a8",
+  "dispatchSha256": "abe54060137ee65754b9511563ac5248415e37d88e5c87444077646209884f12",
+  "ledgerSha256": "9634fb4d8f2815109b3c5d84a93b0754fa6941ff66044ca78bba8287f5dfea58",
+  "httpAttempts": 499,
+  "cny": 2.48330844,
+  "exhausted": 0,
+  "retryCny": 0.0,
+  "attempts": [
+    {
+      "trial": "367-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 7,
+      "cny": 0.04227792,
+      "inputTokens": 133032,
+      "cachedInputTokens": 96896,
+      "outputTokens": 1051,
+      "resultSha256": "aff256231b2d28fb855e63d9da1146db3a2971fc595f47917fb2c86a4d627eee",
+      "traceSha256": "19cf82f1825b52c4b3544d0d63f43b0c06989714378b2b9b4666467ed9d83a92"
+    },
+    {
+      "trial": "367-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 8,
+      "cny": 0.0294746,
+      "inputTokens": 110853,
+      "cachedInputTokens": 87680,
+      "outputTokens": 1137,
+      "resultSha256": "44baa381a7ad6c913344b1ea266cc69810e62a7dbe613e380f1d869ed059ab84",
+      "traceSha256": "60d9b19b8584af8026ad9e206a3326cbba96afb8369c2a7f68d528e3052553ba"
+    },
+    {
+      "trial": "501-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 37,
+      "cny": 0.13267572,
+      "inputTokens": 900385,
+      "cachedInputTokens": 807936,
+      "outputTokens": 6017,
+      "resultSha256": "053aed45b3fe38ccedf19261a5aebf765f9df9f96af2b91489a64b07f39c0b6b",
+      "traceSha256": "e55d63953ad7ed2e9ccbaef788734bdb6b776c8ebdb9b77d37d2878a4289fcbf"
+    },
+    {
+      "trial": "501-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 9,
+      "cny": 0.05991404,
+      "inputTokens": 235991,
+      "cachedInputTokens": 186752,
+      "outputTokens": 1735,
+      "resultSha256": "eee7aeb1a204a4d11cf6d1f9f5ef6b35f2f87ee75c189441a1a670fb7c3549a3",
+      "traceSha256": "6ae61ccc3e7a0e27364e2968049a01d97abd736ecf83c668a9f024035e76dce6"
+    },
+    {
+      "trial": "535-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 3,
+      "cny": 0.02123812,
+      "inputTokens": 30945,
+      "cachedInputTokens": 13056,
+      "outputTokens": 772,
+      "resultSha256": "93d44c69b8b25bce851ae870284389367c12d8b1055fdb76de8839e318cc4855",
+      "traceSha256": "e616767094c190c7246e856893bf29bf81ed0bd43b0f259c376a4c98ba34a558"
+    },
+    {
+      "trial": "535-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 6,
+      "cny": 0.0369652,
+      "inputTokens": 118622,
+      "cachedInputTokens": 88960,
+      "outputTokens": 1381,
+      "resultSha256": "744ff89126f2b34347fbaccaf8c175973697e7749963fe2e4cfd071db648c9d6",
+      "traceSha256": "0ad86a8f91dd22812bf0e3d6ab990a65cc2b6beb705e98ca0103030b2930a310"
+    },
+    {
+      "trial": "747-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 21,
+      "cny": 0.07140204,
+      "inputTokens": 492931,
+      "cachedInputTokens": 442752,
+      "outputTokens": 3092,
+      "resultSha256": "f31878dd029b751e013f724e2447621542c324b31c81064d5a39d88e660896f9",
+      "traceSha256": "c9a9aaa934b68cbbdc403f63bc5f01dc784d5c40d472a99b642c4601cc0482e0"
+    },
+    {
+      "trial": "747-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 22,
+      "cny": 0.2101494,
+      "inputTokens": 1823867,
+      "cachedInputTokens": 1659520,
+      "outputTokens": 3153,
+      "resultSha256": "f6d26570c021efb5d52d535ae91695dbe90eb08b156054970407543689ab723e",
+      "traceSha256": "a43ea62cc27d3d07b718ecbca9ff5e7990bc193dda301ee64091548d21973448"
+    },
+    {
+      "trial": "253-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 21,
+      "cny": 0.13579376,
+      "inputTokens": 1115232,
+      "cachedInputTokens": 1010688,
+      "outputTokens": 2759,
+      "resultSha256": "d6bbcd56b9ffa7cda080f827f81b31679a1ae5daa729a58a88f680c08f1a182d",
+      "traceSha256": "851e9b78450c896e8de320da642a2489961a79a30ed154359a842229c1a6add2"
+    },
+    {
+      "trial": "253-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 43,
+      "cny": 0.1554336,
+      "inputTokens": 1315392,
+      "cachedInputTokens": 1207680,
+      "outputTokens": 5892,
+      "resultSha256": "f60f5e0082e06b3e5d828aed8a613a60ed8ffc54d3a90231e3160e329a8b79af",
+      "traceSha256": "d0956a8977d9c76e2ccec630255615e87536ec14ddac0605916d90c0b1f14c69"
+    },
+    {
+      "trial": "1065-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 5,
+      "cny": 0.01634272,
+      "inputTokens": 44220,
+      "cachedInputTokens": 30336,
+      "outputTokens": 463,
+      "resultSha256": "a4ce2f0c090009f7b71f7d49479dde8d4b8925e55ff5f12fa200ea8c7523900a",
+      "traceSha256": "17bfe6b0f8280911caf5ed037efb2aa2b237d360a30d0f7c65d0a1edbdb83141"
+    },
+    {
+      "trial": "1065-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 8,
+      "cny": 0.0442442,
+      "inputTokens": 161005,
+      "cachedInputTokens": 124160,
+      "outputTokens": 1229,
+      "resultSha256": "6db5dee45655f468f41e6f16247de55f31d4fda30bfe4d39448795421f4e04e2",
+      "traceSha256": "5df8bbd52fa1c109dd548ac171d7cb069b77534654f6d6bc7de044d72548ddb8"
+    },
+    {
+      "trial": "517-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 5,
+      "cny": 0.0201238,
+      "inputTokens": 49215,
+      "cachedInputTokens": 32640,
+      "outputTokens": 724,
+      "resultSha256": "1931c01861435509f5bfc5a98398fc214c8fc2554b601e018c8772b19dd97843",
+      "traceSha256": "7667a0d7783f44ee3c68df7e2cb12f55e411d65d50fc282ee478940c61652f64"
+    },
+    {
+      "trial": "517-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 5,
+      "cny": 0.01980776,
+      "inputTokens": 47710,
+      "cachedInputTokens": 31488,
+      "outputTokens": 739,
+      "resultSha256": "95d64a1efbc31b59a00b7f366b4e95cbfd29d175aa93fe6741716c41c765036d",
+      "traceSha256": "400915cc59e4f6e38a00516460e9b32169cc972c04545a4c36146d68b728d1e2"
+    },
+    {
+      "trial": "530-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 16,
+      "cny": 0.05573176,
+      "inputTokens": 256670,
+      "cachedInputTokens": 213888,
+      "outputTokens": 2168,
+      "resultSha256": "2ee114387ac887eb5460d9499cd3b0cac8d2c76622e5ebc0d1dcd41e966bfdc3",
+      "traceSha256": "19056873cdf274610910a830f51fd8fa4570f5452e11edc704259363854cd264"
+    },
+    {
+      "trial": "530-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 5,
+      "cny": 0.02094732,
+      "inputTokens": 52743,
+      "cachedInputTokens": 34816,
+      "outputTokens": 581,
+      "resultSha256": "66ca980c967c248eb58eda9ed3c2d183623c447f8d9b36cc2021809f9bbf6727",
+      "traceSha256": "4a0383cac5bc55cfbf1b949bf86a8afa9a94954ad0a3fab70f60ba7da1557e81"
+    },
+    {
+      "trial": "380-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 10,
+      "cny": 0.0681556,
+      "inputTokens": 276230,
+      "cachedInputTokens": 218880,
+      "outputTokens": 1607,
+      "resultSha256": "ad18c0359d47d5e609645f15a279928a65df88272eab73a4bfc7016ca38dd3a5",
+      "traceSha256": "1e42c3f96bf1e0d1137be344a2dc3de297245eee3c4fc798ff95aaf641edbcfe"
+    },
+    {
+      "trial": "380-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 13,
+      "cny": 0.04104388,
+      "inputTokens": 267293,
+      "cachedInputTokens": 236544,
+      "outputTokens": 1391,
+      "resultSha256": "1306a26b7dce50a7ed517f9f87465de0ac47b4e8586d53216321b2bbf37af9ac",
+      "traceSha256": "3234a54141638c477a5bcdcabda446ee75b36c3043486432b77a7d49b7b1077f"
+    },
+    {
+      "trial": "688-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 15,
+      "cny": 0.04102544,
+      "inputTokens": 288568,
+      "cachedInputTokens": 259072,
+      "outputTokens": 1587,
+      "resultSha256": "d50bb08ef2d690bca3471f7ff6e2ee2c63f05611c9c2f1579c8c739e6b9804ed",
+      "traceSha256": "bb9d3246af06e606753d5673505b2d8564d873790deca8a05bc62fb08c8f927c"
+    },
+    {
+      "trial": "688-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 5,
+      "cny": 0.01975704,
+      "inputTokens": 50146,
+      "cachedInputTokens": 33152,
+      "outputTokens": 525,
+      "resultSha256": "3d16da81ae2e23313c359f147d9d4417fe474cbd6bb2c44535af01e13a071330",
+      "traceSha256": "5c774d725875682da82bf3ab454c55d3b6a2660571fb92183b27ecbdebc7c5b5"
+    },
+    {
+      "trial": "3-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 21,
+      "cny": 0.13499084,
+      "inputTokens": 1122127,
+      "cachedInputTokens": 1016192,
+      "outputTokens": 2183,
+      "resultSha256": "85297aa41634f246a48486dfdae25402cff0e7f2309091377371b75071ee1cae",
+      "traceSha256": "14ec6dfd68926f6744ba42091df280f759360646335031ee93fe64cd75778fd1"
+    },
+    {
+      "trial": "3-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 18,
+      "cny": 0.04290504,
+      "inputTokens": 318314,
+      "cachedInputTokens": 289152,
+      "outputTokens": 1990,
+      "resultSha256": "7ad66eec7f386de12b0669f5aa75e2ba5e1733a205968a1f4da644ae83066f9a",
+      "traceSha256": "9e9612318274d36f1f834f189e5ed768286533f32cbaa742b320b34a446e78e1"
+    },
+    {
+      "trial": "1153-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 17,
+      "cny": 0.0484522,
+      "inputTokens": 391157,
+      "cachedInputTokens": 357760,
+      "outputTokens": 1975,
+      "resultSha256": "82b8044aabf9e9e2c7ff435896b40638a5bc253f6197e58d2e18fd102280a3e9",
+      "traceSha256": "bdc8ef82576be3b9bf1090fd301a49bcdeec903bab434f061b8f8e6ac4d1e133"
+    },
+    {
+      "trial": "1153-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 14,
+      "cny": 0.07477384,
+      "inputTokens": 467882,
+      "cachedInputTokens": 408192,
+      "outputTokens": 1730,
+      "resultSha256": "2f7d27f0bc427748593c5faa99e1112c8b079fbda1ef5fb9f4ffd42ebeed6a32",
+      "traceSha256": "42cb660d1426301ea53e5f9130931a3e5cf236b81e5a5fc9095096b489cbdfc0"
+    },
+    {
+      "trial": "1060-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 15,
+      "cny": 0.09242208,
+      "inputTokens": 576880,
+      "cachedInputTokens": 501504,
+      "outputTokens": 1754,
+      "resultSha256": "ed2e6064da24be6cbc77b31bbd11bc4c94d38bd10899539df7ccbd7510ced270",
+      "traceSha256": "dae033f4491c1a3e8d8dff12b5b90b94e4ad5f8e5fd4e7b6ddbd3ae70ecceb68"
+    },
+    {
+      "trial": "1060-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 13,
+      "cny": 0.03459548,
+      "inputTokens": 214755,
+      "cachedInputTokens": 189824,
+      "outputTokens": 1467,
+      "resultSha256": "ba14454d2d5f582eadad5cb5bd7093efb8d764ec9d41c6e367fb0ba88841daf3",
+      "traceSha256": "c6c87f779d60893b0b90459569a9918368d08b0815351397244eabe4a6eeb1f7"
+    },
+    {
+      "trial": "1243-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 20,
+      "cny": 0.08323664,
+      "inputTokens": 290536,
+      "cachedInputTokens": 223232,
+      "outputTokens": 2867,
+      "resultSha256": "aba88e66121cffdcc2e7d0a302f3445bbe27c6061a344df42b53315ef0da72a3",
+      "traceSha256": "fd5d4cc77411644d56d4bc8fe0dc31088704f73002cefc245c29858903e57f86"
+    },
+    {
+      "trial": "1243-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 17,
+      "cny": 0.10624356,
+      "inputTokens": 752713,
+      "cachedInputTokens": 668928,
+      "outputTokens": 2270,
+      "resultSha256": "af47374fe7aec18a7b204a333a5819f2dfe35bf18caeafa1535a4c7763e1dabb",
+      "traceSha256": "83e7f2bdfb6f55390e941001b0d5d9eadb1008cfe616e3d20d3ef7aa9ed4b140"
+    },
+    {
+      "trial": "632-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 47,
+      "cny": 0.3806908,
+      "inputTokens": 6020190,
+      "cachedInputTokens": 5773440,
+      "outputTokens": 4618,
+      "resultSha256": "a743fd5286d119e84586b7ccb0c03d46b5e1da7fe02899698e4e142dd9f43e3a",
+      "traceSha256": "570310d5a4c30cd49db8f1ab3da007ddae157e7e22d45b17eebbc7cc1d4b4b50"
+    },
+    {
+      "trial": "632-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 33,
+      "cny": 0.12757224,
+      "inputTokens": 758034,
+      "cachedInputTokens": 662912,
+      "outputTokens": 4798,
+      "resultSha256": "eaa6875f97e331f3f8dcaec374cff09fd10adce55ec2c6806a7fa622d5136826",
+      "traceSha256": "0a5476ecf9811d3771ae59a5a6fbf54a2d3fcb1b5d368701d4202f9fc78af1d6"
+    },
+    {
+      "trial": "731-C-1",
+      "status": "completed",
+      "published": true,
+      "requests": 6,
+      "cny": 0.0216466,
+      "inputTokens": 63369,
+      "cachedInputTokens": 46080,
+      "outputTokens": 859,
+      "resultSha256": "2748fabea2eed235a17b5c35eebdb9ea4e2c719ec7674b5ed0b8a17c65c1506a",
+      "traceSha256": "9e2510ae616bf28ab21c1193458bc97f64504f7a9cc03fbe178a46c544fc1000"
+    },
+    {
+      "trial": "731-A-1",
+      "status": "completed",
+      "published": true,
+      "requests": 14,
+      "cny": 0.0932752,
+      "inputTokens": 535684,
+      "cachedInputTokens": 460160,
+      "outputTokens": 2137,
+      "resultSha256": "adeaa9620c0e44476b8f1e23454dc406e77cff15adc04099c93e13199158e394",
+      "traceSha256": "dd3d470cd23ab0ec48de16cb2d524c7001864205a81b753dfb3de04d689bd551"
+    }
+  ],
+  "trials": {
+    "367-A-1": {
+      "cny": 0.04227792,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.04227792
+    },
+    "367-C-1": {
+      "cny": 0.0294746,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0294746
+    },
+    "501-C-1": {
+      "cny": 0.13267572,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.13267572
+    },
+    "501-A-1": {
+      "cny": 0.05991404,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.05991404
+    },
+    "535-A-1": {
+      "cny": 0.02123812,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.02123812
+    },
+    "535-C-1": {
+      "cny": 0.0369652,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0369652
+    },
+    "747-C-1": {
+      "cny": 0.07140204,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.07140204
+    },
+    "747-A-1": {
+      "cny": 0.2101494,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.2101494
+    },
+    "253-A-1": {
+      "cny": 0.13579376,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.13579376
+    },
+    "253-C-1": {
+      "cny": 0.1554336,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.1554336
+    },
+    "1065-C-1": {
+      "cny": 0.01634272,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.01634272
+    },
+    "1065-A-1": {
+      "cny": 0.0442442,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0442442
+    },
+    "517-A-1": {
+      "cny": 0.0201238,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0201238
+    },
+    "517-C-1": {
+      "cny": 0.01980776,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.01980776
+    },
+    "530-C-1": {
+      "cny": 0.05573176,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.05573176
+    },
+    "530-A-1": {
+      "cny": 0.02094732,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.02094732
+    },
+    "380-A-1": {
+      "cny": 0.0681556,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0681556
+    },
+    "380-C-1": {
+      "cny": 0.04104388,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.04104388
+    },
+    "688-C-1": {
+      "cny": 0.04102544,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.04102544
+    },
+    "688-A-1": {
+      "cny": 0.01975704,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.01975704
+    },
+    "3-A-1": {
+      "cny": 0.13499084,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.13499084
+    },
+    "3-C-1": {
+      "cny": 0.04290504,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.04290504
+    },
+    "1153-C-1": {
+      "cny": 0.0484522,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0484522
+    },
+    "1153-A-1": {
+      "cny": 0.07477384,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.07477384
+    },
+    "1060-A-1": {
+      "cny": 0.09242208,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.09242208
+    },
+    "1060-C-1": {
+      "cny": 0.03459548,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.03459548
+    },
+    "1243-C-1": {
+      "cny": 0.08323664,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.08323664
+    },
+    "1243-A-1": {
+      "cny": 0.10624356,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.10624356
+    },
+    "632-A-1": {
+      "cny": 0.3806908,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.3806908
+    },
+    "632-C-1": {
+      "cny": 0.12757224,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.12757224
+    },
+    "731-C-1": {
+      "cny": 0.0216466,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0216466
+    },
+    "731-A-1": {
+      "cny": 0.0932752,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0932752
+    }
+  },
+  "interruptions": [],
+  "interruptedSha256": null,
+  "upperCny": 2.48330844
+}
