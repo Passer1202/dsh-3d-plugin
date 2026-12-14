@@ -1,0 +1,11 @@
+{
+  "stage": "dev1",
+  "planSha256": "a244a8407937c7d6cdb062b7d0feb297fd25470b92799ad811af92e81aea645f",
+  "ledgerSha256": "11139e89d0ebb8d0cdb8ce0fd7ee9ca615f6ffd5f21d1583e89cbbb18dff4087",
+  "providerRequests": 0,
+  "trialCount": 32,
+  "matchedRequests": 659,
+  "withoutReminderIdentical": 16,
+  "withoutReminderDiverged": 0,
+  "firstChangeByTrial": {}
+}

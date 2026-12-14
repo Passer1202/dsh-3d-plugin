@@ -1,5 +1,6 @@
 // This plugin can only use the user question and tool results already in the session.
 // Preserve source positions: never paraphrase or join distant spans without a separator.
+import { readingNotice, unreadSources } from './unread.js';
 const ignored = new Set(('a about according after an and are as at be before between by can certain did do does during ' +
   'for from had has have he her him his how i in into is it its more of on or same she that the their them there ' +
   'these they this those to was were what when where which who whose with would you').split(' '));
@@ -7,7 +8,7 @@ const words = text => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
   .filter(term => term.length > 1 && !ignored.has(term));
 const pairs = terms => terms.slice(1).map((term, i) => terms[i] + ' ' + term);
 const gap = '\n[…]\n';
-export const localFlashProfile = profile => profile === 'lean' || profile === 'balanced';
+export const localFlashProfile = profile => ['lean','balanced','reading'].includes(profile);
 
 function boundary(text, offset) {
   if (offset >= text.length) return text.length;
@@ -59,7 +60,9 @@ export function extractPassages(text, question, query, body = false, expanded = 
 
 // Recreate the same prefix on every request, even when a later query opens a different passage.
 export function leanMessages(messages, question, profile = 'lean') {
-  const balanced = profile === 'balanced';
+  const reading = profile === 'reading';
+  const balanced = reading || profile === 'balanced';
+  let decision = 0;
   const calls = new Map();
   const queries = new Map();
   const seen = new Map();
@@ -67,6 +70,7 @@ export function leanMessages(messages, question, profile = 'lean') {
   const complete = new Map();
   return messages.map(message => {
     if (message.role === 'assistant') {
+      decision++;
       for (const call of message.tool_calls ?? []) calls.set(call.id, call.function);
       return message;
     }
@@ -99,6 +103,17 @@ export function leanMessages(messages, question, profile = 'lean') {
     }
     if (typeof args?.query !== 'string' || !Array.isArray(value)
         || !value.every(h => typeof h?.docid === 'string' && typeof h.snippet === 'string')) return message;
+    // Preserve the exact opening retrieval, including attribution and dates.
+    // Only later results are shortened. Never rewrite the cached prefix.
+    if (reading && decision === 1) {
+      for (const {docid,snippet} of value) {
+        queries.set(docid,args.query);
+        const prior=seen.get(docid) ?? new Set();
+        prior.add(snippet);
+        seen.set(docid,prior);
+      }
+      return message;
+    }
     const results = value.map(({ docid, snippet }, rank) => {
       queries.set(docid, args.query);
       const prior = seen.get(docid) ?? new Set();
@@ -115,6 +130,7 @@ export function leanMessages(messages, question, profile = 'lean') {
 
 // Track novelty per completed decision so parallel queries cannot trigger an early warning.
 export function leanDetector(question, profile = 'lean') {
+  const suggestions=profile==='reading' ? unreadSources() : null;
   const seen = new Set();
   const tried = new Set();
   let pending = [];
@@ -137,6 +153,7 @@ export function leanDetector(question, profile = 'lean') {
       let count = 0;
       for (const call of batch) {
         if (call.error) continue;
+        suggestions?.observe(call);
         if (call.tool === 'search') {
           count++;
           for (const term of words(call.arguments.query ?? '')) tried.add(term);
@@ -148,8 +165,9 @@ export function leanDetector(question, profile = 'lean') {
       for (const id of hits) seen.add(id);
       searchSteps = read || !count ? 0 : searchSteps + 1;
       searches = searchSteps ? searches + count : 0;
-      const broad = profile === 'balanced' && !prompted && searchSteps >= 3 && searches >= 5;
-      if ((!broad && dry < 2) || signal?.aborted || notices >= 2) return result;
+      const broad = (profile === 'balanced' || suggestions !== null) && !prompted && searchSteps >= 3 && searches >= 5;
+      const stillSearching = suggestions && prompted && searchSteps >= 8 && searches >= 12;
+      if ((!broad && !stillSearching && dry < 2) || signal?.aborted || notices >= 2) return result;
       const score = clue => new Set(words(clue).filter(word => !tried.has(word))).size;
       const clue = hints.filter(score).sort((a, b) => score(b) - score(a))[0];
       const pivot = clue ? 'check this underused clue independently: ' + JSON.stringify(clue.slice(0, 180))
@@ -159,8 +177,10 @@ export function leanDetector(question, profile = 'lean') {
           'to infer one or two plausible candidates. Treat them as hypotheses. Test a name against an independent ' +
           'clue in a short query, or open the most promising source. Drop a name if the evidence contradicts it.'
         : 'Repeated results. If the requested fact is supported, answer now. Otherwise ' + pivot;
-      result.candidate = { reason: broad ? 'search-without-read' : 'low-novelty', callIds: batch.map(call => call.id) };
-      result.reminder = { callId: calls, message };
+      const guidance=suggestions && readingNotice(question,suggestions,clue,dry>=2);
+      result.candidate = { reason: broad || stillSearching ? 'search-without-read' : 'low-novelty',
+        callIds: batch.map(call => call.id),...(guidance && {unopened:guidance.leads}) };
+      result.reminder = { callId: calls, message:guidance?.message ?? message };
       notices++;
       prompted = true;
       dry = 0;

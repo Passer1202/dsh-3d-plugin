@@ -1,0 +1,42 @@
+{
+  "developmentOnly": true,
+  "modelRequests": 0,
+  "comparison": "Fixed first-pass trajectories. Count tasks with a qrel in the unread pool at a notice, among the first available unread sources, and among an equally sized ranked list. No answer rescoring.",
+  "sha256": {
+    "src/unread.js": "99e3e8c528c9afd2a8bfa73402c8f8b6453a76e4f9a8812c5380d9aab20eee98",
+    "src/lean-retrieval.js": "03139edff497227de1a008f8930d407bc6dcc4ce2b1247c7eebf6de96af4ac38",
+    "src/secondary-search.js": "33d685c32c4a11916fa662327301a34a02895c8c35b1549da71777ae71424f02"
+  },
+  "cohorts": {
+    "pilot": {
+      "n": 8,
+      "tasksWithSuggestions": 6,
+      "suggestionsPerPolicy": 64,
+      "tasksWithRelevantUnopenedSource": {
+        "pool": 2,
+        "naive": 1,
+        "selected": 2
+      }
+    },
+    "transfer1": {
+      "n": 12,
+      "tasksWithSuggestions": 11,
+      "suggestionsPerPolicy": 128,
+      "tasksWithRelevantUnopenedSource": {
+        "pool": 4,
+        "naive": 3,
+        "selected": 3
+      }
+    },
+    "dev1": {
+      "n": 16,
+      "tasksWithSuggestions": 13,
+      "suggestionsPerPolicy": 160,
+      "tasksWithRelevantUnopenedSource": {
+        "pool": 4,
+        "naive": 0,
+        "selected": 3
+      }
+    }
+  }
+}
