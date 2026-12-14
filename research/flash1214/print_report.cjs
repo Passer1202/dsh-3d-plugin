@@ -25,7 +25,8 @@ function render(md) {
       '<p><em>逐题结果、原始精度数据和费用核对表均收录在仓库附录。</em></p>')
     .replace(/<a href="(?!https:\/\/)[^"]*">([^<]*)<\/a>/g,'$1')
     .replace(/<img src="([^"]+)" alt="([^"]*)">/g,(_,path,alt)=>{
-      assert.match(path,/^artifacts\/benchmark\/iteration-v18\/stages\/(screen1|confirmation)\/(comparison|costs|rounds|reading)\.svg$/);
+      if (path !== 'artifacts/benchmark/iteration-v19/guidance.svg')
+        assert.match(path,/^artifacts\/benchmark\/iteration-v18\/stages\/(screen1|confirmation)\/(comparison|costs|rounds|reading)\.svg$/);
       const data=readFileSync(resolve(root,path)).toString('base64');
       return '<img src="data:image/svg+xml;base64,'+data+'" alt="'+alt+'">';
     });

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>保留压缩，只改变模型能否看到提醒</title>
+<desc>同一批 19 道开发题。关闭提醒答对 13 题，开启提醒答对 13 题。</desc>
+<rect width="1600" height="900" fill="#FAFCFB"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1600" height="11" fill="#006D64"/>
+<text x="72" y="74" font-size="24" fill="#006D64" font-weight="700" text-anchor="start">DEEPSEEK FLASH 1214     /     BROWSECOMP-PLUS</text>
+<text x="1528" y="74" font-size="28" fill="#132C38" font-weight="700" text-anchor="end">开发消融    ·    19 道题</text>
+<text x="70" y="151" font-size="50" fill="#132C38" font-weight="700" text-anchor="start">保留压缩，只改变模型能否看到提醒</text>
+<rect x="72" y="190" width="1456" height="2" fill="#D6E3E5"/>
+<text x="72" y="263" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">组别</text>
+<text x="407" y="263" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">答对题数</text>
+<text x="983" y="263" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">每题模型费（元，按已有回执）</text>
+<text x="407" y="312" font-size="22" fill="#445E69" font-weight="400" text-anchor="middle">0</text>
+<text x="772" y="312" font-size="22" fill="#445E69" font-weight="400" text-anchor="middle">19</text>
+<text x="995" y="312" font-size="22" fill="#445E69" font-weight="400" text-anchor="middle">0</text>
+<text x="1360" y="312" font-size="22" fill="#445E69" font-weight="400" text-anchor="middle">0.09</text>
+<rect x="72" y="330" width="1456" height="1" fill="#D6E3E5"/>
+<text x="73" y="394" font-size="31" fill="#526D86" font-weight="700" text-anchor="start">M</text>
+<text x="132" y="394" font-size="29" fill="#132C38" font-weight="400" text-anchor="start">关闭提醒</text>
+<rect x="407" y="365" width="365" height="36" fill="#E6EDEE"/>
+<rect x="407" y="365" width="249.73684210526315" height="36" fill="#526D86"/>
+<rect x="995" y="365" width="365" height="36" fill="#E6EDEE"/>
+<rect x="995" y="365" width="326.07833812865493" height="36" fill="#526D86"/>
+<text x="905" y="394" font-size="31" fill="#526D86" font-weight="700" text-anchor="end">13/19</text>
+<text x="1527" y="394" font-size="31" fill="#526D86" font-weight="700" text-anchor="end">0.08040</text>
+<rect x="72" y="452" width="1456" height="1" fill="#D6E3E5"/>
+<text x="73" y="516" font-size="31" fill="#006D64" font-weight="700" text-anchor="start">C</text>
+<text x="132" y="516" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">开启提醒</text>
+<rect x="407" y="487" width="365" height="36" fill="#E6EDEE"/>
+<rect x="407" y="487" width="249.73684210526315" height="36" fill="#006D64"/>
+<rect x="995" y="487" width="365" height="36" fill="#E6EDEE"/>
+<rect x="995" y="487" width="170.4010141520468" height="36" fill="#006D64"/>
+<text x="905" y="516" font-size="31" fill="#006D64" font-weight="700" text-anchor="end">13/19</text>
+<text x="1527" y="516" font-size="31" fill="#006D64" font-weight="700" text-anchor="end">0.04202</text>
+<text x="72" y="630" font-size="34" fill="#006D64" font-weight="700" text-anchor="start">平均决策轮数从 27.26 降到 13.79，平均每题费用降低 47.7% 至 50.7%。</text>
+<rect x="72" y="674" width="1456" height="1" fill="#D6E3E5"/>
+<text x="72" y="733" font-size="30" fill="#132C38" font-weight="700" text-anchor="start">1 题仅开启提醒时答对，1 题仅关闭提醒时答对。</text>
+<text x="72" y="797" font-size="24" fill="#445E69" font-weight="400" text-anchor="start">计划 24 题，停发前完成 19 题。其中 17 题从首次提醒处分开作答，2 题没有触发提醒。开发题与独立测试分开统计。</text>
+<text x="72" y="849" font-size="24" fill="#445E69" font-weight="400" text-anchor="start">各组费用均含相同开局的历史用量。计入一次网关中断的费用上界后，关闭提醒组平均每题为 0.08515 元。</text>
+</g></svg>

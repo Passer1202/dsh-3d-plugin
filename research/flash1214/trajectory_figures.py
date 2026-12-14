@@ -15,7 +15,7 @@ def timeline(arm):
     return [sum(v<=t for v in rows) for t in range(101)]
 
 
-def canvas(title,desc,n):
+def canvas(title,desc,n,label="独立测试"):
     svg=['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">',
          f'<title>{escape(title)}</title>',f'<desc>{escape(desc)}</desc>',
          '<rect width="1600" height="900" fill="#FAFCFB"/>',
@@ -30,7 +30,7 @@ def canvas(title,desc,n):
 
     rect(0,0,1600,11,teal)
     txt(72,74,"DEEPSEEK FLASH 1214     /     BROWSECOMP-PLUS",24,teal,True)
-    txt(1528,74,f"独立测试    ·    {n} 道题",28,ink,True,"end")
+    txt(1528,74,f"{label}    ·    {n} 道题",28,ink,True,"end")
     txt(70,151,title,50,ink,True)
     rect(72,190,1456,2,rule)
     return svg,txt,rect

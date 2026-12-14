@@ -1,0 +1,299 @@
+{
+  "diagnosticBillSha256": "eb8a39f9667f3b0c3e83a1e09f8e780a73ff300bccc9f7bbae9c0131407f20e9",
+  "review": {
+    "outputs": 56,
+    "unique": 54,
+    "adjudications": 0,
+    "hashes": {
+      "blind/shard-01.jsonl": "eeb28b2095d4b4a66025c885536897de8d59b31b5b06ee03f2b8f57858fc0e86",
+      "references.jsonl": "e1dbf60a280e9c3526d9144b00e8c6a9df30f4deaec99b333a2ebfd4ea025b36",
+      "judgments.json": "2cc3dfabdf72ebf406fa60101d3a2037878f49e134b63c48ffcbe36df7696cbd",
+      "reviews/review-1/input.jsonl": "1e44a734b62376ebab8563b6421b01b0d76c08b0431d4c51e39b667aca54d1af",
+      "reviews/review-1/votes.jsonl": "bff167d92f8479f62e7ecec43b810e2aafa6d785c96d4fc17ad49f327396f632",
+      "reviews/review-2/input.jsonl": "57305ddc39439f16f14acf6b5a3f67ca31bcd55c67fa7a2645e9ac96902a059f",
+      "reviews/review-2/votes.jsonl": "c08e6ecdae3524675b781d62b67ce2dfdf16e3bb1df994c2aeb57df87aa4acad"
+    }
+  },
+  "votes": {
+    "661": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "528": {
+      "A": false,
+      "M": false,
+      "C": false
+    },
+    "1022": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "1234": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "442": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "922": {
+      "A": false,
+      "M": false,
+      "C": false
+    },
+    "1040": {
+      "A": false,
+      "M": true,
+      "C": true
+    },
+    "948": {
+      "A": false,
+      "M": false,
+      "C": true
+    },
+    "293": {
+      "A": false,
+      "M": false,
+      "C": false
+    },
+    "87": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "506": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "397": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "356": {
+      "A": true,
+      "M": false,
+      "C": false
+    },
+    "1250": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "270": {
+      "A": true,
+      "M": false,
+      "C": false
+    },
+    "944": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "367": {
+      "A": true,
+      "M": true,
+      "C": true
+    },
+    "501": {
+      "A": true,
+      "M": true,
+      "C": false
+    },
+    "535": {
+      "A": true,
+      "M": true,
+      "C": true
+    }
+  },
+  "exhaustions": {
+    "270-C-1": {
+      "reason": "max-tokens",
+      "requests": 21,
+      "lastOutputTokens": 4096
+    }
+  },
+  "analysis": {
+    "all": {
+      "A": {
+        "n": 19,
+        "correct": 14,
+        "cny": 1.54028052,
+        "upperCny": 1.54028052,
+        "meanCny": 0.08106739578947368,
+        "meanUpperCny": 0.08106739578947368,
+        "meanDecisions": 11.894736842105264,
+        "meanOnCorrect": 10.357142857142858,
+        "exhausted": 0,
+        "decisions": 226,
+        "tools": 409,
+        "remindersShown": 0,
+        "uncachedCny": 10.222861,
+        "inputTokens": 10048569,
+        "cachedInputTokens": 8859776,
+        "outputTokens": 43573
+      },
+      "M": {
+        "n": 19,
+        "correct": 13,
+        "cny": 1.52765468,
+        "upperCny": 1.61783268,
+        "meanCny": 0.08040287789473684,
+        "meanUpperCny": 0.08514908842105263,
+        "meanDecisions": 27.263157894736842,
+        "meanOnCorrect": 17.076923076923077,
+        "exhausted": 0,
+        "decisions": 518,
+        "tools": 966,
+        "remindersShown": 0,
+        "uncachedCny": 21.708191,
+        "inputTokens": 21301475,
+        "cachedInputTokens": 20592384,
+        "outputTokens": 101679
+      },
+      "C": {
+        "n": 19,
+        "correct": 13,
+        "cny": 0.79831708,
+        "upperCny": 0.79831708,
+        "meanCny": 0.042016688421052634,
+        "meanUpperCny": 0.042016688421052634,
+        "meanDecisions": 13.789473684210526,
+        "meanOnCorrect": 11.0,
+        "exhausted": 1,
+        "decisions": 262,
+        "tools": 483,
+        "remindersShown": 25,
+        "uncachedCny": 5.858943,
+        "inputTokens": 5649267,
+        "cachedInputTokens": 5163904,
+        "outputTokens": 52419
+      }
+    },
+    "reminderEligible": {
+      "M": {
+        "n": 17,
+        "correct": 11,
+        "cny": 1.4877066,
+        "upperCny": 1.5778846,
+        "meanCny": 0.08751215294117648,
+        "meanUpperCny": 0.09281674117647058,
+        "meanDecisions": 29.823529411764707,
+        "meanOnCorrect": 19.181818181818183,
+        "exhausted": 0,
+        "decisions": 507,
+        "tools": 945,
+        "remindersShown": 0,
+        "uncachedCny": 21.587585,
+        "inputTokens": 21187685,
+        "cachedInputTokens": 20510080,
+        "outputTokens": 99975
+      },
+      "C": {
+        "n": 17,
+        "correct": 11,
+        "cny": 0.758369,
+        "upperCny": 0.758369,
+        "meanCny": 0.04460994117647059,
+        "meanUpperCny": 0.04460994117647059,
+        "meanDecisions": 14.764705882352942,
+        "meanOnCorrect": 12.0,
+        "exhausted": 1,
+        "decisions": 251,
+        "tools": 462,
+        "remindersShown": 25,
+        "uncachedCny": 5.738337,
+        "inputTokens": 5535477,
+        "cachedInputTokens": 5081600,
+        "outputTokens": 50715
+      }
+    },
+    "fullVsMuted": {
+      "wins": [
+        "948"
+      ],
+      "losses": [
+        "501"
+      ],
+      "both": [
+        "661",
+        "1022",
+        "1234",
+        "442",
+        "1040",
+        "87",
+        "506",
+        "397",
+        "1250",
+        "944",
+        "367",
+        "535"
+      ],
+      "neither": [
+        "528",
+        "922",
+        "293",
+        "356",
+        "270"
+      ]
+    },
+    "mutedVsOfficial": {
+      "wins": [
+        "1040"
+      ],
+      "losses": [
+        "356",
+        "270"
+      ],
+      "both": [
+        "661",
+        "1022",
+        "1234",
+        "442",
+        "87",
+        "506",
+        "397",
+        "1250",
+        "944",
+        "367",
+        "501",
+        "535"
+      ],
+      "neither": [
+        "528",
+        "922",
+        "948",
+        "293"
+      ]
+    },
+    "readWithinTwo": {
+      "n": 17,
+      "M": 5,
+      "C": 6,
+      "onlyM": 0,
+      "onlyC": 1,
+      "both": 5
+    },
+    "newSearchWithoutRecurringTerms": {
+      "n": 12,
+      "M": 9,
+      "C": 10,
+      "onlyM": 0,
+      "onlyC": 1,
+      "both": 9
+    },
+    "regradeDifferences": {
+      "A": 0,
+      "C": 0
+    },
+    "possibleMutedCorrectOutOf24": [
+      13,
+      18
+    ]
+  }
+}

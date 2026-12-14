@@ -63,7 +63,7 @@ def describe(bill, replay, votes):
     for q,row in rows.items():
         for a in ARMS:
             need(row[a]["status"] == "completed" or (row[a]["status"] == "budget_exhausted"
-                 and row[a]["requests"] == 100 and not votes[q][a]), "Unknown outcome")
+                 and not votes[q][a]), "Unknown outcome")
         if replay[q]["split"] is None:
             need(row["C"] == row["M"] and votes[q]["M"] == votes[q]["C"], "Unchanged path differs")
 
@@ -112,6 +112,22 @@ def describe(bill, replay, votes):
             "possibleMutedCorrectOutOf24":[low,low+24-n]}
 
 
+def check_endings(rows, endings):
+    # Both exhausted decision budgets and max-tokens truncations return
+    # budget_exhausted in the pinned runner. Neither produces a scorable answer.
+    agent = read(ORIGINAL/"plan.json")["config"]["agent"]
+    expected = {f"{q}-{a}-1" for q,r in rows.items() for a in ARMS if r[a]["status"] == "budget_exhausted"}
+    need(set(endings) == expected, "Missing or extra termination reason")
+    for key,x in endings.items():
+        q,a,_ = key.split("-")
+        need(x["requests"] == rows[q][a]["requests"] and 0 < x["requests"] <= agent["maxSteps"]
+             and 0 <= x["lastOutputTokens"] <= agent["maxTokens"], "Unmatched ending")
+        if x["reason"] == "max-tokens":
+            need(x["lastOutputTokens"] == agent["maxTokens"], "Unexpected output ceiling")
+        else:
+            need(x["reason"] == "steps" and x["requests"] == agent["maxSteps"], "Unexpected step ceiling")
+
+
 def grade(collect):
     questions, bill = close_diagnostic()
     old = read(ORIGINAL/"scored.json")
@@ -120,18 +136,25 @@ def grade(collect):
     refs = {r["query_id"]:r["answer"] for r in references}
     need(refs.keys()==questions.keys() and len(refs)==len(references), "Reference scope mismatch")
     save(BASE/"references.jsonl",json_lines(references))
-    outputs = {}
+    outputs, endings = {}, {}
     for q,row in bill["rows"].items():
         for a in ARMS:
+            folder = muted_folder(q,list(questions)) if a=="M" else ORIGINAL/"runs"
+            r = read(path_for(folder,trial(q,a)))
             if row[a]["status"] == "completed":
-                folder = muted_folder(q,list(questions)) if a=="M" else ORIGINAL/"runs"
-                outputs[f"{q}-{a}-1"] = read(path_for(folder,trial(q,a)))["result"][0]["output"]
+                outputs[f"{q}-{a}-1"] = r["result"][0]["output"]
+            else:
+                need(not r["result"], "A scored answer was excluded")
+                reason = (r["end_reason"] or {}).get("kind")
+                endings[f"{q}-{a}-1"] = {"reason":"max-tokens" if reason=="max-tokens" else "steps",
+                    "requests":r["steps"],"lastOutputTokens":r["usage"][-1]["outputTokens"]}
+    check_endings(bill["rows"],endings)
     review = review_outputs(BASE,questions,outputs,refs,collect)
     if collect:
         decisions, receipt = review
         votes = {q:{a:decisions.get(f"{q}-{a}-1",False) for a in ARMS} for q in questions}
         replay = dict(read(REPLAY)["entries"])
-        result = {"diagnosticBillSha256":digest(BILL),"review":receipt,"votes":votes,
+        result = {"diagnosticBillSha256":digest(BILL),"review":receipt,"votes":votes,"exhaustions":endings,
                   "analysis":describe(bill,replay,votes)}
         save(SCORES,result)
         save(CSV,table(bill,replay,votes))
@@ -142,6 +165,7 @@ def verify():
     plan, rec = lock()
     bill, proof, scores, sealed = map(read,(BILL,REPLAY,SCORES,BASE/"snapshots.json"))
     rows, unfinished, review = bill["rows"], bill["unfinished"], scores["review"]
+    check_endings(rows,scores["exhaustions"])
     replay = dict(proof["entries"])
     n = len(rows)
     need(not bill["complete"] and not sealed["allPairs"] and 9 <= n < 24

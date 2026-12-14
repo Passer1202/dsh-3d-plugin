@@ -8,6 +8,8 @@
 
 ![官方插件与本文插件的独立配对测试](artifacts/benchmark/iteration-v18/stages/confirmation/comparison.svg)
 
+**[小样本消融](artifacts/benchmark/iteration-v19/README.md)**　保留压缩和交卷规则，仅开关纠偏提醒。在停发前完成的 19 道开发题上，两组均答对 13 题。开启后平均轮数从 27.26 降至 13.79，费用低 47.7% 至 50.7%。原计划的 24 题未跑满，这部分只作机制分析。
+
 ## 插件做了什么
 
 - 同一轮工具并行返回后，统计有多少文档是新出现的，并识别只搜索却一直不读正文的情况。

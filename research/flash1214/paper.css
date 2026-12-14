@@ -90,5 +90,5 @@ p:has(> img) + p, p:has(> em:only-child) {
   margin: 6px 0 11px;
 }
 em { font-style: normal; }
-section:last-child ol:last-child { font-size: 13.6px; line-height: 1.55; }
+article > ol:last-child { font-size: 13.6px; line-height: 1.55; }
 @media screen { section { margin: 16px auto; } }
