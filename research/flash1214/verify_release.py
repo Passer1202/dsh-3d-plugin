@@ -11,16 +11,20 @@ from costs import render as cost_figure
 from figure import figure
 from tables import render
 from mechanisms import metrics
+from rounds import validate as validate_rounds
+
+
+SUBSETS=(("readSuggestionNext","readSuggestionWithinTwo","withUnopened","withNextDecision"),
+         ("readSuggestionNext","immediateRead","withNextDecision"),
+         ("changedAndFoundNewWithinTwo","newDocumentWithinTwo","searchedWithinTwo","withNextDecision"),
+         ("changedAndFoundNewWithinTwo","omittedAssumptionsWithinTwo","assumptionThenSearch",
+          "withRecentAssumption","withNextDecision"))
 
 
 def check_totals(stats,limit):
     n=stats["delivered"]
     need(all(type(v) is int and 0<=v<=n for v in stats.values()) and n<=limit,"Impossible notice counts")
-    for seq in (("readSuggestionNext","readSuggestionWithinTwo","withUnopened","withNextDecision"),
-                ("readSuggestionNext","immediateRead","withNextDecision"),
-                ("changedAndFoundNewWithinTwo","newDocumentWithinTwo","searchedWithinTwo","withNextDecision"),
-                ("changedAndFoundNewWithinTwo","omittedAssumptionsWithinTwo","assumptionThenSearch",
-                 "withRecentAssumption","withNextDecision")):
+    for seq in SUBSETS:
         values=[stats[k] for k in seq]
         need(values==sorted(values),"Inconsistent notice totals")
 
@@ -49,10 +53,15 @@ def check_actions(stats,diag,n):
         need(count["delivered"]==pairs and count.keys()==total.keys()==fields and
              all(count[k]<=total[k] for k in fields),"Missing matched events")
     check_totals(opportunities["both"],pairs)
+    union={}
     for k in fields:
         x,y,z=[opportunities[e][k] for e in ("A","C","both")]
+        if k in ("delivered","withRecentAssumption","withUnopened","withNextDecision"):
+            need(x==y==z,"Different conditions on a matched prefix")
+        union[k]=x+y-z
         need(z<=min(x,y) and x+y-z<=pairs and stats["questions"][k]<=stats["notices"][k],
              "Inconsistent overlap")
+    check_totals(union,pairs)
 
 
 def check_replay(replay,bill,diag):
@@ -98,6 +107,7 @@ def release(git=False):
              and actions["planSha256"]==bill["planSha256"],"Unbound offline exhibit")
         check_replay(replay,bill,diag)
         check_actions(actions,diag,len(score["official"]))
+        validate_rounds(stage,read(path/"rounds.json"),bill,diag)
         check_value(metrics(stage,STAGES),read(path/"mechanisms.json"),"mechanisms")
         documents=render(stage,STAGES)
         documents.update({"comparison.svg":figure(stage,STAGES),"costs.svg":cost_figure(stage)})

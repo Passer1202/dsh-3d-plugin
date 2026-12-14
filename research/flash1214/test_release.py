@@ -5,6 +5,7 @@ from copy import deepcopy
 from economy import STAGES, read
 from verify_release import check_actions, check_replay, paired_quality
 from costs import scale
+from rounds import validate
 
 
 class Publication(unittest.TestCase):
@@ -24,6 +25,19 @@ class Publication(unittest.TestCase):
         wrong["questions"]["delivered"]-=1
         with self.assertRaises(ValueError):
             check_actions(wrong,self.diag,24)
+        wrong=deepcopy(self.actions)
+        wrong["sameOpeningFirstOpportunity"]["both"]["changedAndFoundNewWithinTwo"]=0
+        with self.assertRaises(ValueError):
+            check_actions(wrong,self.diag,24)
+
+    def test_cutoffs_include_neither_invented_answers_nor_future_fees(self):
+        data=read(STAGES/"screen1"/"rounds.json")
+        validate("screen1",data,self.bill,self.diag)
+        for key in ("correct","inputTokens","requests","cny"):
+            bad=deepcopy(data)
+            bad["arms"]["C"][1][key]+=1
+            with self.assertRaises(ValueError):
+                validate("screen1",bad,self.bill,self.diag)
 
     def test_replay_needs_all_decisions_and_no_calls(self):
         check_replay(self.replay,self.bill,self.diag)
