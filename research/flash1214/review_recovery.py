@@ -54,8 +54,9 @@ def metrics(rows,diag):
     wins=losses=0
     for q,x in rows.items():
         c=diag["questions"][q]["candidate"]
+        ceiling=10 if diag.get("profile")=="hypotheses" else 12
         need(type(x["priorCorrect"]) is bool and x["priorSteps"]+x["additionalSteps"]==c["requests"]
-             and 0<x["additionalSteps"]<=12 and x["priorSteps"]>0 and c["autoRead"]==x["previewCalls"]<=32
+             and 0<x["additionalSteps"]<=ceiling and x["priorSteps"]>0 and c["autoRead"]==x["previewCalls"]<=32
              and 0<=x["previewed"]<=x["previewCalls"] and (not x["previewedHit"] or x["unreadHitAvailable"])
              and 0<=x["knownAdditionalCny"]<=x["upperAdditionalCny"]<=c["upperCny"]
              and x["knownAdditionalCny"]<=c["cny"],"Inconsistent additional pass")
@@ -74,7 +75,7 @@ def process(stage,collect):
     private=folder/"draft-private"
     score=read(folder/"scored.json")
     diag=read(folder/"diagnostics.json")
-    need(score["closed"] and diag["profile"]=="grounded" and
+    need(score["closed"] and diag["profile"] in ("grounded","hypotheses") and
          diag["scoredSha256"]==digest(folder/"scored.json"),"Only after final grading")
     plan=check_plan(stage,history(stage),True)
     qs=INPUT["read_questions"](folder/"questions.jsonl")
@@ -132,7 +133,7 @@ def verify(stage):
     folder=BATCHES/stage
     report=read(folder/"recovery-analysis.json")
     diag=read(folder/"diagnostics.json")
-    need(report["stage"]==stage and diag["profile"]=="grounded" and
+    need(report["stage"]==stage and diag["profile"] in ("grounded","hypotheses") and
          report["hashes"]=={f:digest(folder/f) for f in ("diagnostics.json","scored.json","reproduced.json")},
          "Wrong recovery evidence")
     rows=report["questions"]

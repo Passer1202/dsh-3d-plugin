@@ -1,0 +1,26 @@
+{
+  "developmentOnly": true,
+  "modelRequests": 0,
+  "stage": "dev3",
+  "n": 16,
+  "correct": 8,
+  "note": "Exploratory comparison on the same drafts used to design the trigger. Cannot estimate corrections, final accuracy or savings on new questions.",
+  "sha256": {
+    "src/recovery.js": "c5ab699c086d072c70fd1d62175b55c9ff7647e617ef9f00714962460130bb77",
+    "src/hypotheses.js": "d082eec46493d2ce83232930a3a93d802e4a1a204e1ea398365db0c6936838e4",
+    "src/selective.js": "80beb6e2e233a55e22cea89aec55ff5ca3c45fd5a591940aab92e82272b29ab0"
+  },
+  "draftAnalysisSha256": "977964b929c5eb024e5d8b98f5169551d2f6e0812dc674ebd737dd97c8d9af99",
+  "results": {
+    "grounded": {
+      "wouldReopen": 6,
+      "reopenCorrect": 1,
+      "reopenWrong": 5
+    },
+    "hypotheses": {
+      "wouldReopen": 7,
+      "reopenCorrect": 0,
+      "reopenWrong": 7
+    }
+  }
+}

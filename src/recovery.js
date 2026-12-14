@@ -1,9 +1,10 @@
 import { followupQueries, repeatedTruncation, revisitDocument, secondarySearch } from './secondary-search.js';
 import { guidedRecovery, recoverySignal } from './selective.js';
 import { recoverWithSources } from './grounding.js';
+import { unresolvedMainFact } from './hypotheses.js';
 
 export const usesSplitPrefix = profile => profile === 'split-plus' || profile === 'split-fast';
-export const isRecoveryProfile = profile => ['recovery', 'split', 'split-focus','selective','guided','grounded'].includes(profile) || usesSplitPrefix(profile);
+export const isRecoveryProfile = profile => ['recovery', 'split', 'split-focus','selective','guided','grounded','hypotheses'].includes(profile) || usesSplitPrefix(profile);
 
 // Snapshot at the end of a *whole* tool batch, before another model decision.
 // Live and replay use the same boundary. A source opened in parallel counts.
@@ -29,6 +30,7 @@ export function previewBoundary(events, maxSteps) {
 export function needsRecovery(profile, first, maxSteps) {
   if (profile === 'split-fast') return first.status === 'redirected' && maxSteps - first.steps >= 2;
   if (first.status !== 'completed' || maxSteps - first.steps < 2) return false;
+  if (profile === 'hypotheses') return unresolvedMainFact(first,uncertainAnswer);
   if (profile === 'guided' || profile === 'grounded') return selectiveReason(first) === 'unsupported-answer';
   if (profile === 'selective') return selectiveReason(first) !== null;
   if (profile === 'split-plus') return declinedAnswer(first.answer) && followupQueries(first.events).length > 0;
@@ -38,7 +40,7 @@ export function needsRecovery(profile, first, maxSteps) {
 
 export function recoveryRoute(profile, first, maxSteps) {
   if (!needsRecovery(profile, first, maxSteps)) return 'keep';
-  if (profile === 'grounded') return 'grounded';
+  if (profile === 'grounded' || profile==='hypotheses') return 'grounded';
   if (profile === 'selective' || profile === 'guided') return 'selective';
   if (usesSplitPrefix(profile)) return 'followup';
   if (profile === 'split-focus' && repeatedTruncation(first.events)) return 'focus';
@@ -121,7 +123,8 @@ export async function withRecovery(options, run, firstPass) {
   const profile = options.detectorOptions?.flashProfile;
   const plus = usesSplitPrefix(profile);
   const fast = profile === 'split-fast';
-  const initialProfile = profile==='grounded' ? 'evidence' : profile==='guided' ? 'reading' : 'balanced';
+  const initialProfile = profile==='hypotheses' ? 'contrast' : profile==='grounded' ? 'evidence'
+    : profile==='guided' ? 'reading' : 'balanced';
   const prefix = { ...options, detectorOptions: { flashProfile: plus ? 'split-focus' : initialProfile },
     ...(fast && { previewEarly:true }) };
   const original = firstPass ? await firstPass(prefix) : plus ? await withRecovery(prefix, run) : await run(prefix);
