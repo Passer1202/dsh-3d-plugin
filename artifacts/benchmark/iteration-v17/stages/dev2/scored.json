@@ -1,0 +1,543 @@
+{
+  "closed": true,
+  "spentCny": 2.82358252,
+  "official": {
+    "293": {
+      "correct": false,
+      "status": "completed",
+      "requests": 29,
+      "elapsedMs": 36381,
+      "tools": {
+        "search": 55,
+        "get_document": 1
+      },
+      "cny": 0.213856,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.213856
+    },
+    "87": {
+      "correct": true,
+      "status": "completed",
+      "requests": 21,
+      "elapsedMs": 34764,
+      "tools": {
+        "search": 35,
+        "get_document": 3
+      },
+      "cny": 0.1332674,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.1332674
+    },
+    "506": {
+      "correct": true,
+      "status": "completed",
+      "requests": 5,
+      "elapsedMs": 4984,
+      "tools": {
+        "search": 7,
+        "get_document": 1
+      },
+      "cny": 0.02483112,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.02483112
+    },
+    "397": {
+      "correct": true,
+      "status": "completed",
+      "requests": 5,
+      "elapsedMs": 8431,
+      "tools": {
+        "search": 5,
+        "get_document": 1
+      },
+      "cny": 0.02487596,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.02487596
+    },
+    "356": {
+      "correct": true,
+      "status": "completed",
+      "requests": 12,
+      "elapsedMs": 12101,
+      "tools": {
+        "search": 19,
+        "get_document": 2
+      },
+      "cny": 0.0790684,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0790684
+    },
+    "1250": {
+      "correct": true,
+      "status": "completed",
+      "requests": 16,
+      "elapsedMs": 19440,
+      "tools": {
+        "search": 26,
+        "get_document": 2
+      },
+      "cny": 0.0950818,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.0950818
+    },
+    "270": {
+      "correct": true,
+      "status": "completed",
+      "requests": 28,
+      "elapsedMs": 73952,
+      "tools": {
+        "search": 45,
+        "get_document": 5
+      },
+      "cny": 0.24682448,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.24682448
+    },
+    "944": {
+      "correct": true,
+      "status": "completed",
+      "requests": 6,
+      "elapsedMs": 6045,
+      "tools": {
+        "search": 7,
+        "get_document": 2
+      },
+      "cny": 0.03874096,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.03874096
+    },
+    "236": {
+      "correct": false,
+      "status": "completed",
+      "requests": 20,
+      "elapsedMs": 28521,
+      "tools": {
+        "search": 38,
+        "get_document": 0
+      },
+      "cny": 0.13182976,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.13182976
+    },
+    "551": {
+      "correct": true,
+      "status": "completed",
+      "requests": 10,
+      "elapsedMs": 10027,
+      "tools": {
+        "search": 16,
+        "get_document": 2
+      },
+      "cny": 0.05761628,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.05761628
+    },
+    "785": {
+      "correct": true,
+      "status": "completed",
+      "requests": 8,
+      "elapsedMs": 7823,
+      "tools": {
+        "search": 10,
+        "get_document": 3
+      },
+      "cny": 0.04439652,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.04439652
+    },
+    "610": {
+      "correct": false,
+      "status": "completed",
+      "requests": 13,
+      "elapsedMs": 14855,
+      "tools": {
+        "search": 18,
+        "get_document": 2
+      },
+      "cny": 0.07261612,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.07261612
+    },
+    "1257": {
+      "correct": true,
+      "status": "completed",
+      "requests": 17,
+      "elapsedMs": 24794,
+      "tools": {
+        "search": 31,
+        "get_document": 1
+      },
+      "cny": 0.12133356,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.12133356
+    },
+    "1259": {
+      "correct": true,
+      "status": "completed",
+      "requests": 3,
+      "elapsedMs": 2272,
+      "tools": {
+        "search": 2,
+        "get_document": 2
+      },
+      "cny": 0.01020256,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.01020256
+    },
+    "1096": {
+      "correct": true,
+      "status": "completed",
+      "requests": 7,
+      "elapsedMs": 7061,
+      "tools": {
+        "search": 7,
+        "get_document": 3
+      },
+      "cny": 0.04925136,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.04925136
+    },
+    "605": {
+      "correct": false,
+      "status": "completed",
+      "requests": 58,
+      "elapsedMs": 68514,
+      "tools": {
+        "search": 88,
+        "get_document": 14
+      },
+      "cny": 0.53039088,
+      "retryCny": 0.0,
+      "attempts": 1,
+      "upperCny": 0.53039088
+    }
+  },
+  "candidates": {
+    "guided": {
+      "293": {
+        "correct": true,
+        "status": "completed",
+        "requests": 22,
+        "elapsedMs": 18286,
+        "tools": {
+          "search": 33,
+          "get_document": 4
+        },
+        "cny": 0.05617928,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.05617928
+      },
+      "87": {
+        "correct": true,
+        "status": "completed",
+        "requests": 21,
+        "elapsedMs": 58031,
+        "tools": {
+          "search": 33,
+          "get_document": 6
+        },
+        "cny": 0.07902156,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.07902156
+      },
+      "506": {
+        "correct": true,
+        "status": "completed",
+        "requests": 4,
+        "elapsedMs": 4094,
+        "tools": {
+          "search": 5,
+          "get_document": 1
+        },
+        "cny": 0.01329312,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.01329312
+      },
+      "397": {
+        "correct": true,
+        "status": "completed",
+        "requests": 6,
+        "elapsedMs": 12342,
+        "tools": {
+          "search": 7,
+          "get_document": 2
+        },
+        "cny": 0.02425268,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.02425268
+      },
+      "356": {
+        "correct": false,
+        "status": "completed",
+        "requests": 18,
+        "elapsedMs": 27352,
+        "tools": {
+          "search": 60,
+          "get_document": 2
+        },
+        "cny": 0.05986456,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.05986456
+      },
+      "1250": {
+        "correct": true,
+        "status": "completed",
+        "requests": 7,
+        "elapsedMs": 7837,
+        "tools": {
+          "search": 10,
+          "get_document": 2
+        },
+        "cny": 0.01961112,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.01961112
+      },
+      "270": {
+        "correct": false,
+        "status": "completed",
+        "requests": 49,
+        "elapsedMs": 120661,
+        "tools": {
+          "search": 123,
+          "get_document": 4
+        },
+        "cny": 0.17097948,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.17097948
+      },
+      "944": {
+        "correct": false,
+        "status": "completed",
+        "requests": 28,
+        "elapsedMs": 42659,
+        "tools": {
+          "search": 83,
+          "get_document": 2
+        },
+        "cny": 0.08873712,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.08873712
+      },
+      "236": {
+        "correct": false,
+        "status": "completed",
+        "requests": 53,
+        "elapsedMs": 84245,
+        "tools": {
+          "search": 119,
+          "get_document": 8
+        },
+        "cny": 0.15689452,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.18160652
+      },
+      "551": {
+        "correct": true,
+        "status": "completed",
+        "requests": 6,
+        "elapsedMs": 4870,
+        "tools": {
+          "search": 6,
+          "get_document": 2
+        },
+        "cny": 0.01477592,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.01477592
+      },
+      "785": {
+        "correct": true,
+        "status": "completed",
+        "requests": 7,
+        "elapsedMs": 6508,
+        "tools": {
+          "search": 7,
+          "get_document": 4
+        },
+        "cny": 0.02092692,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.02092692
+      },
+      "610": {
+        "correct": true,
+        "status": "completed",
+        "requests": 13,
+        "elapsedMs": 14954,
+        "tools": {
+          "search": 18,
+          "get_document": 3
+        },
+        "cny": 0.03607488,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.03607488
+      },
+      "1257": {
+        "correct": true,
+        "status": "completed",
+        "requests": 15,
+        "elapsedMs": 23830,
+        "tools": {
+          "search": 23,
+          "get_document": 5
+        },
+        "cny": 0.05761368,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.05761368
+      },
+      "1259": {
+        "correct": true,
+        "status": "completed",
+        "requests": 4,
+        "elapsedMs": 2791,
+        "tools": {
+          "search": 3,
+          "get_document": 2
+        },
+        "cny": 0.00982724,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.00982724
+      },
+      "1096": {
+        "correct": true,
+        "status": "completed",
+        "requests": 6,
+        "elapsedMs": 5238,
+        "tools": {
+          "search": 6,
+          "get_document": 3
+        },
+        "cny": 0.02115352,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.02115352
+      },
+      "605": {
+        "correct": false,
+        "status": "completed",
+        "requests": 37,
+        "elapsedMs": 42613,
+        "tools": {
+          "search": 85,
+          "get_document": 9
+        },
+        "cny": 0.12019376,
+        "retryCny": 0.0,
+        "attempts": 1,
+        "upperCny": 0.12019376
+      }
+    }
+  },
+  "candidateSha256": {
+    "guided": "05bef77dc32d2e1c2f1334cc1d1dac0bb466bc3239a77195acd70db4c20a4bd9"
+  },
+  "review": {
+    "outputs": 32,
+    "unique": 32,
+    "adjudications": 0,
+    "hashes": {
+      "blind/shard-01.jsonl": "ac7b3343297976c47e31d05ff299da743a4c4166db6705a7eba39f38c595f956",
+      "references.jsonl": "8b12fc6a6bafaba2dbfc081339804bda5601572b8a2e68264cf3b777f45406fc",
+      "judgments.json": "93e5cb064b11faf65082d009983789e17898a2db9be56e490e5f85d7e2caf4bc",
+      "reviews/review-1/input.jsonl": "efce3edeb2b246cb0ad66f53047c5423cbb947a17efad9cf801000086536305e",
+      "reviews/review-1/votes.jsonl": "53d07ea24d9db28b850e1322aa3f00c2508efbcf81f4d34ae3b407a2cef9698e",
+      "reviews/review-2/input.jsonl": "4f14e73b9deb7f481f99e266be2eaa95578de8559a28c3153793e78ad95ccee7",
+      "reviews/review-2/votes.jsonl": "7eb3010230ca65de226d389d04159e57d068ec3fcd3a0c5b5cec3bf44e761694"
+    }
+  },
+  "evidenceSha256": {
+    "protocol.json": "2f843a4b7bbd2dbe70b982ad21b0429d41506a5678c5eb2f77442bf16783b96e",
+    "plan.json": "deb7d70c9738f844cdb1e263bb07d127951c81db0eb3758a9e8423f4d9237b39",
+    "closure.json": "11fc83482911b6f2b8a6f102c4ffbdc0fe15ca7c5c7e551c0d4f74469980a8b9",
+    "question-provenance.json": "cbb4d567928d8e0d6c7112a1b8a1d385a406f3dc202b7ca034c90069b9642916"
+  },
+  "spendUpperCny": 2.84829452,
+  "inference": {
+    "exactBilling": false,
+    "adverse": {
+      "n": 16,
+      "wins": [
+        "293",
+        "610"
+      ],
+      "losses": [
+        "356",
+        "270",
+        "944"
+      ],
+      "gain": -0.0625,
+      "twoSidedMcNemarP": 1.0,
+      "accuracyOneSided95Lower": -0.4409429424161979,
+      "relativeSaving": 0.48024751220152895,
+      "relativeSaving95": [
+        0.18659159865483943,
+        0.6573452505783632
+      ],
+      "meanCnyDifference95": [
+        -0.11330463750000001,
+        -0.014342452499999991
+      ],
+      "cheaper": 14,
+      "screenOnly": false,
+      "costCriterion": true
+    },
+    "favorable": {
+      "n": 16,
+      "wins": [
+        "293",
+        "610"
+      ],
+      "losses": [
+        "356",
+        "270",
+        "944"
+      ],
+      "gain": -0.0625,
+      "twoSidedMcNemarP": 1.0,
+      "accuracyOneSided95Lower": -0.4409429424161979,
+      "relativeSaving": 0.4934329897617904,
+      "relativeSaving95": [
+        0.2227324006204794,
+        0.6591353766352128
+      ],
+      "meanCnyDifference95": [
+        -0.11402815,
+        -0.017095929999999995
+      ],
+      "cheaper": 14,
+      "screenOnly": false,
+      "costCriterion": true
+    },
+    "practicalFloor": false,
+    "ideal": false,
+    "minusFivePointSensitivity": false
+  },
+  "qualified": false
+}
