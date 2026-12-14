@@ -63,6 +63,15 @@ def trace_for(root, trial):
     return root/"traces"/(trial["id"]+".jsonl")
 
 
+def invalid_argument(event):
+    # Keep a model's own invalid request in the observed trajectory. Redrawing it
+    # would give that arm an extra attempt. A local service outage is different.
+    return (event.get("error") is True and not event.get("source")
+            and event.get("tool") in ("search","get_document")
+            and (event.get("failure") or {}).get("message")=="BM25 request failed with HTTP 400"
+            and not event.get("result") and not event.get("documents"))
+
+
 def check_attempt(root, trial, query):
     result, trace = path_for(root,trial), trace_for(root,trial)
     rec = read(result)
@@ -72,7 +81,8 @@ def check_attempt(root, trial, query):
          and events[0]["trial"] == trial, "Mismatched trial")
     usage = [{k:v for k,v in e.items() if k!="timeMs"} for e in events if e["type"] in ("usage","missing_usage")]
     need(usage == rec["usage"], "Trace not reconciled")
-    need(not any(e.get("error") for e in events if e["type"]=="tool"), "Local tool failure")
+    need(not any(e.get("error") and not invalid_argument(e) for e in events if e["type"]=="tool"),
+         "Local tool failure")
     if rec["status"] in USABLE:
         need(len(usage) == rec["steps"] and 0 < rec["steps"] <= 100
              and ((rec["status"]=="completed" and len(rec["result"])==1 and rec["result"][0]["output"].strip())

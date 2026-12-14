@@ -4,11 +4,12 @@ from collections import Counter
 from math import ceil, fsum
 from statistics import median, fmean
 
-from study import EVAL, digest, evidence_path, need, read, save, upstream
+from study import EVAL, digest, evidence_path, need, read, save, upstream, scoped_evidence
 from evidence import PHASES, ROOT
-from audit import lines, path_for, trace_for
+from audit import lines, path_for, trace_for, invalid_argument
 from statistics_paired import arm, matched
 from summarize import measurements
+from accounting import FIELDS
 
 ARMS = {"A":"official","C":"candidate"}
 
@@ -82,7 +83,21 @@ def trace_detail(record, events, grade, labels):
     need(d["retrieved"]==len(seen&labels),"Evidence mismatch")
     d.update(firstHitAfterDecision=first,openedEvidence=len(opened&labels),
              repeatSearches=repeated,zeroNovelSearches=stale,triggerCounts=dict(reasons))
+    failures=sum(invalid_argument(e) for e in events if e["type"]=="tool")
+    if failures:
+        d["invalidArgumentCalls"]=failures
     return d
+
+
+def include_retry_tokens(rows, attempts):
+    # Token statistics (including a no-cache price sensitivity) reflect all
+    # billed requests. Decision counts describe the final published trajectory.
+    for item in attempts:
+        if not item["published"]:
+            q,condition,_=item["trial"].split("-")
+            row=rows[q][ARMS[condition]]
+            for k in FIELDS:
+                row[k]+=item[k]
 
 
 def report(stage):
@@ -94,11 +109,7 @@ def report(stage):
     need(closure["complete"] and scored["closed"] and scored["spentCny"]==closure["cny"]
          and all(digest(path/k)==v for k,v in scored["evidenceSha256"].items()),"Not fully reviewed")
     rows={q:{} for q in scored["official"]}
-    evidence={q:set() for q in rows}
-    for line in evidence_path(upstream(),read(EVAL/"split.json")).read_text().splitlines():
-        q,_,doc,rel=line.split()
-        if q in evidence and float(rel)>0:
-            evidence[q].add(doc)
+    evidence=scoped_evidence(evidence_path(upstream(),read(EVAL/"split.json")),rows)
     for t in plan["schedule"]:
         q = t["queryId"]
         side = ARMS[t["condition"]]
@@ -106,6 +117,7 @@ def report(stage):
         record = read(path_for(path/"runs",t))
         events = lines(trace_for(path/"runs",t))
         rows[q][side]=trace_detail(record,events,grade,evidence[q])
+    include_retry_tokens(rows,closure["attempts"])
     stats=describe(rows)
     if stage=="confirmation":
         need(all(stats["comparison"][k]==v for k,v in scored["confirmation"].items() if k in stats["comparison"]),

@@ -7,6 +7,30 @@ import { createFlashTransport, flashCny, flashConfig, verifyDispatches } from '.
 const usage = { prompt_tokens: 1_000_000, completion_tokens: 5_000, prompt_cache_hit_tokens: 500_000 };
 const weekend = Date.parse('2026-12-12T04:00:00Z');
 
+test('a journal rejects ambiguous cache counts and accepts an explicit zero', async () => {
+  const flat={prompt_tokens:100,completion_tokens:10};
+  for (const [fragment,ok] of [[{},false],
+    [{prompt_cache_hit_tokens:33,prompt_tokens_details:{cached_tokens:77}},false],
+    [{prompt_tokens_details:{cached_tokens:0}},true],
+    [{prompt_cache_hit_tokens:33,prompt_tokens_details:{cached_tokens:33}},true]]) {
+    const sent=[],paid=[];
+    const channel=createFlashTransport({onAttempt:r=>paid.push(r),
+      journal:{starts:[],fingerprint:'stable',onDispatch:r=>sent.push(r)},
+      fetchImpl:async()=>Response.json({id:'fixture',model:'deepseek-flash',
+        system_fingerprint:'stable',usage:{...flat,...fragment}})});
+    const call=channel.fetch('https://fixture.invalid',{body:'ok'},'1-C-1/attempt-test');
+    if (ok) {
+      await call;
+      verifyDispatches(sent,paid,'stable');
+      assert.throws(()=>verifyDispatches(sent,[{...paid[0],tokens:flat}],'stable'),/Unmatched/);
+    } else {
+      await assert.rejects(call,/Unknown Flash charge/);
+      assert.equal(paid[0].estimatedCny,null);
+      assert.throws(()=>verifyDispatches(sent,paid,'stable'),/Unmatched/);
+    }
+  }
+});
+
 test('a gateway error or broken rejection leaves the price unknown',async () => {
   for (const status of [502,504,429]) {
     const rows=[];

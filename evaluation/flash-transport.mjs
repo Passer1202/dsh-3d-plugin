@@ -30,6 +30,11 @@ export function flashCny(usage, at) {
 
 const digest = text => createHash('sha256').update(text).digest('hex');
 const declined = status => [401,402,403,429].includes(status);
+function explicitCacheCount(usage) {
+  const flat = usage?.prompt_cache_hit_tokens;
+  const nested = usage?.prompt_tokens_details?.cached_tokens;
+  return Number.isSafeInteger(flat ?? nested) && (flat == null || nested == null || flat === nested);
+}
 
 // A paid batch can be resumed only when the durable pre-send journal and
 // response ledger agree. One missing response could hide a billable request.
@@ -46,6 +51,7 @@ export function verifyDispatches(starts, ends, fingerprint) {
         || !Number.isInteger(row.status) || row.status < 200 || row.status >= 600
         || (row.rejected ? !declined(row.status) || row.estimatedCny !== 0 || row.tokens !== undefined :
             (row.fingerprint !== fingerprint || row.model !== 'deepseek-flash' || !row.responseIdSha256 ||
+             !explicitCacheCount(row.tokens) || row.tokens.prompt_cache_hit_tokens == null ||
              flashCny(row.tokens, row.startedAtMs) !== row.estimatedCny))) {
       throw new Error('Unmatched Flash request, price or model version');
     }
@@ -90,6 +96,7 @@ export function createFlashTransport({ fetchImpl = fetch, onAttempt, prior = [],
       const data = await response.clone().json().catch(() => null);
       if (typeof data?.id === 'string') responseIdSha256 = digest(data.id);
       amount = data?.usage != null ? flashCny(data.usage, startedAtMs) : response.ok ? null : 0;
+      if (journal && data?.usage != null && !explicitCacheCount(data.usage)) amount = null;
       if (journal && !response.ok && data?.usage == null) {
         // A broken gateway can lose a paid response. Only an explicit
         // authentication, balance or rate rejection counts as a free refusal.

@@ -52,6 +52,22 @@ def upstream():
     return repo
 
 
+def scoped_evidence(path, allowed):
+    """Parse relevance only for the IDs of an already closed batch."""
+    evidence = {q:set() for q in allowed}
+    need(evidence and all(isinstance(q,str) and q.isdecimal() for q in evidence), "Invalid evidence scope")
+    with path.open(encoding="utf8") as rows:
+        for line in rows:
+            parts = line.split(None,1)
+            if not parts or parts[0] not in evidence:
+                continue
+            q,_,doc,rel = line.split()
+            if float(rel)>0:
+                evidence[q].add(doc)
+    need(all(evidence.values()), "Missing scoped evidence")
+    return evidence
+
+
 def partition(pool, old):
     need(len(pool) == 830 and len(old) == 286 and old < pool, "Unexpected source pool or history")
     ranked = rank_ids(pool - old, SEED)

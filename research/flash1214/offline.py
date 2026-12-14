@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 from study import BENCH, EVAL, OUT, ROOT, STUDY, check_design, digest, need, read, save, upstream
 from prepare import evidence_path
+from study import scoped_evidence
 from retriever import load_bm25_searcher
 
 
@@ -95,11 +96,7 @@ def main(node):
         if (i+1)%500==0:
             print("Replayed", i+1, "of", len(queries), "unique BM25 queries", flush=True)
     # The held-out relevance labels enter scoring only after every retrieval.
-    evidence = {q:set() for q in ids}
-    for line in evidence_path(repo,read(EVAL/"split.json")).read_text().splitlines():
-        q, _, doc, rel = line.split()
-        if q in evidence and float(rel)>0:
-            evidence[q].add(doc)
+    evidence = scoped_evidence(evidence_path(repo,read(EVAL/"split.json")),ids)
     hitset = lambda qs: {doc for query in qs for doc in queries[query]}
     results = {}
     for model, ex in experiments.items():

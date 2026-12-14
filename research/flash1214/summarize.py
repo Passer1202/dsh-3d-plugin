@@ -1,7 +1,7 @@
 """Reconcile the pilot and publish only non-text, trial-level measurements."""
 import argparse
-from study import EVAL, OUT, check_design, digest, evidence_path, need, read, save, upstream
-from audit import RUNS, amounts, lines, path_for, trace_for
+from study import EVAL, OUT, check_design, digest, evidence_path, need, read, save, upstream, scoped_evidence
+from audit import RUNS, amounts, lines, path_for, trace_for, invalid_argument
 from grade import review
 from statistics_paired import arm, matched
 
@@ -13,6 +13,8 @@ def measurements(record, events, correct, labels, prefix=False):
     tools = [e for e in events if e["type"]=="tool"]
     results = set()
     for e in tools:
+        if invalid_argument(e):
+            continue
         if e.get("error"):
             raise ValueError("Tool failure")
         for r in (e["result"] if e["tool"]=="search" else [e["result"]]):
@@ -49,11 +51,7 @@ def main(node):
     design=check_design(True)
     replay=read(OUT/"replay.json")["results"]
     ids=design["cohorts"]["pilot"]
-    labels={q:set() for q in ids}
-    for line in evidence_path(upstream(),read(EVAL/"split.json")).read_text().splitlines():
-        q, _, doc, rel = line.split()
-        if q in labels and float(rel)>0:
-            labels[q].add(doc)
+    labels=scoped_evidence(evidence_path(upstream(),read(EVAL/"split.json")),ids)
     rows={q:{} for q in ids}
     for trial in read(OUT/"plan.json")["schedule"]:
         q,tid=trial["queryId"],trial["id"]
