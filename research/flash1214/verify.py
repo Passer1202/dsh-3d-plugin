@@ -8,7 +8,7 @@ import subprocess
 from study import (BENCH, CAP, EVAL, OUT, REV, ROOT, STUDY, WORKERS, check_design,
                    check_schedule, digest, need, pilot_protocol, read)
 from audit import price
-from budget import PATH, projections
+from budget import PATH, POLICY, deployment, projections
 from offline import coverage
 from summarize import summarize
 
@@ -155,6 +155,7 @@ def main():
     check_retrieval(study,read(OUT/"retrieval.json"))
     print("100 offline questions for each of two archives verified")
     check_value(projections(study,pilot),read(PATH),"budget")
+    check_value(deployment(study,pilot),read(POLICY),"deployment")
     print("17 ordered test sizes, fees and exact power verified. No model calls.")
 
 

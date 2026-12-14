@@ -1,0 +1,61 @@
+{
+  "status": "future stages only, subject to funding and validation",
+  "envelopeSha256": "bc286ee704c54dcd86044a9d3d58ba439ee58f6c366dcd02916311f94ae225d1",
+  "studySha256": "c855c498cc19ef30cba72364b8dc07ba7b42190bdd08098a3e571017f3c43422",
+  "paidCandidatesPerBlock": 1,
+  "transferQuestionCounts": [
+    12,
+    12
+  ],
+  "validationQuestions": 12,
+  "budgetRule": "Use receipts including retries. Do not exceed the initial-scenario size in budget.json.",
+  "adoption": "Scores and charges from the same paid A/C pairs only. No prototype or replay scores.",
+  "budgets": {
+    "30": {
+      "initial": {
+        "pairs": 140,
+        "testCny": 18.7241,
+        "allFutureCny": 23.5388,
+        "withTestReserveCny": 27.2837
+      },
+      "full": {
+        "pairs": 100,
+        "testCny": 16.7259,
+        "allFutureCny": 22.7473,
+        "withTestReserveCny": 26.0925
+      }
+    },
+    "40": {
+      "initial": {
+        "pairs": 200,
+        "testCny": 26.7487,
+        "allFutureCny": 31.5635,
+        "withTestReserveCny": 36.9132
+      },
+      "full": {
+        "pairs": 160,
+        "testCny": 26.7615,
+        "allFutureCny": 32.7828,
+        "withTestReserveCny": 38.1351
+      }
+    },
+    "50": {
+      "initial": {
+        "pairs": 260,
+        "testCny": 34.7733,
+        "allFutureCny": 39.5881,
+        "withTestReserveCny": 46.5427
+      },
+      "full": {
+        "pairs": 200,
+        "testCny": 33.4519,
+        "allFutureCny": 39.4732,
+        "withTestReserveCny": 46.1636
+      }
+    }
+  },
+  "fixed160Cny": {
+    "initial": 26.2137,
+    "full": 32.7828
+  }
+}

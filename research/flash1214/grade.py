@@ -1,7 +1,6 @@
 """Prepare two isolated reviews only after the paid batch and native replay close."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
-import json
 from pathlib import Path
 import runpy
 import secrets
@@ -10,15 +9,13 @@ from study import BENCH, OUT, INPUT, digest, json_lines, need, read, save, upstr
 from audit import RUNS, close, lines, path_for, trace_for
 from independent_reviews import prepare_reviews
 
-BLIND = OUT / "blind"
 
-
-def references(questions, pin):
-    private = OUT/"references.jsonl"
+def references(questions, pin, directory=OUT):
+    private = directory/"references.jsonl"
     if not private.exists():
         git = ["git","-C",str(BENCH / "provenance/dataset-git")]
         decoder = runpy.run_path(str(upstream()/"scripts_build_index/decrypt_dataset.py"))
-        shards = read(OUT/"question-provenance.json")["shards"]
+        shards = read(directory/"question-provenance.json")["shards"]
         def load(shard):
             rows, receipt = INPUT["load_shard"](Path(shard["path"]).name, git, pin, set(questions), decoder,
                                                 columns=["query_id","query","answer"])
@@ -37,10 +34,10 @@ def references(questions, pin):
         save(private,json_lines(records[q] for q in questions))
     # Bind a re-opened cache to the scoring snapshot. The private receipt also
     # binds the dataset and question revisions before the first blind review.
-    if (OUT/"analysis.json").exists():
-        need(digest(private)==read(OUT/"analysis.json")["review"]["hashes"][private.name],
+    if (directory/"analysis.json").exists():
+        need(digest(private)==read(directory/"analysis.json")["review"]["hashes"][private.name],
              "Reference cache differs from published receipt")
-    save(OUT/"blind/reference-receipt.json", {"dataset":pin, "questionSha256":digest(OUT/"questions.jsonl"),
+    save(directory/"blind/reference-receipt.json", {"dataset":pin, "questionSha256":digest(directory/"questions.jsonl"),
                                              "referenceSha256":digest(private)})
     rows = lines(private)
     need([r["query_id"] for r in rows]==list(questions) and all(r["query"]==questions[r["query_id"]]["query"]
@@ -80,12 +77,17 @@ def review(node,collect=False):
     need(audit["complete"] and not audit["unresolved"], "Never release incomplete pairs")
     outputs = verified_outputs(trials)
     refs = references(questions, read(OUT/"protocol.json")["datasetRevision"])
+    return review_outputs(OUT,questions,outputs,refs,collect)
+
+
+def review_outputs(directory, questions, outputs, refs, collect):
+    blind = directory/"blind"
     # Repeated byte-identical answers to the same question get exactly one verdict.
     unique = {}
     for tid,answer in outputs.items():
         unique.setdefault((tid.split("-")[0],answer),[]).append(tid)
-    BLIND.mkdir(mode=0o700,exist_ok=True)
-    mapping = BLIND/"private-map.json"
+    blind.mkdir(mode=0o700,exist_ok=True)
+    mapping = blind/"private-map.json"
     if not mapping.exists():
         groups = list(unique.values())
         secrets.SystemRandom().shuffle(groups)
@@ -95,9 +97,9 @@ def review(node,collect=False):
     def display(key,tids):
         q=tids[0].split("-")[0]
         return {"id":key,"question":questions[q]["query"],"reference_answer":refs[q],"model_answer":outputs[tids[0]]}
-    shard = BLIND/"shard-01.jsonl"
+    shard = blind/"shard-01.jsonl"
     save(shard,json_lines(display(*item) for item in mapping.items()))
-    votes = prepare_reviews(OUT/"reviews",shard,collect_votes=collect)
+    votes = prepare_reviews(directory/"reviews",shard,collect_votes=collect)
     print("Checked",len(outputs),"answers,",len(mapping),"unique anonymous responses per reviewer.")
     if not collect:
         return
@@ -106,12 +108,12 @@ def review(node,collect=False):
     verdicts = {tid: votes.get("adjudicated",{}).get(key, votes["review-1"][key])
                 for key,tids in mapping.items() for tid in tids}
     need(verdicts.keys()==outputs.keys(),"Missing verdicts")
-    save(OUT/"judgments.json",verdicts)
-    files = [shard, OUT/"references.jsonl", OUT/"judgments.json"]
+    save(directory/"judgments.json",verdicts)
+    files = [shard, directory/"references.jsonl", directory/"judgments.json"]
     for name in votes:
-        files.extend(OUT/"reviews"/name/(file+".jsonl") for file in ("input","votes"))
+        files.extend(directory/"reviews"/name/(file+".jsonl") for file in ("input","votes"))
     return verdicts, {"outputs":len(outputs),"unique":len(mapping),"adjudications":len(disagreements),
-                      "hashes":{str(f.relative_to(OUT)):digest(f) for f in files}}
+                      "hashes":{str(f.relative_to(directory)):digest(f) for f in files}}
 
 
 if __name__=="__main__":

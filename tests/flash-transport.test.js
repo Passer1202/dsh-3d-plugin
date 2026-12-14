@@ -7,6 +7,18 @@ import { createFlashTransport, flashCny, flashConfig, verifyDispatches } from '.
 const usage = { prompt_tokens: 1_000_000, completion_tokens: 5_000, prompt_cache_hit_tokens: 500_000 };
 const weekend = Date.parse('2026-12-12T04:00:00Z');
 
+test('a gateway error or broken rejection leaves the price unknown',async () => {
+  for (const status of [502,504,429]) {
+    const rows=[];
+    const channel=createFlashTransport({onAttempt:e=>rows.push(e),
+      journal:{starts:[],fingerprint:'stable',onDispatch(){}},
+      fetchImpl:async()=>new Response('lost response',{status})});
+    await assert.rejects(channel.fetch('https://fixture.invalid',{body:'x'},'1-C-1/attempt-test'),/Unknown Flash charge/);
+    assert.equal(rows[0].estimatedCny,null);
+    assert.ok(channel.snapshot().stopped);
+  }
+});
+
 test('reconcile a resumed Flash journal, including empty and locally refused sends', async t => {
   t.mock.method(Date,'now',()=>weekend);
   const sent = [], paid = [];

@@ -11,7 +11,7 @@ from tempfile import TemporaryDirectory
 
 from study import (CRITERIA, EVAL, OUT, ROOT, STUDY, check_design, check_schedule, digest, json_lines,
                    load_protocol, need, pilot_protocol, read, save)
-from budget import PATH, SCREEN_STOPS, id_hash, scenario, select_prefix
+from budget import PATH, POLICY, SCREEN_STOPS, id_hash, one_candidate, select_prefix
 from statistics_paired import matched
 
 
@@ -68,8 +68,9 @@ def lock_test(study, pilot, budget, stages):
         name = screen(study,stage,official,arms)
         official_cny = sum(D(str(r["cny"])) for r in official.values())
         candidate_cny = {k:sum(D(str(r["cny"])) for r in v.values()) for k,v in arms.items()}
-        # Two observed policies may share the exact same paid prefix.
-        need(spending>=official_cny+max(candidate_cny.values()), "Incomplete phase spending")
+        # Exactly one candidate is paid per block. Prefix analyses stay
+        # exploratory and do not enter the deployment decision.
+        need(len(arms)==1 and spending==official_cny+sum(candidate_cny.values()), "Incomplete phase spending")
         if stage=="transfer1":
             continue
         need(name is not None, "Deployment did not pass. Leave test inputs closed.")
@@ -112,7 +113,8 @@ def make_protocol(study, stage, *, profile, source, questions_sha, lock=None, pr
     if final:
         need(lock["idListSha256"]==id_hash(ids) and lock["profile"]==profile
              and lock["budgetSha256"]==digest(PATH), "Holdout prefix or candidate mismatch")
-        need(preview or lock.get("candidateSha256"),"Missing validation identity")
+        need(preview or (lock.get("candidateSha256") and set(lock.get("priorEvidenceSha256",{}))==set(SCREEN_STOPS)),
+             "Missing validation identity")
     plan = pilot_protocol(study,questions_sha)
     plan.pop("pilot")
     cohorts = {"development":study["cohorts"]["validation"],"confirmation":ids} if final else {"development":ids}
@@ -126,7 +128,7 @@ def make_protocol(study, stage, *, profile, source, questions_sha, lock=None, pr
     return {**plan,"studyPhase":stage,"profile":profile,"lockedCohort":cohort,"cohorts":cohorts,
             "excludedQuestionIds":sorted(all_ids-allowed),"developmentOnly":not final,
             "frozenRevision":source,"journalFingerprint":next(iter(fps)),"flashStopCny":cap,
-            "phaseBudgetSha256":digest(PATH),"previewOnly":preview,"selection":lock,
+            "phaseBudgetSha256":digest(PATH),"deploymentSha256":digest(POLICY),"previewOnly":preview,"selection":lock,
             "acceptance":study["confirmation"]}
 
 
@@ -135,7 +137,7 @@ def dry_run(node, budget):
     node = shutil.which(node)
     need(node is not None, "Specify the project Node.js executable with --node")
     study,pilot = check_design(), read(OUT/"analysis.json")
-    s = scenario(study,pilot,budget)["full"]
+    s = one_candidate(study,pilot,budget)["full"]
     rev = subprocess.check_output(["git","rev-parse","HEAD"],cwd=ROOT,text=True).strip()
     for stage in [*SCREEN_STOPS,"confirmation"]:
         final = stage=="confirmation"

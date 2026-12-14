@@ -1,17 +1,31 @@
 import assert from 'node:assert/strict';
-import { link, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { link, mkdir, mkdtemp, readFile, readdir, realpath, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { pairedSchedule, runPairedTrial, verifyFlashArchive, verifyPublishedBatch } from '../evaluation/run-pairs.mjs';
+import { claimStudy, studyDirectory, pairedSchedule, runPairedTrial, verifyFlashArchive, verifyPublishedBatch } from '../evaluation/run-pairs.mjs';
 
 const config = { agent: { maxSteps: 100 } };
 const [[trial]] = pairedSchedule(['77']);
 const resultName = 'repeat-1/A/77.json';
 const traceName = 'traces/77-A-1.jsonl';
+
+test('a Flash batch has one location and one claim even with concurrent starts',async t => {
+  const root = await realpath(await mkdtemp(join(tmpdir(),'flash-batch-')));
+  t.after(()=>rm(root,{recursive:true,force:true}));
+  const dir=join(root,'artifacts/benchmark/iteration-v16/stages/confirmation');
+  await mkdir(dir,{recursive:true});
+  const args = {root,protocol:{studyPhase:'confirmation'},protocolPath:join(dir,'protocol.json'),output:join(dir,'runs')};
+  assert.throws(()=>studyDirectory({...args,output:join(dir,'different')}),/unique stage/);
+  const key=studyDirectory(args);
+  const attempts=await Promise.allSettled([claimStudy(key,'phase-one',false),claimStudy(key,'phase-one',false)]);
+  assert.equal(attempts.filter(t=>t.status==='fulfilled').length,1);
+  await assert.rejects(claimStudy(key,'new-session',true),/Different/);
+  await claimStudy(key,'phase-one',true);
+});
 
 test('a new split-fast development pair plans from scratch without keys or archives', async t => {
   const temp = await mkdtemp(join(tmpdir(),'flash-fresh-'));

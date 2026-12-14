@@ -17,7 +17,8 @@ def token_row(row, fingerprint):
     need(type(row["status"]) is int and 200 <= row["status"] < 600 and
          type(row["estimatedCny"]) in (int,float) and row["estimatedCny"]>=0, "Unresolved network attempt")
     if row["status"]>=300 and "tokens" not in row:
-        need(row["estimatedCny"]==0, "Missing failed-request charge")
+        need(row["estimatedCny"]==0 and row["status"] in (401,402,403,429)
+             and row.get("rejected") is True, "Missing failed-request charge")
         return None
     need(row["model"]=="deepseek-flash" and row["fingerprint"]==fingerprint
          and re.fullmatch("[0-9a-f]{64}",row["responseIdSha256"]), "Release or receipt changed")

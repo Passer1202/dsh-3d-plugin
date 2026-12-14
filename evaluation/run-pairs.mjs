@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
-import { mkdir, mkdtemp, readFile, readdir, link, stat, unlink, writeFile } from 'node:fs/promises';
-import { basename, dirname, join } from 'node:path';
+import { mkdir, mkdtemp, readFile, readdir, link, realpath, stat, unlink, writeFile } from 'node:fs/promises';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from './run.mjs';
@@ -25,6 +25,28 @@ const absent = error => {
   if (error.code !== 'ENOENT') throw error;
   return null;
 };
+
+// The 1214 study has one billable directory per stage. The separate claim
+// survives a lost results directory. Never start the same phase twice.
+export function studyDirectory({protocol, protocolPath, output, root = ROOT}) {
+  if (!['transfer1','transfer2','validation','confirmation'].includes(protocol.studyPhase)) {
+    throw new Error('Unexpected Flash study phase');
+  }
+  const parent = resolve(root, 'artifacts/benchmark/iteration-v16/stages');
+  const batch = join(parent, protocol.studyPhase);
+  if (resolve(protocolPath) !== join(batch,'protocol.json') || resolve(output) !== join(batch,'runs')) {
+    throw new Error('Flash study directory differs from its unique stage location');
+  }
+  return {parent,batch};
+}
+
+export async function claimStudy({parent, batch}, protocolSha, resume) {
+  if (await realpath(batch) !== batch) throw new Error('Unexpected study directory link');
+  const path = join(parent, basename(batch) + '.claim');
+  const receipt = protocolSha + '\n';
+  if (!resume) return writeFile(path,receipt,{flag:'wx',mode:0o600,flush:true});
+  if (await readFile(path,'utf8') !== receipt) throw new Error('Different Flash study claim');
+}
 
 export function pairedSchedule(ids) {
   return ids.map((queryId, index) => (index % 2 ? ['C', 'A'] : ['A', 'C']).map(condition => ({
@@ -264,6 +286,16 @@ async function main() {
   if (protocol.requireFrozenPlan && !isDeepStrictEqual(manifest, await readJson(join(dirname(values.protocol), 'plan.json')))) {
     throw new Error('Flash code, questions or configuration differs from the frozen study');
   }
+  const location = protocol.journalFingerprint && studyDirectory({protocol,protocolPath:values.protocol,output:values.output});
+  if (location && protocol.studyPhase === 'confirmation') {
+    const lock = await readJson(join(location.parent,'test-lock.json'));
+    if (!isDeepStrictEqual(protocol.selection, lock)) throw new Error('Changed test lock');
+    for (const stage of ['transfer1','transfer2','validation']) {
+      if (lock.priorEvidenceSha256?.[stage] !== sha256(await readFile(join(location.parent,stage,'scored.json')))) {
+        throw new Error('Changed validation evidence');
+      }
+    }
+  }
   if (flash && protocol.baseline) {
     await verifyFlashArchive({protocolPath:values.protocol, output:values.output, protocol, manifest});
   }
@@ -274,6 +306,7 @@ async function main() {
   const path = join(values.output, 'manifest.json');
   const marker = join(values.output, 'complete.json');
   await mkdir(values.output, { recursive: true, mode: 0o700 });
+  if (location && await realpath(values.output) !== resolve(values.output)) throw new Error('Unexpected study output link');
   const active = join(values.output, '.runner-active');
   try {
     await writeFile(active, `${process.pid}\n`, { flag: 'wx', mode: 0o600 });
@@ -284,13 +317,16 @@ async function main() {
   try {
     if (values.resume) {
       const { startedAt, ...original } = await readJson(path);
+      if (location) await claimStudy(location,sha256(manifest.confirmationProtocolSha256 + startedAt),true);
       if (JSON.stringify(original) !== JSON.stringify(manifest)) {
         throw new Error('Frozen source, runtime, configuration, or question input differs');
       }
     } else {
       await verifyRetrieval(retrieval, config);
-      await writeFile(path, JSON.stringify({ ...manifest, startedAt: new Date().toISOString() }, null, 2) + '\n',
+      const startedAt = new Date().toISOString();
+      await writeFile(path, JSON.stringify({ ...manifest, startedAt }, null, 2) + '\n',
         { flag: 'wx', mode: 0o600 });
+      if (location) await claimStudy(location,sha256(manifest.confirmationProtocolSha256 + startedAt),false);
     }
     const priorCompletion = await readJson(marker).catch(absent);
     if (priorCompletion) {

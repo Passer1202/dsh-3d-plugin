@@ -8,6 +8,7 @@ from study import OUT, STUDY, check_design, digest, need, read, save
 from statistics_paired import power
 
 PATH = OUT / "budget.json"
+POLICY = OUT / "deployment.json"
 BUFFER = D("1.20")
 SCREEN_STOPS = {"transfer1": D("3.50"), "transfer2": D("3.50"), "validation": D("2.60")}
 TERMS = ("initial", "full")
@@ -79,6 +80,31 @@ def scenario(study, pilot, budget):
     return out
 
 
+def one_candidate(study, pilot, budget):
+    # The pre-registered two-candidate envelope remains a conservative upper
+    # limit on sample size. Live deployment runs only one challenger per block.
+    ceiling = scenario(study,pilot,budget)["initial"]["pairs"]
+    out = {}
+    for term in TERMS:
+        r = rates(study,pilot,term)
+        r["transfer"] = len(study["cohorts"]["tuning"])*r["pair"]
+        spend = r["transfer"]+r["validation"]
+        n = min(ceiling,affordable(study,budget,spend,r["pair"])) if budget>=spend else 0
+        out[term] = {"pairs":n,**(forecast(r,n) if n else {})}
+    return out
+
+
+def deployment(study, pilot):
+    return {"status":"future stages only, subject to funding and validation",
+            "envelopeSha256":digest(PATH), "studySha256":digest(STUDY),
+            "paidCandidatesPerBlock":1,"transferQuestionCounts":study["tuning"]["blocks"],
+            "validationQuestions":len(study["cohorts"]["validation"]),
+            "budgetRule":"Use receipts including retries. Do not exceed the initial-scenario size in budget.json.",
+            "adoption":"Scores and charges from the same paid A/C pairs only. No prototype or replay scores.",
+            "budgets":{str(b):one_candidate(study,pilot,D(b)) for b in (30,40,50)},
+            "fixed160Cny":{k:money(196*rates(study,pilot,k)["pair"]) for k in TERMS}}
+
+
 def projections(study, pilot):
     costs = {k:rates(study,pilot,k) for k in TERMS}
     rows = {}
@@ -109,8 +135,9 @@ def main():
     pilot = read(OUT/"analysis.json")
     if args.save:
         save(PATH,projections(study,pilot))
+        save(POLICY,deployment(study,pilot))
     print(json.dumps({"planningOnly":True,"fundingCny":float(args.cny),
-                      "estimates":scenario(study,pilot,args.cny)},indent=2))
+                      "estimates":one_candidate(study,pilot,args.cny)},indent=2))
 
 
 if __name__=="__main__":
