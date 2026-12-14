@@ -102,7 +102,13 @@ export function createFlashTransport({ fetchImpl = fetch, onAttempt, prior = [],
   const exceedsFunding = count => journal?.hardCny !== undefined && estimatedCny+count*maxGap>journal.hardCny;
   async function attempt(url, options, scope) {
     if (stopped || estimatedCny >= stopCny) throw new Error(stopped ?? 'Flash spending threshold reached');
-    if (exceedsFunding(active+1)) throw new Error('Insufficient reserve for in-flight Flash requests');
+    // The last few yuan may only cover one worst-case request. Reduce
+    // concurrency and re-check both limits as the other requests settle.
+    while (exceedsFunding(active+1)) {
+      if (!active || !journal?.queueForReserve) throw new Error('Insufficient reserve for in-flight Flash requests');
+      await setTimeout(100, undefined, { signal: options.signal });
+      if (stopped || estimatedCny >= stopCny) throw new Error(stopped ?? 'Flash spending threshold reached');
+    }
     if (Date.now() < cooldownUntil) {
       await setTimeout(Math.max(0, cooldownUntil - Date.now()), undefined, { signal: options.signal });
       return attempt(url, options, scope);

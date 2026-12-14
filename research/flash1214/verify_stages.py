@@ -48,8 +48,9 @@ def check_inputs(study, stage, folder, lock, git):
     return p,plan,ids
 
 
-def check_records(closure, scored, diag, plan, profile, ids):
-    need(closure["complete"] and scored["closed"] and 0<closure["cny"]==scored["spentCny"]<=plan["flashStopCny"]
+def check_records(closure, scored, diag, plan, profile, ids, *, prior_cny=0, reused_calls=0):
+    need(closure["complete"] and scored["closed"] and 0<closure["cny"]==scored["spentCny"]
+         and round(closure["cny"]-prior_cny,8)<=plan["flashStopCny"]
          and sha(closure["dispatchSha256"]) and sha(closure["ledgerSha256"]) and
          list(scored["official"])==list(scored["candidates"][profile])==list(diag["questions"])==ids
          and list(scored["candidates"])==[profile] and diag["profile"]==profile and
@@ -88,7 +89,7 @@ def check_records(closure, scored, diag, plan, profile, ids):
          and 0<=review["adjudications"]<=review["unique"]<=review["outputs"]
          and all(sha(v) for v in review["hashes"].values())
          and all("reviews/"+s+"/votes.jsonl" in review["hashes"] for s in ("review-1","review-2"))
-         and closure["httpAttempts"]>=sum(a["requests"] for a in closure["attempts"])
+         and closure["httpAttempts"]+reused_calls>=sum(a["requests"] for a in closure["attempts"])
          and all(closure[k]==round(fsum(t[k] for t in closure["trials"].values()),8) for k in ("cny","retryCny")),
          "Unreconciled coverage, reviews or charges")
     computed=describe(diag["questions"])

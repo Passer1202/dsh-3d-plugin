@@ -10,6 +10,7 @@ import { createOpenAIPacer } from './openai-pacer.mjs';
 import { localFlashProfile } from '../src/lean-retrieval.js';
 import { isRecoveryProfile, usesSplitPrefix } from '../src/recovery.js';
 import { readPass, reusableAfterSplit, reuseFirstPass } from './reuse-first-pass.mjs';
+import { copyOfficial, economyFiles, loadEconomy, openEconomyJournal, shareToolPrefix } from './economy.mjs';
 import { isDeepStrictEqual } from 'node:util';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -30,12 +31,13 @@ const absent = error => {
 // survives a lost results directory. Never start the same phase twice.
 export function studyDirectory({protocol, protocolPath, output, root = ROOT}) {
   const replication=protocol.series==='replication-v1';
-  const allowed=replication?['dev1','dev2','dev3','dev4','validation','confirmation']:
+  const economy=protocol.series==='economy-v1';
+  const allowed=economy?['screen1','screen2','confirmation']:replication?['dev1','dev2','dev3','dev4','validation','confirmation']:
     ['transfer1','transfer2','validation','confirmation'];
-  if (!allowed.includes(protocol.studyPhase) || (protocol.series!==undefined && !replication)) {
+  if (!allowed.includes(protocol.studyPhase) || (protocol.series!==undefined && !replication && !economy)) {
     throw new Error('Unexpected Flash study phase');
   }
-  const parent = resolve(root, 'artifacts/benchmark',replication?'iteration-v17':'iteration-v16','stages');
+  const parent = resolve(root, 'artifacts/benchmark',economy?'iteration-v18':replication?'iteration-v17':'iteration-v16','stages');
   const batch = join(parent, protocol.studyPhase);
   if (resolve(protocolPath) !== join(batch,'protocol.json') || resolve(output) !== join(batch,'runs')) {
     throw new Error('Flash study directory differs from its unique stage location');
@@ -312,6 +314,8 @@ async function main() {
   const files = ['package-lock.json', 'evaluation/config.json', 'evaluation/split.json', 'evaluation/retriever.py',
     'evaluation/run.mjs', 'evaluation/run-pairs.mjs', 'evaluation/openai-pacer.mjs', 'evaluation/flash-transport.mjs',
     'evaluation/reuse-first-pass.mjs', ...production.map(file => `src/${file}`)];
+  const economy=protocol.series==='economy-v1';
+  if (economy) files.push(...economyFiles);
   const sourceHashes = Object.fromEntries(await Promise.all(files.map(async path => [path, sha256(await readFile(join(ROOT, path)))])));
   const manifest = {
     stage: 'dev', confirmationCohort: values.cohort, confirmationProtocolSha256: sha256(protocolText),
@@ -334,12 +338,14 @@ async function main() {
     throw new Error('Flash code, questions or configuration differs from the frozen study');
   }
   const location = protocol.journalFingerprint && studyDirectory({protocol,protocolPath:values.protocol,output:values.output});
+  if (economy && !location) throw new Error('Missing signed economy study');
+  const archived=economy?await loadEconomy(ROOT,protocol,manifest,questions):null;
   const replication=protocol.series==='replication-v1';
   if (replication) {
     if (!location) throw new Error('Missing journal or study directory');
     await checkReplication(location,protocol,manifest);
   }
-  if (location && protocol.studyPhase === 'confirmation' && !replication) {
+  if (location && protocol.studyPhase === 'confirmation' && !replication && !economy) {
     const lock = await readJson(join(location.parent,'test-lock.json'));
     if (!isDeepStrictEqual(protocol.selection, lock)) throw new Error('Changed test lock');
     for (const stage of ['transfer1','transfer2','validation']) {
@@ -392,7 +398,10 @@ async function main() {
     const dispatches = join(values.output, 'dispatches.jsonl');
     const readLedger = async file => (await readFile(file, 'utf8').catch(absent) ?? '')
       .split('\n').filter(Boolean).map(line => JSON.parse(line));
-    const journal = protocol.journalFingerprint && {
+    const durable=economy ? await openEconomyJournal(values.output, values.resume, !!archived) : null;
+    const journal = durable ? {
+      ...durable, fingerprint:protocol.journalFingerprint, hardCny:protocol.hardCny, queueForReserve:true,
+    } : protocol.journalFingerprint && {
       fingerprint: protocol.journalFingerprint, starts: await readLedger(dispatches),
       onDispatch: entry => appendFileSync(dispatches, JSON.stringify(entry) + '\n', {mode:0o600,flush:true}),
       ...(replication && {
@@ -402,11 +411,12 @@ async function main() {
           JSON.stringify(entry)+'\n',{mode:0o600,flush:true}),
       }),
     };
-    const onAttempt = event => appendFileSync(traffic, JSON.stringify({ at: Date.now(), concurrency, ...event }) + '\n', { mode: 0o600 });
+    const onAttempt = event => appendFileSync(traffic, JSON.stringify({ at: Date.now(), concurrency, ...event }) + '\n',
+      { mode: 0o600, flush:economy });
     const pacer = flash ? createFlashTransport({
       onAttempt, stopCny: threshold === undefined ? Infinity : Number(threshold),
       offPeakOnly: protocol.offPeakOnly === true,
-      prior: await readLedger(traffic), journal,
+      prior: durable?.prior ?? await readLedger(traffic), journal,
     }) : createOpenAIPacer({
       maxConcurrent: concurrency, allowSmallBypass: true,
       fetchImpl(url, options) {
@@ -429,8 +439,15 @@ async function main() {
           const { saved, reused } = await runPairedTrial({
             trial, output: values.output, config,
             async record(output) {
+              const original=archived?.get(trial.queryId);
+              if (archived && !original) throw new Error('No archived control, refusing a paid replacement');
+              if (original && trial.condition==='A') return copyOfficial(output,trial,original);
               await verifyRetrieval(retrieval, config);
-              const send = journal ? (url, options) => pacer.fetch(url, options, trial.id + '/' + basename(output)) : fetchImpl;
+              const scope=trial.id + '/' + basename(output);
+              const paid = journal ? (url, options) => pacer.fetch(url, options, scope) : fetchImpl;
+              const send=original?shareToolPrefix(original.exchange,paid,entry=>
+                appendFileSync(join(values.output,'replayed.jsonl'),JSON.stringify({attempt:scope,...entry})+'\n',
+                  {mode:0o600,flush:true})):paid;
               const check = journal ? checker.createOpenAIProgressChecker({ ...config.checker, apiKey, fetchImpl:send }) : checkProgress;
               return recordTrial({
                 trial, output, config, question: questions.get(trial.queryId),
