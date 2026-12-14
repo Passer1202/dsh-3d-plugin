@@ -36,8 +36,8 @@ def summarize(rows):
             "reminderReasons":dict(sum((Counter(r["triggerCounts"]) for r in rows),Counter()))}
 
 
-def metrics(stage):
-    path=BATCHES/stage
+def metrics(stage,root=BATCHES):
+    path=root/stage
     d=read(path/"diagnostics.json")
     batch=read(path/"scored.json")
     need(batch["closed"] and d["scoredSha256"]==digest(path/"scored.json"),"Incomplete evaluation")
@@ -63,11 +63,15 @@ def metrics(stage):
 
 if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument("stage",choices=PHASES)
+    parser.add_argument("stage",choices=PHASES+("screen1","screen2"))
+    parser.add_argument("--economy",action="store_true")
     parser.add_argument("--write",action="store_true")
     args=parser.parse_args()
-    stats=metrics(args.stage)
-    path=BATCHES/args.stage/"mechanisms.json"
+    from economy import STAGES, PHASES as phases
+    need(args.stage in (phases if args.economy else PHASES),"Wrong study")
+    root=STAGES if args.economy else BATCHES
+    stats=metrics(args.stage,root)
+    path=root/args.stage/"mechanisms.json"
     if args.write:
         save(path,stats)
     check_value(stats,read(path),"mechanisms")

@@ -6,8 +6,8 @@ from xml.etree import ElementTree
 from replication import BATCHES,PHASES,read,digest,need,save
 
 
-def figure(stage):
-    path=BATCHES/stage
+def figure(stage,root=BATCHES):
+    path=root/stage
     d=read(path/"diagnostics.json")
     score=read(path/"scored.json")
     need(score["closed"] and d["scoredSha256"]==digest(path/"scored.json"),"Unverified result")
@@ -66,7 +66,8 @@ def figure(stage):
         txt(x,750,str(v),51,color,True)
     rect(72,790,1456,2,light)
     note="计入已知重试费用" if score["inference"]["exactBilling"] else "缺失回执按本文上界和官方下界计算"
-    txt(72,848,f'相同题目各作答一次，最多 100 轮。{note}。费用不含本地检索和盲评。',23,muted)
+    run="开发复用官方答卷和相同开局，按完整用量比较" if stage.startswith("screen") else "相同题目各作答一次，最多 100 轮"
+    txt(72,848,f'{run}。{note}。费用不含本地检索和盲评。',23,muted)
     items.append('</g></svg>')
     svg='\n'.join(items)+'\n'
     ElementTree.fromstring(svg)
@@ -75,11 +76,15 @@ def figure(stage):
 
 if __name__=="__main__":
     parser=ArgumentParser(description=__doc__)
-    parser.add_argument("stage",choices=PHASES)
+    parser.add_argument("stage",choices=PHASES+("screen1","screen2"))
+    parser.add_argument("--economy",action="store_true")
     parser.add_argument("--write",action="store_true")
     args=parser.parse_args()
-    result=figure(args.stage)
+    from economy import STAGES, PHASES as phases
+    need(args.stage in (phases if args.economy else PHASES),"Wrong study")
+    root=STAGES if args.economy else BATCHES
+    result=figure(args.stage,root)
     if args.write:
-        save(BATCHES/args.stage/"comparison.svg",result)
+        save(root/args.stage/"comparison.svg",result)
     else:
         print(result,end="")
