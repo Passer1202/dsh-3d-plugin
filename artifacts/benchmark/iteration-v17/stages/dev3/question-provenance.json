@@ -1,0 +1,195 @@
+{
+  "questionSha256": "22c53c477c0fb937fe3b76a34de54000ff92f57864aa43fdaa74efec7dd215a2",
+  "shards": [
+    {
+      "path": "data/test-00000-of-00006.parquet",
+      "lfsSha256": "4ff9e93054eaee61b8d079a89b7ec4d02f16c9d05fa6e2fef7185b0786427a3a",
+      "bytes": 508023004,
+      "ranges": [
+        {
+          "field": "footer-length",
+          "start": 508022996,
+          "endExclusive": 508023004
+        },
+        {
+          "field": "footer",
+          "start": 508016031,
+          "endExclusive": 508022996
+        },
+        {
+          "field": "query_id",
+          "start": 4,
+          "endExclusive": 796
+        },
+        {
+          "field": "query",
+          "start": 796,
+          "endExclusive": 103940
+        }
+      ],
+      "selectedQuestionIds": [
+        "253"
+      ]
+    },
+    {
+      "path": "data/test-00001-of-00006.parquet",
+      "lfsSha256": "70cc3a6781693bb013c6855f231d15159222dddf826eb19947f6f85fcabccd4e",
+      "bytes": 439458597,
+      "ranges": [
+        {
+          "field": "footer-length",
+          "start": 439458589,
+          "endExclusive": 439458597
+        },
+        {
+          "field": "footer",
+          "start": 439444678,
+          "endExclusive": 439458589
+        },
+        {
+          "field": "query_id",
+          "start": 4,
+          "endExclusive": 797
+        },
+        {
+          "field": "query",
+          "start": 797,
+          "endExclusive": 110844
+        }
+      ],
+      "selectedQuestionIds": [
+        "1060",
+        "1065",
+        "3",
+        "501",
+        "517",
+        "530",
+        "535"
+      ]
+    },
+    {
+      "path": "data/test-00002-of-00006.parquet",
+      "lfsSha256": "f4fab28dcd293231da1b9da48680a19c7cdcb831df889d0691304de66016d194",
+      "bytes": 447012029,
+      "ranges": [
+        {
+          "field": "footer-length",
+          "start": 447012021,
+          "endExclusive": 447012029
+        },
+        {
+          "field": "footer",
+          "start": 446997614,
+          "endExclusive": 447012021
+        },
+        {
+          "field": "query_id",
+          "start": 4,
+          "endExclusive": 795
+        },
+        {
+          "field": "query",
+          "start": 795,
+          "endExclusive": 108970
+        }
+      ],
+      "selectedQuestionIds": [
+        "632"
+      ]
+    },
+    {
+      "path": "data/test-00003-of-00006.parquet",
+      "lfsSha256": "e738eb7a2e76feebe60632fc279a99773586d75ce5344e205c9c53fc3071c126",
+      "bytes": 415470437,
+      "ranges": [
+        {
+          "field": "footer-length",
+          "start": 415470429,
+          "endExclusive": 415470437
+        },
+        {
+          "field": "footer",
+          "start": 415462830,
+          "endExclusive": 415470429
+        },
+        {
+          "field": "query_id",
+          "start": 4,
+          "endExclusive": 795
+        },
+        {
+          "field": "query",
+          "start": 795,
+          "endExclusive": 100246
+        }
+      ],
+      "selectedQuestionIds": [
+        "1243"
+      ]
+    },
+    {
+      "path": "data/test-00004-of-00006.parquet",
+      "lfsSha256": "25535ff3d41be25d8b213b903c478f34c18082af3cbfe0a4a3925989b84c87e4",
+      "bytes": 473281326,
+      "ranges": [
+        {
+          "field": "footer-length",
+          "start": 473281318,
+          "endExclusive": 473281326
+        },
+        {
+          "field": "footer",
+          "start": 473272235,
+          "endExclusive": 473281318
+        },
+        {
+          "field": "query_id",
+          "start": 4,
+          "endExclusive": 802
+        },
+        {
+          "field": "query",
+          "start": 802,
+          "endExclusive": 110758
+        }
+      ],
+      "selectedQuestionIds": [
+        "688",
+        "731",
+        "747"
+      ]
+    },
+    {
+      "path": "data/test-00005-of-00006.parquet",
+      "lfsSha256": "3a87031c5214322344b358db1d5f44d773b4d634ae43c60ce53ad582ccc47646",
+      "bytes": 498182760,
+      "ranges": [
+        {
+          "field": "footer-length",
+          "start": 498182752,
+          "endExclusive": 498182760
+        },
+        {
+          "field": "footer",
+          "start": 498173864,
+          "endExclusive": 498182752
+        },
+        {
+          "field": "query_id",
+          "start": 4,
+          "endExclusive": 806
+        },
+        {
+          "field": "query",
+          "start": 806,
+          "endExclusive": 112377
+        }
+      ],
+      "selectedQuestionIds": [
+        "1153",
+        "367",
+        "380"
+      ]
+    }
+  ]
+}
