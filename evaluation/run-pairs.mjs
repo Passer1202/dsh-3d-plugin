@@ -16,6 +16,11 @@ const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const COHORTS = ['development', 'confirmation'];
 const VALID_STATUS = new Set(['completed', 'budget_exhausted']);
 const sha256 = value => createHash('sha256').update(value).digest('hex');
+export function candidateDigest({sourceHashes, config, systemPrompt, nodeVersion}) {
+  const sorted = (_, value) => value && typeof value === 'object' && !Array.isArray(value)
+    ? Object.fromEntries(Object.keys(value).sort().map(k => [k, value[k]])) : value;
+  return sha256(JSON.stringify({sourceHashes, config, systemPrompt, nodeVersion}, sorted));
+}
 const absent = error => {
   if (error.code !== 'ENOENT') throw error;
   return null;
@@ -174,6 +179,7 @@ async function main() {
     import('../src/runner.js'), import('../src/checker.js'),
   ]);
   const protocol = JSON.parse(protocolText);
+  if (protocol.previewOnly && !values.plan) throw new Error('A preview cannot launch a paid batch');
   if (protocol.journalFingerprint !== undefined && (!flash || !protocol.requireFrozenPlan
       || typeof protocol.journalFingerprint !== 'string' || !protocol.journalFingerprint
       || protocol.firstPass || protocol.baseline)) {
@@ -247,6 +253,13 @@ async function main() {
   if (values.plan) {
     console.log(JSON.stringify(manifest, null, 2));
     return;
+  }
+  if (protocol.journalFingerprint && values.cohort === 'confirmation' &&
+      (protocol.selection?.candidateSha256 !== candidateDigest(manifest)
+       || protocol.selection?.pairs !== ids.length
+       || protocol.selection?.idListSha256 !== sha256(ids.join('\n') + '\n')
+       || protocol.selection?.remainingCny !== manifest.flashStopCny)) {
+    throw new Error('Confirmation candidate, test prefix or budget differs from validation');
   }
   if (protocol.requireFrozenPlan && !isDeepStrictEqual(manifest, await readJson(join(dirname(values.protocol), 'plan.json')))) {
     throw new Error('Flash code, questions or configuration differs from the frozen study');

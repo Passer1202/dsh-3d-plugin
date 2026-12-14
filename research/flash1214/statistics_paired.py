@@ -1,6 +1,6 @@
 """Matched accuracy and cost statistics. Keep tests and resampling at question level."""
 from functools import lru_cache
-from math import comb, fsum
+from math import comb, fsum, isclose
 import random
 from statistics import fmean
 
@@ -60,13 +60,14 @@ def matched(rows, label):
     p = exact_mcnemar(len(wins),len(losses))
     gain = (len(wins)-len(losses))/n
     saving = 1-fsum(b for _,b in pairs)/fsum(a for a,_ in pairs)
+    enough = saving>=.25 or isclose(saving,.25,abs_tol=1e-12,rel_tol=0)
     bound = accuracy_bound(len(wins),len(losses),n)
     diff_ci = interval(differences)
     return {"n":n, "wins":wins, "losses":losses, "gain":gain, "twoSidedMcNemarP":p,
             "accuracyOneSided95Lower":bound, "relativeSaving":saving, "relativeSaving95":interval(savings),
             "meanCnyDifference95":diff_ci, "cheaper":sum(b<a for a,b in pairs),
-            "screenOnly":gain>=0 and saving>=.25,
-            "costCriterion":saving>=.25 and diff_ci[1]<0}
+            "screenOnly":gain>=0 and enough,
+            "costCriterion":enough and diff_ci[1]<0}
 
 
 def arm(rows):

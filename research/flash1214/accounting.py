@@ -8,6 +8,7 @@ import re
 from study import WORKERS, digest, need, read, save
 from audit import LOCAL, amounts, check_attempt, lines, path_for, price, trace_for
 from confirmation import USABLE, load_protocol, verify_completed_run
+from stages import candidate_hash
 
 FIELDS = ("inputTokens","cachedInputTokens","outputTokens")
 
@@ -94,6 +95,9 @@ def reconcile(directory, questions):
     plan = load_protocol(protocol)
     cohort = plan["lockedCohort"]
     manifest,_ = verify_completed_run(runs,protocol,plan,cohort)
+    need(not plan.get("previewOnly"),"A preview cannot be graded")
+    if cohort=="confirmation":
+        need(plan["selection"]["candidateSha256"]==candidate_hash(manifest), "Different test candidate")
     need(plan["offPeakOnly"] and plan["requireFrozenPlan"] and plan["concurrency"]==WORKERS
          and digest(directory/"questions.jsonl")==plan["questionSha256"]==manifest["questionSha256"]
          and list(questions)==plan["cohorts"][cohort] and
