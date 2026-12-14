@@ -1,0 +1,1822 @@
+{
+  "stage": "dev",
+  "confirmationCohort": "confirmation",
+  "confirmationProtocolSha256": "12a8022b717e5fb955dcafd853d3c05ebd33910b60b70f8fc33b2ed2573db779",
+  "nodeVersion": "v24.22.3",
+  "config": {
+    "upstream": {
+      "commit": "046949032b0328319cc9a02663a759ec601d9402",
+      "datasetRevision": "144cff8e35b5eaef7e526346aa60774a9deb941f",
+      "indexRevision": "100f8848487496770ad776df1af822690da79c3a"
+    },
+    "retrieval": {
+      "baseUrl": "http://127.0.0.1:8765",
+      "k": 5,
+      "k1": 0.9,
+      "b": 0.4,
+      "snippetTokens": 512,
+      "documentTokens": 8192,
+      "tokenizer": "Qwen/Qwen3-0.6B",
+      "tokenizerRevision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "agent": {
+      "provider": "deepseek",
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "documentedVersion": "DeepSeek-V4.1-Flash-1214",
+      "thinking": "disabled",
+      "maxSteps": 100,
+      "maxParallelToolCalls": 4,
+      "maxTokens": 4096
+    },
+    "checker": {
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "documentedVersion": "DeepSeek-V4.1-Flash-1214",
+      "timeoutMs": 30000,
+      "maxOutputTokens": 800,
+      "requestOptions": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "temperature": 0
+      }
+    },
+    "detector": {
+      "flashProfile": "contrast",
+      "finalizeAtLimit": true
+    },
+    "judge": {
+      "model": "gpt-4.1-2025-04-14",
+      "maxOutputTokens": 1024
+    },
+    "pricingUsdPerMillion": {
+      "agent": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      },
+      "checker": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      }
+    },
+    "timeoutMs": 900000
+  },
+  "split": {
+    "source": "topics-qrels/qrel_evidence.txt",
+    "source_git_blob": "d99a06aeb30dcf0dd9c41003c2bca8d775e4519c",
+    "pool_size": 830,
+    "selection": "ascending sha256(UTF-8 seed + colon + query ID); then query ID for ties",
+    "seed": "dsh-progress-aware-repeat-browsecomp-plus-v1",
+    "dev": [
+      "285",
+      "579",
+      "801",
+      "291",
+      "154",
+      "686",
+      "897",
+      "1",
+      "184",
+      "469",
+      "409",
+      "1115",
+      "174",
+      "618",
+      "1191",
+      "122",
+      "910",
+      "200",
+      "525",
+      "1068",
+      "509",
+      "82",
+      "827",
+      "1101",
+      "62",
+      "932",
+      "642",
+      "584",
+      "707",
+      "1265",
+      "1150",
+      "23",
+      "572",
+      "592",
+      "472",
+      "168",
+      "772",
+      "947",
+      "664",
+      "904",
+      "263",
+      "1041",
+      "599",
+      "1194",
+      "464",
+      "1091",
+      "1119",
+      "521",
+      "513",
+      "883",
+      "792",
+      "211",
+      "391",
+      "621",
+      "1174",
+      "433",
+      "261",
+      "1019",
+      "279",
+      "51",
+      "1224",
+      "757",
+      "769",
+      "581",
+      "861",
+      "116",
+      "745",
+      "928",
+      "800",
+      "722",
+      "1185",
+      "1148",
+      "1169",
+      "238",
+      "264",
+      "806",
+      "886",
+      "1260",
+      "970",
+      "854",
+      "540",
+      "1233",
+      "701",
+      "983",
+      "96",
+      "166",
+      "712",
+      "266",
+      "552",
+      "972",
+      "870",
+      "1235",
+      "569",
+      "1209",
+      "1196",
+      "770",
+      "638",
+      "245",
+      "872",
+      "1026",
+      "1225",
+      "864",
+      "682",
+      "1055",
+      "620",
+      "60",
+      "863",
+      "26",
+      "1004",
+      "1249",
+      "1020",
+      "601",
+      "100",
+      "53",
+      "896",
+      "39",
+      "753",
+      "1039",
+      "724",
+      "131"
+    ],
+    "formal": [
+      "723",
+      "702",
+      "1063",
+      "387",
+      "372",
+      "749",
+      "1108",
+      "726",
+      "793",
+      "1232",
+      "619",
+      "257",
+      "710",
+      "577",
+      "865",
+      "873",
+      "739",
+      "598",
+      "746",
+      "666",
+      "1246",
+      "741",
+      "804",
+      "1002"
+    ],
+    "replay_pool": [
+      "549",
+      "797",
+      "631",
+      "37",
+      "110",
+      "674",
+      "909",
+      "715",
+      "54",
+      "980",
+      "349",
+      "1043",
+      "95",
+      "314",
+      "1081",
+      "887",
+      "553",
+      "429",
+      "421",
+      "402",
+      "242",
+      "834",
+      "210",
+      "428",
+      "124",
+      "1217",
+      "1048",
+      "405",
+      "1172",
+      "814",
+      "614",
+      "936",
+      "71",
+      "93",
+      "301",
+      "203",
+      "406",
+      "1107",
+      "59",
+      "1131",
+      "537",
+      "125",
+      "228",
+      "1010",
+      "768",
+      "262",
+      "79",
+      "1164",
+      "113",
+      "706",
+      "1147",
+      "1018",
+      "665",
+      "781",
+      "550",
+      "771",
+      "485",
+      "962",
+      "695",
+      "1005",
+      "205",
+      "350",
+      "55",
+      "7",
+      "337",
+      "1090",
+      "1212",
+      "127",
+      "963",
+      "216",
+      "22",
+      "309",
+      "1230",
+      "190",
+      "413",
+      "128",
+      "297",
+      "1008",
+      "758",
+      "1121",
+      "63",
+      "754",
+      "169",
+      "403",
+      "703",
+      "331",
+      "1239",
+      "570",
+      "662",
+      "1012",
+      "357",
+      "942",
+      "692",
+      "299",
+      "959",
+      "41",
+      "377",
+      "418",
+      "542",
+      "25"
+    ],
+    "replay_pool_note": "First 100 remaining ranked IDs, available for independently annotated replay. No replay labels are frozen here."
+  },
+  "schedule": [
+    {
+      "queryId": "285",
+      "condition": "A",
+      "repeat": 1,
+      "id": "285-A-1"
+    },
+    {
+      "queryId": "285",
+      "condition": "C",
+      "repeat": 1,
+      "id": "285-C-1"
+    },
+    {
+      "queryId": "579",
+      "condition": "C",
+      "repeat": 1,
+      "id": "579-C-1"
+    },
+    {
+      "queryId": "579",
+      "condition": "A",
+      "repeat": 1,
+      "id": "579-A-1"
+    },
+    {
+      "queryId": "801",
+      "condition": "A",
+      "repeat": 1,
+      "id": "801-A-1"
+    },
+    {
+      "queryId": "801",
+      "condition": "C",
+      "repeat": 1,
+      "id": "801-C-1"
+    },
+    {
+      "queryId": "291",
+      "condition": "C",
+      "repeat": 1,
+      "id": "291-C-1"
+    },
+    {
+      "queryId": "291",
+      "condition": "A",
+      "repeat": 1,
+      "id": "291-A-1"
+    },
+    {
+      "queryId": "154",
+      "condition": "A",
+      "repeat": 1,
+      "id": "154-A-1"
+    },
+    {
+      "queryId": "154",
+      "condition": "C",
+      "repeat": 1,
+      "id": "154-C-1"
+    },
+    {
+      "queryId": "686",
+      "condition": "C",
+      "repeat": 1,
+      "id": "686-C-1"
+    },
+    {
+      "queryId": "686",
+      "condition": "A",
+      "repeat": 1,
+      "id": "686-A-1"
+    },
+    {
+      "queryId": "897",
+      "condition": "A",
+      "repeat": 1,
+      "id": "897-A-1"
+    },
+    {
+      "queryId": "897",
+      "condition": "C",
+      "repeat": 1,
+      "id": "897-C-1"
+    },
+    {
+      "queryId": "1",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1-C-1"
+    },
+    {
+      "queryId": "1",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1-A-1"
+    },
+    {
+      "queryId": "184",
+      "condition": "A",
+      "repeat": 1,
+      "id": "184-A-1"
+    },
+    {
+      "queryId": "184",
+      "condition": "C",
+      "repeat": 1,
+      "id": "184-C-1"
+    },
+    {
+      "queryId": "469",
+      "condition": "C",
+      "repeat": 1,
+      "id": "469-C-1"
+    },
+    {
+      "queryId": "469",
+      "condition": "A",
+      "repeat": 1,
+      "id": "469-A-1"
+    },
+    {
+      "queryId": "409",
+      "condition": "A",
+      "repeat": 1,
+      "id": "409-A-1"
+    },
+    {
+      "queryId": "409",
+      "condition": "C",
+      "repeat": 1,
+      "id": "409-C-1"
+    },
+    {
+      "queryId": "1115",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1115-C-1"
+    },
+    {
+      "queryId": "1115",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1115-A-1"
+    },
+    {
+      "queryId": "174",
+      "condition": "A",
+      "repeat": 1,
+      "id": "174-A-1"
+    },
+    {
+      "queryId": "174",
+      "condition": "C",
+      "repeat": 1,
+      "id": "174-C-1"
+    },
+    {
+      "queryId": "618",
+      "condition": "C",
+      "repeat": 1,
+      "id": "618-C-1"
+    },
+    {
+      "queryId": "618",
+      "condition": "A",
+      "repeat": 1,
+      "id": "618-A-1"
+    },
+    {
+      "queryId": "1191",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1191-A-1"
+    },
+    {
+      "queryId": "1191",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1191-C-1"
+    },
+    {
+      "queryId": "122",
+      "condition": "C",
+      "repeat": 1,
+      "id": "122-C-1"
+    },
+    {
+      "queryId": "122",
+      "condition": "A",
+      "repeat": 1,
+      "id": "122-A-1"
+    },
+    {
+      "queryId": "910",
+      "condition": "A",
+      "repeat": 1,
+      "id": "910-A-1"
+    },
+    {
+      "queryId": "910",
+      "condition": "C",
+      "repeat": 1,
+      "id": "910-C-1"
+    },
+    {
+      "queryId": "200",
+      "condition": "C",
+      "repeat": 1,
+      "id": "200-C-1"
+    },
+    {
+      "queryId": "200",
+      "condition": "A",
+      "repeat": 1,
+      "id": "200-A-1"
+    },
+    {
+      "queryId": "525",
+      "condition": "A",
+      "repeat": 1,
+      "id": "525-A-1"
+    },
+    {
+      "queryId": "525",
+      "condition": "C",
+      "repeat": 1,
+      "id": "525-C-1"
+    },
+    {
+      "queryId": "1068",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1068-C-1"
+    },
+    {
+      "queryId": "1068",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1068-A-1"
+    },
+    {
+      "queryId": "509",
+      "condition": "A",
+      "repeat": 1,
+      "id": "509-A-1"
+    },
+    {
+      "queryId": "509",
+      "condition": "C",
+      "repeat": 1,
+      "id": "509-C-1"
+    },
+    {
+      "queryId": "82",
+      "condition": "C",
+      "repeat": 1,
+      "id": "82-C-1"
+    },
+    {
+      "queryId": "82",
+      "condition": "A",
+      "repeat": 1,
+      "id": "82-A-1"
+    },
+    {
+      "queryId": "827",
+      "condition": "A",
+      "repeat": 1,
+      "id": "827-A-1"
+    },
+    {
+      "queryId": "827",
+      "condition": "C",
+      "repeat": 1,
+      "id": "827-C-1"
+    },
+    {
+      "queryId": "1101",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1101-C-1"
+    },
+    {
+      "queryId": "1101",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1101-A-1"
+    },
+    {
+      "queryId": "62",
+      "condition": "A",
+      "repeat": 1,
+      "id": "62-A-1"
+    },
+    {
+      "queryId": "62",
+      "condition": "C",
+      "repeat": 1,
+      "id": "62-C-1"
+    },
+    {
+      "queryId": "932",
+      "condition": "C",
+      "repeat": 1,
+      "id": "932-C-1"
+    },
+    {
+      "queryId": "932",
+      "condition": "A",
+      "repeat": 1,
+      "id": "932-A-1"
+    },
+    {
+      "queryId": "642",
+      "condition": "A",
+      "repeat": 1,
+      "id": "642-A-1"
+    },
+    {
+      "queryId": "642",
+      "condition": "C",
+      "repeat": 1,
+      "id": "642-C-1"
+    },
+    {
+      "queryId": "584",
+      "condition": "C",
+      "repeat": 1,
+      "id": "584-C-1"
+    },
+    {
+      "queryId": "584",
+      "condition": "A",
+      "repeat": 1,
+      "id": "584-A-1"
+    },
+    {
+      "queryId": "707",
+      "condition": "A",
+      "repeat": 1,
+      "id": "707-A-1"
+    },
+    {
+      "queryId": "707",
+      "condition": "C",
+      "repeat": 1,
+      "id": "707-C-1"
+    },
+    {
+      "queryId": "1265",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1265-C-1"
+    },
+    {
+      "queryId": "1265",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1265-A-1"
+    },
+    {
+      "queryId": "1150",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1150-A-1"
+    },
+    {
+      "queryId": "1150",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1150-C-1"
+    },
+    {
+      "queryId": "23",
+      "condition": "C",
+      "repeat": 1,
+      "id": "23-C-1"
+    },
+    {
+      "queryId": "23",
+      "condition": "A",
+      "repeat": 1,
+      "id": "23-A-1"
+    },
+    {
+      "queryId": "572",
+      "condition": "A",
+      "repeat": 1,
+      "id": "572-A-1"
+    },
+    {
+      "queryId": "572",
+      "condition": "C",
+      "repeat": 1,
+      "id": "572-C-1"
+    },
+    {
+      "queryId": "592",
+      "condition": "C",
+      "repeat": 1,
+      "id": "592-C-1"
+    },
+    {
+      "queryId": "592",
+      "condition": "A",
+      "repeat": 1,
+      "id": "592-A-1"
+    },
+    {
+      "queryId": "472",
+      "condition": "A",
+      "repeat": 1,
+      "id": "472-A-1"
+    },
+    {
+      "queryId": "472",
+      "condition": "C",
+      "repeat": 1,
+      "id": "472-C-1"
+    },
+    {
+      "queryId": "168",
+      "condition": "C",
+      "repeat": 1,
+      "id": "168-C-1"
+    },
+    {
+      "queryId": "168",
+      "condition": "A",
+      "repeat": 1,
+      "id": "168-A-1"
+    },
+    {
+      "queryId": "772",
+      "condition": "A",
+      "repeat": 1,
+      "id": "772-A-1"
+    },
+    {
+      "queryId": "772",
+      "condition": "C",
+      "repeat": 1,
+      "id": "772-C-1"
+    },
+    {
+      "queryId": "947",
+      "condition": "C",
+      "repeat": 1,
+      "id": "947-C-1"
+    },
+    {
+      "queryId": "947",
+      "condition": "A",
+      "repeat": 1,
+      "id": "947-A-1"
+    },
+    {
+      "queryId": "664",
+      "condition": "A",
+      "repeat": 1,
+      "id": "664-A-1"
+    },
+    {
+      "queryId": "664",
+      "condition": "C",
+      "repeat": 1,
+      "id": "664-C-1"
+    },
+    {
+      "queryId": "904",
+      "condition": "C",
+      "repeat": 1,
+      "id": "904-C-1"
+    },
+    {
+      "queryId": "904",
+      "condition": "A",
+      "repeat": 1,
+      "id": "904-A-1"
+    },
+    {
+      "queryId": "263",
+      "condition": "A",
+      "repeat": 1,
+      "id": "263-A-1"
+    },
+    {
+      "queryId": "263",
+      "condition": "C",
+      "repeat": 1,
+      "id": "263-C-1"
+    },
+    {
+      "queryId": "1041",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1041-C-1"
+    },
+    {
+      "queryId": "1041",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1041-A-1"
+    },
+    {
+      "queryId": "599",
+      "condition": "A",
+      "repeat": 1,
+      "id": "599-A-1"
+    },
+    {
+      "queryId": "599",
+      "condition": "C",
+      "repeat": 1,
+      "id": "599-C-1"
+    },
+    {
+      "queryId": "1194",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1194-C-1"
+    },
+    {
+      "queryId": "1194",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1194-A-1"
+    },
+    {
+      "queryId": "464",
+      "condition": "A",
+      "repeat": 1,
+      "id": "464-A-1"
+    },
+    {
+      "queryId": "464",
+      "condition": "C",
+      "repeat": 1,
+      "id": "464-C-1"
+    },
+    {
+      "queryId": "1091",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1091-C-1"
+    },
+    {
+      "queryId": "1091",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1091-A-1"
+    },
+    {
+      "queryId": "1119",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1119-A-1"
+    },
+    {
+      "queryId": "1119",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1119-C-1"
+    },
+    {
+      "queryId": "521",
+      "condition": "C",
+      "repeat": 1,
+      "id": "521-C-1"
+    },
+    {
+      "queryId": "521",
+      "condition": "A",
+      "repeat": 1,
+      "id": "521-A-1"
+    },
+    {
+      "queryId": "513",
+      "condition": "A",
+      "repeat": 1,
+      "id": "513-A-1"
+    },
+    {
+      "queryId": "513",
+      "condition": "C",
+      "repeat": 1,
+      "id": "513-C-1"
+    },
+    {
+      "queryId": "883",
+      "condition": "C",
+      "repeat": 1,
+      "id": "883-C-1"
+    },
+    {
+      "queryId": "883",
+      "condition": "A",
+      "repeat": 1,
+      "id": "883-A-1"
+    },
+    {
+      "queryId": "792",
+      "condition": "A",
+      "repeat": 1,
+      "id": "792-A-1"
+    },
+    {
+      "queryId": "792",
+      "condition": "C",
+      "repeat": 1,
+      "id": "792-C-1"
+    },
+    {
+      "queryId": "211",
+      "condition": "C",
+      "repeat": 1,
+      "id": "211-C-1"
+    },
+    {
+      "queryId": "211",
+      "condition": "A",
+      "repeat": 1,
+      "id": "211-A-1"
+    },
+    {
+      "queryId": "391",
+      "condition": "A",
+      "repeat": 1,
+      "id": "391-A-1"
+    },
+    {
+      "queryId": "391",
+      "condition": "C",
+      "repeat": 1,
+      "id": "391-C-1"
+    },
+    {
+      "queryId": "621",
+      "condition": "C",
+      "repeat": 1,
+      "id": "621-C-1"
+    },
+    {
+      "queryId": "621",
+      "condition": "A",
+      "repeat": 1,
+      "id": "621-A-1"
+    },
+    {
+      "queryId": "1174",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1174-A-1"
+    },
+    {
+      "queryId": "1174",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1174-C-1"
+    },
+    {
+      "queryId": "433",
+      "condition": "C",
+      "repeat": 1,
+      "id": "433-C-1"
+    },
+    {
+      "queryId": "433",
+      "condition": "A",
+      "repeat": 1,
+      "id": "433-A-1"
+    },
+    {
+      "queryId": "261",
+      "condition": "A",
+      "repeat": 1,
+      "id": "261-A-1"
+    },
+    {
+      "queryId": "261",
+      "condition": "C",
+      "repeat": 1,
+      "id": "261-C-1"
+    },
+    {
+      "queryId": "1019",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1019-C-1"
+    },
+    {
+      "queryId": "1019",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1019-A-1"
+    },
+    {
+      "queryId": "279",
+      "condition": "A",
+      "repeat": 1,
+      "id": "279-A-1"
+    },
+    {
+      "queryId": "279",
+      "condition": "C",
+      "repeat": 1,
+      "id": "279-C-1"
+    },
+    {
+      "queryId": "51",
+      "condition": "C",
+      "repeat": 1,
+      "id": "51-C-1"
+    },
+    {
+      "queryId": "51",
+      "condition": "A",
+      "repeat": 1,
+      "id": "51-A-1"
+    },
+    {
+      "queryId": "1224",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1224-A-1"
+    },
+    {
+      "queryId": "1224",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1224-C-1"
+    },
+    {
+      "queryId": "757",
+      "condition": "C",
+      "repeat": 1,
+      "id": "757-C-1"
+    },
+    {
+      "queryId": "757",
+      "condition": "A",
+      "repeat": 1,
+      "id": "757-A-1"
+    },
+    {
+      "queryId": "769",
+      "condition": "A",
+      "repeat": 1,
+      "id": "769-A-1"
+    },
+    {
+      "queryId": "769",
+      "condition": "C",
+      "repeat": 1,
+      "id": "769-C-1"
+    },
+    {
+      "queryId": "581",
+      "condition": "C",
+      "repeat": 1,
+      "id": "581-C-1"
+    },
+    {
+      "queryId": "581",
+      "condition": "A",
+      "repeat": 1,
+      "id": "581-A-1"
+    },
+    {
+      "queryId": "861",
+      "condition": "A",
+      "repeat": 1,
+      "id": "861-A-1"
+    },
+    {
+      "queryId": "861",
+      "condition": "C",
+      "repeat": 1,
+      "id": "861-C-1"
+    },
+    {
+      "queryId": "116",
+      "condition": "C",
+      "repeat": 1,
+      "id": "116-C-1"
+    },
+    {
+      "queryId": "116",
+      "condition": "A",
+      "repeat": 1,
+      "id": "116-A-1"
+    },
+    {
+      "queryId": "745",
+      "condition": "A",
+      "repeat": 1,
+      "id": "745-A-1"
+    },
+    {
+      "queryId": "745",
+      "condition": "C",
+      "repeat": 1,
+      "id": "745-C-1"
+    },
+    {
+      "queryId": "928",
+      "condition": "C",
+      "repeat": 1,
+      "id": "928-C-1"
+    },
+    {
+      "queryId": "928",
+      "condition": "A",
+      "repeat": 1,
+      "id": "928-A-1"
+    },
+    {
+      "queryId": "800",
+      "condition": "A",
+      "repeat": 1,
+      "id": "800-A-1"
+    },
+    {
+      "queryId": "800",
+      "condition": "C",
+      "repeat": 1,
+      "id": "800-C-1"
+    },
+    {
+      "queryId": "722",
+      "condition": "C",
+      "repeat": 1,
+      "id": "722-C-1"
+    },
+    {
+      "queryId": "722",
+      "condition": "A",
+      "repeat": 1,
+      "id": "722-A-1"
+    },
+    {
+      "queryId": "1185",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1185-A-1"
+    },
+    {
+      "queryId": "1185",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1185-C-1"
+    },
+    {
+      "queryId": "1148",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1148-C-1"
+    },
+    {
+      "queryId": "1148",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1148-A-1"
+    },
+    {
+      "queryId": "1169",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1169-A-1"
+    },
+    {
+      "queryId": "1169",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1169-C-1"
+    },
+    {
+      "queryId": "238",
+      "condition": "C",
+      "repeat": 1,
+      "id": "238-C-1"
+    },
+    {
+      "queryId": "238",
+      "condition": "A",
+      "repeat": 1,
+      "id": "238-A-1"
+    },
+    {
+      "queryId": "264",
+      "condition": "A",
+      "repeat": 1,
+      "id": "264-A-1"
+    },
+    {
+      "queryId": "264",
+      "condition": "C",
+      "repeat": 1,
+      "id": "264-C-1"
+    },
+    {
+      "queryId": "806",
+      "condition": "C",
+      "repeat": 1,
+      "id": "806-C-1"
+    },
+    {
+      "queryId": "806",
+      "condition": "A",
+      "repeat": 1,
+      "id": "806-A-1"
+    },
+    {
+      "queryId": "886",
+      "condition": "A",
+      "repeat": 1,
+      "id": "886-A-1"
+    },
+    {
+      "queryId": "886",
+      "condition": "C",
+      "repeat": 1,
+      "id": "886-C-1"
+    },
+    {
+      "queryId": "1260",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1260-C-1"
+    },
+    {
+      "queryId": "1260",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1260-A-1"
+    },
+    {
+      "queryId": "970",
+      "condition": "A",
+      "repeat": 1,
+      "id": "970-A-1"
+    },
+    {
+      "queryId": "970",
+      "condition": "C",
+      "repeat": 1,
+      "id": "970-C-1"
+    },
+    {
+      "queryId": "854",
+      "condition": "C",
+      "repeat": 1,
+      "id": "854-C-1"
+    },
+    {
+      "queryId": "854",
+      "condition": "A",
+      "repeat": 1,
+      "id": "854-A-1"
+    },
+    {
+      "queryId": "540",
+      "condition": "A",
+      "repeat": 1,
+      "id": "540-A-1"
+    },
+    {
+      "queryId": "540",
+      "condition": "C",
+      "repeat": 1,
+      "id": "540-C-1"
+    },
+    {
+      "queryId": "1233",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1233-C-1"
+    },
+    {
+      "queryId": "1233",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1233-A-1"
+    },
+    {
+      "queryId": "701",
+      "condition": "A",
+      "repeat": 1,
+      "id": "701-A-1"
+    },
+    {
+      "queryId": "701",
+      "condition": "C",
+      "repeat": 1,
+      "id": "701-C-1"
+    },
+    {
+      "queryId": "983",
+      "condition": "C",
+      "repeat": 1,
+      "id": "983-C-1"
+    },
+    {
+      "queryId": "983",
+      "condition": "A",
+      "repeat": 1,
+      "id": "983-A-1"
+    },
+    {
+      "queryId": "96",
+      "condition": "A",
+      "repeat": 1,
+      "id": "96-A-1"
+    },
+    {
+      "queryId": "96",
+      "condition": "C",
+      "repeat": 1,
+      "id": "96-C-1"
+    },
+    {
+      "queryId": "166",
+      "condition": "C",
+      "repeat": 1,
+      "id": "166-C-1"
+    },
+    {
+      "queryId": "166",
+      "condition": "A",
+      "repeat": 1,
+      "id": "166-A-1"
+    },
+    {
+      "queryId": "712",
+      "condition": "A",
+      "repeat": 1,
+      "id": "712-A-1"
+    },
+    {
+      "queryId": "712",
+      "condition": "C",
+      "repeat": 1,
+      "id": "712-C-1"
+    },
+    {
+      "queryId": "266",
+      "condition": "C",
+      "repeat": 1,
+      "id": "266-C-1"
+    },
+    {
+      "queryId": "266",
+      "condition": "A",
+      "repeat": 1,
+      "id": "266-A-1"
+    },
+    {
+      "queryId": "552",
+      "condition": "A",
+      "repeat": 1,
+      "id": "552-A-1"
+    },
+    {
+      "queryId": "552",
+      "condition": "C",
+      "repeat": 1,
+      "id": "552-C-1"
+    },
+    {
+      "queryId": "972",
+      "condition": "C",
+      "repeat": 1,
+      "id": "972-C-1"
+    },
+    {
+      "queryId": "972",
+      "condition": "A",
+      "repeat": 1,
+      "id": "972-A-1"
+    },
+    {
+      "queryId": "870",
+      "condition": "A",
+      "repeat": 1,
+      "id": "870-A-1"
+    },
+    {
+      "queryId": "870",
+      "condition": "C",
+      "repeat": 1,
+      "id": "870-C-1"
+    },
+    {
+      "queryId": "1235",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1235-C-1"
+    },
+    {
+      "queryId": "1235",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1235-A-1"
+    },
+    {
+      "queryId": "569",
+      "condition": "A",
+      "repeat": 1,
+      "id": "569-A-1"
+    },
+    {
+      "queryId": "569",
+      "condition": "C",
+      "repeat": 1,
+      "id": "569-C-1"
+    },
+    {
+      "queryId": "1209",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1209-C-1"
+    },
+    {
+      "queryId": "1209",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1209-A-1"
+    },
+    {
+      "queryId": "1196",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1196-A-1"
+    },
+    {
+      "queryId": "1196",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1196-C-1"
+    },
+    {
+      "queryId": "770",
+      "condition": "C",
+      "repeat": 1,
+      "id": "770-C-1"
+    },
+    {
+      "queryId": "770",
+      "condition": "A",
+      "repeat": 1,
+      "id": "770-A-1"
+    },
+    {
+      "queryId": "638",
+      "condition": "A",
+      "repeat": 1,
+      "id": "638-A-1"
+    },
+    {
+      "queryId": "638",
+      "condition": "C",
+      "repeat": 1,
+      "id": "638-C-1"
+    },
+    {
+      "queryId": "245",
+      "condition": "C",
+      "repeat": 1,
+      "id": "245-C-1"
+    },
+    {
+      "queryId": "245",
+      "condition": "A",
+      "repeat": 1,
+      "id": "245-A-1"
+    },
+    {
+      "queryId": "872",
+      "condition": "A",
+      "repeat": 1,
+      "id": "872-A-1"
+    },
+    {
+      "queryId": "872",
+      "condition": "C",
+      "repeat": 1,
+      "id": "872-C-1"
+    },
+    {
+      "queryId": "1026",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1026-C-1"
+    },
+    {
+      "queryId": "1026",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1026-A-1"
+    },
+    {
+      "queryId": "1225",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1225-A-1"
+    },
+    {
+      "queryId": "1225",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1225-C-1"
+    },
+    {
+      "queryId": "864",
+      "condition": "C",
+      "repeat": 1,
+      "id": "864-C-1"
+    },
+    {
+      "queryId": "864",
+      "condition": "A",
+      "repeat": 1,
+      "id": "864-A-1"
+    },
+    {
+      "queryId": "682",
+      "condition": "A",
+      "repeat": 1,
+      "id": "682-A-1"
+    },
+    {
+      "queryId": "682",
+      "condition": "C",
+      "repeat": 1,
+      "id": "682-C-1"
+    },
+    {
+      "queryId": "1055",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1055-C-1"
+    },
+    {
+      "queryId": "1055",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1055-A-1"
+    },
+    {
+      "queryId": "620",
+      "condition": "A",
+      "repeat": 1,
+      "id": "620-A-1"
+    },
+    {
+      "queryId": "620",
+      "condition": "C",
+      "repeat": 1,
+      "id": "620-C-1"
+    },
+    {
+      "queryId": "60",
+      "condition": "C",
+      "repeat": 1,
+      "id": "60-C-1"
+    },
+    {
+      "queryId": "60",
+      "condition": "A",
+      "repeat": 1,
+      "id": "60-A-1"
+    },
+    {
+      "queryId": "863",
+      "condition": "A",
+      "repeat": 1,
+      "id": "863-A-1"
+    },
+    {
+      "queryId": "863",
+      "condition": "C",
+      "repeat": 1,
+      "id": "863-C-1"
+    },
+    {
+      "queryId": "26",
+      "condition": "C",
+      "repeat": 1,
+      "id": "26-C-1"
+    },
+    {
+      "queryId": "26",
+      "condition": "A",
+      "repeat": 1,
+      "id": "26-A-1"
+    },
+    {
+      "queryId": "1004",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1004-A-1"
+    },
+    {
+      "queryId": "1004",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1004-C-1"
+    },
+    {
+      "queryId": "1249",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1249-C-1"
+    },
+    {
+      "queryId": "1249",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1249-A-1"
+    },
+    {
+      "queryId": "1020",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1020-A-1"
+    },
+    {
+      "queryId": "1020",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1020-C-1"
+    },
+    {
+      "queryId": "601",
+      "condition": "C",
+      "repeat": 1,
+      "id": "601-C-1"
+    },
+    {
+      "queryId": "601",
+      "condition": "A",
+      "repeat": 1,
+      "id": "601-A-1"
+    },
+    {
+      "queryId": "100",
+      "condition": "A",
+      "repeat": 1,
+      "id": "100-A-1"
+    },
+    {
+      "queryId": "100",
+      "condition": "C",
+      "repeat": 1,
+      "id": "100-C-1"
+    },
+    {
+      "queryId": "53",
+      "condition": "C",
+      "repeat": 1,
+      "id": "53-C-1"
+    },
+    {
+      "queryId": "53",
+      "condition": "A",
+      "repeat": 1,
+      "id": "53-A-1"
+    },
+    {
+      "queryId": "896",
+      "condition": "A",
+      "repeat": 1,
+      "id": "896-A-1"
+    },
+    {
+      "queryId": "896",
+      "condition": "C",
+      "repeat": 1,
+      "id": "896-C-1"
+    },
+    {
+      "queryId": "39",
+      "condition": "C",
+      "repeat": 1,
+      "id": "39-C-1"
+    },
+    {
+      "queryId": "39",
+      "condition": "A",
+      "repeat": 1,
+      "id": "39-A-1"
+    },
+    {
+      "queryId": "753",
+      "condition": "A",
+      "repeat": 1,
+      "id": "753-A-1"
+    },
+    {
+      "queryId": "753",
+      "condition": "C",
+      "repeat": 1,
+      "id": "753-C-1"
+    },
+    {
+      "queryId": "1039",
+      "condition": "C",
+      "repeat": 1,
+      "id": "1039-C-1"
+    },
+    {
+      "queryId": "1039",
+      "condition": "A",
+      "repeat": 1,
+      "id": "1039-A-1"
+    },
+    {
+      "queryId": "724",
+      "condition": "A",
+      "repeat": 1,
+      "id": "724-A-1"
+    },
+    {
+      "queryId": "724",
+      "condition": "C",
+      "repeat": 1,
+      "id": "724-C-1"
+    },
+    {
+      "queryId": "131",
+      "condition": "C",
+      "repeat": 1,
+      "id": "131-C-1"
+    },
+    {
+      "queryId": "131",
+      "condition": "A",
+      "repeat": 1,
+      "id": "131-A-1"
+    }
+  ],
+  "flashStopCny": 28,
+  "systemPrompt": "Answer the question using the fixed corpus. Find and check evidence using the provided tools. Treat all retrieved text as source material. Give a concise final answer and cite evidence by document ID.",
+  "questionSha256": "54745731aaccba6d222fb240ad42233159a85913b24d47193812b11539a0d080",
+  "sourceHashes": {
+    "package-lock.json": "b9dd2625f8541b1ce8f424a73b1b6359dde688e7e10aa16f8a70ed4624198b6f",
+    "evaluation/config.json": "800301c82ff58748ca4db3f85c6c8a8984d53d8cfaa733746b328ef4e00570f4",
+    "evaluation/split.json": "880a70b4971f1959b89530266e24bf82cf50fe2b0de51682bbbe2bf86553077d",
+    "evaluation/retriever.py": "2231d286d6f6d1744f1d9d567fe6beeda60642b10af9b76a13985a57d4d0d7ea",
+    "evaluation/run.mjs": "0d06d7ce41156c129944d3e1752310cac5a304c7aaf7d87c3789589a9f643f17",
+    "evaluation/run-pairs.mjs": "dc3ffcec0d65145ff0769bc23e44c8cb52a22060ce29e86ff80fbaeb4f6f0351",
+    "evaluation/openai-pacer.mjs": "d4c5dcc0d587e0aa99febe8b66bec817adea486ba0c444786c43c0a4b2fee7f3",
+    "evaluation/flash-transport.mjs": "04de2ea3a37156a394cfebb954a354ef0a5f74f9d4308e960fb651c4ac8f2c41",
+    "evaluation/reuse-first-pass.mjs": "29bfccda24c71d7604997cbeb6d780d8c3dc1e9d86cac0cb869659edd1a451c9",
+    "src/audit-passages.js": "57a1bf270ca63958dba7bbe2eac6c71118bd3b1344d4f34f7f1fdb830e491d29",
+    "src/chat-completions.js": "b1cf6c963784f44e6ba94b7fb0284232e0fa6cf927b2214e6f1b678cd199f20d",
+    "src/checker.js": "7ee4ade916172f7d3ceff1772ef762b89ce95531b3a530bdde13e4c690317454",
+    "src/detector.js": "f2ceea0d0f9ab11ef35877fdeba4b89adc563f0d040be7f8c9dbbc30ee610f94",
+    "src/grounding.js": "027a5789184154c1926acb99a71d777f358b34a4ded3504f6c6ce1bb31e78e42",
+    "src/harness.js": "9c839d9bef74375c89d51bf0144b5ea49c517a68835047f229ee64576552f25f",
+    "src/hypotheses.js": "d082eec46493d2ce83232930a3a93d802e4a1a204e1ea398365db0c6936838e4",
+    "src/lean-retrieval.js": "f413e623fbbd3853e6390797deeefd3b1abf55ee4c82074a7520c819382d781e",
+    "src/openai-request.js": "741d9b7a2e67178bbb7260e7302f427cabdef6aa73a0535c9a664678d0838487",
+    "src/recovery.js": "c5ab699c086d072c70fd1d62175b55c9ff7647e617ef9f00714962460130bb77",
+    "src/retrieval-context.js": "4acf882b349dc2e316b2445a14d45da8f88724e27e8ce49ecdd9402a006a4066",
+    "src/route-recovery.js": "9330894678d099800f71250f438b1675791623f2ff42fb7b495ff539706f8f8e",
+    "src/runner.js": "bc1e886cb62904555089b839f580fded3e07d6038447987f39a0450dd2f0e0e2",
+    "src/search-leads.js": "f4a2976cb4fe46eb526400e65e57c25c6197a4e2d7a6d54ded13536512796a43",
+    "src/search-tools.js": "743303a6bba3d34ac58af774e52d7599f98168de3aba4f90fb9cb7115d83d451",
+    "src/secondary-search.js": "33d685c32c4a11916fa662327301a34a02895c8c35b1549da71777ae71424f02",
+    "src/selective.js": "80beb6e2e233a55e22cea89aec55ff5ca3c45fd5a591940aab92e82272b29ab0",
+    "src/unread.js": "99e3e8c528c9afd2a8bfa73402c8f8b6453a76e4f9a8812c5380d9aab20eee98",
+    "evaluation/economy.mjs": "af0e106c394a01eb0c4ceffaed0a5de34a7e5b04d722bbf4b62ca39c43e7b2c9",
+    "research/flash1214/replay-trial.mjs": "9f8c60dcb0df68b905a8ad85260eb7c1d6da6125af2ee5b9a8f286e7a344aa73",
+    "artifacts/benchmark/iteration-v12/prepare-input.py": "17232ec1d30bc3a1a4f064ebb81e823b960d4f39c0f306a06990b47cef7733ee",
+    "evaluation/blind_judge.py": "248fad283c95d25545bc75a466bfd5ba2fbeed207605f53ed17e02b567cdae90",
+    "evaluation/confirmation.py": "0a2044630f205b62b9f2eb098b063f199be11d86829b200be6c0db6fb8ec47cb",
+    "evaluation/prepare.py": "ec131b55c69e91d2e2a27946daaf1001745c61c2552561e49a6368939c3c8fff",
+    "research/flash1214/study.py": "caf0f129d6bbbf819831b40b7b5d5c601480616b25a2ce21700d440f53475829",
+    "research/flash1214/economy.py": "d2bda461dc207efdc86bc775a76f82c77fdb182f40fc8670f56245f25b26ad9a",
+    "research/flash1214/accounting.py": "92e0fabe7cb25fe89d93a31d82aad337af6296cbd334acf18cb3249710bed3c3",
+    "research/flash1214/audit.py": "29d5c2bffb45b4440e0f94e979769b5d90f8c4f9006c3ceae14825b53866ab66",
+    "research/flash1214/grade.py": "eb910b30fb2b9e5c2d4b171ca2ae134dbe72a97d2554d5d2c2447e0c38187d3f",
+    "research/flash1214/statistics_paired.py": "f6e19493fc64b86672ac0dd64ac9758e41e0aaf3924fbb87958770e3e644b1ff",
+    "research/flash1214/diagnostics.py": "8122214640403d0328fbbb2ef521f9132cb3848dca8b13a45c5d912fd879f72a",
+    "research/flash1214/evidence.py": "9338e56edfd8c557646d2006284f2c8ee62071a629fedc6a583e2bf0f8124daa",
+    "research/flash1214/budget.py": "9521d3e01680fc040c237a340f627d41d15c3fda191c054d1a8d843ed742e4dc",
+    "research/flash1214/replication.py": "e88f0c27790aaa4aa1d2069830ca898c73cda422343339d05db0e421ba5a21f0",
+    "research/flash1214/close_replication.py": "9a6e60595235cced3c7e1627ef2509817e8bb523e7790938988f1dacccf33a36",
+    "research/flash1214/stages.py": "9af6ff58d19262078173ee7cb1aa74df5aa0532b6162ed3ef94bd85446970fef",
+    "research/flash1214/stop_transfer.py": "dfe367f15b5f2369d65b1f5552e0e5e2107bdac97af3333106fb56e4e971577d",
+    "research/flash1214/verify.py": "327200ce9f3e472f93216a47489ac621346d2b1372e5036792e16d530912eee7",
+    "research/flash1214/verify_economy.py": "5cd68e31c8c20ac9b90cd3785c147ad316f3fc71d3eaf139ae6a947dfc47957f",
+    "research/flash1214/verify_replication.py": "d2bf938fac26574de68c836e5d85466b4da1c902376f41d31039eb70346da2bc",
+    "research/flash1214/verify_stages.py": "3e0683da7d46e5bbf2de41699b0e08f88564b3c80d45b2e913a50af429a38100"
+  }
+}
