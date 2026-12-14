@@ -1,5 +1,9 @@
 # 进展感知的重复调用提醒
 
+**Flash 1214 实验，2026 年 12 月 14 日**　新版短测中，官方插件和本文完整版均答对 5/8 题，本文模型费低 32.5%，费用区间跨过零。另有 100 题离线检索诊断。正式留出题尚未开始作答。[实验设计与预算](research/flash1214/README.md) · [短测与逐题结果](artifacts/benchmark/iteration-v16/README.md) · [公开数据复算](research/flash1214/verify.py)
+
+## 前期结果
+
 课程项目以 DeepSeek Harness 的重复调用提醒为基线，研究多轮检索问答中何时该提醒 Agent 调整检索方向。任务使用 `search` 和 `get_document` 两个原生只读工具。在 GPT‑6 Luna 的 24 道配对开发题上，官方插件答对 12 题，本文插件答对 15 题，平均每题模型费用降低 69.8%。[选题实验报告](实验报告.md) · [选题方案](进展感知重复调用提醒_选题方案.md)
 
 **DeepSeek Flash 新题验证**　将 `split-fast` [冻结在 53bfdf7](https://github.com/Passer1202/dsh-3d-plugin/tree/flash-split-fast-20261212) 后，另抽 12 道没参与过开发的题，两组从头作答。官方答对 **6/12**，冻结版答对 **8/12**，每题模型费由 0.09162 元降至 0.05129 元，**节省 44.0%**。冻结版在 11 题上更便宜，但平均每题多用 6.6 秒。正确率差异未达到统计显著，默认配置不变。[新题逐题结果与费用](artifacts/benchmark/iteration-v15/README.md) · [离线复算](artifacts/benchmark/iteration-v15/verify.py)
