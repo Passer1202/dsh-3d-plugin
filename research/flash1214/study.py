@@ -149,7 +149,14 @@ def plan_run(node, create=False):
     cmd = [node, EVAL/"run-pairs.mjs", "--provider", "deepseek", "--protocol", OUT/"protocol.json",
            "--cohort", "development", "--questions", OUT/"questions.jsonl", "--concurrency", str(WORKERS),
            "--flash-stop-cny", str(CAP), "--plan"]
-    raw = subprocess.check_output(cmd, cwd=ROOT)
+    if not create and (OUT/"runs/complete.json").is_file():
+        # Later experiments change the runner. Re-scoring the closed pilot uses
+        # only the original pre-sampling manifest and the exact Git sources.
+        path = OUT/"plan.json"
+        raw = subprocess.check_output(["git","show","ad539f39a5a7700941ecbeede82518d4e992d9e0:"+
+                                       str(path.relative_to(ROOT))], cwd=ROOT)
+    else:
+        raw = subprocess.check_output(cmd, cwd=ROOT)
     manifest = json.loads(raw)
     check_schedule(manifest["schedule"], plan, "development")
     old = read(BENCH/"iteration-v15/plan.json")

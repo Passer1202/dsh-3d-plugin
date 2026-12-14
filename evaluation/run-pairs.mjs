@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { appendFileSync } from 'node:fs';
 import { mkdir, mkdtemp, readFile, readdir, link, stat, unlink, writeFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { evaluationConfig, questionMap, readJson, recordTrial, retrievalBridge, verifyRetrieval } from './run.mjs';
@@ -174,6 +174,11 @@ async function main() {
     import('../src/runner.js'), import('../src/checker.js'),
   ]);
   const protocol = JSON.parse(protocolText);
+  if (protocol.journalFingerprint !== undefined && (!flash || !protocol.requireFrozenPlan
+      || typeof protocol.journalFingerprint !== 'string' || !protocol.journalFingerprint
+      || protocol.firstPass || protocol.baseline)) {
+    throw new Error('Journaled Flash pairs need a fresh run and a locked model fingerprint');
+  }
   if (protocol.requireFrozenPlan && (!flash || protocol.concurrency !== Number(values.concurrency)
       || protocol.flashStopCny !== Number(threshold) || protocol.offPeakOnly !== true
       || values['max-pairs'] !== undefined || values.cohort !== protocol.lockedCohort)) {
@@ -283,11 +288,18 @@ async function main() {
     }
     const concurrency = Number(values.concurrency);
     const traffic = join(values.output, 'requests.jsonl');
+    const dispatches = join(values.output, 'dispatches.jsonl');
+    const readLedger = async file => (await readFile(file, 'utf8').catch(absent) ?? '')
+      .split('\n').filter(Boolean).map(line => JSON.parse(line));
+    const journal = protocol.journalFingerprint && {
+      fingerprint: protocol.journalFingerprint, starts: await readLedger(dispatches),
+      onDispatch: entry => appendFileSync(dispatches, JSON.stringify(entry) + '\n', {mode:0o600,flush:true}),
+    };
     const onAttempt = event => appendFileSync(traffic, JSON.stringify({ at: Date.now(), concurrency, ...event }) + '\n', { mode: 0o600 });
     const pacer = flash ? createFlashTransport({
       onAttempt, stopCny: threshold === undefined ? Infinity : Number(threshold),
       offPeakOnly: protocol.offPeakOnly === true,
-      prior: (await readFile(traffic, 'utf8').catch(absent) ?? '').split('\n').filter(Boolean).map(line => JSON.parse(line)),
+      prior: await readLedger(traffic), journal,
     }) : createOpenAIPacer({
       maxConcurrent: concurrency, allowSmallBypass: true,
       fetchImpl(url, options) {
@@ -311,13 +323,15 @@ async function main() {
             trial, output: values.output, config,
             async record(output) {
               await verifyRetrieval(retrieval, config);
+              const send = journal ? (url, options) => pacer.fetch(url, options, trial.id + '/' + basename(output)) : fetchImpl;
+              const check = journal ? checker.createOpenAIProgressChecker({ ...config.checker, apiKey, fetchImpl:send }) : checkProgress;
               return recordTrial({
                 trial, output, config, question: questions.get(trial.queryId),
                 run: trial.condition === 'C' && passes.size
                   ? reuseFirstPass(runtime.runHarnessTask, passes.get(trial.queryId), config.timeoutMs)
                   : runtime.runHarnessTask,
-                provider: { ...config.agent, apiKey, retrieval, detectorOptions: config.detector, fetchImpl,
-                  systemPrompt: runtime.SYSTEM_PROMPT, checkProgress: trial.condition === 'C' ? checkProgress : undefined },
+                provider: { ...config.agent, apiKey, retrieval, detectorOptions: config.detector, fetchImpl:send,
+                  systemPrompt: runtime.SYSTEM_PROMPT, checkProgress: trial.condition === 'C' ? check : undefined },
               });
             },
           });

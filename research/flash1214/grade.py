@@ -35,6 +35,13 @@ def references(questions, pin):
                     records[q] = row
         need(records.keys()==questions.keys(), "Incomplete labels")
         save(private,json_lines(records[q] for q in questions))
+    # Bind a re-opened cache to the scoring snapshot. The private receipt also
+    # binds the dataset and question revisions before the first blind review.
+    if (OUT/"analysis.json").exists():
+        need(digest(private)==read(OUT/"analysis.json")["review"]["hashes"][private.name],
+             "Reference cache differs from published receipt")
+    save(OUT/"blind/reference-receipt.json", {"dataset":pin, "questionSha256":digest(OUT/"questions.jsonl"),
+                                             "referenceSha256":digest(private)})
     rows = lines(private)
     need([r["query_id"] for r in rows]==list(questions) and all(r["query"]==questions[r["query_id"]]["query"]
          and r["answer"].strip() for r in rows), "Changed question in scoring material")
