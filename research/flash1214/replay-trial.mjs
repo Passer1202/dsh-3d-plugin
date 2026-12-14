@@ -15,10 +15,10 @@ export function reply(content, usage, truncated) {
     usage:usage.raw, choices:[{message,finish_reason:truncated?'length':calls.length?'tool_calls':'stop'}]});
 }
 
-export async function replayTrial({ plan, retrieval, receipts }, saved, start, events, mode, profile) {
+export async function replayTrial({ plan, retrieval, receipts, firstPassOnly=false }, saved, start, events, mode, profile) {
   const replies = saved.session_log.filter(e=>e.type==='assistant/message');
   assert.equal(saved.steps, replies.length);
-  const initial = profile === 'balanced';
+  const initial = firstPassOnly || profile === 'balanced';
   const stop = initial ? events.findIndex(e=>e.type==='recovery_start') : -1;
   const expected = stop < 0 ? events : events.slice(0,stop);
   const length = stop < 0 ? saved.steps : events[stop].previousSteps;

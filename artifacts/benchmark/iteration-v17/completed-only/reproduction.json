@@ -1,0 +1,25 @@
+{
+  "providerRequests": 0,
+  "stages": {
+    "dev4": {
+      "archiveSha256": "d3a2daf903501142392e891bc2230dfe81ad0567ba75dc34a2cdcd746b3984fc",
+      "profile": "contrast",
+      "trials": 27,
+      "fullMatched": 567,
+      "firstPassMatched": 289,
+      "firstPassTrials": 13,
+      "noReminderIdentical": 14,
+      "noReminderDiverged": 0
+    },
+    "transfer2": {
+      "archiveSha256": "4eb4017f46fa3bc0839bcaf7d522d0be5c04f5ca4ae498c85c7bc4a9cda5e123",
+      "profile": "balanced",
+      "trials": 14,
+      "fullMatched": 319,
+      "firstPassMatched": 177,
+      "firstPassTrials": 8,
+      "noReminderIdentical": 6,
+      "noReminderDiverged": 0
+    }
+  }
+}
