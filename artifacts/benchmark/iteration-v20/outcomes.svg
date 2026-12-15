@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>哪些题改变了结果</title>
+<desc>按上一版和新版的正误分组，列出题数和两组平均决策轮数。</desc>
+<rect width="1600" height="900" fill="#FAFCFB"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1600" height="11" fill="#006D64"/>
+<text x="72" y="74" font-size="24" fill="#006D64" font-weight="700" text-anchor="start">DEEPSEEK FLASH 1214     /     BROWSECOMP-PLUS</text>
+<text x="1528" y="74" font-size="28" fill="#132C38" font-weight="700" text-anchor="end">同题复测    ·    120 道题</text>
+<text x="70" y="151" font-size="50" fill="#132C38" font-weight="700" text-anchor="start">哪些题改变了结果</text>
+<rect x="72" y="190" width="1456" height="2" fill="#D6E3E5"/>
+<rect x="72" y="238" width="1456" height="52" fill="#E3EBED"/>
+<rect x="72" y="238" width="594.53" height="52" fill="#132C38"/>
+<rect x="666.53" y="238" width="194.13" height="52" fill="#006D64"/>
+<rect x="860.67" y="238" width="182.0" height="52" fill="#395DA3"/>
+<rect x="1042.67" y="238" width="485.33" height="52" fill="#526D86"/>
+<text x="72" y="361" font-size="28" fill="#445E69" font-weight="700" text-anchor="start">配对结果</text>
+<text x="703" y="361" font-size="28" fill="#445E69" font-weight="700" text-anchor="end">题数</text>
+<text x="1089" y="361" font-size="28" fill="#445E69" font-weight="700" text-anchor="end">contrast 平均轮数</text>
+<text x="1527" y="361" font-size="28" fill="#445E69" font-weight="700" text-anchor="end">guided-v2 平均轮数</text>
+<rect x="72" y="382" width="1456" height="1" fill="#D6E3E5"/>
+<rect x="72" y="404" width="22" height="22" fill="#132C38"/>
+<text x="120" y="426" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">两组均答对</text>
+<text x="703" y="426" font-size="32" fill="#132C38" font-weight="700" text-anchor="end">49</text>
+<text x="1089" y="426" font-size="31" fill="#395DA3" font-weight="700" text-anchor="end">12.49</text>
+<text x="1527" y="426" font-size="31" fill="#006D64" font-weight="700" text-anchor="end">8.92</text>
+<rect x="72" y="451" width="1456" height="1" fill="#D6E3E5"/>
+<rect x="72" y="473" width="22" height="22" fill="#006D64"/>
+<text x="120" y="495" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">仅 guided-v2 答对</text>
+<text x="703" y="495" font-size="32" fill="#006D64" font-weight="700" text-anchor="end">16</text>
+<text x="1089" y="495" font-size="31" fill="#395DA3" font-weight="700" text-anchor="end">23.94</text>
+<text x="1527" y="495" font-size="31" fill="#006D64" font-weight="700" text-anchor="end">19.12</text>
+<rect x="72" y="520" width="1456" height="1" fill="#D6E3E5"/>
+<rect x="72" y="542" width="22" height="22" fill="#395DA3"/>
+<text x="120" y="564" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">仅 contrast 答对</text>
+<text x="703" y="564" font-size="32" fill="#395DA3" font-weight="700" text-anchor="end">15</text>
+<text x="1089" y="564" font-size="31" fill="#395DA3" font-weight="700" text-anchor="end">22.80</text>
+<text x="1527" y="564" font-size="31" fill="#006D64" font-weight="700" text-anchor="end">27.07</text>
+<rect x="72" y="589" width="1456" height="1" fill="#D6E3E5"/>
+<rect x="72" y="611" width="22" height="22" fill="#526D86"/>
+<text x="120" y="633" font-size="29" fill="#132C38" font-weight="700" text-anchor="start">两组均答错</text>
+<text x="703" y="633" font-size="32" fill="#526D86" font-weight="700" text-anchor="end">40</text>
+<text x="1089" y="633" font-size="31" fill="#395DA3" font-weight="700" text-anchor="end">26.18</text>
+<text x="1527" y="633" font-size="31" fill="#006D64" font-weight="700" text-anchor="end">25.02</text>
+<rect x="72" y="661" width="1456" height="2" fill="#D6E3E5"/>
+<text x="72" y="726" font-size="31" fill="#132C38" font-weight="700" text-anchor="start">每题平均决策轮数从 19.87 变为 17.92，超过 50 轮的题从 9 道变为 2 道。</text>
+<text x="72" y="790" font-size="26" fill="#445E69" font-weight="400" text-anchor="start">第 95 百分位耗时从 93.9 秒变为 55.2 秒。每轮可并行执行最多 4 个工具调用。</text>
+<text x="72" y="847" font-size="24" fill="#445E69" font-weight="400" text-anchor="start">每题每组各一次。两批作答时间、缓存及网络条件不同，轮数和延迟只作描述。</text>
+</g></svg>

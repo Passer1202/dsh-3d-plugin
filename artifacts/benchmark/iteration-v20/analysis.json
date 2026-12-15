@@ -1,0 +1,437 @@
+{
+  "test": "Same-question transfer, existing A/C versus new guided-v2",
+  "inputs": {
+    "plan.json": "80be66d592e5f9125cd8d4276ccdd2c5ba17d9c2606f5405ed270394190603cd",
+    "closure.json": "2ebc3264fc4e219fdabd6581e40068f5cdc8fb42959b707b5f8dc33c4ab73703",
+    "replay.json": "5b50165d33364b3c369361f52816d7618828dc6935f6c17f9ee04a98fd6b2f4c",
+    "scored.json": "1b8276a561f6f61ba89fe211aa82c9d55cc08dd65bd52798427c00f0057d3ffd"
+  },
+  "archive": {
+    "pairs.csv": "871c544b530897b2d59c85da8a4ee9bfac7b62bc50cf1f3dd45caaa1fc23c9bb",
+    "scored.json": "5033253e5f2a1077eccfda24bd6878d7c7401ab75af93db74be1e272d85cde5e",
+    "diagnostics.json": "2cf933dfe63c2487886e29e0493a6401f7c019c276f7c163989a74ab9cd4cea0",
+    "closure.json": "865082e99194b98698095f5385f00b6ff76940baa8e99faf38ad57749e33c1ad"
+  },
+  "arms": {
+    "A": {
+      "n": 120,
+      "correct": 61,
+      "accuracy": 0.5083333333333333,
+      "exhausted": 0,
+      "cny": 17.64993856,
+      "upperCny": 17.83108956,
+      "meanCny": 0.14708282133333334,
+      "meanUpperCny": 0.14859241299999998,
+      "perCorrect": 0.2893432550819672,
+      "perCorrectUpper": 0.29231294360655735,
+      "medianCny": 0.1107783,
+      "p95Cny": 0.38839664,
+      "p95UpperCny": 0.42303148,
+      "uncachedCny": 184.948755,
+      "decisions": 2314,
+      "meanDecisions": 19.283333333333335,
+      "medianDecisions": 18.0,
+      "meanDecisionsCorrect": 12.868852459016393,
+      "p95Decisions": 41,
+      "over24": 35,
+      "over50": 2,
+      "meanSeconds": 28.129941666666664,
+      "medianSeconds": 24.485500000000002,
+      "p95Seconds": 69.361,
+      "reminded": 0,
+      "search": 4323,
+      "read": 260,
+      "reminders": 0,
+      "inputTokens": 183669143,
+      "cachedInputTokens": 170713078,
+      "outputTokens": 319903
+    },
+    "C": {
+      "n": 120,
+      "correct": 64,
+      "accuracy": 0.5333333333333333,
+      "exhausted": 0,
+      "cny": 7.58722006,
+      "upperCny": 7.69229406,
+      "meanCny": 0.06322683383333333,
+      "meanUpperCny": 0.0641024505,
+      "perCorrect": 0.1185503134375,
+      "perCorrectUpper": 0.1201920946875,
+      "medianCny": 0.03824824,
+      "p95Cny": 0.17552504,
+      "p95UpperCny": 0.19134688,
+      "uncachedCny": 83.137334,
+      "decisions": 2384,
+      "meanDecisions": 19.866666666666667,
+      "medianDecisions": 14.0,
+      "meanDecisionsCorrect": 14.90625,
+      "p95Decisions": 61,
+      "over24": 32,
+      "over50": 9,
+      "meanSeconds": 32.206275,
+      "medianSeconds": 19.7075,
+      "p95Seconds": 93.914,
+      "reminded": 108,
+      "search": 4252,
+      "read": 347,
+      "reminders": 177,
+      "inputTokens": 81420726,
+      "cachedInputTokens": 77091953,
+      "outputTokens": 429152
+    },
+    "G": {
+      "n": 120,
+      "correct": 65,
+      "accuracy": 0.5416666666666666,
+      "exhausted": 0,
+      "cny": 6.37679656,
+      "upperCny": 6.37679656,
+      "meanCny": 0.053139971333333334,
+      "meanUpperCny": 0.053139971333333334,
+      "perCorrect": 0.09810456246153845,
+      "perCorrectUpper": 0.09810456246153845,
+      "medianCny": 0.0496615,
+      "p95Cny": 0.11703252,
+      "p95UpperCny": 0.11703252,
+      "uncachedCny": 58.378074,
+      "decisions": 2150,
+      "meanDecisions": 17.916666666666668,
+      "medianDecisions": 17.0,
+      "meanDecisionsCorrect": 11.430769230769231,
+      "p95Decisions": 39,
+      "over24": 28,
+      "over50": 2,
+      "meanSeconds": 23.212416666666666,
+      "medianSeconds": 19.7765,
+      "p95Seconds": 55.217,
+      "reminded": 89,
+      "search": 3706,
+      "read": 337,
+      "reminders": 220,
+      "inputTokens": 57196878,
+      "cachedInputTokens": 53062528,
+      "outputTokens": 295299
+    }
+  },
+  "guidedVersus": {
+    "C": {
+      "conservative": {
+        "n": 120,
+        "wins": [
+          "122",
+          "1150",
+          "23",
+          "572",
+          "592",
+          "168",
+          "51",
+          "1224",
+          "238",
+          "970",
+          "854",
+          "166",
+          "770",
+          "245",
+          "1249",
+          "1039"
+        ],
+        "losses": [
+          "409",
+          "618",
+          "910",
+          "642",
+          "584",
+          "1265",
+          "772",
+          "1019",
+          "1148",
+          "1233",
+          "972",
+          "1026",
+          "863",
+          "100",
+          "724"
+        ],
+        "gain": 0.008333333333333333,
+        "twoSidedMcNemarP": 1.0,
+        "accuracyOneSided95Lower": -0.11960359548564814,
+        "relativeSaving": 0.15953451862842105,
+        "relativeSaving95": [
+          -0.03352995342839726,
+          0.3134238108170997
+        ],
+        "meanCnyDifference95": [
+          -0.023836812499999995,
+          0.0017736938333333303
+        ],
+        "cheaper": 57
+      },
+      "otherEndpoint": {
+        "n": 120,
+        "wins": [
+          "122",
+          "1150",
+          "23",
+          "572",
+          "592",
+          "168",
+          "51",
+          "1224",
+          "238",
+          "970",
+          "854",
+          "166",
+          "770",
+          "245",
+          "1249",
+          "1039"
+        ],
+        "losses": [
+          "409",
+          "618",
+          "910",
+          "642",
+          "584",
+          "1265",
+          "772",
+          "1019",
+          "1148",
+          "1233",
+          "972",
+          "1026",
+          "863",
+          "100",
+          "724"
+        ],
+        "gain": 0.008333333333333333,
+        "twoSidedMcNemarP": 1.0,
+        "accuracyOneSided95Lower": -0.11960359548564814,
+        "relativeSaving": 0.17101497807274413,
+        "relativeSaving95": [
+          -0.020249706482935448,
+          0.3224631389807401
+        ],
+        "meanCnyDifference95": [
+          -0.024847676000000003,
+          0.0010747574999999973
+        ],
+        "cheaper": 57
+      },
+      "knownOnly": {
+        "n": 120,
+        "wins": [
+          "122",
+          "1150",
+          "23",
+          "572",
+          "592",
+          "168",
+          "51",
+          "1224",
+          "238",
+          "970",
+          "854",
+          "166",
+          "770",
+          "245",
+          "1249",
+          "1039"
+        ],
+        "losses": [
+          "409",
+          "618",
+          "910",
+          "642",
+          "584",
+          "1265",
+          "772",
+          "1019",
+          "1148",
+          "1233",
+          "972",
+          "1026",
+          "863",
+          "100",
+          "724"
+        ],
+        "gain": 0.008333333333333333,
+        "twoSidedMcNemarP": 1.0,
+        "accuracyOneSided95Lower": -0.11960359548564814,
+        "relativeSaving": 0.15953451862842105,
+        "relativeSaving95": [
+          -0.03352995342839726,
+          0.3134238108170997
+        ],
+        "meanCnyDifference95": [
+          -0.023836812499999995,
+          0.0017736938333333303
+        ],
+        "cheaper": 57
+      },
+      "bothCorrect": 49,
+      "bothWrong": 40,
+      "meanTurnsBothCorrect": {
+        "C": 12.489795918367347,
+        "G": 8.918367346938776
+      },
+      "costDifferenceBelowZero": false,
+      "savingAtLeast25Percent": false,
+      "sampleGate": false,
+      "accuracyImprovementAtFivePercent": false,
+      "uncachedSaving": 0.29781157043116147,
+      "outputReduction": 0.31190114458280516,
+      "p95Reduction": 0.4120471921119322
+    },
+    "A": {
+      "conservative": {
+        "n": 120,
+        "wins": [
+          "122",
+          "509",
+          "1150",
+          "592",
+          "472",
+          "168",
+          "947",
+          "792",
+          "806",
+          "886",
+          "854",
+          "983",
+          "870",
+          "1039"
+        ],
+        "losses": [
+          "579",
+          "910",
+          "62",
+          "772",
+          "904",
+          "621",
+          "972",
+          "1209",
+          "638",
+          "724"
+        ],
+        "gain": 0.03333333333333333,
+        "twoSidedMcNemarP": 0.5412561893463135,
+        "accuracyOneSided95Lower": -0.08264327882739253,
+        "relativeSaving": 0.6387071525307337,
+        "relativeSaving95": [
+          0.5801668157804591,
+          0.6861867735168417
+        ],
+        "meanCnyDifference95": [
+          -0.11456571166666668,
+          -0.07414639699999999
+        ],
+        "cheaper": 110
+      },
+      "otherEndpoint": {
+        "n": 120,
+        "wins": [
+          "122",
+          "509",
+          "1150",
+          "592",
+          "472",
+          "168",
+          "947",
+          "792",
+          "806",
+          "886",
+          "854",
+          "983",
+          "870",
+          "1039"
+        ],
+        "losses": [
+          "579",
+          "910",
+          "62",
+          "772",
+          "904",
+          "621",
+          "972",
+          "1209",
+          "638",
+          "724"
+        ],
+        "gain": 0.03333333333333333,
+        "twoSidedMcNemarP": 0.5412561893463135,
+        "accuracyOneSided95Lower": -0.08264327882739253,
+        "relativeSaving": 0.6423776270910054,
+        "relativeSaving95": [
+          0.5834554001677077,
+          0.6899280350343594
+        ],
+        "meanCnyDifference95": [
+          -0.11676225433333333,
+          -0.07525571516666665
+        ],
+        "cheaper": 110
+      },
+      "knownOnly": {
+        "n": 120,
+        "wins": [
+          "122",
+          "509",
+          "1150",
+          "592",
+          "472",
+          "168",
+          "947",
+          "792",
+          "806",
+          "886",
+          "854",
+          "983",
+          "870",
+          "1039"
+        ],
+        "losses": [
+          "579",
+          "910",
+          "62",
+          "772",
+          "904",
+          "621",
+          "972",
+          "1209",
+          "638",
+          "724"
+        ],
+        "gain": 0.03333333333333333,
+        "twoSidedMcNemarP": 0.5412561893463135,
+        "accuracyOneSided95Lower": -0.08264327882739253,
+        "relativeSaving": 0.6387071525307337,
+        "relativeSaving95": [
+          0.5801668157804591,
+          0.6861867735168417
+        ],
+        "meanCnyDifference95": [
+          -0.11456571166666668,
+          -0.07414639699999999
+        ],
+        "cheaper": 110
+      },
+      "bothCorrect": 51,
+      "bothWrong": 45,
+      "meanTurnsBothCorrect": {
+        "A": 10.588235294117647,
+        "G": 9.666666666666666
+      },
+      "costDifferenceBelowZero": true,
+      "savingAtLeast25Percent": true,
+      "sampleGate": true,
+      "accuracyImprovementAtFivePercent": false,
+      "uncachedSaving": 0.6843554096917279,
+      "outputReduction": 0.07691081359036955,
+      "p95Reduction": 0.20391862862415489
+    }
+  },
+  "guardRetries": 21,
+  "stopReasons": {
+    "completed": 120
+  }
+}

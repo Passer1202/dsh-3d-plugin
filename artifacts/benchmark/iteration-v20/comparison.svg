@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img">
+<title>同一批检索题的正确率与模型费用</title>
+<desc>官方插件 答对 61 题，contrast 答对 64 题，guided-v2 答对 65 题。费用柱按已有回执绘制。</desc>
+<rect width="1600" height="900" fill="#FAFCFB"/>
+<g font-family="PingFang SC, Hiragino Sans GB, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1600" height="11" fill="#006D64"/>
+<text x="72" y="74" font-size="24" fill="#006D64" font-weight="700" text-anchor="start">DEEPSEEK FLASH 1214     /     BROWSECOMP-PLUS</text>
+<text x="1528" y="74" font-size="28" fill="#132C38" font-weight="700" text-anchor="end">同题复测    ·    120 道题</text>
+<text x="70" y="151" font-size="50" fill="#132C38" font-weight="700" text-anchor="start">同一批检索题的正确率与模型费用</text>
+<rect x="72" y="190" width="1456" height="2" fill="#D6E3E5"/>
+<text x="72" y="253" font-size="30" fill="#132C38" font-weight="700" text-anchor="start">插件</text>
+<text x="390" y="253" font-size="30" fill="#132C38" font-weight="700" text-anchor="start">答对题数</text>
+<text x="390" y="301" font-size="22" fill="#445E69" font-weight="400" text-anchor="middle">0</text>
+<text x="716" y="301" font-size="22" fill="#445E69" font-weight="400" text-anchor="middle">120</text>
+<text x="949" y="253" font-size="30" fill="#132C38" font-weight="700" text-anchor="start">每题平均模型费（元）</text>
+<text x="949" y="301" font-size="22" fill="#445E69" font-weight="400" text-anchor="middle">0</text>
+<text x="1275" y="301" font-size="22" fill="#445E69" font-weight="400" text-anchor="middle">0.15</text>
+<rect x="72" y="314" width="1456" height="1" fill="#D6E3E5"/>
+<text x="73" y="373" font-size="31" fill="#637789" font-weight="700" text-anchor="start">A</text>
+<text x="129" y="373" font-size="31" fill="#132C38" font-weight="400" text-anchor="start">官方插件</text>
+<rect x="390" y="345" width="326" height="35" fill="#E3EBED"/>
+<rect x="390" y="345" width="165.72" height="35" fill="#637789"/>
+<rect x="949" y="345" width="326" height="35" fill="#E3EBED"/>
+<rect x="949" y="345" width="319.66" height="35" fill="#637789"/>
+<text x="880" y="361" font-size="32" fill="#637789" font-weight="700" text-anchor="end">61 / 120</text>
+<text x="880" y="395" font-size="24" fill="#445E69" font-weight="400" text-anchor="end">50.8%</text>
+<text x="1527" y="361" font-size="32" fill="#637789" font-weight="700" text-anchor="end">0.14708</text>
+<text x="1527" y="395" font-size="23" fill="#445E69" font-weight="400" text-anchor="end">上界 0.14859</text>
+<rect x="72" y="417" width="1456" height="1" fill="#D6E3E5"/>
+<text x="73" y="476" font-size="31" fill="#395DA3" font-weight="700" text-anchor="start">C</text>
+<text x="129" y="476" font-size="31" fill="#132C38" font-weight="400" text-anchor="start">contrast</text>
+<rect x="390" y="448" width="326" height="35" fill="#E3EBED"/>
+<rect x="390" y="448" width="173.87" height="35" fill="#395DA3"/>
+<rect x="949" y="448" width="326" height="35" fill="#E3EBED"/>
+<rect x="949" y="448" width="137.41" height="35" fill="#395DA3"/>
+<text x="880" y="464" font-size="32" fill="#395DA3" font-weight="700" text-anchor="end">64 / 120</text>
+<text x="880" y="498" font-size="24" fill="#445E69" font-weight="400" text-anchor="end">53.3%</text>
+<text x="1527" y="464" font-size="32" fill="#395DA3" font-weight="700" text-anchor="end">0.06323</text>
+<text x="1527" y="498" font-size="23" fill="#445E69" font-weight="400" text-anchor="end">上界 0.06410</text>
+<rect x="72" y="520" width="1456" height="1" fill="#D6E3E5"/>
+<text x="73" y="579" font-size="31" fill="#006D64" font-weight="700" text-anchor="start">G</text>
+<text x="129" y="579" font-size="31" fill="#132C38" font-weight="700" text-anchor="start">guided-v2</text>
+<rect x="390" y="551" width="326" height="35" fill="#E3EBED"/>
+<rect x="390" y="551" width="176.58" height="35" fill="#006D64"/>
+<rect x="949" y="551" width="326" height="35" fill="#E3EBED"/>
+<rect x="949" y="551" width="115.49" height="35" fill="#006D64"/>
+<text x="880" y="567" font-size="32" fill="#006D64" font-weight="700" text-anchor="end">65 / 120</text>
+<text x="880" y="601" font-size="24" fill="#445E69" font-weight="400" text-anchor="end">54.2%</text>
+<text x="1527" y="567" font-size="32" fill="#006D64" font-weight="700" text-anchor="end">0.05314</text>
+<text x="1527" y="601" font-size="23" fill="#445E69" font-weight="400" text-anchor="end">回执齐全</text>
+<rect x="72" y="630" width="1456" height="2" fill="#D6E3E5"/>
+<text x="72" y="703" font-size="34" fill="#132C38" font-weight="700" text-anchor="start">与 contrast 相比，guided-v2 多答对 1 题，按保守口径每题费用减少 16.0%。</text>
+<text x="72" y="768" font-size="26" fill="#445E69" font-weight="400" text-anchor="start">仅 guided-v2 答对 16 题，仅 contrast 答对 15 题。正确率差异的双侧精确检验 p = 1.0000。</text>
+<text x="72" y="834" font-size="24" fill="#445E69" font-weight="400" text-anchor="start">图中费用柱按已有回执绘制。保守比较用新组上界与旧组下界。两组历史成绩来自此前测试，未同期重跑。</text>
+</g></svg>

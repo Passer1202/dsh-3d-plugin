@@ -118,6 +118,15 @@ class ReceiptChecks(unittest.TestCase):
 
 
 class Mechanisms(unittest.TestCase):
+    def test_guidance_may_only_point_to_previous_unread_results(self):
+        guard = {"type":"refusal_guard","leads":["hit"]}
+        search = {"type":"tool","tool":"search","arguments":{"query":"q"},"result":[{"docid":"hit"}]}
+        read = {"type":"tool","tool":"get_document","result":{"docid":"hit"}}
+        self.assertEqual(observed([search,guard],set())["verifiedGuardIds"],1)
+        for seq in ([guard,search], [search,read,guard], [search,dict(guard,leads=["hit","hit"])]):
+            with self.assertRaises(ValueError):
+                observed(seq,set())
+
     def test_time_window_and_relevance_are_distinct(self):
         events = [
             {"type":"usage"},
