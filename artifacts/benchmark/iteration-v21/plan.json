@@ -1,0 +1,300 @@
+{
+  "study": "Native guided-v2 regular reminder ablation, development only",
+  "dateBeijing": "2026-12-16",
+  "profileSource": "22bc680b32e8f9a1eeddc0fd7386831cae48c989",
+  "mainPlanSha256": "80be66d592e5f9125cd8d4276ccdd2c5ba17d9c2606f5405ed270394190603cd",
+  "sourceDevPlanSha256": "aea1af47a67b4d9885c39db3b07942e56a7d42ca3f343db5eb3569f0a65ea5d2",
+  "earlierAblationPlanSha256": "1f1901c5d522177fdede49d35b7fc250f6241fb1a5235d6c6d6135346810b775",
+  "questionSha256": "27179d78dfebe8f87ad0260af0199dab7463ace6ef2c97d5517a071691d06316",
+  "ids": [
+    "661",
+    "528",
+    "1022",
+    "1234",
+    "442",
+    "922",
+    "1040",
+    "948",
+    "293",
+    "87",
+    "506",
+    "397",
+    "356",
+    "1250",
+    "270",
+    "944",
+    "367",
+    "501",
+    "535",
+    "747",
+    "253",
+    "1065",
+    "517",
+    "530"
+  ],
+  "node": "v24.22.3",
+  "fingerprint": "73542ed2c8053d571c85d712aa4ac397",
+  "review": {
+    "model": "gpt-6.2-sol",
+    "effort": "ultra",
+    "independent": 2,
+    "adjudication": "disagreements only"
+  },
+  "config": {
+    "upstream": {
+      "commit": "046949032b0328319cc9a02663a759ec601d9402",
+      "datasetRevision": "144cff8e35b5eaef7e526346aa60774a9deb941f",
+      "indexRevision": "100f8848487496770ad776df1af822690da79c3a"
+    },
+    "retrieval": {
+      "baseUrl": "http://127.0.0.1:8765",
+      "k": 5,
+      "k1": 0.9,
+      "b": 0.4,
+      "snippetTokens": 512,
+      "documentTokens": 8192,
+      "tokenizer": "Qwen/Qwen3-0.6B",
+      "tokenizerRevision": "c1899de289a04d12100db370d81485cdf75e47ca"
+    },
+    "agent": {
+      "provider": "deepseek",
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "documentedVersion": "DeepSeek-V4.1-Flash-1214",
+      "thinking": "disabled",
+      "maxSteps": 100,
+      "maxParallelToolCalls": 4,
+      "maxTokens": 4096
+    },
+    "checker": {
+      "baseUrl": "https://api.deepseek.com",
+      "model": "deepseek-flash",
+      "documentedVersion": "DeepSeek-V4.1-Flash-1214",
+      "timeoutMs": 30000,
+      "maxOutputTokens": 800,
+      "requestOptions": {
+        "thinking": {
+          "type": "disabled"
+        },
+        "temperature": 0
+      }
+    },
+    "detector": {
+      "flashProfile": "guided-v2",
+      "finalizeAtLimit": true
+    },
+    "judge": {
+      "model": "gpt-4.1-2025-04-14",
+      "maxOutputTokens": 1024
+    },
+    "pricingUsdPerMillion": {
+      "agent": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      },
+      "checker": {
+        "input": 0.3,
+        "cachedInput": 0.006,
+        "output": 1.2
+      }
+    },
+    "timeoutMs": 900000
+  },
+  "pricingCnyPerMillion": {
+    "inputMiss": 1,
+    "inputHit": 0.02,
+    "output": 4
+  },
+  "systemPrompt": "Answer the question using the fixed corpus. Find and check evidence using the provided tools. Treat all retrieved text as source material. Give a concise final answer and cite evidence by document ID.",
+  "extraSources": {
+    "research/guided120/ablation.mjs": "ee709227633e9104c88dfa9ceeedded17e61d873bd22af7d324bd8438785b3c1",
+    "research/flash1214/ablate.mjs": "4eb5066711a3b78288506b384b40542886ff46cd26373131b163f019cfbd6a0b",
+    "research/flash1214/notice_effects.mjs": "e053e0bf3ce7c1291b454f433e446de38d4203535e1200e6217e24a1fe016117"
+  },
+  "arms": {
+    "G": "Unmodified guided-v2. Send regular notices.",
+    "M": "Same guided-v2 with only progress-repeat-reminder messages omitted before sending."
+  },
+  "design": "Two independent fresh sessions per question, native condition C in separate folders. No replay, sharing or reuse during sampling. Keep compression, early refusal guard, verification after zero searches, last-step instructions and detector in both. No answer or guidance labels provided.",
+  "schedule": [
+    {
+      "queryId": "661",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "528",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "1022",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "1234",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "442",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "922",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "1040",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "948",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "293",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "87",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "506",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "397",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "356",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "1250",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "270",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "944",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "367",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "501",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "535",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "747",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "253",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "1065",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "517",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "530",
+      "order": [
+        "M",
+        "G"
+      ]
+    }
+  ],
+  "budget": {
+    "perArmCny": 1.5,
+    "totalCny": 2,
+    "concurrency": 2,
+    "offPeakOnly": true
+  },
+  "dispatch": "Both arms of one question concurrently. Alternate launch order. Before each request reserve uncached UTF-8 bytes plus formatting allowance and maximum output. Wait for outstanding costs if necessary. One logged identical resend on recoverable transport failure when funded. Rate rejections follow client backoff. Stop before an unfunded request, on unpriced loss, backend drift or terminal error. Never redraw answers.",
+  "analysis": "No model selection. Report paired correctness, cost including failed attempts, decisions and actions. If all 24 pairs close, report exact two-sided McNemar and paired percentile bootstrap for cost, 20000 draws, seed 124003. Results describe development only. Never pool with the main 120.",
+  "stop": "If stopped, seal and report paid attempts and unpaired work separately. Descriptive complete pairs only in original order. Real budget exhaustion counts wrong. Do not score unsampled answers. No outcome-dependent stops.",
+  "grading": "After closure and local replay only. Shuffle and rekey both arms together, deduplicate identical answers within each question. Two independent blind judges. Fresh adjudication for conflicts only."
+}
