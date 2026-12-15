@@ -7,6 +7,8 @@ from unittest.mock import patch
 
 import analyze
 import audit_run as audit
+from behavior import trace_metrics
+from post_review import observed
 
 
 def example():
@@ -105,3 +107,38 @@ class ReceiptChecks(unittest.TestCase):
             before = audit.snapshot()
             p.write_text("two")
             self.assertNotEqual(before,audit.snapshot())
+
+
+class Mechanisms(unittest.TestCase):
+    def test_time_window_and_relevance_are_distinct(self):
+        events = [
+            {"type":"usage"},
+            {"type":"tool","tool":"search","arguments":{"query":"a"},"result":[{"docid":"lead"}]},
+            {"type":"detection","reminder":{"message":"read"},"candidate":{"unopened":["lead"]}},
+            {"type":"usage"},
+            {"type":"tool","tool":"search","arguments":{"query":" A  "},"result":[{"docid":"lead"}]},
+            {"type":"usage"},
+            {"type":"tool","tool":"get_document","result":{"docid":"lead"}},
+        ]
+        hit = observed(events,{"lead"})
+        self.assertEqual(hit["repeatSearches"],1)
+        self.assertEqual(hit["zeroNovelSearches"],1)
+        self.assertEqual(hit["openedRelevantWithinTwo"],1)
+        self.assertEqual(observed(events,{"other"})["offersWithRelevant"],0)
+        events.insert(-1,{"type":"usage"})
+        late = observed(events,{"lead"})
+        self.assertEqual(late["openedRelevantWithinTwo"],0)
+        self.assertEqual(late["openedEvidence"],1)
+
+    def test_tool_rewrite_requires_same_call_and_counts_utf8(self):
+        data = {"toolCallId":"1","content":[{"type":"text","text":"压缩"}]}
+        record = {"session_log":[{"type":"tool/result","data":{"message":data}}]}
+        events = [{"type":"usage"},{"type":"tool","tool":"search","error":False,"callId":"1",
+                  "content":[{"type":"text","text":"这是检索内容"}]}]
+        result = trace_metrics(record,events)
+        self.assertEqual(result["changedTools"],1)
+        self.assertEqual(result["visibleBytes"],6)
+        self.assertEqual(result["rawBytes"],18)
+        data["toolCallId"]="2"
+        with self.assertRaises(ValueError):
+            trace_metrics(record,events)
