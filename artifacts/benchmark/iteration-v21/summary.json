@@ -1,0 +1,181 @@
+{
+  "scope": "Development only. Independent fresh runs. M muted, G visible.",
+  "sourceSha256": "fa50800ff30db095410daaf68060e728a19c5a008b3168c681ba5f11f7381e6c",
+  "n": 24,
+  "planned": 24,
+  "stop": null,
+  "arms": {
+    "G": {
+      "n": 24,
+      "correct": 17,
+      "accuracy": 0.7083333333333334,
+      "exhausted": 0,
+      "cny": 1.23777828,
+      "upperCny": 1.23777828,
+      "meanCny": 0.05157409499999999,
+      "meanUpperCny": 0.05157409499999999,
+      "perCorrect": 0.07281048705882352,
+      "perCorrectUpper": 0.07281048705882352,
+      "medianCny": 0.0536327,
+      "p95Cny": 0.0880328,
+      "p95UpperCny": 0.0880328,
+      "uncachedCny": 10.151921,
+      "decisions": 411,
+      "meanDecisions": 17.125,
+      "medianDecisions": 17.0,
+      "meanDecisionsCorrect": 15.117647058823529,
+      "p95Decisions": 31,
+      "over24": 4,
+      "over50": 0,
+      "meanSeconds": 23.107249999999997,
+      "medianSeconds": 22.686999999999998,
+      "p95Seconds": 53.325,
+      "reminded": 20,
+      "search": 673,
+      "read": 73,
+      "reminders": 43,
+      "inputTokens": 9913113,
+      "cachedInputTokens": 9096064,
+      "outputTokens": 59702
+    },
+    "M": {
+      "n": 24,
+      "correct": 17,
+      "accuracy": 0.7083333333333334,
+      "exhausted": 0,
+      "cny": 1.6903746,
+      "upperCny": 1.6903746,
+      "meanCny": 0.070432275,
+      "meanUpperCny": 0.070432275,
+      "perCorrect": 0.0994338,
+      "perCorrectUpper": 0.0994338,
+      "medianCny": 0.05276894,
+      "p95Cny": 0.23109372,
+      "p95UpperCny": 0.23109372,
+      "uncachedCny": 19.952557,
+      "decisions": 529,
+      "meanDecisions": 22.041666666666668,
+      "medianDecisions": 14.5,
+      "meanDecisionsCorrect": 14.823529411764707,
+      "p95Decisions": 70,
+      "over24": 10,
+      "over50": 2,
+      "meanSeconds": 34.25591666666667,
+      "medianSeconds": 29.2155,
+      "p95Seconds": 96.417,
+      "reminded": 0,
+      "search": 895,
+      "read": 76,
+      "reminders": 0,
+      "inputTokens": 19564409,
+      "cachedInputTokens": 18634880,
+      "outputTokens": 97037
+    }
+  },
+  "outcomes": {
+    "both": {
+      "n": 14,
+      "M": {
+        "cny": 0.66081092,
+        "upperCny": 0.66081092,
+        "meanTurns": 14.357142857142858
+      },
+      "G": {
+        "cny": 0.55922584,
+        "upperCny": 0.55922584,
+        "meanTurns": 13.928571428571429
+      }
+    },
+    "G": {
+      "n": 3,
+      "M": {
+        "cny": 0.5524842,
+        "upperCny": 0.5524842,
+        "meanTurns": 57.0
+      },
+      "G": {
+        "cny": 0.19577216,
+        "upperCny": 0.19577216,
+        "meanTurns": 20.666666666666668
+      }
+    },
+    "M": {
+      "n": 3,
+      "M": {
+        "cny": 0.17324692,
+        "upperCny": 0.17324692,
+        "meanTurns": 17.0
+      },
+      "G": {
+        "cny": 0.22469504,
+        "upperCny": 0.22469504,
+        "meanTurns": 22.0
+      }
+    },
+    "neither": {
+      "n": 4,
+      "M": {
+        "cny": 0.30383256,
+        "upperCny": 0.30383256,
+        "meanTurns": 26.5
+      },
+      "G": {
+        "cny": 0.25808524,
+        "upperCny": 0.25808524,
+        "meanTurns": 22.0
+      }
+    }
+  },
+  "unpairedSpend": {
+    "cny": 0.0,
+    "upperCny": 0.0
+  },
+  "reviewed": 48,
+  "disputes": 0,
+  "generated": {
+    "G": 43,
+    "M": 45
+  },
+  "guards": {
+    "G": 3,
+    "M": 1
+  },
+  "savingLow": 0.2677491249572729,
+  "savingHigh": 0.2677491249572729,
+  "cheaper": 11,
+  "paired": {
+    "n": 24,
+    "wins": [
+      "1040",
+      "948",
+      "253"
+    ],
+    "losses": [
+      "293",
+      "270",
+      "944"
+    ],
+    "gain": 0.0,
+    "twoSidedMcNemarP": 1.0,
+    "accuracyOneSided95Lower": -0.29705204320258405,
+    "relativeSaving": 0.2677491249572729,
+    "relativeSaving95": [
+      -0.023539662402583872,
+      0.4554547324521956
+    ],
+    "meanCnyDifference95": [
+      -0.043068285000000005,
+      0.0012037849999999943
+    ],
+    "cheaper": 11
+  },
+  "postHocTopTwo": {
+    "ids": [
+      "948",
+      "253"
+    ],
+    "differenceCny": 0.35797944,
+    "shareOfNet": 0.7909464221892037,
+    "remainingSaving": 0.07893250502692006
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "closureSha256": "9eba337436cc5299e1db7c05c554fe9176f8fd69f1cfc328d622d885af8dc791",
+  "sourceSha256": "82ddc26581c793d7d8fad741a3d164afb83ad0ed031f1816f9c5b8a681c06278",
+  "method": {
+    "model": "gpt-6.2-sol",
+    "effort": "ultra",
+    "independent": 2,
+    "adjudication": "disagreements only"
+  },
+  "review": {
+    "outputs": 48,
+    "unique": 48,
+    "adjudications": 0,
+    "hashes": {
+      "blind/shard-01.jsonl": "dadf7865f95731c379fb4990a221b6537061247c3331e00f5de7ebee66427c82",
+      "references.jsonl": "82ddc26581c793d7d8fad741a3d164afb83ad0ed031f1816f9c5b8a681c06278",
+      "judgments.json": "1541d40691047364ff26ee705121aebf2638cc891e7d7a7471ebc05e5afaab42",
+      "reviews/review-1/input.jsonl": "3762b0fd8137202e54e802653889b5e81d279e49b048e3f7533187d941103c56",
+      "reviews/review-1/votes.jsonl": "bfb003a9a1fc6f299915402900a637407e26c9f9bd1cfca801f4498276c2018a",
+      "reviews/review-2/input.jsonl": "c1d6e7eec3e25b0e544def43e67c49b33cbae5538a10fbd4670ee6b1dcc912f9",
+      "reviews/review-2/votes.jsonl": "ccc39624b0376edb511ce55bdb5d55c1e136609676459962ffaeb95e902adc69"
+    }
+  },
+  "scores": {
+    "G": {
+      "661": true,
+      "528": false,
+      "1022": true,
+      "1234": true,
+      "442": true,
+      "922": false,
+      "1040": true,
+      "948": true,
+      "293": false,
+      "87": true,
+      "506": true,
+      "397": true,
+      "356": false,
+      "1250": true,
+      "270": false,
+      "944": false,
+      "367": true,
+      "501": true,
+      "535": true,
+      "747": false,
+      "253": true,
+      "1065": true,
+      "517": true,
+      "530": true
+    },
+    "M": {
+      "661": true,
+      "528": false,
+      "1022": true,
+      "1234": true,
+      "442": true,
+      "922": false,
+      "1040": false,
+      "948": false,
+      "293": true,
+      "87": true,
+      "506": true,
+      "397": true,
+      "356": false,
+      "1250": true,
+      "270": true,
+      "944": true,
+      "367": true,
+      "501": true,
+      "535": true,
+      "747": false,
+      "253": false,
+      "1065": true,
+      "517": true,
+      "530": true
+    }
+  }
+}

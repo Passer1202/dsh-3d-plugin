@@ -148,6 +148,14 @@ def development(write=False,git=False):
         result=matched({q:{n:dict(correct=r[k]["correct"],cny=r[k][p]) for n,k,p in
             (("official","M","cny"),("guided","G","upperCny"))} for q,r in data.items()},"guided")
         summary["paired"]={k:v for k,v in result.items() if k not in ("screenOnly","costCriterion")}
+    # Descriptive influence diagnostic only. Do not remove any pair from the primary analysis.
+    order=sorted(ids,key=lambda q:data[q]["M"]["cny"]-data[q]["G"]["cny"],reverse=True)
+    if len(order)>2:
+        gap=arms["M"]["cny"]-arms["G"]["cny"]
+        front=fsum(data[q]["M"]["cny"]-data[q]["G"]["cny"] for q in order[:2])
+        tail={a:fsum(data[q][a]["cny"] for q in order[2:]) for a in ARMS}
+        summary["postHocTopTwo"]={"ids":order[:2],"differenceCny":round(front,8),
+            "shareOfNet":front/gap if gap else None,"remainingSaving":1-tail["G"]/tail["M"]}
     csvtext,md=pairs(data,("M","G"),dev=True)
     for name,obj in [("summary.json",summary),("pairs.csv",csvtext),("逐题结果.md",md)]:
         emit(EXP/name,obj,write)
