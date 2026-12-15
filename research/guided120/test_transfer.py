@@ -17,6 +17,14 @@ def example():
 
 
 class Measurements(unittest.TestCase):
+    def test_zero_reads_are_absent_from_the_trace(self):
+        trace = {"search": 42}
+        self.assertTrue(audit.tools_match(trace, {"search": 42, "get_document": 0}))
+        for r in ({"search": 42, "get_document": 1}, {"search": 41},
+                  {"search": 42, "external": 0}, {"search": 42, "get_document": False}):
+            self.assertFalse(audit.tools_match(trace, r))
+        self.assertFalse(audit.tools_match({"search": 42, "external": 1}, trace))
+
     def test_wrong_answers_still_cost_money(self):
         a = example()
         b = dict(a,correct=False,status="budget_exhausted",requests=100,elapsedMs=7000,upperCny=.0153)

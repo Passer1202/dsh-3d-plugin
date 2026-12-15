@@ -1,0 +1,1972 @@
+{
+  "closureSha256": "2ebc3264fc4e219fdabd6581e40068f5cdc8fb42959b707b5f8dc33c4ab73703",
+  "rows": {
+    "285": {
+      "rawBytes": 512713,
+      "visibleBytes": 156287,
+      "changedTools": 40,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "579": {
+      "rawBytes": 389774,
+      "visibleBytes": 128467,
+      "changedTools": 31,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 8,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "801": {
+      "rawBytes": 96197,
+      "visibleBytes": 53318,
+      "changedTools": 6,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "291": {
+      "rawBytes": 49156,
+      "visibleBytes": 36954,
+      "changedTools": 2,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "154": {
+      "rawBytes": 117405,
+      "visibleBytes": 48050,
+      "changedTools": 5,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "686": {
+      "rawBytes": 237759,
+      "visibleBytes": 89364,
+      "changedTools": 19,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 10,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "897": {
+      "rawBytes": 49638,
+      "visibleBytes": 37147,
+      "changedTools": 2,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "1": {
+      "rawBytes": 147612,
+      "visibleBytes": 78645,
+      "changedTools": 11,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "184": {
+      "rawBytes": 40767,
+      "visibleBytes": 31276,
+      "changedTools": 1,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "469": {
+      "rawBytes": 474286,
+      "visibleBytes": 163678,
+      "changedTools": 38,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "409": {
+      "rawBytes": 725134,
+      "visibleBytes": 257134,
+      "changedTools": 58,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 2,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1115": {
+      "rawBytes": 74027,
+      "visibleBytes": 42445,
+      "changedTools": 7,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "174": {
+      "rawBytes": 916329,
+      "visibleBytes": 247762,
+      "changedTools": 72,
+      "omittedSections": 5,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 4,
+      "openedWithinTwo": 2,
+      "firstStep": 8,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "618": {
+      "rawBytes": 601772,
+      "visibleBytes": 130853,
+      "changedTools": 50,
+      "omittedSections": 5,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 4,
+      "openedWithinTwo": 2,
+      "firstStep": 8,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 1,
+        "low-novelty": 1,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "1191": {
+      "rawBytes": 493257,
+      "visibleBytes": 108678,
+      "changedTools": 48,
+      "omittedSections": 4,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 1,
+        "low-novelty": 1,
+        "late-unread-lead": 1
+      }
+    },
+    "122": {
+      "rawBytes": 554809,
+      "visibleBytes": 209264,
+      "changedTools": 48,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "910": {
+      "rawBytes": 510386,
+      "visibleBytes": 138507,
+      "changedTools": 42,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "200": {
+      "rawBytes": 456567,
+      "visibleBytes": 179751,
+      "changedTools": 38,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "525": {
+      "rawBytes": 614562,
+      "visibleBytes": 189554,
+      "changedTools": 52,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1068": {
+      "rawBytes": 393472,
+      "visibleBytes": 143359,
+      "changedTools": 30,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 2,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "509": {
+      "rawBytes": 104224,
+      "visibleBytes": 59979,
+      "changedTools": 7,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "82": {
+      "rawBytes": 204927,
+      "visibleBytes": 80842,
+      "changedTools": 12,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "827": {
+      "rawBytes": 522074,
+      "visibleBytes": 128297,
+      "changedTools": 41,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1101": {
+      "rawBytes": 122310,
+      "visibleBytes": 48974,
+      "changedTools": 6,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "62": {
+      "rawBytes": 470683,
+      "visibleBytes": 154194,
+      "changedTools": 38,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "932": {
+      "rawBytes": 148949,
+      "visibleBytes": 68984,
+      "changedTools": 8,
+      "omittedSections": 4,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "642": {
+      "rawBytes": 682207,
+      "visibleBytes": 234588,
+      "changedTools": 59,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "584": {
+      "rawBytes": 845988,
+      "visibleBytes": 179637,
+      "changedTools": 52,
+      "omittedSections": 5,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 4,
+      "openedWithinTwo": 0,
+      "firstStep": 11,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 1,
+        "low-novelty": 1,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "707": {
+      "rawBytes": 284219,
+      "visibleBytes": 100874,
+      "changedTools": 23,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 9,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "1265": {
+      "rawBytes": 455248,
+      "visibleBytes": 180959,
+      "changedTools": 36,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1150": {
+      "rawBytes": 542241,
+      "visibleBytes": 146385,
+      "changedTools": 43,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "23": {
+      "rawBytes": 261105,
+      "visibleBytes": 109361,
+      "changedTools": 20,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "572": {
+      "rawBytes": 125975,
+      "visibleBytes": 70065,
+      "changedTools": 9,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "592": {
+      "rawBytes": 501789,
+      "visibleBytes": 199563,
+      "changedTools": 39,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 9,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "472": {
+      "rawBytes": 80294,
+      "visibleBytes": 47917,
+      "changedTools": 4,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "168": {
+      "rawBytes": 119397,
+      "visibleBytes": 56303,
+      "changedTools": 9,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "772": {
+      "rawBytes": 502137,
+      "visibleBytes": 98345,
+      "changedTools": 44,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 7,
+      "notices": 3,
+      "reasons": {
+        "low-novelty": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "947": {
+      "rawBytes": 261351,
+      "visibleBytes": 100374,
+      "changedTools": 16,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "664": {
+      "rawBytes": 45852,
+      "visibleBytes": 36589,
+      "changedTools": 2,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "904": {
+      "rawBytes": 454263,
+      "visibleBytes": 183002,
+      "changedTools": 39,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "263": {
+      "rawBytes": 375106,
+      "visibleBytes": 127894,
+      "changedTools": 23,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1041": {
+      "rawBytes": 51152,
+      "visibleBytes": 29926,
+      "changedTools": 3,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "599": {
+      "rawBytes": 42068,
+      "visibleBytes": 30992,
+      "changedTools": 1,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "1194": {
+      "rawBytes": 497517,
+      "visibleBytes": 187986,
+      "changedTools": 41,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "464": {
+      "rawBytes": 80976,
+      "visibleBytes": 55349,
+      "changedTools": 5,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "1091": {
+      "rawBytes": 644856,
+      "visibleBytes": 155273,
+      "changedTools": 48,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 5,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 1,
+        "low-novelty": 1,
+        "late-unread-lead": 1
+      }
+    },
+    "1119": {
+      "rawBytes": 581179,
+      "visibleBytes": 192628,
+      "changedTools": 45,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 9,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "521": {
+      "rawBytes": 290210,
+      "visibleBytes": 118541,
+      "changedTools": 21,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "513": {
+      "rawBytes": 402688,
+      "visibleBytes": 136437,
+      "changedTools": 29,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 2,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "883": {
+      "rawBytes": 544442,
+      "visibleBytes": 191465,
+      "changedTools": 43,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 2,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "792": {
+      "rawBytes": 847926,
+      "visibleBytes": 222124,
+      "changedTools": 57,
+      "omittedSections": 4,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 4,
+      "openedWithinTwo": 1,
+      "firstStep": 7,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "211": {
+      "rawBytes": 55886,
+      "visibleBytes": 44899,
+      "changedTools": 2,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "391": {
+      "rawBytes": 240270,
+      "visibleBytes": 83998,
+      "changedTools": 16,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 8,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "621": {
+      "rawBytes": 946573,
+      "visibleBytes": 271186,
+      "changedTools": 83,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1174": {
+      "rawBytes": 596158,
+      "visibleBytes": 158334,
+      "changedTools": 51,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 1,
+        "low-novelty": 1,
+        "late-unread-lead": 1
+      }
+    },
+    "433": {
+      "rawBytes": 284727,
+      "visibleBytes": 114821,
+      "changedTools": 22,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "261": {
+      "rawBytes": 145402,
+      "visibleBytes": 80494,
+      "changedTools": 4,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "1019": {
+      "rawBytes": 581270,
+      "visibleBytes": 168276,
+      "changedTools": 47,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 2,
+      "firstStep": 9,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "279": {
+      "rawBytes": 376885,
+      "visibleBytes": 118830,
+      "changedTools": 30,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 2,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 2,
+      "reasons": {
+        "search-without-read": 2
+      }
+    },
+    "51": {
+      "rawBytes": 302243,
+      "visibleBytes": 127038,
+      "changedTools": 23,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "1224": {
+      "rawBytes": 282762,
+      "visibleBytes": 136858,
+      "changedTools": 23,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "757": {
+      "rawBytes": 463703,
+      "visibleBytes": 177347,
+      "changedTools": 34,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "769": {
+      "rawBytes": 499308,
+      "visibleBytes": 159815,
+      "changedTools": 38,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 5,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "581": {
+      "rawBytes": 332865,
+      "visibleBytes": 102728,
+      "changedTools": 25,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "861": {
+      "rawBytes": 276495,
+      "visibleBytes": 95367,
+      "changedTools": 23,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 1,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 5,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "116": {
+      "rawBytes": 441919,
+      "visibleBytes": 150747,
+      "changedTools": 35,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "745": {
+      "rawBytes": 1511778,
+      "visibleBytes": 315343,
+      "changedTools": 131,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 4,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "928": {
+      "rawBytes": 67711,
+      "visibleBytes": 46497,
+      "changedTools": 3,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "800": {
+      "rawBytes": 426084,
+      "visibleBytes": 153071,
+      "changedTools": 33,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "722": {
+      "rawBytes": 232988,
+      "visibleBytes": 74759,
+      "changedTools": 14,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "1185": {
+      "rawBytes": 314033,
+      "visibleBytes": 111026,
+      "changedTools": 27,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 2,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 1,
+        "low-novelty": 1,
+        "late-unread-lead": 1
+      }
+    },
+    "1148": {
+      "rawBytes": 465019,
+      "visibleBytes": 142570,
+      "changedTools": 40,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1169": {
+      "rawBytes": 764381,
+      "visibleBytes": 221930,
+      "changedTools": 63,
+      "omittedSections": 4,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "238": {
+      "rawBytes": 491576,
+      "visibleBytes": 163190,
+      "changedTools": 38,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 10,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "264": {
+      "rawBytes": 438104,
+      "visibleBytes": 114139,
+      "changedTools": 31,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 6,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "806": {
+      "rawBytes": 172963,
+      "visibleBytes": 84975,
+      "changedTools": 13,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "886": {
+      "rawBytes": 111308,
+      "visibleBytes": 63120,
+      "changedTools": 7,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "1260": {
+      "rawBytes": 127189,
+      "visibleBytes": 72234,
+      "changedTools": 9,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "970": {
+      "rawBytes": 415822,
+      "visibleBytes": 161980,
+      "changedTools": 35,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 2,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "854": {
+      "rawBytes": 673032,
+      "visibleBytes": 173840,
+      "changedTools": 54,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 4,
+      "openedWithinTwo": 1,
+      "firstStep": 7,
+      "notices": 4,
+      "reasons": {
+        "low-novelty": 2,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "540": {
+      "rawBytes": 114211,
+      "visibleBytes": 53722,
+      "changedTools": 5,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "1233": {
+      "rawBytes": 377708,
+      "visibleBytes": 149463,
+      "changedTools": 32,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "701": {
+      "rawBytes": 433390,
+      "visibleBytes": 141588,
+      "changedTools": 33,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 10,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "983": {
+      "rawBytes": 219919,
+      "visibleBytes": 118576,
+      "changedTools": 16,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 2,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 2,
+      "reasons": {
+        "search-without-read": 2
+      }
+    },
+    "96": {
+      "rawBytes": 163395,
+      "visibleBytes": 59875,
+      "changedTools": 12,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 6,
+      "notices": 1,
+      "reasons": {
+        "low-novelty": 1
+      }
+    },
+    "166": {
+      "rawBytes": 568494,
+      "visibleBytes": 205661,
+      "changedTools": 44,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "712": {
+      "rawBytes": 456886,
+      "visibleBytes": 175672,
+      "changedTools": 36,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 7,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "266": {
+      "rawBytes": 336073,
+      "visibleBytes": 106935,
+      "changedTools": 22,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 7,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "552": {
+      "rawBytes": 182104,
+      "visibleBytes": 75117,
+      "changedTools": 9,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "972": {
+      "rawBytes": 438729,
+      "visibleBytes": 158335,
+      "changedTools": 34,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "870": {
+      "rawBytes": 440098,
+      "visibleBytes": 138498,
+      "changedTools": 35,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "1235": {
+      "rawBytes": 205861,
+      "visibleBytes": 85150,
+      "changedTools": 18,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 10,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "569": {
+      "rawBytes": 112418,
+      "visibleBytes": 44149,
+      "changedTools": 6,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "1209": {
+      "rawBytes": 517730,
+      "visibleBytes": 195948,
+      "changedTools": 47,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1196": {
+      "rawBytes": 510432,
+      "visibleBytes": 150478,
+      "changedTools": 39,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "770": {
+      "rawBytes": 182512,
+      "visibleBytes": 72986,
+      "changedTools": 13,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 8,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "638": {
+      "rawBytes": 131327,
+      "visibleBytes": 65636,
+      "changedTools": 9,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "245": {
+      "rawBytes": 246746,
+      "visibleBytes": 83028,
+      "changedTools": 12,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "872": {
+      "rawBytes": 966660,
+      "visibleBytes": 208016,
+      "changedTools": 74,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 4,
+      "openedWithinTwo": 1,
+      "firstStep": 5,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "1026": {
+      "rawBytes": 580791,
+      "visibleBytes": 127965,
+      "changedTools": 49,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 1,
+        "low-novelty": 1,
+        "late-unread-lead": 1
+      }
+    },
+    "1225": {
+      "rawBytes": 100539,
+      "visibleBytes": 59521,
+      "changedTools": 7,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "864": {
+      "rawBytes": 64922,
+      "visibleBytes": 35009,
+      "changedTools": 1,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "682": {
+      "rawBytes": 507439,
+      "visibleBytes": 136541,
+      "changedTools": 37,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1055": {
+      "rawBytes": 488020,
+      "visibleBytes": 209517,
+      "changedTools": 40,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "620": {
+      "rawBytes": 473278,
+      "visibleBytes": 195894,
+      "changedTools": 36,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 1,
+      "openedWithinTwo": 0,
+      "firstStep": 7,
+      "notices": 1,
+      "reasons": {
+        "search-without-read": 1
+      }
+    },
+    "60": {
+      "rawBytes": 796574,
+      "visibleBytes": 171684,
+      "changedTools": 58,
+      "omittedSections": 2,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 4,
+      "openedWithinTwo": 2,
+      "firstStep": 4,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 1,
+        "low-novelty": 1,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "863": {
+      "rawBytes": 423665,
+      "visibleBytes": 132787,
+      "changedTools": 28,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "26": {
+      "rawBytes": 128526,
+      "visibleBytes": 45963,
+      "changedTools": 8,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "1004": {
+      "rawBytes": 1122587,
+      "visibleBytes": 240522,
+      "changedTools": 82,
+      "omittedSections": 5,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 4,
+      "openedWithinTwo": 2,
+      "firstStep": 4,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "1249": {
+      "rawBytes": 194403,
+      "visibleBytes": 93928,
+      "changedTools": 13,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "1020": {
+      "rawBytes": 56682,
+      "visibleBytes": 42513,
+      "changedTools": 2,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "601": {
+      "rawBytes": 104473,
+      "visibleBytes": 55359,
+      "changedTools": 7,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "100": {
+      "rawBytes": 2046478,
+      "visibleBytes": 295972,
+      "changedTools": 178,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 4,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "53": {
+      "rawBytes": 133234,
+      "visibleBytes": 59943,
+      "changedTools": 7,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "896": {
+      "rawBytes": 634686,
+      "visibleBytes": 209374,
+      "changedTools": 55,
+      "omittedSections": 0,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "39": {
+      "rawBytes": 148103,
+      "visibleBytes": 69125,
+      "changedTools": 10,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 0,
+      "openedWithinTwo": 0,
+      "firstStep": 0,
+      "notices": 0,
+      "reasons": {}
+    },
+    "753": {
+      "rawBytes": 365491,
+      "visibleBytes": 149001,
+      "changedTools": 30,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "1039": {
+      "rawBytes": 491145,
+      "visibleBytes": 143243,
+      "changedTools": 30,
+      "omittedSections": 3,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 1,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    },
+    "724": {
+      "rawBytes": 895221,
+      "visibleBytes": 282716,
+      "changedTools": 65,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 1,
+      "offers": 4,
+      "openedWithinTwo": 2,
+      "firstStep": 4,
+      "notices": 4,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1,
+        "late-convergence": 1
+      }
+    },
+    "131": {
+      "rawBytes": 874308,
+      "visibleBytes": 253001,
+      "changedTools": 77,
+      "omittedSections": 1,
+      "rereadReferences": 0,
+      "zeroSearch": 0,
+      "earlyRefusal": 0,
+      "offers": 3,
+      "openedWithinTwo": 0,
+      "firstStep": 4,
+      "notices": 3,
+      "reasons": {
+        "search-without-read": 2,
+        "late-unread-lead": 1
+      }
+    }
+  },
+  "summary": {
+    "rawBytes": 47822687,
+    "visibleBytes": 15392163,
+    "changedTools": 3693,
+    "omittedSections": 168,
+    "rereadReferences": 0,
+    "zeroSearch": 1,
+    "earlyRefusal": 20,
+    "offers": 220,
+    "openedWithinTwo": 67,
+    "notices": 220,
+    "reasons": {
+      "search-without-read": 137,
+      "late-unread-lead": 59,
+      "late-convergence": 11,
+      "low-novelty": 13
+    },
+    "firstAfter": {
+      "10": 4,
+      "11": 1,
+      "4": 63,
+      "5": 4,
+      "6": 2,
+      "7": 6,
+      "8": 5,
+      "9": 4
+    },
+    "notified": 89,
+    "guarded": 21,
+    "changedQuestions": 120
+  }
+}

@@ -109,6 +109,15 @@ def check_coverage(plan, report, replay):
          and 0 < report["cny"] <= report["upperCny"] <= plan["budget"]["hardCny"], "Batch fee mismatch")
 
 
+def tools_match(counts, saved):
+    # The result lists unused tools with count 0. A trace has no event for them.
+    # Counter equality treats these differently before Python 3.10.
+    allowed = {"search", "get_document"}
+    return (set(counts) <= allowed and set(saved) <= allowed
+            and all(type(n) is int and n >= 0 for n in saved.values())
+            and all(counts.get(k, 0) == saved.get(k, 0) for k in allowed))
+
+
 def close():
     plan = lock()
     finished = read(RUNS/"finished.json")
@@ -152,7 +161,7 @@ def close():
                  for u in usage), "Changed backend or extra verifier")
         counts = Counter(e["tool"] for e in events if e["type"]=="tool")
         hints = [e for e in events if e["type"]=="reminder"]
-        need(counts == Counter(saved["tool_call_counts"]) and set(counts) <= {"search","get_document"}
+        need(tools_match(counts, saved["tool_call_counts"])
              and len(hints)==len(saved["reminders"]) and all(e["source"]=="progress-repeat-reminder" for e in hints),
              "Unmatched native events")
         reason = (saved.get("end_reason") or {}).get("kind")
