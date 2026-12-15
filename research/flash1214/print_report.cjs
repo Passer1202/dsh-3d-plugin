@@ -17,16 +17,22 @@ const two = n => String(n).padStart(2,'0');
 
 function render(md) {
   const text=marked.parse(md,{gfm:true});
-  // In print, repository-relative links identify files in the Markdown
-  // edition. Preserve working external source links only.
+  // A reader of the PDF should be able to open the same evidence as a
+  // reader on GitHub. Ship no local paths or links to the private run files.
+  const url='https://github.com/Passer1202/dsh-3d-plugin/blob/antigravity/guided-v2-experiment/';
   return text
-    .replace(/。<a href="(?!https:\/\/)[^"]*">[^<]+<\/a>(?: · <a href="(?!https:\/\/)[^"]*">[^<]+<\/a>)*(?=<\/p>)/g,'。')
-    .replace(/<p><a href="(?!https:\/\/)[^"]*">[^<]+<\/a>(?: · <a href="(?!https:\/\/)[^"]*">[^<]+<\/a>)+<\/p>/g,
-      '<p><em>逐题结果、原始精度数据和费用核对表均收录在仓库附录。</em></p>')
-    .replace(/<a href="(?!https:\/\/)[^"]*">([^<]*)<\/a>/g,'$1')
+    .replace(/<a href="(?!https:\/\/)([^"]+)">/g,(_,path)=>{
+      assert.match(path,/^(artifacts\/benchmark\/|src\/|research\/|evaluation\/|docs\/)/);
+      assert.ok(!path.includes('..') && !path.includes('/runs/'));
+      return '<a href="'+url+path+'">';
+    })
     .replace(/<img src="([^"]+)" alt="([^"]*)">/g,(_,path,alt)=>{
-      if (path !== 'artifacts/benchmark/iteration-v19/guidance.svg')
-        assert.match(path,/^artifacts\/benchmark\/iteration-v18\/stages\/(screen1|confirmation)\/(comparison|costs|rounds|reading)\.svg$/);
+      const prefix='artifacts/benchmark/';
+      assert.ok([
+        /^iteration-v18\/stages\/(screen1|confirmation)\/(comparison|costs|rounds|reading)\.svg$/,
+        /^iteration-v(19|21)\/guidance\.svg$/,
+        /^iteration-v20\/paper\/(comparison|costs|rounds)\.svg$/,
+      ].some(pattern=>path.startsWith(prefix) && pattern.test(path.slice(prefix.length))),'Unknown paper figure');
       const data=readFileSync(resolve(root,path)).toString('base64');
       return '<img src="data:image/svg+xml;base64,'+data+'" alt="'+alt+'">';
     });
@@ -40,7 +46,7 @@ const sections=pages.map((md,i)=>{
     '　 /　 '+two(pages.length)+'</strong></footer></section>';
 });
 const html='<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8">'+
-  '<title>多轮检索问答中的检索引导与上下文压缩</title><style>'+style+'</style><body>'+
+  '<title>DeepSeek Harness 官方插件与 guided-v2 的配对实验</title><style>'+style+'</style><body>'+
   sections.join('\n')+'</body></html>';
 
 async function print() {

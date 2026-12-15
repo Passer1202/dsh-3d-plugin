@@ -2,7 +2,7 @@
 
 The Chrome/macOS print engine can pick radicals instead of the identically
 drawn ideograph in the ToUnicode mapping. Only change individual character
-destinations in bfchar blocks of the generated report. Do not edit glyphs,
+destinations in bfchar and bfrange blocks of the generated report. Do not edit glyphs,
 page contents, links, ligatures, punctuation, or the input PDF.
 """
 from argparse import ArgumentParser
@@ -16,8 +16,13 @@ from pypdf import PdfReader, PdfWriter
 
 BLOCK = re.compile(rb"beginbfchar\b.*?endbfchar", re.DOTALL)
 ENTRY = re.compile(rb"(?m)^(<[0-9A-Fa-f]+>[ \t]+)<([0-9A-Fa-f]{4})>$")
+RANGE_BLOCK = re.compile(rb"beginbfrange\b.*?endbfrange", re.DOTALL)
+RANGE_ENTRY = re.compile(rb"(?m)^(<([0-9A-Fa-f]+)>[ \t]+<([0-9A-Fa-f]+)>[ \t]+)<([0-9A-Fa-f]{4})>$")
 # Supplement characters seen in this report, some without Unicode decomposition.
-SUPPLEMENT = {"\u2e9f": "母", "\u2ea0": "民", "\u2ec5": "见", "\u2ed3": "长", "\u2eda": "页"}
+SUPPLEMENT = {
+    "\u2e9f": "母", "\u2ea0": "民", "\u2ec5": "见", "\u2ed3": "长",
+    "\u2ed4": "门", "\u2eda": "页", "\u2edb": "风", "\u2eec": "齐",
+}
 
 
 def ideograph(char):
@@ -30,6 +35,20 @@ def normalize_entry(match):
     if code == replacement:
         return match[0]
     return match[1] + f"<{ord(replacement):04X}>".encode("ascii")
+
+
+def normalize_range(match):
+    # Chrome may encode consecutive radicals as a single range. Their
+    # replacement ideographs need not be consecutive, so give each a target.
+    first, last, start = (int(match[i], 16) for i in (2, 3, 4))
+    end = start + last - first
+    if end < 0x2e80 or start > 0x2fd5 or end > 0xffff:
+        return match[0]
+    chars = [chr(value) for value in range(start, end + 1)]
+    revised = list(map(ideograph, chars))
+    if revised == chars:
+        return match[0]
+    return match[1] + b"[" + b" ".join(f"<{ord(c):04X}>".encode("ascii") for c in revised) + b"]"
 
 
 def convert(source, output):
@@ -55,6 +74,7 @@ def convert(source, output):
             seen.add(id(stream))
             raw = stream.get_data()
             revised = BLOCK.sub(lambda m: ENTRY.sub(normalize_entry, m[0]), raw)
+            revised = RANGE_BLOCK.sub(lambda m: RANGE_ENTRY.sub(normalize_range, m[0]), revised)
             if revised != raw:
                 stream.set_data(revised)
     buf = BytesIO()

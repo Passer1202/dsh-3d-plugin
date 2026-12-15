@@ -1,66 +1,51 @@
-# 进展感知的重复调用提醒
+# 多轮检索中的上下文压缩与纠偏提醒
 
-## `antigravity/guided-v2-experiment` 分支改进 · 本地 32 题三组对照验收（2026 年 12 月 15 日）
+**DeepSeek Harness 官方插件与 `guided-v2` 的配对实验**　｜　智能软件工程课程项目
 
-在保留 `main` 分支全部历史结果与 `contrast` 档位**零改动**的前提下，本分支新增了纯原生 DeepSeek Harness 插件 **`guided-v2`**（[src/dsh-plugin.js](src/dsh-plugin.js)），重点解决 `contrast` 的输出 Token 话痨膨胀（+34.1%）、P95 延迟上升、长文切丢事实以及压缩耦合在自定义适配器层的问题。
+[中文实验报告](实验报告.md) · [下载 PDF](output/pdf/检索引导插件实验报告.pdf) · [120 题逐题结果](artifacts/benchmark/iteration-v20/paper/逐题结果.md) · [24 题消融](artifacts/benchmark/iteration-v21/README.md) · [公开复算](research/guided120/README.md)
 
-在从 `retrieval` 池剩余题中抽取的 **32 道全新未用题**（`Dev-16` + 未参与调参的 `Val-16`，与 120 题确认集及 160 题预留池 0 重叠）上，使用同一份本地 BM25 索引和 `DeepSeek-V4.1-Flash-1214`（关闭思考模式）进行三组同题对照与匿名盲评：
+## 120 题同题复测
 
-| 32 题合并结果（闲时折算） | 官方基线 `A` | `main` 版 `contrast` | **本分支 `guided-v2`** | 相对 `contrast` | 相对 `A` |
-|---|---:|---:|---:|---:|---:|
-| 盲评正确率（`Val-16` 留出） | 19/32（8/16） | 19/32（12/16） | **19/32（10/16）** | 持平 | 持平（留出 +12.5 pp） |
-| 平均每题模型费（元） | 0.1448 | 0.0540 | **0.0460** | **-14.8%** | **-68.2%** |
-| 平均决策轮数 / 搜索次数 | 18.0 / 35.2 | 17.7 / 32.9 | **16.0 / 26.5** | **-9.6% / -19.5%** | **-11.1% / -24.7%** |
-| 平均输出 Token（单轮峰值） | 2,615 (436) | 3,052 (535) | **2,132 (286)** | **-30.1% (-46.5%)** | **-18.5% (-34.4%)** |
-| 中位耗时 / P95 耗时 | 27.5s / 50.1s | 23.4s / 80.0s | **18.5s / 62.8s** | **-20.9% / -21.5%** | **中位 -32.7%** |
+在本地 BrowseComp-Plus 语料库上，两组都使用 DeepSeek-V4.1-Flash-1214、相同的原生 DSH 运行器和 100 轮上限。每题每组作答一次，官方组取此前封存的同题记录。按保守口径，`guided-v2` 的平均模型费用下降 **63.9%**，95% 区间为 58.0% 至 68.6%。答对数多 4 题，正确率差异没有达到统计显著。
 
-- **改动原理**：① 通过 DSH 原生 `tools/post-execute` 钩子实现前缀稳定压缩（首轮原文保留、第 2~10 轮保护 Rank-0 摘要、句子边界对齐 + 年份/数值/实体密度加权 + 过滤样板后的 `omitted_sections` 目录 + 二次可逆全量读），无需改造 `ChatCompletionsAdapter`；② 抬高早期提醒门槛、升级短语级假设审计、保留实体联想引导与工具轮 `<=1 short sentence` 精简约束，并在 `agent/turn-stopping` 中内置零成本零检索核验与 `step <= 16` 早退拒答保护；③ 内置通用 Coding Agent 适配器（`read_file`/`grep`/`bash`）与 `compress`/`enableGuidance` 2×2 消融开关。
-- **零费用复现与组员测试入口**：`node --test tests/*.test.js`（180 项全过）、`node scripts/demo-guided-v2.js`；正式评测传入 `--provider deepseek --flash-profile guided-v2`。
+| 指标 | 官方原版 | guided-v2 |
+|---|---:|---:|
+| 答对题数 | 61 / 120 | 65 / 120 |
+| 正确率 | 50.83% | 54.17% |
+| 平均每题费用（元） | 0.14708 至 0.14859 | 0.05314 |
+| 每答对一题的成本（元） | 0.2893 至 0.2923 | 0.0981 |
+| 平均决策轮数 | 19.28 | 17.92 |
+| 第 95 百分位耗时（秒） | 69.36 | 55.22 |
 
-[详细改进说明、评测方法与参考文献](docs/guided-v2/README.md) · [本地 32 题逐题结果](docs/guided-v2/逐题结果.md) · [原始精度 CSV](docs/guided-v2/pairs-32.csv)
+![官方原版与 guided-v2 的题目配对及费用](artifacts/benchmark/iteration-v20/paper/comparison.svg)
 
----
+官方组有一次网关中断，费用区间反映缺失回执可能产生的成本。新版设计参考过这些题目的早期表现，两组分批运行。该结果适用于这批题，无法证明新题上的准确率不下降。
 
-## `main` 分支基线：DeepSeek-V4.1-Flash-1214 独立测试 · 2026 年 12 月 15 日
+[冻结配置与题号](artifacts/benchmark/iteration-v20/plan.json) · [精确费用和轮次 CSV](artifacts/benchmark/iteration-v20/paper/pairs.csv) · [统计与区间](artifacts/benchmark/iteration-v20/paper/summary.json) · [逐题费用图](artifacts/benchmark/iteration-v20/paper/costs.svg) · [累计答对数](artifacts/benchmark/iteration-v20/paper/rounds.svg)
 
-120 道新题上，原版答对 **61/120**（50.8%），本文插件答对 **64/120**（53.3%）。平均每题模型费从 0.14708 至 0.14859 元降到 0.06323 至 0.06410 元，按不利费用边界节省 **56.4%**。达到样本正确率至少持平且显著节费的实用目标，正确率提升未达到统计显著。
+## 24 题开发消融
 
-[实验报告](实验报告.md) · [PDF](output/pdf/检索引导插件实验报告.pdf) · [实验设置和公开复算](artifacts/benchmark/iteration-v18/README.md) · [逐题正确率、轮数与费用](artifacts/benchmark/iteration-v18/stages/confirmation/逐题结果.md)
+只在 `guided-v2` 内开关常规纠偏提醒。两组各自从空会话开始，独立跑满 24 题，均答对 **17/24**。开启组平均每题 0.05157 元，关闭组 0.07043 元。平均节省 26.8%，95% 区间为 −2.4% 至 45.5%。节费集中在少数长会话，单独启用提醒的费用优势尚未达到统计显著。该批结果与 120 题分开报告。
 
-![官方插件与本文插件的独立配对测试](artifacts/benchmark/iteration-v18/stages/confirmation/comparison.svg)
+[消融明细](artifacts/benchmark/iteration-v21/逐题结果.md) · [消融统计](artifacts/benchmark/iteration-v21/summary.json) · [用量核对](artifacts/benchmark/iteration-v21/closure.json)
 
-**[小样本消融](artifacts/benchmark/iteration-v19/README.md)**　保留压缩和交卷规则，仅开关纠偏提醒。在停发前完成的 19 道开发题上，两组均答对 13 题。开启后平均轮数从 27.26 降至 13.79，费用低 47.7% 至 50.7%。原计划的 24 题未跑满，这部分只作机制分析。
+## 插件和运行方式
 
-## 插件做了什么
+[原生插件](src/dsh-plugin.js)在工具返回时压缩重复片段、保留文档编号和再次读取的入口。在下一轮开始前，它检查新文档比例、是否只搜不读和反复出现的假设，提出可检验的下一步。规则只用题干和本次会话中已有的工具记录，不读取参考答案或相关性标注。
 
-- 同一轮工具并行返回后，统计有多少文档是新出现的，并识别只搜索却一直不读正文的情况。
-- 检查最近查询中反复加入、但题干没有给出的词，建议检验假设、尝试其他候选或打开已搜到的文档。每题最多提醒两次。
-- 首轮保留完整搜索结果，此后对长文选段并减少重复文本。规则在本机运行，无需额外付费核验器。题库答案及相关性标签不参与生成提醒。
+使用[运行器](src/runner.js)时，官方组设为 `mode: 'A'`。本分支的实验配置为 `mode: 'C'` 和 `detectorOptions: { flashProfile: 'guided-v2' }`，论文中的 G 表示这一插件配置。实测源码固定在 [22bc680](https://github.com/Passer1202/dsh-3d-plugin/tree/22bc680b32e8f9a1eeddc0fd7386831cae48c989)。
 
-原版 A 与本文 C 均加载 DeepSeek Harness 原生组件。本文实测配置在 [runHarnessTask](src/runner.js) 中指定 `mode: 'C'` 和 `detectorOptions: {flashProfile: 'contrast'}`。原版使用 `mode: 'A'`。两组在本研究中都使用 `maxSteps: 100`、`maxTokens: 4096` 和 `maxParallelToolCalls: 4`。这个候选是显式选择的配置，未覆盖其他运行方式。
-
-### 不花模型额度的复现
-
-已安装项目依赖时，运行以下命令可查看一条真实插入 DSH 的提醒，并仅用公开数字核对配对结果。演示使用预设响应与虚构文档。
+在仓库根目录执行以下命令，只用公开统计文件复算表格和图形，无需模型密钥或本地索引。
 
 ```sh
-node scripts/demo-contrast.js
-python3 -B research/flash1214/verify_release.py
+python3 -B research/guided120/paper_tables.py
+python3 -B research/guided120/paper_figures.py
+python3 -B -m unittest discover -s research/guided120
 ```
 
-[逐题费用差与费用构成](artifacts/benchmark/iteration-v18/stages/confirmation/costs.svg) · [不同轮次的结果](artifacts/benchmark/iteration-v18/stages/confirmation/rounds.svg) · [提醒与相关文档](artifacts/benchmark/iteration-v18/stages/confirmation/reading.svg) · [研究代码与各批次索引](research/flash1214/README.md)
+## 历史材料
 
-## 前期结果
-
-课程项目以 DeepSeek Harness 的重复调用提醒为基线，研究多轮检索问答中何时该提醒 Agent 调整检索方向。任务使用 `search` 和 `get_document` 两个原生只读工具。在 GPT‑6 Luna 的 24 道配对开发题上，官方插件答对 12 题，本文插件答对 15 题，平均每题模型费用降低 69.8%。[前期实验报告](前期实验报告.md) · [选题方案](进展感知重复调用提醒_选题方案.md)
-
-**DeepSeek Flash 新题验证**　将 `split-fast` [冻结在 53bfdf7](https://github.com/Passer1202/dsh-3d-plugin/tree/flash-split-fast-20261212) 后，另抽 12 道没参与过开发的题，两组从头作答。官方答对 **6/12**，冻结版答对 **8/12**，每题模型费由 0.09162 元降至 0.05129 元，**节省 44.0%**。冻结版在 11 题上更便宜，但平均每题多用 6.6 秒。正确率差异未达到统计显著，默认配置不变。[新题逐题结果与费用](artifacts/benchmark/iteration-v15/README.md) · [离线复算](artifacts/benchmark/iteration-v15/verify.py)
-
-**DeepSeek Flash 开发测试**　用于筛选方案的另 12 题上，官方插件答对 9 题，提前核验版答对 11 题。平均每题模型费用由 0.07075 元降到 0.03406 元，节省 51.9%。本地工具调用从 221 次增至 431 次。新版有一道题受益于对长文重新选段。仅使用原版文档开头的事后对照为 10/12，节省 48.6%。开发结果与新题验证分开报告。[开发题实验记录](artifacts/benchmark/iteration-v14/README.md) · [核账脚本](artifacts/benchmark/iteration-v14/verify.py)
-
-早期 Luna 配置确认停滞后会锁定一个证据缺口，最多试查两个候选查询，并把与该缺口相关的新片段连同待查文档交给 Agent。试查没有合适结果时，提示 Agent 换线索或来源验证同一个事实。[检索转向验证](report.md#停滞后的检索转向)
-
-该配置也会在提交前核对候选答案和引用证据，必要时直接试查替代来源，给 Agent 留出复查轮次。[逐题轮次与费用](artifacts/benchmark/iteration-v10/analysis.json) · [实验记录](report.md)
+[本分支的 32 题前期记录](docs/guided-v2/README.md) · [早期开发记录](前期实验报告.md) · [旧版 120 题报告](https://github.com/Passer1202/dsh-3d-plugin/blob/5d22e836fc57c7acb7825d7b0daa48364c6b72f3/实验报告.md) · [完整实验索引](experiment-status.md) · [选题方案](进展感知重复调用提醒_选题方案.md)
 
 ## 工程验证
 
@@ -69,6 +54,8 @@ python3 -B research/flash1214/verify_release.py
 ```sh
 npm ci --ignore-scripts
 npm test
+node --test research/guided120/ablation.test.mjs
+node scripts/demo-guided-v2.js
 npm run reproduce:upstream
 npm run replay:fixtures
 npm run smoke:harness
