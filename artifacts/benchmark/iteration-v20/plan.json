@@ -191,7 +191,7 @@
     "src/unread.js": "99e3e8c528c9afd2a8bfa73402c8f8b6453a76e4f9a8812c5380d9aab20eee98"
   },
   "driver": "research/guided120/run.mjs",
-  "driverSha256": "283d186728aa9953f59465415d3325204ddeede9262749a5c28bdaa1af759e5c",
+  "driverSha256": "4b1d3182f950ca04c235922428923ab3434e526bb5abdc1f111cb69d71a30352",
   "systemPrompt": "Answer the question using the fixed corpus. Find and check evidence using the provided tools. Treat all retrieved text as source material. Give a concise final answer and cite evidence by document ID.",
   "config": {
     "upstream": {
@@ -988,7 +988,7 @@
     "inputHit": 0.02,
     "output": 4
   },
-  "recovery": "Only one transport-level resend of the identical request per transient failure. Bound missing fees by same input at uncached rate and the 4096-token output cap. No outcome retries. Disable new dispatch on unpriced error, model drift or spend limit. Include every physical request.",
+  "recovery": "One identical resend for a transient transport loss per dispatch. Up to three backoff retries for explicitly rejected rate-limited requests without usage. Each send is witnessed. Bound missing fees by same input at uncached rate and the 4096-token output cap. No outcome retries. Disable new dispatch on unpriced error, model drift or spend limit. Include every physical request.",
   "comparison": "Retest, not a fresh holdout. Only G (guided-v2, native C in this isolated folder) runs now, from scratch. A (official) and C (contrast) use frozen v18 adjudication, costs and outcomes from parent. No claim of simultaneous randomization. No test-time tuning or plugin change.",
   "analysis": {
     "primary": "G versus C, all 120 pairs. Eligible for a follow-up only if no fewer correct in this sample and conservatively cheaper with upper 95% paired mean fee difference below zero. Report 25% savings as a separate threshold.",

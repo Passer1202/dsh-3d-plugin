@@ -57,7 +57,7 @@ function settings() {
     driver,driverSha256:digest(root,driver),systemPrompt:SYSTEM_PROMPT,config,schedule,
     budget:{stopCny:11,hardCny:12.2,concurrency:3,offPeakOnly:true,reservePerDispatchCny:1.06496},
     pricingCnyPerMillion:{inputMiss:1,inputHit:.02,output:4},
-    recovery:'Only one transport-level resend of the identical request per transient failure. Bound missing fees by same input at uncached rate and the 4096-token output cap. No outcome retries. Disable new dispatch on unpriced error, model drift or spend limit. Include every physical request.',
+    recovery:'One identical resend for a transient transport loss per dispatch. Up to three backoff retries for explicitly rejected rate-limited requests without usage. Each send is witnessed. Bound missing fees by same input at uncached rate and the 4096-token output cap. No outcome retries. Disable new dispatch on unpriced error, model drift or spend limit. Include every physical request.',
     comparison:'Retest, not a fresh holdout. Only G (guided-v2, native C in this isolated folder) runs now, from scratch. A (official) and C (contrast) use frozen v18 adjudication, costs and outcomes from parent. No claim of simultaneous randomization. No test-time tuning or plugin change.',
     analysis:{
       primary:'G versus C, all 120 pairs. Eligible for a follow-up only if no fewer correct in this sample and conservatively cheaper with upper 95% paired mean fee difference below zero. Report 25% savings as a separate threshold.',
