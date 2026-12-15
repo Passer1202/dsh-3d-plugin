@@ -13,6 +13,7 @@ import { ChatCompletionsAdapter } from './chat-completions.js';
 import { auditPassages } from './audit-passages.js';
 import { NOT_DISPATCHED } from './checker.js';
 import * as progressReminder from './harness.js';
+import * as progressRetrievalGuard from './dsh-plugin.js';
 import { leanMessages, localFlashProfile } from './lean-retrieval.js';
 import { isRecoveryProfile, withRecovery } from './recovery.js';
 import { compactRepeatedEvidence } from './retrieval-context.js';
@@ -53,8 +54,39 @@ async function runSingleTask({
   if (typeof model !== 'string' || !model.trim()) throw new TypeError('An Agent model is required');
   // Selecting the local profile must also disable inherited paid reviews.
   const local = mode === 'C' && localFlashProfile(detectorOptions?.flashProfile);
+  const nativeGuided = mode === 'C' && detectorOptions?.flashProfile === 'guided-v2';
   if (local) {
-    detectorOptions = { flashProfile: detectorOptions.flashProfile, finalizeAtLimit: true };
+    if (nativeGuided) {
+      const {
+        flashProfile, compress, enableGuidance, enableRefusalGuard, enableCodingAdapter,
+        maxGeneralNotices, maxLateOpportunityNotices, lowNoveltyThreshold,
+        earlyLeadScoreThreshold, lateLeadScoreThreshold, firstBroadSteps, firstBroadSearches,
+        secondBroadSteps, secondBroadSearches, lateConvergenceStep, maxLeads,
+        maxRefusalGuardStep, maxRefusalRetries,
+      } = detectorOptions;
+      detectorOptions = {
+        flashProfile, finalizeAtLimit: true,
+        ...(compress !== undefined && { compress }),
+        ...(enableGuidance !== undefined && { enableGuidance }),
+        ...(enableRefusalGuard !== undefined && { enableRefusalGuard }),
+        ...(enableCodingAdapter !== undefined && { enableCodingAdapter }),
+        ...(maxGeneralNotices !== undefined && { maxGeneralNotices }),
+        ...(maxLateOpportunityNotices !== undefined && { maxLateOpportunityNotices }),
+        ...(lowNoveltyThreshold !== undefined && { lowNoveltyThreshold }),
+        ...(earlyLeadScoreThreshold !== undefined && { earlyLeadScoreThreshold }),
+        ...(lateLeadScoreThreshold !== undefined && { lateLeadScoreThreshold }),
+        ...(firstBroadSteps !== undefined && { firstBroadSteps }),
+        ...(firstBroadSearches !== undefined && { firstBroadSearches }),
+        ...(secondBroadSteps !== undefined && { secondBroadSteps }),
+        ...(secondBroadSearches !== undefined && { secondBroadSearches }),
+        ...(lateConvergenceStep !== undefined && { lateConvergenceStep }),
+        ...(maxLeads !== undefined && { maxLeads }),
+        ...(maxRefusalGuardStep !== undefined && { maxRefusalGuardStep }),
+        ...(maxRefusalRetries !== undefined && { maxRefusalRetries }),
+      };
+    } else {
+      detectorOptions = { flashProfile: detectorOptions.flashProfile, finalizeAtLimit: true };
+    }
   }
   for (const [name, value] of Object.entries({ maxSteps, maxTokens, maxParallelToolCalls })) {
     if (!Number.isSafeInteger(value) || value < 1) throw new TypeError(`${name} must be a positive integer`);
@@ -97,6 +129,7 @@ async function runSingleTask({
       baseUrl, apiKey, provider, thinking, fetchImpl,
       shouldFinish: () => finalDecision || draftOnly,
       projectMessages(messages) {
+        if (nativeGuided) return messages;
         if (local) return leanMessages(messages, question, detectorOptions.flashProfile);
         const visible = routeNotice ? messagesFromNewRoute(messages, routeNotice, question) : messages;
         return mode === 'C' && detectorOptions?.compactEvidence ? compactRepeatedEvidence(visible) : visible;
@@ -269,19 +302,36 @@ async function runSingleTask({
     });
 
     if (mode === 'A') await ctx.plugin(upstreamReminder, { include: [...TRACKED_TOOLS] });
+    else if (nativeGuided) await ctx.plugin(progressRetrievalGuard, {
+      compress: detectorOptions.compress ?? true,
+      enableGuidance: detectorOptions.enableGuidance ?? true,
+      enableRefusalGuard: detectorOptions.enableRefusalGuard ?? true,
+      ...(detectorOptions.maxRefusalGuardStep !== undefined && { maxRefusalGuardStep: detectorOptions.maxRefusalGuardStep }),
+      ...(detectorOptions.maxRefusalRetries !== undefined && { maxRefusalRetries: detectorOptions.maxRefusalRetries }),
+      enableCodingAdapter: detectorOptions.enableCodingAdapter ?? false,
+      detectorOptions,
+      onEvent: emit,
+      onRawObservation: (observation, exec) => {
+        if (exec.agent?.id !== sessionId) return;
+        repeatedReads?.observe(observation);
+        emit({ type: 'tool', ...observation });
+      },
+    });
     else if (mode !== 'N') await ctx.plugin(progressReminder, {
       mode, checkProgress, onEvent: emit, detectorOptions,
       probeSearch: mode === 'C' ? (query, options) => retrieval.search(query, options) : undefined,
     });
 
-    ctx.on('tools/result', (exec, result) => {
-      if (exec.agent?.id !== sessionId) return;
-      const observation = searchObservation(exec, result);
-      if (observation) {
-        repeatedReads?.observe(observation);
-        emit({ type: 'tool', ...observation });
-      }
-    });
+    if (!nativeGuided) {
+      ctx.on('tools/result', (exec, result) => {
+        if (exec.agent?.id !== sessionId) return;
+        const observation = searchObservation(exec, result);
+        if (observation) {
+          repeatedReads?.observe(observation);
+          emit({ type: 'tool', ...observation });
+        }
+      });
+    }
 
     ctx.on('session/event', (session, event) => {
       if (session.id !== sessionId) return;
@@ -307,8 +357,10 @@ async function runSingleTask({
       }
       if (type === 'user/message') {
         const source = data.source.kind;
+        if (source === progressRetrievalGuard.refusalGuardSource) answer = '';
         const noticeType = { 'repeat-tool-reminder': 'reminder', [progressReminder.reminderSource]: 'reminder',
           'retrieval-budget': 'budget_notice', 'retrieval-draft': 'draft_review',
+          [progressRetrievalGuard.refusalGuardSource]: 'draft_review',
           'retrieval-checkpoint': 'draft_checkpoint', 'retrieval-route': 'route_reset',
           'retrieval-recovery': 'recovery_notice' }[source];
         if (noticeType) emit({ type: noticeType, source, message: textOf(data), seq: event.seq });

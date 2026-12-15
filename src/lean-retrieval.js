@@ -9,7 +9,7 @@ const words = text => (text.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [])
   .filter(term => term.length > 1 && !ignored.has(term));
 const pairs = terms => terms.slice(1).map((term, i) => terms[i] + ' ' + term);
 const gap = '\n[…]\n';
-export const localFlashProfile = profile => ['lean','balanced','reading','evidence','contrast'].includes(profile);
+export const localFlashProfile = profile => ['lean','balanced','reading','evidence','contrast','guided-v2'].includes(profile);
 
 function boundary(text, offset) {
   if (offset >= text.length) return text.length;
