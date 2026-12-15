@@ -1,0 +1,126 @@
+{
+  "sourcePlanSha256": "aa02decbfd26f4bc6d41102ef9ef4adf4c63ff3e279c287b3116f2aab1d1052e",
+  "initialCloseSha256": "eb655738a07116e7224e7c99c0faed84b3e17252b7fdd4f6c1f434ecc61f9c22",
+  "resumeCodeSha256": "1ac751d10ee8c0f2f49a7197d53cd8f92da3a52278766494e5d7e45ab6712390",
+  "prior": {
+    "G": {
+      "snapshotSha256": "6bdfae2d3fefa6c832b11415a704b58108cca5b037dea53ef0e10912eca6da13",
+      "ledgerSha256": "534785e4bd7d8d78a83af763f9895409fe2e85c0e1d01bb87f1f32f37bc1a22e",
+      "witnessSha256": "7171a1c5490b37ff93173814c325968dd0c35d2ebc7875dc608eb1c45ab3f192",
+      "sends": 237,
+      "requests": 237,
+      "upperCny": 0.71965648
+    },
+    "M": {
+      "snapshotSha256": "24170d541b69b8a3bafaca3b8f45fe047f2f55731025cb3f01fccb3d0c1f97f0",
+      "ledgerSha256": "df81735ce41d548beb02306b49f83e705fda51c5fe25e8c36257c7c2f2efa017",
+      "witnessSha256": "a7a545daef08d56aa22b29a356a6c69a74a8ddf37b180c2d8dcaba908ef92643",
+      "sends": 321,
+      "requests": 321,
+      "upperCny": 1.00998208
+    }
+  },
+  "schedule": [
+    {
+      "queryId": "356",
+      "order": [
+        "M"
+      ]
+    },
+    {
+      "queryId": "1250",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "270",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "944",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "367",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "501",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "535",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "747",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "253",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "1065",
+      "order": [
+        "M",
+        "G"
+      ]
+    },
+    {
+      "queryId": "517",
+      "order": [
+        "G",
+        "M"
+      ]
+    },
+    {
+      "queryId": "530",
+      "order": [
+        "M",
+        "G"
+      ]
+    }
+  ],
+  "existingSessions": 25,
+  "pairsOnFirstStop": 12,
+  "recoveredDecisions": {
+    "G": 0,
+    "M": 31
+  },
+  "authorization": "After the original expense stop, finish all 24 preselected independent pairs; no other subjects. No grades or references opened before continuing.",
+  "scope": "Supersedes the first spending stop and incomplete-pair analysis for this continuation only. Retain both original receipts and all other settings. Do not collect any answer twice. Full-pair analysis as in the original plan.",
+  "budget": {
+    "unit": "remaining decisions",
+    "maxPerSession": 100,
+    "maxTokensPerDecision": 4096,
+    "secondsPerSession": 900,
+    "remaining": 4242,
+    "offPeakOnly": true,
+    "concurrency": 2,
+    "policy": "Only missing decisions of the 48 registered sessions, inclusive of existing decisions and elapsed active time. No further monetary stop imposed by the experimenter. Stop on price window, model drift or unpriced loss."
+  }
+}
